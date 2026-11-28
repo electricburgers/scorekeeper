@@ -6,8 +6,45 @@
      - dl(blob, name): triggers a file download without ever replacing the app's tab.
      - toggleSection(id): collapse/expand a section while keeping the scroll position steady.
      - bindSheetDrag(): the swipe-up/swipe-down gesture for the mobile scores sheet.
+     - tapWord(): "tap" for touch, "click" for a mouse or trackpad, for tooltips and the tutorial.
    ========================================================================== */
 "use strict";
+
+// Tooltips and the tutorial say "tap" or "click" to match what the host is using. The device's main
+// pointer is the first guess; after that, whatever was used last wins, so a touchscreen laptop or
+// an iPad with a trackpad follows the switch.
+let touchInput = !!window.matchMedia?.("(pointer: coarse)").matches;
+function tapWord() {
+  return touchInput ? "tap" : "click";
+}
+function tapWordCap() {
+  return touchInput ? "Tap" : "Click";
+}
+// Rewords tooltips already on screen. Whole phrases only, so a team name in a tooltip (Double Tap
+// Brewing) is left alone. Nothing is re-rendered: that would drop the button being pressed.
+const TAP_PHRASES =
+  /(— |: )(?:click|tap)(?= (?:to|again) )|(\n)(?:Click|Tap)(?= to set )|(Double-)(?:click|tap)(?= or press )/g;
+function rewordTooltips() {
+  document.querySelectorAll("[title]").forEach((el) => {
+    const next = el.title.replace(TAP_PHRASES, (m, dash, line, dbl) =>
+      line ? line + tapWordCap() : (dash || dbl) + tapWord(),
+    );
+    if (next !== el.title) el.title = next;
+  });
+}
+function noteInputType(e) {
+  if (!e.pointerType) return;
+  const touch = e.pointerType !== "mouse"; // a stylus taps too
+  if (touch === touchInput) return;
+  touchInput = touch;
+  rewordTooltips();
+  document.dispatchEvent(new Event("inputtypechange"));
+}
+// pointerover comes before a mouse tooltip appears; pointerdown covers a press with no hover.
+document.addEventListener("pointerover", noteInputType, true);
+document.addEventListener("pointerdown", noteInputType, true);
+// For the tooltips written into index.html.
+rewordTooltips();
 
 // Collapse/expand toggles below only flip a CSS class (no re-render), so the browser reflows
 // in place — normally invisible. But if the collapse shrinks the page enough that the OLD
