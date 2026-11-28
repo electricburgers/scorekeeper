@@ -863,11 +863,9 @@ describe("Tutorial full walkthrough", () => {
       { sel: "#sec-r1 .section-header", when: /Round 1's header to collapse it/ },
       {
         sel: '#sec-final tr[onclick="openAudit(0)"] .ta-name-clickable',
-        when: /to open a Team Report/,
+        when: /to open their Team Report/,
       },
-      // Not /tap Close/ — tapWord() (js/tutorial.js) renders "click" on a desktop-width
-      // viewport (jsdom's default), so the real narration here reads "...then click Close...".
-      { sel: ".audit-close", when: /Close to dismiss it/ },
+      { sel: ".audit-close", when: /to close the report/ },
     ];
     const alreadyClicked = new Set();
     let i = 0;

@@ -52,6 +52,7 @@ const Tutorial = (function () {
   let active = false;
   let stepIndex = -1;
   let stepReady = false; // whether the current step's Next button should be showing yet
+  let reviewing = false; // arrived by Back: already completed, so Next is always offered
   let snapshot = null; // real app state, restored on Skip (kept as the live session on Finish)
   let orig = null; // original renderAll/renderLeft/renderSB/autosave/startNewGame, restored on exit
   let sidebarOpenedByTour = false;
@@ -64,15 +65,11 @@ const Tutorial = (function () {
   let origQtEndEpoch = 0; // real Question Timer's absolute end time (if running), restored on exit
   let origQtRemainMs = 0; // real Question Timer's frozen remaining time (if paused), restored on exit
   let sawSectionCollapsed = false; // tracks the collapse->expand sequence for that practice step
+  let sawTeamPaused = false; // same idea for the pause->resume practice step
   let r1CycleSeen = null; // tracks correct->incorrect->cleared->back-to-correct on one question
   let auditOpened = false; // real click on a team name to open the Team Report modal
   let batching = false; // see runBatched() below
   let pendingRenderKind = null; // "all"|"left"|"sb" — the broadest render still owed once batching ends
-  // Note for the PDF export / Game Confirmation steps further down: neither tracks a
-  // clicked/not-clicked flag the way every other on-click step does. PDF export and the JD
-  // link (opens in a new tab) both leave no in-page state change to poll for, so those two
-  // steps lean on fallbackNext (see the STEP TABLE note on it) instead — an always-available
-  // Next button — rather than real click detection.
 
   // ── PRACTICE STATE ──────────────────────────────────────────────────────────────────────
   // Built the same way loadSampleGame() builds its demo, but 5 teams instead of 11 and every
@@ -386,7 +383,7 @@ const Tutorial = (function () {
       },
       {
         target: `#swblock-${type} .sw-header`,
-        targetEnd: `#swblock-${type} .special-wager-row:first-child`,
+        targetEnd: `.special-wager-row[data-ta="${type}-0"]`,
         text: `Every round ends with a Q5 bonus wager. Pick an amount from 1 to ${cap} for ${team0Name()}, mark it right or wrong, then ${tapWord()} Next.`,
         advance: "confirm",
         doneLabel: "Next →",
@@ -513,7 +510,7 @@ const Tutorial = (function () {
         // notice the panel opened and move the spotlight — the listener in fill() below does.
         target: () =>
           loadPrefs().settingsOpen ? "#themeToggle" : "#settingsToggleBtn",
-        text: `${tapWordCap()} the gear icon in the top right to open Settings. There's Light and Dark modes. Flip between them a few times, then ${tapWord()} Next once you've settled on one you like.`,
+        text: `${tapWordCap()} the gear icon in the top right to open Settings. You can pick Light or Dark mode there. Switch between them, then ${tapWord()} Next once you've settled on the one you like.`,
         advance: "manual",
         fill: (ready) => {
           const gear = document.getElementById("settingsToggleBtn");
@@ -570,7 +567,7 @@ const Tutorial = (function () {
       },
       {
         target: '.team-entry:first-child input[type="number"]',
-        text: `Add a Final Score Guess from 1-146 — every team needs a Final Score Guess before scoring can begin. ${tapWordCap()} Next once it's in.`,
+        text: `In the Guess? box, enter your team's Final Score Guess, from 1-146: the total they think they'll finish with. It helps break ties, and every team needs one before scoring can begin. ${tapWordCap()} Next once it's in.`,
         advance: "manual",
         alwaysShowDone: true,
         doneLabel: "Next →",
@@ -586,11 +583,12 @@ const Tutorial = (function () {
         // events over. The labels wrap both and are what real taps land on.
         target: "label.item-check:has(#bi0)",
         targetEnd: "label.njcb-check:has(#nj0)",
-        text: `Check one or both of these Bonus boxes if a team has brought them — try it for ${team0Name()}. ${tapWordCap()} Next when you're done.`,
+        text: `These boxes add bonus points: +3 Craft Beer is for a team that shows an NJCB membership card, and +5 Bonus is for a team that brought tonight's bonus item. Check one or both for ${team0Name()}, then ${tapWord()} Next.`,
         // 'confirm' rather than 'on-click' here on purpose: there are two boxes, and checking
         // the first one shouldn't immediately whisk the host past the second before they get a
         // chance to check that one too.
         advance: "confirm",
+        waitHint: "Check a box to continue",
         // The checkboxes' own onchange calls renderSB(), which is already hooked (see
         // installHooks below), so nothing extra needs to be wired up here for the check to run.
         done: () =>
@@ -603,11 +601,31 @@ const Tutorial = (function () {
         fill: (ready) => addTeamsSequentially(ready),
       },
       {
+        // The last auto-added team, not the host's own. Pause then resume, so the rest of the
+        // practice game still has all five. togglePause() calls renderAll(), which is hooked.
+        target: '.team-entry[data-ti="4"] .pause-team',
+        text: `If a team leaves early, you can pause them. They come off the scoring lists and the Craft Prize Drawing, but their points are kept and they stay in Final Results. Try it: ${tapWord()} the pause button for ${gameState.teams[4]?.name || PRACTICE_TEAMS[3]}, then ${tapWord()} it again to bring them back.`,
+        advance: "on-click",
+        fill: () => {
+          sawTeamPaused = false;
+        },
+        done: () => {
+          const t = gameState.teams[4];
+          if (t?.paused) sawTeamPaused = true;
+          return sawTeamPaused && !t?.paused;
+        },
+      },
+      {
         target: "#sec-r1 .section-header",
         text: `Scroll down to Round 1. Every section header collapses and expands the section below it. Handy once a round or question is completed to get it out of the way. ${tapWordCap()} Round 1's header to collapse it, then ${tapWord()} it again to bring it back.`,
         advance: "on-click",
         fill: () => {
           sawSectionCollapsed = false;
+          // A host who went Back could leave the pause step with a team still paused.
+          if (gameState.teams.some((t) => t.paused)) {
+            gameState.teams.forEach((t) => (t.paused = false));
+            renderAll();
+          }
           // toggleSection() flips collapsedSections and the element's own class directly — it
           // never calls a hooked render function, so nothing would otherwise re-check done()
           // after either tap (same issue as the audit/PDF/JD Upload steps further down).
@@ -624,7 +642,7 @@ const Tutorial = (function () {
         // The whole row — all four wager amounts plus the points box on the right, so the host
         // can see a score land there as they go, not just the buttons themselves.
         target: '.team-answer[data-ta="0-0-0"]',
-        text: `${tapWordCap()} any of the four wager amounts. ${tapWordCap()} the same one again to cycle it through: correct, then incorrect, then cleared. Let's say ${team0Name()} got it correct, ${tapWord()} it again to land back on correct. Then ${tapWord()} Next.`,
+        text: `${tapWordCap()} any of ${team0Name()}'s four wager amounts. Keep ${tappingWord()} the same one to change it: correct (check mark), then incorrect (X), then cleared. Say they got it right: ${tapWord()} it once more so it's back on correct, then ${tapWord()} Next.`,
         advance: "confirm",
         waitHint:
           "Cycle through the states and land back on correct — Next shows up once you do",
@@ -671,8 +689,8 @@ const Tutorial = (function () {
       },
       {
         target: "#bqblock-0 .q-header",
-        targetEnd: "#bqblock-0 .bonus-row:first-child",
-        text: `Scroll down to the Q5 Bonus at the end of Round 1. Score this question for ${team0Name()}. Each part is worth 5 points. The total points show up on the right. ${tapWordCap()} Next once you've scored them.`,
+        targetEnd: '.bonus-row[data-ta="bq-0-0"]',
+        text: `Scroll down to the Q5 Bonus at the end of Round 1. For ${team0Name()}, ${tapWord()} the number of parts they got right, from 0 to 4. Each part is worth 5 points, and their total shows on the right. Then ${tapWord()} Next.`,
         advance: "confirm",
         waitHint: `${tapWordCap()} a number to continue`,
         doneLabel: "Next →",
@@ -720,7 +738,7 @@ const Tutorial = (function () {
       {
         target: "#qblock-1-1 .q-sort-btn",
         calloutPosition: "above",
-        text: `${tapWordCap()} the arrows button (Unanswered) and see it shift the unanswered teams to the top, so you can easily find who's left to score. Teams are always A-Z. ${tapWordCap()} it again to re-sort as you score more teams; once every team is scored, it puts the list back in plain A-Z. This header (question name, number left and the button) pins to the top as you scroll a long team list, on every question and wager card, so you never have to scroll back up to re-sort. ${tapWordCap()} Next when you're ready to move on.`,
+        text: `${tapWordCap()} the arrows button (Unanswered) to move the teams you haven't scored to the top. Otherwise teams stay A-Z. ${tapWordCap()} it again to update the list as you score; once everyone is scored, it goes back to A-Z. The button stays in view while you scroll a long list. ${tapWordCap()} Next when you're ready.`,
         // 'confirm' rather than 'on-click' here on purpose — the host might want to tap it a
         // few times to get a feel for it, not get whisked away the instant it
         // sorts once.
@@ -744,7 +762,7 @@ const Tutorial = (function () {
       },
       {
         target: "#swblock-halftime .sw-header",
-        targetEnd: "#swblock-halftime .special-wager-row:first-child",
+        targetEnd: '.special-wager-row[data-ta="halftime-0"]',
         text: `Round 2's Q5 is the first time teams put their points on the line. Pick an amount from 1 to 10 for ${team0Name()}, mark it right or wrong, then ${tapWord()} Next.`,
         advance: "confirm",
         doneLabel: "Next →",
@@ -779,7 +797,7 @@ const Tutorial = (function () {
       },
       {
         target: "#sec-r4",
-        text: "Scroll to Round 4. Just like Round 2, there's Before Final Wager scores to read out. For the final question of the night, players can bet up to 20 points. I'll fill it all in before we head down to Final Results.",
+        text: "Scroll to Round 4. Just like Round 2, there are scores to read out before the last wager. On the final question of the night, teams can bet up to 20 points. I'll fill it all in before we head down to Final Results.",
         advance: "manual",
         fill: (ready) => {
           // The worst offender before runBatched(): three bulk-fill calls back to back, ~45
@@ -799,7 +817,7 @@ const Tutorial = (function () {
       },
       {
         target: "#sec-final",
-        text: "Scroll down to Final Results. It displays scores in ascending order, teams' guess-vs-actual score, and any tie-breakers; whoever guessed closer to their final total ranks higher on the standings.",
+        text: "Scroll down to Final Results. Teams are listed from last place up to first, so you can read down the list to announce the winners. It also shows each team's score guess and how far off it was. In a tie, the team with the closer guess ranks higher.",
         advance: "manual",
         // Defensive: Craft Prize Drawing starts collapsed (see start(), below) and its own step
         // further down is what deliberately opens it — this just re-asserts that collapsed
@@ -816,7 +834,7 @@ const Tutorial = (function () {
         // regardless of where that team lands in the ranking, so this is stable no matter the
         // final order.
         target: '#sec-final tr[onclick="openAudit(0)"] .ta-name-clickable',
-        text: `${tapWordCap()} ${team0Name()}'s name in Final Results (or anywhere during a real game) to open a Team Report detailing every point, with the team's rank at the top (and a Paused badge if they're paused). Useful in case a team asks you about a specific question.`,
+        text: `${tapWordCap()} ${team0Name()}'s name to open their Team Report. It shows their rank and where every point came from, which helps if a team questions their score. ${tapWordCap()} a team name during a real game to open it too.`,
         advance: "on-click",
         fill: () => {
           auditOpened = false;
@@ -840,11 +858,13 @@ const Tutorial = (function () {
       },
       {
         target: ".audit-close",
-        text: `Take a look, then ${tapWord()} Close to dismiss it.`,
+        text: `Take a look, then ${tapWord()} the X button at the top to close the report.`,
         advance: "on-click",
         // closeAudit() only toggles the same class directly — same reasoning as the step that
         // opened it: nothing hooked runs on its own, so wire up a listener here too.
         fill: () => {
+          // Already open going forward; reopens it when the host comes Back to this step.
+          openAudit(0);
           const btn = document.querySelector(".audit-close");
           if (btn)
             btn.addEventListener("click", () => checkOnClickDone(), {
@@ -856,7 +876,7 @@ const Tutorial = (function () {
       },
       {
         target: "#sec-craftprize",
-        text: `Scroll down to the Craft Prize Drawing. It plays a drumroll and picks a random winner. Let's check it out.`,
+        text: `Scroll down to the Craft Prize Drawing. It plays a drumroll and picks a random winner. In a real game, you'd ${tapWord()} Choose Craft Prize Winner first; I've done that for you.`,
         advance: "manual",
         fill: (ready) => {
           // Starts collapsed, same as a real game — expand it here, right when the tour
@@ -868,7 +888,7 @@ const Tutorial = (function () {
       },
       {
         target: "#sec-craftprize",
-        text: `Here you can exclude the top teams who've already won gift cards. The names are listed to verify who isn't included in the  drawing. You can also set the drumroll duration. Try it out: ${tapWord()} Start Drumroll.`,
+        text: `Exclude Top leaves the top teams, who've already won gift cards, out of the drawing. Their names are listed so you can check. Drumroll (sec) sets how long the drumroll lasts. Try it out: ${tapWord()} Start Drumroll.`,
         advance: "on-click",
         done: () => !!gameState.craftPrizeWinner,
       },
@@ -897,25 +917,21 @@ const Tutorial = (function () {
         },
         done: () => qtState === "idle",
       },
-      {
-        target: 'button[onclick="exportPDF()"]',
-        text: `The game is finished, so it's time to save your scoresheet. Scroll down to Game Confirmation at the bottom. In the Game Confirmation steps, ${tapWord()} Download PDF to save a copy of the finished game to your device, then ${tapWord()} Next. You'll attach it on the Game Confirmation page in a moment.`,
-        advance: "manual",
-        // fallbackNext: this listener is the only thing that notices the tap (exporting doesn't
-        // touch gameState or call any hooked render function, unlike almost every other step),
-        // so if it ever doesn't fire — the button getting rebuilt by some unrelated render
-        // between fill() wiring it and the host's tap, for instance — the host would otherwise
-        // be stuck with no way to move on. Next is always available here as a way out either
-        // way; the real tap still advances on its own the instant it's detected.
-      },
+      // These three follow the numbered Game Confirmation list on screen. The two forms are the
+      // real live ones, so each of those steps tells the host not to submit anything.
       {
         target: "a.photo-upload-btn",
-        text: `In Game Confirmation, Winner Photos is the link to use at the end of the game. It's where hosts submit the winning teams' names and photos. ${tapWordCap()} Next when you're ready.`,
+        text: `Scroll down to Game Confirmation, your end-of-game checklist. Step 1, Save backup, is optional. Step 2 opens the Winner Photos form, where you submit the winning teams' names and photos. The Copy buttons under it copy each name so you can paste it in. This is practice, so don't submit the form. ${tapWordCap()} Next.`,
+        advance: "manual",
+      },
+      {
+        target: 'button[onclick="exportPDF()"]',
+        text: `Step 3: ${tapWord()} Download PDF to save a copy of the finished scoresheet to your device, then ${tapWord()} Next. In a real game, you'll attach it to the form in step 4.`,
         advance: "manual",
       },
       {
         target: 'a[href="https://app.jotform.com/261954293403156"]',
-        text: `Last stop: ${tapWord()} Game Confirmation. It opens the form in a new tab, where you submit the PDF you just saved. Take a look, then come back here to finish up. ${tapWordCap()} Next when you're ready.`,
+        text: `Step 4 opens the Game Confirmation form in a new tab. In a real game, you attach your PDF there and submit it, and the app then asks whether to clear the scoresheet. This is practice, so don't submit anything. ${tapWordCap()} Next.`,
         advance: "manual",
       },
       {
@@ -923,7 +939,7 @@ const Tutorial = (function () {
         // where it lives, so the callout lands dead center on the page instead (same no-target
         // path the welcome step uses — see the comment on that path in doReposition()).
         target: null,
-        text: `That's a full game! Feel free to keep playing around or check out the FAQ in Settings. To clear this Tutorial and start a new game, ${tapWord()} Clear Session in Game Confirmation. ${tapWordCap()} Close Tutorial to close this box.`,
+        text: `That's a full game! Close Tutorial leaves this practice game on screen, so you can keep trying things. When you're ready for a real game, ${tapWord()} Clear Session at the bottom of Game Confirmation. For more help, open Settings and ${tapWord()} FAQ.`,
         advance: "manual",
         last: true,
       },
@@ -1071,13 +1087,15 @@ const Tutorial = (function () {
     if (
       gameState.teams.length &&
       !(await appConfirm(
-        "Starting the tutorial clears your current game in progress and starts a fresh " + gameModeName() + " practice one. Skipping the tour brings your real game back, but finishing it normally keeps the practice game instead — export or save first if you need to keep this one. Continue?",
+        "The tutorial uses a separate " + gameModeName() + " practice game. Skip Tutorial brings your current game back. If you go all the way to the end, the practice game replaces it, so if you need to keep your current game, cancel and tap Save first. Start the tutorial?",
         { okLabel: "Start Tutorial" },
       ))
     )
       return;
     if (loadPrefs().settingsOpen) closeSettingsPanel();
     snapshot = snapshotAppState();
+    document.getElementById("tutorialFirstRun")?.remove();
+    syncLayoutTop();
     installHooks();
     active = true;
     stepIndex = -1;
@@ -1218,6 +1236,7 @@ const Tutorial = (function () {
       return;
     }
     stepIndex = i;
+    reviewing = !!(opts && opts.skipArrivalCheck);
     advancing = false; // this step hasn't scheduled its own advance yet
     stepReady = false; // Next/Done stays hidden (or disabled) until fill() (if any) says ready
     const step = all[i];
@@ -1244,6 +1263,10 @@ const Tutorial = (function () {
     goToStep(stepIndex + 1);
   }
   function back() {
+    // Close anything the later step left open so it doesn't cover the earlier one. Steps that
+    // need the panel or the report open it again in their own fill().
+    document.getElementById("auditOverlay")?.classList.remove("show");
+    if (loadPrefs().settingsOpen) closeSettingsPanel();
     goToStep(stepIndex - 1, { skipArrivalCheck: true });
   }
   // Multiple renders can land while a step's done() stays true (e.g. the halftime step fires
@@ -1310,7 +1333,9 @@ const Tutorial = (function () {
     // click, if it IS detected, still auto-advances as normal; this only guarantees the host is
     // never stuck if it isn't.
     const showNext =
-      (step.advance !== "on-click" && stepReady) || step.fallbackNext;
+      reviewing ||
+      (step.advance !== "on-click" && stepReady) ||
+      step.fallbackNext;
     // alwaysShowDone renders the button from the very start of the step (disabled until
     // stepReady) instead of hiding it behind a hint — see the STEP TABLE note above.
     const showDisabledDone =
