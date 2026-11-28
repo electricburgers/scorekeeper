@@ -17,6 +17,17 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.6 - 2026-11-28
+
+Tutorial check-up.
+
+- **New step: pausing a team.** After the teams are added, you pause a team that left early and then bring it back.
+- **Fixed: tour stuck at the Round 1 Q5 Bonus.** Since v23.3, question rows are A-Z, but the tour still highlighted the first row. If that wasn't your team, scoring it did nothing and Next never appeared. The Round 2 and Theme Night / Name That Tune Q5 wager steps highlighted the wrong row too. They now highlight your team.
+- **Fixed: Back.** Going back to a step you had finished now always shows Next. Settings and the Team Report no longer stay open over earlier steps.
+- **Fixed:** the "New here? Take the tour." card now disappears when the tour starts.
+- **Wrap-up order.** The last steps follow the Game Confirmation list: Winner Photos, PDF, then the Game Confirmation form. They mention the optional backup and the Copy buttons, and say not to submit the live forms during practice.
+- **Plainer wording** for the start prompt, Score Guess, Craft Beer and Bonus boxes, scoring, sorting, Final Results, the Team Report, the Craft Prize Drawing and the closing step.
+
 ## v23.5 - 2026-11-28
 
 - **"Tap" or "click" to match your input.** Tooltips and the tutorial say "tap" when you're using touch or a stylus, and "click" when you're using a mouse or trackpad. On devices with both, the wording follows whichever you used last, including a tooltip or tutorial step already on screen. Before, tooltips always said "click", and the tutorial chose by screen width.

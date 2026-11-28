@@ -31,12 +31,12 @@ describe("v22.47 What's new", () => {
 });
 
 describe("v22.47 closing tutorial steps and FAQ", () => {
-  it("tutorial walks PDF, then Winner Photos, then Game Confirmation, in that order", () => {
+  it("tutorial walks Winner Photos, then PDF, then Game Confirmation, matching the on-screen list", () => {
     const src = read("js/tutorial.js");
-    const iPdf = src.indexOf("to save a copy of the finished game");
-    const iPhotos = src.indexOf("Winner Photos is the link to use at the end of the game");
-    const iConfirm = src.indexOf("Game Confirmation. It opens the form in a new tab");
-    assert.ok(iPdf > 0 && iPhotos > iPdf && iConfirm > iPhotos, "steps missing or out of order");
+    const iPhotos = src.indexOf("Step 2 opens the Winner Photos form");
+    const iPdf = src.indexOf("to save a copy of the finished scoresheet");
+    const iConfirm = src.indexOf("Step 4 opens the Game Confirmation form");
+    assert.ok(iPhotos > 0 && iPdf > iPhotos && iConfirm > iPdf, "steps missing or out of order");
     assert.match(src, /winning teams. names and photos/);
   });
 
