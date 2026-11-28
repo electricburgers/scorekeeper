@@ -17,6 +17,10 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.5 - 2026-11-28
+
+- **"Tap" or "click" to match your input.** Tooltips and the tutorial say "tap" when you're using touch or a stylus, and "click" when you're using a mouse or trackpad. On devices with both, the wording follows whichever you used last, including a tooltip or tutorial step already on screen. Before, tooltips always said "click", and the tutorial chose by screen width.
+
 ## v23.4 - 2026-11-28
 
 - **Scoreboard tooltips.** Pointing at a team name now shows its points by round above the Craft Beer prize hint. Before, the hint replaced the points.

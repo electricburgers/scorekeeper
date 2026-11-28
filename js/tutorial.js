@@ -111,20 +111,15 @@ const Tutorial = (function () {
     return gameState.teams[0]?.name || "your team";
   }
 
-  // Same live-rebuild reasoning as team0Name() above: read at steps()-call time (not baked in
-  // once) so resizing the window — or rotating a tablet — between steps still gets the right
-  // word next render. 768px matches the app's own mobile-layout breakpoint (see styles.css).
+  // Layout only: which Question Timer is on screen. 768px matches the app's own mobile-layout
+  // breakpoint (see styles.css).
   function isMobileViewport() {
     return window.innerWidth <= 768;
   }
-  function tapWord() {
-    return isMobileViewport() ? "tap" : "click";
-  }
-  function tapWordCap() {
-    return isMobileViewport() ? "Tap" : "Click";
-  }
+  // tapWord()/tapWordCap() come from js/dom-utils.js. Like team0Name() above, they're read when
+  // steps() is called, so each render uses the host's current input.
   function tappingWord() {
-    return isMobileViewport() ? "tapping" : "clicking";
+    return tapWord() === "tap" ? "tapping" : "clicking";
   }
 
   // ── AUTO-FILL GENERATORS ────────────────────────────────────────────────────────────────
@@ -1337,7 +1332,7 @@ const Tutorial = (function () {
           : step.advance === "on-click"
             ? `<span class="tutorial-callout-hint">${tapWordCap()} the highlighted button to continue</span>`
             : step.advance === "confirm"
-              ? `<span class="tutorial-callout-hint">${step.waitHint || "Type in the field and click Next when you're finished"}</span>`
+              ? `<span class="tutorial-callout-hint">${step.waitHint || `Type in the field and ${tapWord()} Next when you're finished`}</span>`
               : `<span class="tutorial-callout-hint">One moment…</span>`) +
       `</div>` +
       // Nothing left to skip on the last step — Skip Tutorial there would just be a second,
@@ -1559,11 +1554,23 @@ const Tutorial = (function () {
 
   window.addEventListener("resize", () => {
     if (!active) return;
-    // Re-render the callout too, not just reposition it — crossing the mobile breakpoint
-    // (e.g. rotating a tablet, or resizing a window mid-tour) should flip "tap"/"click" in the
-    // step text immediately rather than waiting for the next step change to pick it up.
+    // Re-render the callout too, not just reposition it.
     renderCallout();
     reposition();
+  });
+  // The host switched between touch and mouse: reword the open step. Only the text changes, because
+  // rebuilding the callout would drop a button that is being pressed.
+  document.addEventListener("inputtypechange", () => {
+    if (!active) return;
+    const step = steps()[stepIndex];
+    const text = dom.callout.querySelector(".tutorial-callout-text");
+    const hint = dom.callout.querySelector(".tutorial-callout-hint");
+    if (text) text.textContent = step.text;
+    if (hint && step.advance === "on-click")
+      hint.textContent = `${tapWordCap()} the highlighted button to continue`;
+    else if (hint && step.advance === "confirm")
+      hint.textContent =
+        step.waitHint || `Type in the field and ${tapWord()} Next when you're finished`;
   });
   window.addEventListener(
     "scroll",
