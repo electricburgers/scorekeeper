@@ -69,8 +69,8 @@ const FIELD_MAX = {
   timezone: 64,
   locale: 35,
 };
-const APP_VERSION = "v23.6"; // #Version Number — bump this manually when you release a new build
-const APP_VERSION_DATE = "Nov 28, 2026 3:08 PM"; // #Version Date — bump alongside APP_VERSION so folks can spot a stale build
+const APP_VERSION = "v23.7"; // #Version Number — bump this manually when you release a new build
+const APP_VERSION_DATE = "Nov 29, 2026 6:03 PM"; // #Version Date — bump alongside APP_VERSION so folks can spot a stale build
 // version.json (repo root) mirrors these two — see checkForUpdate() below for why, and bump it
 // in the same commit as these two or the update-available check starts lying: it'd either miss
 // a real new release (version.json still saying the old version) or nag a host running the
@@ -2047,11 +2047,11 @@ function alphaBtnInner(state) {
     return `${state === "az" ? ICON_ARROW_DOWN : state === "za" ? ICON_ARROW_UP : ""}<span class="qa-text">${state === "za" ? "Z-A" : "A-Z"}</span>`;
   return `${state === "za" ? ICON_AZ_UP_PICT : ICON_AZ_DOWN_PICT}<span class="btn-label">${state === "za" ? "Z-A" : "A-Z"}</span>`;
 }
-function renderQStatsRow(s) {
+function renderQStatsRow(s, unit = "") {
   if (!s.done) return "";
   return `<span class="q-stats-row">
-    <span class="q-stat q-stat-correct">${CHECK_ICON_SVG} ${s.correct}/${s.done} (${s.correctPct}%)</span>
-    <span class="q-stat q-stat-incorrect">${ICON_INCORRECT} ${s.incorrect}/${s.done} (${s.incorrectPct}%)</span>
+    <span class="q-stat q-stat-correct">${CHECK_ICON_SVG} ${s.correct}/${s.done}${unit} (${s.correctPct}%)</span>
+    <span class="q-stat q-stat-incorrect">${ICON_INCORRECT} ${s.incorrect}/${s.done}${unit} (${s.incorrectPct}%)</span>
   </span>`;
 }
 
@@ -2294,7 +2294,7 @@ function renderBQ(ri) {
   const bqStyle = BONUS_Q_STYLE[ri] || { cls: "" };
   const bqKey = "b" + ri;
   const sortBtns = `${sortBtnHtml(bqKey, (ti) => bonusAnswered(ri, ti), `sortBonusQuestion(${ri})`)}`;
-  let h = `<div class="${blockCls}" id="bqblock-${ri}"><div class="q-header"><div class="q-header-left" role="button" tabindex="0" onclick="toggleBonusQ(${ri})"><span class="q-chevron">\u25BC</span><div class="question-title bonus-title"><div class="bonus-title-top"><span class="${bqStyle.cls}">Q5</span>${badge}</div><span class="${bqStyle.cls} bonus-title-sub">BONUS (0-4 \u00D7 5)</span></div></div><div class="q-header-right">${sortBtns}</div></div><div class="q-body">`;
+  let h = `<div class="${blockCls}" id="bqblock-${ri}"><div class="q-header"><div class="q-header-left" role="button" tabindex="0" onclick="toggleBonusQ(${ri})"><span class="q-chevron">\u25BC</span><div class="question-title bonus-title"><div class="bonus-title-top"><span class="${bqStyle.cls}">Q5</span>${badge}</div><span class="${bqStyle.cls} bonus-title-sub">BONUS (0-4 \u00D7 5)</span></div></div><div class="q-header-right">${sortBtns}</div>${loadPrefs().qResultToggle ? renderQStatsRow(bonusBreakdown(gameState.rounds[ri].bonus, gameState.teams.length), " parts") : ""}</div><div class="q-body">`;
   const bqTeamOrder = questionTeamOrder(questionSortPending[bqKey]);
   bqTeamOrder.forEach((ti) => {
     const t = gameState.teams[ti];

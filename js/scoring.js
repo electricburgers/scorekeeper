@@ -788,6 +788,21 @@ function qVerdict(ri, qi) {
   if (wrong >= Math.ceil(ans / 2)) return "manywrong";
   return "next";
 }
+// The same breakdown for a four-part bonus, counted in parts: each team with a score entered adds
+// 4 parts, and its score (0-4) is how many of them it got right.
+function bonusBreakdown(bonus, n) {
+  let teams = 0,
+    correct = 0;
+  for (let ti = 0; ti < n; ti++) {
+    if (isPaused(ti) || bonus[ti] == null) continue;
+    teams++;
+    correct += bonus[ti];
+  }
+  const done = teams * 4;
+  const correctPct = done ? Math.round((correct / done) * 100) : 0;
+  const incorrectPct = done ? 100 - correctPct : 0;
+  return { correct, incorrect: done - correct, done, correctPct, incorrectPct };
+}
 // Correct/incorrect breakdown for a single question, out of teams graded so far
 // (not the full roster) so it reads accurately mid-grading instead of front-loading
 // ungraded teams into the "incorrect" bucket. incorrectPct is 100-correctPct (not its
