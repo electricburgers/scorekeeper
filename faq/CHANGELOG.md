@@ -2,6 +2,12 @@
 
 All notable changes to the Scorekeeper FAQ site are documented here.
 
+## [1.93] - 29 Nov 2026
+
+### Changed
+
+- Updated the Teams answers for the new Delete button and missing-guess triangle, and retook the Teams list and tutorial screenshots (dark and light).
+
 ## [1.92] - 29 Nov 2026
 
 ### Changed
