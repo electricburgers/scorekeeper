@@ -17,6 +17,16 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.8 - 2026-11-29
+
+Teams list cleanup.
+
+- **Smaller bonus chips on phones.** At 768px wide or less, the +3 CB and +5 Bonus chips are 32px tall with smaller text and keep a 44px tap area. "Bonus" is spelled out unless the row is extremely narrow.
+- **Quieter Delete.** The round red X is now a grey trash can with no outline, at every width. It fades to red when you point at it, focus it or press it. Removing a team still asks you to confirm.
+- **Delete and Pause are on opposite sides** on phones. Delete is on the left and Pause on the right, both centred on the team's row.
+- **Missing-guess warning is just a triangle,** centred under the guess box. Screen readers still hear "Score guess required".
+- **Bigger plus sign** on Add Team.
+
 ## v23.7 - 2026-11-29
 
 - **Crowd-Wisdom Percentage on four-part bonuses.** With the setting on, the Q5 Bonus header now shows parts right and wrong, like 27/44 parts (61%) and 17/44 parts (39%). It counts 4 parts for each active team with a score entered.
