@@ -17,6 +17,11 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.9 - 2026-11-29
+
+- **Same Teams row on every screen size.** The trash can is now on the left and Pause on the right at every width, both centred on the row. Before, only widths of 768px or less had this layout.
+- **FAQ** updated for the new Delete button and warning triangle, with the Teams list and tutorial screenshots retaken (FAQ v1.93).
+
 ## v23.8 - 2026-11-29
 
 Teams list cleanup.

@@ -1794,8 +1794,6 @@ input[list]::-webkit-calendar-picker-indicator{opacity:0}
 .team-entry{display:grid;grid-template-columns:1fr 5.4rem auto;gap:8px;align-items:start;padding:10px 8px;border-bottom:1px solid var(--border-control)}
 .team-entry.has-adj{grid-template-columns:1fr 5.4rem auto auto}
 .team-entry{position:relative}
-/* v21.27: the delete-team circle sits in the row's top-right corner; the pause button keeps its own column. */
-.team-entry .remove-team-corner{position:absolute;top:6px;right:8px;align-self:auto}
 .team-entry:last-of-type{border-bottom:none}
 /* Zebra stripe on the even team rows, same --row-stripe (Row Zebra Stripes setting) the score
    rows / round answers / standings already use, so the Teams list scans the same way. */
@@ -1803,7 +1801,6 @@ input[list]::-webkit-calendar-picker-indicator{opacity:0}
 /* Bleed the row to the section body's 14px side padding so the stripe runs edge to edge; the extra
    padding keeps the content where it was. */
 .team-entry{margin-inline:-14px;padding-inline:22px}
-.team-entry .remove-team-corner{right:16px}
 .team-name-cell{display:flex;flex-direction:column;gap:7px;min-width:0}
 /* Same treatment as the Guess label beside it, because they are the same thing: a field label
    over an input, on one row. They had been diverging on five counts at once — display font vs
@@ -3145,6 +3142,18 @@ input.at-limit,textarea.at-limit{border-color:var(--accent-orange);box-shadow:0 
   .pause-team::after,.remove-team button::after{content:"";position:absolute;inset:-12px}
 }
 
+/* TEAMS ROW, EVERY WIDTH: Delete on the left, Pause on the right, both centred on the row, so the two are as far
+   apart as it allows. Every cell is placed by column because Delete comes last in the markup. */
+.team-entry{grid-template-columns:auto minmax(0,1fr) 5.4rem auto;margin-inline:-14px;padding-inline:12px}
+.team-entry.has-adj{grid-template-columns:auto minmax(0,1fr) 5.4rem auto auto}
+.team-entry>*{grid-row:1}
+.team-entry>.team-name-cell{grid-column:2}
+.team-entry>.team-guess-cell{grid-column:3}
+.team-entry>.adj-wrap{grid-column:4}
+.team-entry>.remove-team:not(.remove-team-corner){grid-column:4;align-self:center}
+.team-entry.has-adj>.remove-team:not(.remove-team-corner){grid-column:5}
+.team-entry>.remove-team-corner{grid-column:1;align-self:center;justify-self:center}
+
 /* PHONE TEAMS LIST. This sits after the touch-target block above so it wins over its 44px minimum. */
 @media(max-width:768px){
   /* Quiet bonus chips: drawn 32px tall so they don't compete with the team name. The ::after keeps a 44px tap area. */
@@ -3154,17 +3163,9 @@ input.at-limit,textarea.at-limit{border-color:var(--accent-orange);box-shadow:0 
   .team-checks .check-input:checked+.check-box::after{left:4px;top:1px;width:4px;height:8px;border-width:0 2px 2px 0}
   .team-checks .lbl-full{display:inline}
   .team-checks .lbl-short{display:none}
-  /* Delete on the left, Pause on the right, both centred on the card, so the two are as far apart as the row allows.
-     Every cell is placed by column because Delete comes last in the markup. */
-  .team-entry{grid-template-columns:28px minmax(0,1fr) 4.1rem auto;margin-inline:-14px;padding-inline:8px}
+  /* Narrower side padding and guess column make room for the Delete column. */
+  .team-entry{grid-template-columns:28px minmax(0,1fr) 4.1rem auto;padding-inline:8px}
   .team-entry.has-adj{grid-template-columns:28px minmax(0,1fr) 4.1rem auto auto}
-  .team-entry>*{grid-row:1}
-  .team-entry>.team-name-cell{grid-column:2}
-  .team-entry>.team-guess-cell{grid-column:3}
-  .team-entry>.adj-wrap{grid-column:4}
-  .team-entry>.remove-team:not(.remove-team-corner){grid-column:4;align-self:center}
-  .team-entry.has-adj>.remove-team:not(.remove-team-corner){grid-column:5}
-  .team-entry>.remove-team-corner{grid-column:1;position:static;align-self:center;justify-self:center}
   .team-checks{column-gap:6px;row-gap:14px}
   /* Delete stays 28px at most so it fits its column at large text sizes. */
   .team-entry .remove-team-corner button{width:min(1.8rem,28px);height:min(1.8rem,28px)}
@@ -3479,10 +3480,9 @@ button:disabled,.cp-preview-btn{cursor:not-allowed}
   .aud-dot,.aud-eyebrow,.aud-res,.standings-table thead th,.final-table thead th,
   .banter-cat,.staff-thanks-edit-label,.standings-sort-btn{font-size:max(12px,.75rem)}
   .toolbar>button,.btn,.check-label{font-size:max(12px,.8rem)}
-  /* Delete and Pause: at least 32px, with Delete at the top of the card and Pause at the bottom. */
+  /* Delete and Pause: at least 32px. */
   .remove-team button{width:max(32px,2rem);height:max(32px,2rem)}
   .remove-team .pause-team{width:max(40px,2.5rem)}
-  .team-entry .remove-team:not(.remove-team-corner){align-self:end}
 }
 /* A narrow scoring column in a desktop window (beside another app): keep score buttons a
    comfortable click size instead of shrinking them as far as the phone rules do. */
