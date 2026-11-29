@@ -1895,6 +1895,8 @@ input[list]::-webkit-calendar-picker-indicator{opacity:0}
    has already learned it from the required-field and Quiz ID hints. Not blocking, though,
    so unlike .field-invalid the field keeps a plain border and only gains the ring; what was
    typed is valid, there is just no room for more of it. */
+.team-guess-cell>.guess-warn{text-align:center;font-size:max(15px,1rem)}
+#addTeamBtn .add-plus{font-size:1.8em;line-height:0;vertical-align:-.1em;margin-right:4px}
 .guess-warn,.limit-note{display:block;font-size:max(12px,.58rem);font-weight:700;color:var(--txt-orange);letter-spacing:.3px;margin-top:2px}
 input.at-limit,textarea.at-limit{border-color:var(--accent-orange);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent-orange) 18%,transparent)}
 
@@ -3143,6 +3145,47 @@ input.at-limit,textarea.at-limit{border-color:var(--accent-orange);box-shadow:0 
   .pause-team::after,.remove-team button::after{content:"";position:absolute;inset:-12px}
 }
 
+/* PHONE TEAMS LIST. This sits after the touch-target block above so it wins over its 44px minimum. */
+@media(max-width:768px){
+  /* Quiet bonus chips: drawn 32px tall so they don't compete with the team name. The ::after keeps a 44px tap area. */
+  .team-checks .check-label{min-height:32px;padding:0 5px;gap:5px;font-size:max(12px,min(.833rem,6.2cqw));font-weight:600}
+  .team-checks .check-label::after{content:"";position:absolute;inset:-7px 0}
+  .team-checks .check-box{width:15px;height:15px;border-radius:4px}
+  .team-checks .check-input:checked+.check-box::after{left:4px;top:1px;width:4px;height:8px;border-width:0 2px 2px 0}
+  .team-checks .lbl-full{display:inline}
+  .team-checks .lbl-short{display:none}
+  /* Delete on the left, Pause on the right, both centred on the card, so the two are as far apart as the row allows.
+     Every cell is placed by column because Delete comes last in the markup. */
+  .team-entry{grid-template-columns:28px minmax(0,1fr) 4.1rem auto;margin-inline:-14px;padding-inline:8px}
+  .team-entry.has-adj{grid-template-columns:28px minmax(0,1fr) 4.1rem auto auto}
+  .team-entry>*{grid-row:1}
+  .team-entry>.team-name-cell{grid-column:2}
+  .team-entry>.team-guess-cell{grid-column:3}
+  .team-entry>.adj-wrap{grid-column:4}
+  .team-entry>.remove-team:not(.remove-team-corner){grid-column:4;align-self:center}
+  .team-entry.has-adj>.remove-team:not(.remove-team-corner){grid-column:5}
+  .team-entry>.remove-team-corner{grid-column:1;position:static;align-self:center;justify-self:center}
+  .team-checks{column-gap:6px;row-gap:14px}
+  /* Delete stays 28px at most so it fits its column at large text sizes. */
+  .team-entry .remove-team-corner button{width:min(1.8rem,28px);height:min(1.8rem,28px)}
+  /* Tap areas reach toward the card edge and stop at the neighbouring field. */
+  .team-entry .remove-team-corner button::after{inset:-9px -5px -9px -9px}
+  .team-entry .remove-team .pause-team::after{inset:-11px -5px}
+}
+
+/* The phone chips' text stops shrinking at 12px, so their last two fallbacks are in px: stack below the
+   width two chips need side by side, and use "BON" only where even a full-width chip can't fit "Bonus". */
+@media(max-width:768px){
+  @container (max-width:181px){
+    .team-checks .check-label{flex-basis:100%;max-width:none}
+  }
+  @container (max-width:94px){
+    .team-checks .check-label{gap:3px;padding:0 2px}
+    .team-checks .lbl-full{display:none}
+    .team-checks .lbl-short{display:inline}
+  }
+}
+
 /* QUESTION SORT ROW: A-Z / Sort / Reset pin under .mini-progress while a question's team list
    scrolls. position:sticky needs every ancestor up to the scroll pane to be free of
    overflow:hidden, so .section/.question-block use overflow:clip (same rounded-corner clipping,
@@ -3563,3 +3606,14 @@ button:disabled,.cp-preview-btn{cursor:not-allowed}
    row shows through the 25% fill, so the number is brightened to keep 4.5:1. */
 [data-theme="dark"][data-stripe] :is(.ta-pts,.bonus-pts).pts-pos{color:color-mix(in srgb,var(--pts-pos-fg) 40%,#fff)}
 [data-theme="dark"][data-stripe] :is(.ta-pts,.bonus-pts):is(.pts-neg,.pts-nil,.submitted-zero){color:color-mix(in srgb,var(--pts-neg-fg) 40%,#fff)}
+
+/* DELETE TEAM: a quiet grey trash can with no outline that fades to red when pointed at, focused or pressed.
+   Last in the file so it wins over the shared round-X button styles in both themes. */
+.team-entry .remove-team.remove-team-corner button,[data-theme="light"] .team-entry .remove-team.remove-team-corner button{border:0;background:none;color:var(--text-muted);transition:color .25s ease,background-color .25s ease}
+.remove-team-corner button svg{width:1.3em;height:1.3em}
+.team-entry .remove-team.remove-team-corner button:is(:focus-visible,:active),[data-theme="light"] .team-entry .remove-team.remove-team-corner button:is(:focus-visible,:active){color:var(--txt-red)}
+@media (hover:hover) and (pointer:fine){
+  .team-entry .remove-team.remove-team-corner button:hover,[data-theme="light"] .team-entry .remove-team.remove-team-corner button:hover{color:var(--txt-red);background:none;box-shadow:none;filter:none}
+  /* An emoji can't be recoloured, so Emoji icon style gets a faint red circle instead. */
+  .team-entry .remove-team.remove-team-corner button:has(.icon-emoji):hover{background:color-mix(in srgb,var(--accent-red) 22%,transparent)}
+}

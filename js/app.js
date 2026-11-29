@@ -69,8 +69,8 @@ const FIELD_MAX = {
   timezone: 64,
   locale: 35,
 };
-const APP_VERSION = "v23.7"; // #Version Number — bump this manually when you release a new build
-const APP_VERSION_DATE = "Nov 29, 2026 6:03 PM"; // #Version Date — bump alongside APP_VERSION so folks can spot a stale build
+const APP_VERSION = "v23.8"; // #Version Number — bump this manually when you release a new build
+const APP_VERSION_DATE = "Nov 29, 2026 6:42 PM"; // #Version Date — bump alongside APP_VERSION so folks can spot a stale build
 // version.json (repo root) mirrors these two — see checkForUpdate() below for why, and bump it
 // in the same commit as these two or the update-available check starts lying: it'd either miss
 // a real new release (version.json still saying the old version) or nag a host running the
@@ -1773,7 +1773,7 @@ function renderLeftBody(keepId) {
           </label>
         </div>
       </div>
-      <div class="team-guess-cell${!t.paused && (t.scoreGuess === "" || t.scoreGuess == null) ? " guess-missing" : ""}"><label>Guess?</label><input type="number" aria-label="Team ${i + 1} final score guess, 1 to ${guessMax}" min="1" max="${guessMax}" value="${t.scoreGuess !== "" ? t.scoreGuess : ""}" placeholder="1-${guessMax}" onchange="setGuess(${i},this)">${t.scoreGuess === "" || t.scoreGuess == null ? `<span class="guess-warn">&#9888; ${gs ? "missing" : "required"}</span>` : ""}</div>
+      <div class="team-guess-cell${!t.paused && (t.scoreGuess === "" || t.scoreGuess == null) ? " guess-missing" : ""}"><label>Guess?</label><input type="number" aria-label="Team ${i + 1} final score guess, 1 to ${guessMax}" min="1" max="${guessMax}" value="${t.scoreGuess !== "" ? t.scoreGuess : ""}" placeholder="1-${guessMax}" onchange="setGuess(${i},this)">${t.scoreGuess === "" || t.scoreGuess == null ? `<span class="guess-warn" role="img" aria-label="Score guess required" title="Score guess required">&#9888;</span>` : ""}</div>
       ${
         showAdj
           ? `<div class="adj-wrap">
@@ -1783,11 +1783,11 @@ function renderLeftBody(keepId) {
           : ""
       }
       <div class="remove-team"><button class="pause-team${t.paused ? " is-on" : ""}" aria-pressed="${t.paused ? "true" : "false"}" onclick="togglePause(${i})" title="${t.paused ? "Resume team" : "Pause team (keeps them in the report)"}" aria-label="${t.paused ? "Resume" : "Pause"} team ${i + 1}">${PAUSE_ICON_SVG}</button></div>
-      <div class="remove-team remove-team-corner"><button onclick="removeTeam(${i})" title="Remove team" aria-label="Remove team ${i + 1}">${X_ICON_SVG}</button></div>
+      <div class="remove-team remove-team-corner"><button onclick="removeTeam(${i})" title="Remove team" aria-label="Remove team ${i + 1}">${ICON_TRASH}</button></div>
     </div>`;
   });
   if (gameState.teams.length < MAX_TEAMS)
-    h += `<button class="btn" id="addTeamBtn" onclick="addTeamAndFocus()">+ Add Team</button>`;
+    h += `<button class="btn" id="addTeamBtn" onclick="addTeamAndFocus()"><span class="add-plus" aria-hidden="true">+</span> Add Team</button>`;
   else
     h += `<p class="fr-note">${MAX_TEAMS}-team max reached — remove a team to add another.</p>`;
   h += `</div></div>`;
