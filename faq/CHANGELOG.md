@@ -2,6 +2,12 @@
 
 All notable changes to the Scorekeeper FAQ site are documented here.
 
+## [1.92] - 29 Nov 2026
+
+### Changed
+
+- The Crowd-Wisdom Percentage answer now covers the four-part Q5 Bonus.
+
 ## [1.91] - 28 Nov 2026
 
 ### Changed

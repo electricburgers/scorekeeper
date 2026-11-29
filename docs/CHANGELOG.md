@@ -17,6 +17,10 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.7 - 2026-11-29
+
+- **Crowd-Wisdom Percentage on four-part bonuses.** With the setting on, the Q5 Bonus header now shows parts right and wrong, like 27/44 parts (61%) and 17/44 parts (39%). It counts 4 parts for each active team with a score entered.
+
 ## v23.6 - 2026-11-28
 
 Tutorial check-up.
