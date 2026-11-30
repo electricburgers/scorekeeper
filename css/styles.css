@@ -440,20 +440,14 @@ button,[role="button"]{touch-action:manipulation}
    height that wouldn't scale alongside them. */
 .settings-toggle-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.4em;font-family:var(--font-body);font-size:max(12px,.78rem);font-weight:600;min-height:calc(1.24em + 12px);padding:5px 12px;border:1px solid var(--border-control);border-radius:var(--radius);background:var(--bg-card);color:var(--text-muted);cursor:pointer;transition:var(--transition)}
 .settings-toggle-btn:hover{background:var(--bg-hover);color:var(--text-primary)}
-/* The one visible cue for checkForUpdate() (js/app.js) finding a real newer build — deliberately
-   just a dot, not a banner: a host mid-game shouldn't have their attention pulled by anything
-   louder than this. position:relative above is load-bearing (this dot's own containing block).
-   border matches --bg-card, not the page background, so the dot reads as sitting on the button
-   rather than looking like a notch cut out of it. */
-.settings-toggle-btn.has-update::after{content:"";position:absolute;top:-2px;right:-2px;width:9px;height:9px;border-radius:50%;background:var(--accent-gold);border:2px solid var(--bg-card)}
-/* The fuller "vX.X available" note under the version line in Settings — same info as the dot
-   above, spelled out for whoever actually opens Settings and wants to know what it means. A
-   real link (js/app.js), not a button — it navigates to the FAQ's own instructions for actually
-   updating an installed app, which a reload can't reliably do itself (see js/app.js). */
-.update-available-btn{font-family:var(--font-display);font-size:max(12px,.66rem);font-weight:700;color:var(--txt-cyan);background:none;border:none;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
-.update-reload-hint{font-size:max(12px,.66rem);color:var(--text-muted)}
-.update-reload-hint .update-available-btn{font-size:max(12px,.85rem);padding:8px 14px;margin:2px 4px;min-height:40px;border:1px solid var(--txt-cyan);border-radius:8px;text-decoration:none}
-.update-available-btn:hover{color:var(--accent-cyan)}
+/* The new-version banner (showUpdateBanner(), js/app.js). Laid out like the first-run tour card, with
+   a thicker gold border, a gold tint and a full-size button so it's hard to miss. */
+.update-banner{background:color-mix(in srgb,var(--accent-gold) 16%,var(--bg-card));border:2px solid var(--accent-gold);border-radius:var(--radius-lg);padding:16px;margin:12px 16px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.update-banner[hidden]{display:none}
+.update-banner p{margin:0;color:var(--text-primary);font-weight:700;font-size:max(14px,1rem)}
+.update-banner .btn-row{display:flex}
+.update-banner .btn{min-height:44px;padding-inline:24px;font-size:max(14px,1rem)}
+.update-help-link{font-size:max(12px,.75rem);color:var(--text-primary);text-underline-offset:2px}
 
 /* Overlay, not in-flow: .header is position:sticky (a valid containing block for an
    absolutely-positioned child), so this floats above the app instead of pushing the
@@ -3426,7 +3420,7 @@ input.at-limit,textarea.at-limit{border-color:var(--accent-orange);box-shadow:0 
   .mobile-scores-peek:hover,.standings-title-row:hover{background:var(--bg-hover)}
   .standings-title-row:hover .standings-title{color:var(--txt-cyan);text-decoration:underline}
   .settings-about summary:hover{color:var(--txt-cyan);text-decoration:underline}
-  .update-available-btn:hover,.tutorial-callout-skip:hover{text-decoration-thickness:2px}
+  .update-help-link:hover,.tutorial-callout-skip:hover{text-decoration-thickness:2px}
   .section-header:hover,.sidebar-header:hover,.mini-progress:hover{background:var(--hover-fill)}
   .q-header-left:hover,.sw-header-left:hover{opacity:1}
   .q-header:has(.q-header-left:hover),.q-header:has(.sw-header-left:hover){background:var(--hover-fill)}

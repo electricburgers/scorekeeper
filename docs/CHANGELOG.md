@@ -17,6 +17,13 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.24 - 2026-11-30
+
+- **New-version banner.** When a newer version is available, a banner at the top of the app shows a **Reload now** button, with a link to the update help for installed apps. It replaces the note and Reload button in Settings and the dot on the gear icon.
+- **Reload keeps your saved game.** Reloading before tapping Resume (or after closing that banner) could replace the saved game with a blank one. It no longer does.
+- **Reload checks the connection.** If the server can't be reached, you now get a message and the offline copy is kept.
+- **Help.** The update answer mentions the banner (FAQ v1.101).
+
 ## v23.23 - 2026-11-30
 
 - **Plainer help for ties and Diff.** "* How ties and Diff work" under Final Results is rewritten in everyday words, and adds a line hosts can read to players about why bonus points don't count in tiebreakers.

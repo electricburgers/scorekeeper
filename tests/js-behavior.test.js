@@ -1571,15 +1571,10 @@ describe("Update check (checkForUpdate)", () => {
     );
     await evalIn(window, "checkForUpdate()");
     assert.equal(evalIn(window, "latestVersion"), null);
-    assert.equal(
-      window.document
-        .getElementById("settingsToggleBtn")
-        .classList.contains("has-update"),
-      false,
-    );
+    assert.equal(window.document.getElementById("updateBanner").hidden, true);
   });
 
-  it("sets latestVersion and shows the gear-icon dot + version-line note when a newer version is reported", async () => {
+  it("sets latestVersion and shows the update banner, not anything in Settings, when a newer version is reported", async () => {
     evalIn(
       window,
       `window.fetch = () => Promise.resolve({
@@ -1587,25 +1582,29 @@ describe("Update check (checkForUpdate)", () => {
         json: () => Promise.resolve({ version: "v99.99" }),
       });`,
     );
+    const banner = window.document.getElementById("updateBanner");
+    assert.equal(banner.hidden, true);
     await evalIn(window, "checkForUpdate()");
     assert.equal(evalIn(window, "latestVersion"), "v99.99");
-    assert.equal(
-      window.document
-        .getElementById("settingsToggleBtn")
-        .classList.contains("has-update"),
-      true,
-    );
-    const html = window.document.getElementById("versionLabel").innerHTML;
-    assert.match(html, /v99\.99 available/);
-    // Not a "tap to refresh" reload button — reloading doesn't reliably update an installed
-    // home-screen app (the icon specifically never does that way), so this links to the FAQ's
-    // real instructions (remove the installed app, add it again) instead.
-    assert.match(
-      html,
-      /href="faq\/index\.html#q-how-do-i-update-the-installed-app"/,
-    );
-    assert.doesNotMatch(html, /tap to refresh/);
-    assert.doesNotMatch(html, /onclick="location\.reload\(\)"/);
+    assert.equal(banner.hidden, false);
+    assert.match(banner.textContent, /v99\.99\) is ready/);
+    assert.equal(banner.querySelector("button").getAttribute("onclick"), "forceReloadApp()");
+    // An installed app can't always be updated by reloading, so the FAQ link stays.
+    assert.ok(banner.querySelector('a[href="faq/index.html#q-how-do-i-update-the-installed-app"]'));
+    evalIn(window, "applyPrefs()");
+    assert.doesNotMatch(window.document.getElementById("versionLabel").innerHTML, /v99\.99|Reload/);
+    assert.equal(window.document.getElementById("settingsToggleBtn").classList.contains("has-update"), false);
+  });
+
+  it("Reload keeps a saved session that is still waiting on Resume, and does nothing offline", async () => {
+    evalIn(window, `TRStore.setItem(STORAGE_KEY, '{"saved":"session"}'); window.fetch = () => Promise.reject(new Error("offline"));
+      window.__wiped = false; window.caches = { keys: () => { window.__wiped = true; return Promise.resolve([]); } };`);
+    await evalIn(window, "forceReloadApp()");
+    assert.equal(window.__wiped, false);
+    evalIn(window, "window.fetch = () => Promise.resolve({ ok: true });");
+    await evalIn(window, "forceReloadApp()");
+    assert.equal(window.__wiped, true);
+    assert.equal(evalIn(window, "TRStore.getItem(STORAGE_KEY)"), '{"saved":"session"}');
   });
 
   it("silently no-ops (no throw, no latestVersion change) when the fetch fails, matching real offline/venue-WiFi-down behavior", async () => {

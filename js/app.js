@@ -69,8 +69,8 @@ const FIELD_MAX = {
   timezone: 64,
   locale: 35,
 };
-const APP_VERSION = "v23.23"; // #Version Number — bump this manually when you release a new build
-const APP_VERSION_DATE = "Nov 30, 2026 10:52 AM"; // #Version Date — bump alongside APP_VERSION so folks can spot a stale build
+const APP_VERSION = "v23.24"; // #Version Number — bump this manually when you release a new build
+const APP_VERSION_DATE = "Nov 30, 2026 11:13 AM"; // #Version Date — bump alongside APP_VERSION so folks can spot a stale build
 // version.json (repo root) mirrors these two — see checkForUpdate() below for why, and bump it
 // in the same commit as these two or the update-available check starts lying: it'd either miss
 // a real new release (version.json still saying the old version) or nag a host running the
@@ -268,9 +268,6 @@ function applyPrefs() {
   const stb = document.getElementById("settingsToggleBtn");
   if (stb) {
     stb.classList.toggle("active", !!p.settingsOpen);
-    // See checkForUpdate()'s own comment (below the service worker registration) for what sets
-    // latestVersion and why this stays a quiet dot rather than a banner.
-    stb.classList.toggle("has-update", !!latestVersion);
   }
   const sl = p.stripeLevel ?? 0;
   if (sl === 0) document.documentElement.removeAttribute("data-stripe");
@@ -372,24 +369,26 @@ function applyPrefs() {
   }
   const vl = document.getElementById("versionLabel");
   if (vl) {
-    let html = "Scorekeeper " + APP_VERSION + " · " + APP_VERSION_DATE;
-    // Not a "tap to refresh" button — reloading doesn't reliably update an installed home-screen
-    // app (the icon specifically never does, and a plain reload of an already-open instance
-    // isn't guaranteed to either), so offering that as "the fix" was actively misleading. Points
-    // at the FAQ's own real instructions instead: remove the installed app and add it again.
-    if (latestVersion)
-      html +=
-        ` <a class="update-available-btn" href="faq/index.html#q-how-do-i-update-the-installed-app" target="_blank" rel="noopener">${esc(latestVersion)} available — see how to update</a> <span class="update-reload-hint">On a regular web browser? <button type="button" class="update-available-btn" onclick="forceReloadApp()">Reload</button> to load the new version.</span>`;
-    vl.innerHTML = html;
+    vl.textContent = "Scorekeeper " + APP_VERSION + " · " + APP_VERSION_DATE;
   }
   const qts = document.getElementById("qtDurationSelect");
   if (qts && document.activeElement !== qts) qts.value = p.qtDurationSec;
 }
-// Forces a genuinely fresh load: a plain reload can still be answered from sw.js's cache. The game
-// is autosaved on every change, so nothing is lost; the worker re-registers on the next load.
+// Forces a genuinely fresh load: a plain reload can still be answered from sw.js's cache.
 async function forceReloadApp() {
+  // The offline copy is about to be deleted, so first make sure the server can be reached.
+  const online = await fetch("version.json?_=" + Date.now(), { cache: "no-store" })
+    .then((r) => r.ok)
+    .catch(() => false);
+  if (!online) {
+    appAlert("Can\u2019t reach the server. Check your connection, then try again.");
+    return;
+  }
+  // Every change is already autosaved, so only a pending debounced write needs flushing. Never call
+  // autosave() here: while a saved session is still waiting on Resume, gameState is a blank game
+  // and saving it would overwrite that session.
   try {
-    autosave();
+    flushAutosave();
   } catch (e) {}
   try {
     if ("caches" in window) await Promise.all((await caches.keys()).map((k) => caches.delete(k)));
@@ -1289,6 +1288,7 @@ function syncLayoutTop() {
   for (const el of [
     document.querySelector(".header"),
     document.getElementById("resumeBanner"),
+    document.getElementById("updateBanner"),
   ]) {
     if (el) ro.observe(el);
   }
@@ -3310,10 +3310,7 @@ if ("serviceWorker" in navigator && location.protocol !== "file:") {
 // synchronously at load time far earlier than this point in the file; a `let` declared here
 // would still be in its temporal dead zone on that first call, throwing "Cannot access
 // 'latestVersion' before initialization" the same way this file's own BONUS_Q_STYLE note (near
-// the top) describes). Drives the gear icon's dot (applyPrefs below) and the "vX.X available" note under
-// the version line in Settings. Quiet by design: a host running this mid-game gets an
-// easy-to-miss dot, not a banner stealing attention from scoring — see the CHANGELOG entry this
-// shipped with for why.
+// the top) describes). Shows the update banner at the top of the page (showUpdateBanner below).
 // Fetches version.json (repo root — kept in sync with APP_VERSION, see the note above it) with
 // the service worker and every HTTP cache along the way bypassed on purpose: this exists
 // specifically to answer "is there a real build newer than the one I'm currently running", and
@@ -3322,6 +3319,19 @@ if ("serviceWorker" in navigator && location.protocol !== "file:") {
 // belt-and-braces — the query string alone already guarantees the SW's own cache.match() (keyed
 // on the exact request) never hits, since version.json was never precached under that exact URL
 // to begin with (deliberately not in sw.js's SHELL_FILES).
+function showUpdateBanner() {
+  const banner = document.getElementById("updateBanner");
+  if (!banner) return;
+  // Only rewritten on a change, so the re-check on every return to the tab isn't re-announced.
+  const msg = "A new version of Scorekeeper (" + latestVersion + ") is ready.";
+  const text = document.getElementById("updateText");
+  if (text.textContent !== msg) {
+    text.textContent = msg;
+    announce(msg);
+  }
+  banner.hidden = false;
+  syncLayoutTop();
+}
 function checkForUpdate() {
   // Returns the chain (nothing at either real call site below awaits it) purely so a test can:
   // callers that only fire-and-forget this are unaffected either way.
@@ -3330,7 +3340,7 @@ function checkForUpdate() {
     .then((data) => {
       if (data && data.version && data.version !== APP_VERSION) {
         latestVersion = data.version;
-        applyPrefs(); // cheap; picks up the gear-icon dot and version-line note below
+        showUpdateBanner();
       }
     })
     .catch(() => {}); // offline, or the venue's own WiFi down — try again next load/foreground
