@@ -17,6 +17,10 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.26 - 2026-11-30
+
+- **New web address.** The site moves to https://scorekeeper.revolutionontap.com/ (new `CNAME`). Canonical, share and preview-image tags, the FAQ's open-from-the-website link and the Page not found links use it. Service-worker cache bumped to `shell-v22`. (FAQ v1.103)
+
 ## v23.25 - 2026-11-30
 
 - **Sidebar row menu.** Tap or click a team's row in the Scores sidebar to open **Team Report** or **Set as Craft Prize winner**. Right-click and two-finger click open the same menu. Tapping a name no longer sets the winner straight away.

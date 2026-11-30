@@ -6,12 +6,13 @@ const fs = require("fs");
 const path = require("path");
 
 const read = (f) => fs.readFileSync(path.join(__dirname, "..", f), "utf8");
-const SITE = "https://electricburgers.github.io/scorekeeper/";
+const SITE = "https://scorekeeper.revolutionontap.com/";
 
 describe("site address", () => {
-  it("no site file or FAQ readme mentions the old address, which doesn't resolve", () => {
-    for (const f of ["index.html", "faq/index.html", "faq/README.md", "sw.js", "_headers"])
-      assert.ok(!read(f).includes("scorekeeper.triviarevolution.com"), f);
+  it("no site file or FAQ readme mentions an old address", () => {
+    for (const f of ["index.html", "faq/index.html", "faq/README.md", "sw.js", "_headers", "404.html"])
+      for (const old of ["scorekeeper.triviarevolution.com", "electricburgers.github.io/scorekeeper"])
+        assert.ok(!read(f).includes(old), f + " " + old);
   });
 
   for (const [file, page] of [["index.html", SITE], ["faq/index.html", SITE + "faq/"]]) {
@@ -29,7 +30,7 @@ describe("site address", () => {
   }
 
   it("the FAQ's open-from-the-website link goes to the live address", () => {
-    assert.match(read("faq/index.html"), new RegExp(`<a href="${SITE}"\\s*>electricburgers\\.github\\.io/scorekeeper</a>`));
+    assert.match(read("faq/index.html"), new RegExp(`<a href="${SITE}"\\s*>scorekeeper\\.revolutionontap\\.com</a>`));
   });
 
   // GitHub serves 404.html for a missing page at any depth, so only full addresses work from it.
