@@ -17,6 +17,13 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.25 - 2026-11-30
+
+- **Sidebar row menu.** Tap or click a team's row in the Scores sidebar to open **Team Report** or **Set as Craft Prize winner**. Right-click and two-finger click open the same menu. Tapping a name no longer sets the winner straight away.
+- **Safer manual picks.** The app asks before replacing a Craft Prize winner or picking a paused or excluded top-place team, and manual picks are off while the drumroll runs.
+- **Escape.** It now closes one thing at a time: the Team Report, then the row menu, then the phone scores sheet.
+- **Help.** New answer with screenshots for the row menu (FAQ v1.102).
+
 ## v23.24 - 2026-11-30
 
 - **New-version banner.** When a newer version is available, a banner at the top of the app shows a **Reload now** button, with a link to the update help for installed apps. It replaces the note and Reload button in Settings and the dot on the gear icon.

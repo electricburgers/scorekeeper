@@ -2,6 +2,16 @@
 
 All notable changes to the Scorekeeper FAQ site are documented here.
 
+## [1.102] - 30 Nov 2026
+
+### Added
+
+- A "How do I open a Team Report or pick the Craft Prize winner from the Scores sidebar?" answer, with screenshots of the row menu and the replace-winner question.
+
+### Changed
+
+- Updated the Team Report and Craft Prize Drawing answers for the row menu, and removed the answer about a sidebar name not opening a report.
+
 ## [1.101] - 30 Nov 2026
 
 ### Changed

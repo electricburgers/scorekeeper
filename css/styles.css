@@ -2464,7 +2464,12 @@ input.at-limit,textarea.at-limit{border-color:var(--accent-orange);box-shadow:0 
    golden tint underneath it. */
 #sec-craftprize{background:var(--beer-bg);border-color:var(--beer-border)}
 
-/* CRAFT BEER PRIZE winner — tap a name in the scoreboard to toggle */
+/* Scoreboard rows: a tap anywhere opens the row menu (Team Report, Craft Prize winner). */
+.score-row[data-ti]{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.score-row.sr-menu-open{flex-wrap:wrap}
+.sr-menu{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px;padding-top:8px;cursor:default}
+.sr-menu-btn{flex:1 1 9rem;justify-content:center}
+.sr-menu-note{flex-basis:100%;margin:0;font-size:max(12px,.75rem);color:var(--text-muted)}
 .sr-name-clickable{cursor:pointer}
 .sr-name-clickable:hover{color:var(--badge-gold-fg)}
 .score-row.cb-prize{border:1px solid var(--badge-gold-fg);border-radius:8px;background:color-mix(in srgb,var(--accent-gold) 8%,transparent);margin-left:0;margin-right:0}
@@ -3441,7 +3446,7 @@ input.at-limit,textarea.at-limit{border-color:var(--accent-orange);box-shadow:0 
     filter:brightness(1.18)}
   [data-theme="light"] :is(.wager-btn,.place-btn,.result-btn,.bonus-choice-btn,.q-sort-btn,.q-alpha-btn,.settings-btn,.settings-toggle-btn,.sort-btn,.standings-sort-btn):is(.selected,.correct,.incorrect,.correct-sel,.incorrect-sel,.active):hover:not(:disabled){
     filter:brightness(.88)}
-  /* Scoreboard rows whose name toggles the Craft Beer prize winner. */
+  /* Scoreboard rows, which open the row menu. */
   .score-row:has(.sr-name-clickable):hover{outline:2px solid var(--hover-ring);outline-offset:-2px;cursor:pointer}
   .sr-name-clickable:hover{text-decoration:underline}
 }

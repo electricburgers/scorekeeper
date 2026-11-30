@@ -44,6 +44,8 @@ comparison it exists to make.
 | `timer-stepper-buttons.webp` | The question timer with the −30/+30 stepper buttons visible (Advanced Settings → Timer Stepper Buttons on), same rectangular Pause/Reset buttons. | Tips & Tricks |
 | `halftime-wager.webp` | The Halftime Wager card header (Q5 name, DONE badge, bonus description, Unanswered sort button) and the first team rows — wager amount field plus the correct/incorrect toggle. | Halftime & Final Wager |
 | `scores-sidebar.webp` | The 📊 Scores sidebar open, with live totals and the Entry / 🎲 RAND / ↑ Asc / ↓ Desc sort buttons visible. | Scores & Standings |
+| `sidebar-menu.webp` | The phone-width Scores sheet with one team already tagged **CB Prize** and another team's row menu open (**Team Report** / **Set as Craft Prize winner**), cropped below the next two rows. Dark + light. | Scores & Standings |
+| `sidebar-menu-replace.webp` | The "Replace … as the Craft Prize winner?" box with Cancel and Replace. Dark + light. | Scores & Standings |
 | `before-wager-scores.webp` | The "Scores — Before Halftime Wager" or "Before Final Wager" standings panel. | Scores & Standings |
 | `mobile-bottom-dock.webp` | The mobile bottom dock — the scores peek strip pinned to the bottom of a phone-width screen. Resize the browser window (or use device emulation) to phone width first. The timer shows the rectangular play/reset buttons; hide the first-run "Take the tour" card so it isn't in frame. | Scores & Standings |
 | `final-results.webp` | The Final Results table. The sample game has a genuine tie for 2nd place built in (Parliamentary Procedure / The Fifth of November) — capture it so the tie badge and "✓ closer"/"tie" labels are visible, with "* How ties and Diff work" opened below it. | Final Results & Ties |
