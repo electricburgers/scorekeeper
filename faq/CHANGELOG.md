@@ -2,6 +2,13 @@
 
 All notable changes to the Scorekeeper FAQ site are documented here.
 
+## [1.96] - 29 Nov 2026
+
+### Changed
+
+- The warning triangle uses the new tinted drawing, including in the missing-guess answer.
+- Retook the Resume banner screenshots (dark and light).
+
 ## [1.95] - 29 Nov 2026
 
 ### Changed
