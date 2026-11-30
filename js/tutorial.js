@@ -79,7 +79,7 @@ const Tutorial = (function () {
     // Tour the mode the host is actually in. Theme Name is left blank like Quiz ID and Host Name:
     // it gates scoring too, so the tour has the host type it in for real.
     s.meta.mode = gameMode();
-    s.meta.date = new Date().toISOString().slice(0, 10);
+    s.meta.date = localISODate();
     s.meta.location = "The Tutorial Tavern";
     s.meta.craftPartner = "Practice Run Brewing";
     s.meta.craftPartnerTown = "Sandboxville";

@@ -146,6 +146,12 @@ function newId() {
   });
 }
 
+// Today's date as YYYY-MM-DD in the host's own timezone. toISOString() is UTC, which gave an
+// evening game in the Americas tomorrow's date.
+function localISODate(d = new Date()) {
+  const p = (n) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+}
 function freshState() {
   const now = new Date().toISOString();
   return {
@@ -158,7 +164,7 @@ function freshState() {
     updatedAt: now,
     ext: {}, // per-platform extras ({ios:{}, android:{}, web:{}}) every app must round-trip untouched
     meta: {
-      date: new Date().toISOString().slice(0, 10),
+      date: localISODate(),
       location: "",
       quizId: "",
       hostName: "",

@@ -1824,11 +1824,10 @@ input[list]::-webkit-calendar-picker-indicator{opacity:0}
 /* Quiet chips: while unticked the chip is neutral (outline + text) and the colour lives only in the
    box itself; ticking fills the whole chip with its colour. */
 .team-checks .check-label:not(.is-checked){border-color:var(--border-control);color:var(--text-secondary)}
-/* Three stages, by the width of the checks row (container query, in rem so it follows the font-size
-   setting): both full labels side by side; "BON" once "Bonus" would no longer fit beside CB; and
-   below that even BON is too tight, so the chips stack one per row. flex-basis 0 keeps the two
-   chips equal width whenever they share a row. */
-.team-checks{container-type:inline-size}
+/* CB and Bonus always share one row and shrink sideways, never stacking. Two stages, by the width of
+   the checks row (container query, in rem so it follows the font-size setting): both full labels; then
+   "BON" once "Bonus" would no longer fit beside CB. flex-basis 0 keeps the two chips equal width. */
+.team-checks{container-type:inline-size;flex-wrap:nowrap}
 @container (max-width:19rem){
   .lbl-full{display:none}
   .lbl-short{display:inline}
@@ -1836,9 +1835,6 @@ input[list]::-webkit-calendar-picker-indicator{opacity:0}
 /* Narrow rows: tighten, and let the text follow the row's width, so the chips keep their size. */
 @container (max-width:14.5rem) or (max-width:217px){
   .team-checks .check-label{gap:4px;padding-left:5px;padding-right:3px;font-size:min(1.133rem,7.4cqw)}
-}
-@container (max-width:12.5rem){
-  .team-checks .check-label{flex-basis:100%;max-width:none;font-size:min(1.133rem,12cqw)}
 }
 
 
@@ -3160,16 +3156,17 @@ input.at-limit,textarea.at-limit{border-color:var(--accent-orange);box-shadow:0 
 /* PHONE TEAMS LIST. This sits after the touch-target block above so it wins over its 44px minimum. */
 @media(max-width:768px){
   /* Quiet bonus chips: drawn 32px tall so they don't compete with the team name. The ::after keeps a 44px tap area. */
-  .team-checks .check-label{min-height:32px;padding:0 5px;gap:5px;font-size:max(12px,min(.833rem,6.2cqw));font-weight:600}
+  .team-checks .check-label{min-height:32px;padding:0 4px;gap:4px;font-size:max(12px,min(.833rem,6.2cqw));font-weight:600}
   .team-checks .check-label::after{content:"";position:absolute;inset:-7px 0}
   .team-checks .check-box{width:15px;height:15px;border-radius:4px}
   .team-checks .check-input:checked+.check-box::after{left:4px;top:1px;width:4px;height:8px;border-width:0 2px 2px 0}
   .team-checks .lbl-full{display:inline}
   .team-checks .lbl-short{display:none}
   /* Narrower side padding and guess column make room for the Delete column. */
-  .team-entry{grid-template-columns:28px minmax(0,1fr) 4.1rem auto;padding-inline:8px}
-  .team-entry.has-adj{grid-template-columns:28px minmax(0,1fr) 4.1rem auto auto}
-  .team-checks{column-gap:6px;row-gap:14px}
+  .team-entry{grid-template-columns:28px minmax(0,1fr) 3.6rem auto;padding-inline:8px}
+  .team-entry.has-adj{grid-template-columns:28px minmax(0,1fr) 3.6rem auto auto}
+  .team-guess-cell input{padding-inline:2px}
+  .team-checks{column-gap:6px}
   /* Delete stays 28px at most so it fits its column at large text sizes. */
   .team-entry .remove-team-corner button{width:min(1.8rem,28px);height:min(1.8rem,28px)}
   /* Tap areas reach toward the card edge and stop at the neighbouring field. */
@@ -3177,16 +3174,18 @@ input.at-limit,textarea.at-limit{border-color:var(--accent-orange);box-shadow:0 
   .team-entry .remove-team .pause-team::after{inset:-11px -5px}
 }
 
-/* The phone chips' text stops shrinking at 12px, so their last two fallbacks are in px: stack below the
-   width two chips need side by side, and use "BON" only where even a full-width chip can't fit "Bonus". */
+/* The phone chips' text stops shrinking at 12px, so their last two fallbacks are in px: "BON" where
+   "Bonus" no longer fits beside CB, then tighter chips with smaller boxes. They never stack. */
 @media(max-width:768px){
-  @container (max-width:181px){
-    .team-checks .check-label{flex-basis:100%;max-width:none}
-  }
-  @container (max-width:94px){
-    .team-checks .check-label{gap:3px;padding:0 2px}
+  @container (max-width:170px){
     .team-checks .lbl-full{display:none}
     .team-checks .lbl-short{display:inline}
+  }
+  @container (max-width:150px){
+    .team-checks{column-gap:4px}
+    .team-checks .check-label{gap:2px;padding:0 1px}
+    .team-checks .check-box{width:13px;height:13px}
+    .team-checks .check-input:checked+.check-box::after{left:3px;top:0}
   }
 }
 
@@ -3216,10 +3215,9 @@ input.at-limit,textarea.at-limit{border-color:var(--accent-orange);box-shadow:0 
 /* PHONE SCORES SHEET: the slide-up ranking reaches up to just under the page header (was 75% of the
    screen) to show more rows, and its sort buttons fill their 44px+ height with bigger text/icons. */
 @media(max-width:768px){
-  /* Short sort buttons (32px, was 48px) so more team rows fit in the sheet without scrolling. */
+  /* 44px sort buttons: a full-size tap target. */
   .sort-controls{padding:4px 10px}
-  .sort-btn{font-size:max(12px,.9rem);padding:4px 4px;min-height:32px}
-  @media (pointer:coarse),(max-width:1024px){.sort-btn{min-height:32px}}
+  .sort-btn{font-size:max(12px,.9rem);padding:4px 4px;min-height:44px}
   .sort-btn .icon-ui{width:1.2em;height:1.2em}
   .sort-btn .icon-emoji{transform:scale(1.2)}
   /* Scroll containment: the sheet's own scroller keeps the gesture (no chaining to the page), and
@@ -3231,11 +3229,11 @@ input.at-limit,textarea.at-limit{border-color:var(--accent-orange);box-shadow:0 
   .qtimer-btn .icon-ui{width:1.5em;height:1.5em}
 }
 
-/* v21.17: play/pause and reset are always the same rectangle (3rem x 2.5rem), docked or deployed, at every
+/* v21.17: play/pause and reset are always the same rectangle (3rem wide, at least 44px tall), docked or deployed, at every
    width and pointer type. Comes last so it beats the 44px square touch-target rules above. */
 .qtimer-btn.qtimer-toggle,.qtimer-btn.qtimer-reset,
 .qtimer-desktop .qtimer-btn.qtimer-toggle,.qtimer-desktop .qtimer-btn.qtimer-reset,
-.qtimer-mobile .qtimer-btn.qtimer-toggle,.qtimer-mobile .qtimer-btn.qtimer-reset{width:3rem;min-width:3rem;height:2.5rem;min-height:2.5rem}
+.qtimer-mobile .qtimer-btn.qtimer-toggle,.qtimer-mobile .qtimer-btn.qtimer-reset{width:3rem;min-width:3rem;height:max(44px,2.5rem);min-height:max(44px,2.5rem)}
 
 /* Host tools (js/host-tools.js): shortcuts list + score progression chart modal */
 .ht-modal{padding:14px 16px 16px}
@@ -3616,4 +3614,90 @@ button:disabled,.cp-preview-btn{cursor:not-allowed}
   .team-entry .remove-team.remove-team-corner button:hover,[data-theme="light"] .team-entry .remove-team.remove-team-corner button:hover{color:var(--txt-red);background:none;box-shadow:none;filter:none}
   /* An emoji can't be recoloured, so Emoji icon style gets a faint red circle instead. */
   .team-entry .remove-team.remove-team-corner button:has(.icon-emoji):hover{background:color-mix(in srgb,var(--accent-red) 22%,transparent)}
+}
+
+/* TOUCH SCORING (phones): 40px score buttons with 6px gaps. The points box and Q5 dropdown match. */
+@media (pointer:coarse){
+  @container scorecol (max-width:600px){
+    .wager-btn:not(.place-btn),.result-btn{width:clamp(40px,11cqw,var(--wager-size));min-width:clamp(40px,11cqw,var(--wager-size));height:clamp(40px,11cqw,var(--wager-size));min-height:clamp(40px,11cqw,var(--wager-size))}
+    .ta-wagers:not(:has(.place-btn)){gap:6px}
+    .bonus-choice-btn{width:clamp(30px,11cqw,40px);height:clamp(30px,11cqw,40px)}
+    .special-wager-row>.sw-select,:is(.team-answer,.special-wager-row) .ta-pts{height:clamp(40px,11cqw,var(--wager-size))}
+  }
+}
+/* Smallest phones: slimmer points box, gaps and Rivals place tiles, so a row's buttons stay on one line. */
+@container scorecol (max-width:340px){
+  .team-answer .place-btn{width:2.7rem}
+  .team-answer>.ta-wagers:not(:has(.place-btn)){gap:4px}
+  .team-answer>.ta-pts{width:2.9rem}
+}
+/* Narrow scoring rows: larger team names, with less space above and below so rows stay compact. */
+@container scorecol (max-width:600px){
+  :is(.team-answer,.bonus-row,.special-wager-row)>.ta-name{font-size:max(15px,1rem);line-height:1.2}
+  .team-answer,.bonus-row,.special-wager-row{padding-block:calc(var(--row-pad) * .6)}
+}
+
+/* TABLETS: where the score sidebar narrows the column, each row stays on one line and a long name
+   is cut off with an ellipsis (tap it for the Team Report, which shows it in full). */
+@media (pointer:coarse) and (min-width:769px){
+  @container scorecol (max-width:600px){
+    .team-answer,.bonus-row,.special-wager-row{flex-wrap:nowrap}
+    .team-answer::before,.bonus-row::before,.special-wager-row::before{content:none}
+    :is(.team-answer,.bonus-row,.special-wager-row)>.ta-name{flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  }
+}
+@media (pointer:coarse) and (min-width:601px){
+  /* Wide column: question and wager cards sit in the middle of their round card. */
+  @container scorecol (min-width:601px){
+    .section-body>:is(.question-block,.special-section,.standings-block,.banter,.staff-thanks){margin-inline:auto}
+  }
+  /* Teams list: CB and Bonus sit on the same line as the name. */
+  @container scorecol (min-width:600px){
+    .team-name-cell{display:grid;grid-template-columns:minmax(0,1fr) 15rem;column-gap:8px;row-gap:7px;align-content:start}
+    .team-name-cell>.team-number{grid-column:1/-1}
+    .team-name-cell>.team-checks{align-self:stretch;column-gap:6px}
+    .team-name-cell .check-label{padding:0 6px;gap:5px;font-size:max(12px,.9rem)}
+    .team-name-cell .check-box{width:18px;height:18px}
+    .team-name-cell .check-input:checked+.check-box::after{left:5px;top:2px;width:4px;height:9px;border-width:0 2px 2px 0}
+    .team-name-cell .lbl-full{display:inline}
+    .team-name-cell .lbl-short{display:none}
+    /* Delete and Pause line up with the 44px fields, below the labels. */
+    .team-entry>.remove-team:not(.remove-team-corner),.team-entry>.remove-team-corner{align-self:end;min-height:44px;display:flex;align-items:center}
+  }
+  /* Event Details: Host Name and Location share a row, which fills the gap beside Host Name. */
+  @container scorecol (min-width:481px){
+    .meta-grid>.field.full:has(>input[aria-label="Location"]){grid-column:auto}
+  }
+  /* Event Details: two columns once there is room, even beside the score sidebar. */
+  @container scorecol (min-width:481px) and (max-width:600px){
+    .meta-grid>.field{grid-column:auto}
+    .meta-grid>.field.full:not(:has(>input[aria-label="Location"])){grid-column:1/-1}
+  }
+}
+
+/* GAME CONFIRMATION on touch and narrow screens: smaller step icons and shorter buttons. */
+@media (pointer:coarse),(max-width:1024px){
+  .finish-rect{min-height:3.6rem;gap:12px;padding:6px 14px}
+  .finish-rect .icon-ui,.finish-rect .icon-emoji{font-size:2.2rem}
+}
+
+/* SHORT SCREENS: the Settings footer scrolls with the list instead of staying pinned over it. */
+@media (max-height:760px){
+  #settingsPanel .settings-panel-foot{position:static;box-shadow:none}
+}
+@media (max-width:600px) and (max-height:760px){
+  #settingsPanel.settings-visible{overflow-y:auto}
+  #settingsPanel .settings-panel-head{position:sticky;top:-10px}
+  #settingsPanel .settings-panel-body{flex:none;overflow:visible}
+  #settingsPanel .settings-panel-foot{flex-shrink:0}
+}
+
+/* LANDSCAPE PHONES: slimmer header, sidebar header and timer, so more scores show. */
+@media (orientation:landscape) and (max-height:500px){
+  .header{padding-top:calc(2px + env(safe-area-inset-top));padding-bottom:2px}
+  .col-right .sidebar-header{min-height:0;padding-block:5px}
+  .col-right .sort-controls{padding-block:3px}
+  .col-right .sort-mode-label{display:none}
+  .col-right .qtimer-desktop{flex-wrap:wrap;gap:6px;padding:2px 8px calc(4px + env(safe-area-inset-bottom))}
+  .col-right .qtimer-desktop .qtimer-display{font-size:1.5rem;padding:0 2px;border-width:2px}
 }
