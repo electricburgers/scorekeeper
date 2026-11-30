@@ -126,7 +126,8 @@ document.addEventListener("keydown", (e) => {
 // ---------------------------------------------------------------------------------------------
 // One team row at a time can be "selected" (highlighted); score keys act on that row only. A row
 // is selected by pressing N or by clicking it, and dropped by Esc, or by clicking or tabbing
-// elsewhere. Rows are redrawn after every score, so the selection is kept as the row's data-ta id:
+// elsewhere. A tap doesn't select a row: the selection outline showed as a box on touch screens.
+// Rows are redrawn after every score, so the selection is kept as the row's data-ta id:
 // "ri-qi-ti" (question), "bq-ri-ti" (bonus question) or "type-ti" (special wager).
 const KB_DIGIT_MS = 900; // how long a first digit waits for a second one (10, 12, 20...)
 let kbRowId = null;
@@ -341,7 +342,7 @@ document.addEventListener(
   (e) => {
     if (e.target.closest(".audit-overlay, .confirm-overlay, .app-toast")) return;
     const row = e.target.closest("#mainContent [data-ta]");
-    if (row && !e.target.closest(".ta-name-clickable")) {
+    if (row && !touchInput && !e.target.closest(".ta-name-clickable")) {
       kbDigits = "";
       kbSelectRow(row, { focus: !e.target.closest("select") });
     } else kbClearRow(false);

@@ -45,6 +45,20 @@ describe("v22.99 keyboard scoring", () => {
     assert.equal(answer(0, 0, 0), null);
   });
 
+  it("a tap does not select the row, so no box is drawn around it", () => {
+    const pointer = (pointerType) => {
+      const e = new window.Event("pointerdown", { bubbles: true });
+      e.pointerType = pointerType;
+      window.document.body.dispatchEvent(e);
+    };
+    pointer("touch");
+    select("0-0-0");
+    assert.equal(window.document.querySelector(".kb-row"), null);
+    pointer("mouse");
+    select("0-0-0");
+    assert.ok(row("0-0-0").classList.contains("kb-row"));
+  });
+
   it("a number marks the wager correct, X and C change the result, Backspace clears", () => {
     select("0-0-0");
     assert.ok(row("0-0-0").classList.contains("kb-row"));
