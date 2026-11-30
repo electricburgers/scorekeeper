@@ -2293,6 +2293,8 @@ input.at-limit,textarea.at-limit{border-color:var(--accent-orange);box-shadow:0 
 /* No width here — same reasoning as the generic .pts-zero rule above: it comes from .bonus-pts
    alone so every state (including this one) resolves the container-query override identically. */
 .pts-zero,.bonus-pts.pts-zero{color:var(--text-muted);text-align:center;font-weight:700}
+/* Points readouts are status text, not buttons: no fill or outline, so they don't look tappable. */
+.ta-pts,.bonus-pts,.ta-pts.pts-pos,.ta-pts.pts-neg,.ta-pts.pts-nil,.bonus-pts.pts-pos,.bonus-pts.pts-neg,.bonus-pts.pts-nil{background:transparent;border-color:transparent;font-size:1rem;font-weight:700}
 
 /* EXPORT */
 /* Centred to line up with the Clear Session button directly below it, which has been

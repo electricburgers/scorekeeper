@@ -69,8 +69,8 @@ const FIELD_MAX = {
   timezone: 64,
   locale: 35,
 };
-const APP_VERSION = "v23.17"; // #Version Number — bump this manually when you release a new build
-const APP_VERSION_DATE = "Nov 29, 2026 9:42 PM"; // #Version Date — bump alongside APP_VERSION so folks can spot a stale build
+const APP_VERSION = "v23.18"; // #Version Number — bump this manually when you release a new build
+const APP_VERSION_DATE = "Nov 29, 2026 9:50 PM"; // #Version Date — bump alongside APP_VERSION so folks can spot a stale build
 // version.json (repo root) mirrors these two — see checkForUpdate() below for why, and bump it
 // in the same commit as these two or the update-available check starts lying: it'd either miss
 // a real new release (version.json still saying the old version) or nag a host running the
@@ -450,11 +450,38 @@ function toggleAdvancedSettings() {
   const p = loadPrefs();
   p.advancedOpen = !p.advancedOpen;
   savePrefs(p);
+  const group = document.getElementById("advancedGroup");
+  const animate = typeof group.animate === "function" && !prefersReducedMotion();
+  // A second tap mid-slide: finish the first one off before measuring.
+  if (group.endSlide) group.endSlide();
+  const openH = animate && !p.advancedOpen ? group.getBoundingClientRect().height : 0;
   toggleClassPreserveScroll(
     document.getElementById("settingsPanel"),
     document.getElementById("advToggleBtn"),
-    () => applyPrefs(),
+    () => {
+      applyPrefs();
+      // Closing: keep the group visible while it slides shut.
+      if (openH) group.style.display = "grid";
+    },
   );
+  if (!animate) return;
+  const full = { height: (p.advancedOpen ? group.getBoundingClientRect().height : openH) + "px", opacity: 1 };
+  const shut = { height: "0px", opacity: 0 };
+  group.style.overflow = "clip";
+  const anim = group.animate(p.advancedOpen ? [shut, full] : [full, shut], {
+    duration: 220,
+    easing: "ease",
+  });
+  group.endSlide = () => {
+    group.endSlide = null;
+    group.style.display = "";
+    group.style.overflow = "";
+    anim.cancel();
+  };
+  const end = group.endSlide;
+  anim.onfinish = () => {
+    if (group.endSlide === end) end();
+  };
 }
 // Final-score guess entry. Anything outside 1..max (0, negatives, too high, decimals, junk) is
 // rejected: the box snaps back to the team's previous guess and the user is told the range.

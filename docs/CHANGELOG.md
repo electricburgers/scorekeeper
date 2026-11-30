@@ -17,6 +17,11 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.18 - 2026-11-29
+
+- **Advanced settings slide.** Expanding or collapsing Advanced Settings now slides the section open and shut instead of snapping. Nothing animates if your device is set to reduce motion.
+- **Points readouts look like text.** The points beside the answer buttons no longer have a fill or outline, so they stop looking tappable.
+
 ## v23.17 - 2026-11-29
 
 - **Dialogs pop in.** Settings and the save, load, clear and delete team dialogs now scale in with a quick pop instead of sliding. Nothing animates if your device is set to reduce motion.
