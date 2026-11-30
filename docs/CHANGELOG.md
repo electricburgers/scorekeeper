@@ -17,6 +17,13 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.11 - 2026-11-29
+
+- **Narrower bonus buttons.** CB +3 and Bonus +5 now stop at 9.5rem wide (was 13.5rem), so they no longer stretch on wider screens. Phone sizes are unchanged.
+- **Sections slide open and shut.** Sections, questions, bonus questions, Halftime and Final Wager blocks, and the before-wager scores now animate in about 0.2 seconds instead of popping. With Reduce Motion on, they change instantly.
+- **No more checkmarks in Game Confirmation.** The app can't tell whether a form was really submitted, so steps keep their numbers, now in circles. It still remembers a saved backup for the warning before clearing.
+- **FAQ** updated, with the Teams list and Game Confirmation screenshots retaken (FAQ v1.95).
+
 ## v23.10 - 2026-11-29
 
 - **Bonus buttons renamed** to **CB +3** and **Bonus +5**, with the points at the end, at every width. Wide screens no longer switch to "Craft Beer", and very narrow rows still shorten "Bonus" to "BON". The tutorial uses the new names.
