@@ -108,9 +108,9 @@ describe("Paused teams (UI)", () => {
     assert.equal(labels.length, 2);
     assert.ok(labels[0].classList.contains("njcb-check"));
     assert.ok(labels[1].classList.contains("item-check"));
-    assert.match(labels[0].textContent, /\+3\s*CB/);
+    assert.match(labels[0].textContent, /CB\s*\+3/);
     assert.doesNotMatch(labels[0].textContent, /NJCB/);
-    assert.match(labels[1].textContent, /\+5\s*Bonus/);
+    assert.match(labels[1].textContent, /Bonus(BON)?\s*\+5/);
     assert.ok(labels[1].querySelector(".lbl-short").textContent.includes("BON"));
   });
 });

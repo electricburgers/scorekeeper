@@ -17,6 +17,11 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.10 - 2026-11-29
+
+- **Bonus buttons renamed** to **CB +3** and **Bonus +5**, with the points at the end, at every width. Wide screens no longer switch to "Craft Beer", and very narrow rows still shorten "Bonus" to "BON". The tutorial uses the new names.
+- **FAQ** updated to match, with the Teams list screenshots retaken (FAQ v1.94).
+
 ## v23.9 - 2026-11-29
 
 - **Same Teams row on every screen size.** The trash can is now on the left and Pause on the right at every width, both centred on the row. Before, only widths of 768px or less had this layout.

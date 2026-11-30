@@ -2,6 +2,12 @@
 
 All notable changes to the Scorekeeper FAQ site are documented here.
 
+## [1.94] - 29 Nov 2026
+
+### Changed
+
+- The bonus buttons are now called CB +3 and Bonus +5: updated the Teams answers and retook the Teams list screenshots (dark and light).
+
 ## [1.93] - 29 Nov 2026
 
 ### Changed

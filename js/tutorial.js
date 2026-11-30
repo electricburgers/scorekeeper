@@ -583,7 +583,7 @@ const Tutorial = (function () {
         // events over. The labels wrap both and are what real taps land on.
         target: "label.item-check:has(#bi0)",
         targetEnd: "label.njcb-check:has(#nj0)",
-        text: `These boxes add bonus points: +3 Craft Beer is for a team that shows an NJCB membership card, and +5 Bonus is for a team that brought tonight's bonus item. Check one or both for ${team0Name()}, then ${tapWord()} Next.`,
+        text: `These boxes add bonus points: CB +3 is for a team that shows an NJCB membership card, and Bonus +5 is for a team that brought tonight's bonus item. Check one or both for ${team0Name()}, then ${tapWord()} Next.`,
         // 'confirm' rather than 'on-click' here on purpose: there are two boxes, and checking
         // the first one shouldn't immediately whisk the host past the second before they get a
         // chance to check that one too.
