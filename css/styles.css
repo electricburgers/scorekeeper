@@ -3608,10 +3608,9 @@ button:disabled,.cp-preview-btn{cursor:not-allowed}
 .race-rank{flex:none;min-width:1.2em;color:var(--text-muted)}
 .race-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .race-pts{flex:none;font-family:var(--font-display);font-weight:700;font-variant-numeric:tabular-nums}
-/* DARK POINTS BOXES on Medium or High row stripes (data-stripe is only set for those): the lighter
-   row shows through the 25% fill, so the number is brightened to keep 4.5:1. */
-[data-theme="dark"][data-stripe] :is(.ta-pts,.bonus-pts).pts-pos{color:color-mix(in srgb,var(--pts-pos-fg) 40%,#fff)}
-[data-theme="dark"][data-stripe] :is(.ta-pts,.bonus-pts):is(.pts-neg,.pts-nil,.submitted-zero){color:color-mix(in srgb,var(--pts-neg-fg) 40%,#fff)}
+/* DARK POINTS: flat text in the true green and red shades, not the pale tints the old filled boxes used. */
+[data-theme="dark"] :is(.ta-pts,.bonus-pts).pts-pos{color:#4ee04e}
+[data-theme="dark"] :is(.ta-pts,.bonus-pts):is(.pts-neg,.pts-nil,.submitted-zero){color:#ff6b6b}
 
 /* DELETE TEAM: a quiet grey trash can with no outline that fades to red when pointed at, focused or pressed.
    Last in the file so it wins over the shared round-X button styles in both themes. */
