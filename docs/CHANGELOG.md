@@ -17,6 +17,10 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.29 - 2026-11-30
+
+- **Help screenshots.** The Teams list screenshots in the FAQ (dark and light) are retaken to show the points badge on the CB +3 and Bonus +5 chips. (FAQ v1.104)
+
 ## v23.28 - 2026-11-30
 
 - **Points badge on the check chips.** "CB +3" and "Bonus +5" keep their outline-until-ticked chips and checkbox, but the points now sit in a small pill at the right of each chip. Ticked, the pill flips to the tick's colour so the value stays easy to find. "BON" still replaces "Bonus" in narrow rows.
