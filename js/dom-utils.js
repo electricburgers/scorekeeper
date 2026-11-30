@@ -23,7 +23,7 @@ function tapWordCap() {
 // Rewords tooltips already on screen. Whole phrases only, so a team name in a tooltip (Double Tap
 // Brewing) is left alone. Nothing is re-rendered: that would drop the button being pressed.
 const TAP_PHRASES =
-  /(— |: )(?:click|tap)(?= (?:to|again) )|(\n)(?:Click|Tap)(?= to set )|(Double-)(?:click|tap)(?= or press )/g;
+  /(— |: )(?:click|tap)(?= (?:to|again) )|(\n)(?:Click|Tap)(?= for team options)|(Double-)(?:click|tap)(?= or press )/g;
 function rewordTooltips() {
   document.querySelectorAll("[title]").forEach((el) => {
     const next = el.title.replace(TAP_PHRASES, (m, dash, line, dbl) =>

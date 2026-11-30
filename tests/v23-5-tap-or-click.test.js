@@ -22,18 +22,18 @@ describe("tap or click wording", () => {
     window.document.body.insertAdjacentHTML(
       "beforeend",
       `<i id="t1" title="Double Tap Brewing — click to view team report"></i>
-       <i id="t2" title="R1:4&#10;Click to set or clear the Craft Beer prize winner"></i>
+       <i id="t2" title="R1:4&#10;Click for team options"></i>
        <i id="t3" title="Double-click or press Enter to reset."></i>`,
     );
     use("touch");
     assert.equal(evalIn(window, "tapWord()"), "tap");
     assert.equal(titleOf("t1"), "Double Tap Brewing — tap to view team report");
-    assert.equal(titleOf("t2"), "R1:4\nTap to set or clear the Craft Beer prize winner");
+    assert.equal(titleOf("t2"), "R1:4\nTap for team options");
     assert.equal(titleOf("t3"), "Double-tap or press Enter to reset.");
     use("mouse");
     assert.equal(evalIn(window, "tapWordCap()"), "Click");
     assert.equal(titleOf("t1"), "Double Tap Brewing — click to view team report");
-    assert.equal(titleOf("t2"), "R1:4\nClick to set or clear the Craft Beer prize winner");
+    assert.equal(titleOf("t2"), "R1:4\nClick for team options");
     assert.equal(titleOf("t3"), "Double-click or press Enter to reset.");
   });
 

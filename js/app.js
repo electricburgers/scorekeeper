@@ -69,8 +69,8 @@ const FIELD_MAX = {
   timezone: 64,
   locale: 35,
 };
-const APP_VERSION = "v23.24"; // #Version Number — bump this manually when you release a new build
-const APP_VERSION_DATE = "Nov 30, 2026 11:13 AM"; // #Version Date — bump alongside APP_VERSION so folks can spot a stale build
+const APP_VERSION = "v23.25"; // #Version Number — bump this manually when you release a new build
+const APP_VERSION_DATE = "Nov 30, 2026 11:36 AM"; // #Version Date — bump alongside APP_VERSION so folks can spot a stale build
 // version.json (repo root) mirrors these two — see checkForUpdate() below for why, and bump it
 // in the same commit as these two or the update-available check starts lying: it'd either miss
 // a real new release (version.json still saying the old version) or nag a host running the
@@ -1157,6 +1157,9 @@ let beerRoundToasted = new Set();
 // Finish game checklist state (see finishChecklistHtml below); declared this early because the
 // first renderAll() runs before the rest of this file has been evaluated.
 let finishDone = new Set();
+// The team whose row menu is open in the Scores sidebar (by id, so a removed or re-sorted roster
+// can't move it to another team). Declared this early for the same reason as finishDone.
+let sbMenuTeamId = null;
 const FINISH_PHOTOS_URL = "https://form.jotform.com/263015326852050";
 const FINISH_CONFIRM_URL = "https://app.jotform.com/261954293403156";
 const FINISH_STEPS = [
@@ -1377,6 +1380,7 @@ function resetBoardUi() {
   questionSortPending = {};
   beerRoundToasted = new Set();
   adjOpenTeams = new Set();
+  sbMenuTeamId = null;
   clearCraftDrawTimers();
   stopAllDrumAudio();
   craftDrawState = null;
@@ -2475,6 +2479,7 @@ function toggleSidebar() {
   // Lock the page behind the open sheet (see html.sheet-open in styles.css) so a swipe never
   // scrolls the background while the scores sit still.
   document.documentElement.classList.toggle("sheet-open", open);
+  if (!open) closeSbMenu();
   const peek = document.getElementById("mobileScoresPeek");
   if (peek) {
     peek.setAttribute("aria-expanded", String(open));
@@ -2592,10 +2597,87 @@ function buildScores() {
     const cbTag = t.craftPrize
       ? ` <span class="cb-tag">${ICON_BEER} CB Prize</span>`
       : "";
-    h += `<div class="score-row${cb}${rc ? " " + rc : ""}" data-ti="${ti}" title="${tip.join(" | ")}"><span class="sr-rank ${rc}">${rank}</span><span class="sr-name sr-name-clickable" role="button" tabindex="0" title="${tip.join(" | ")}&#10;${tapWordCap()} to set or clear the Craft Beer prize winner" onclick="toggleCraftPrize(${ti})">${esc(t.name || "Team " + (ti + 1))}${cbTag}</span><span class="sr-score">${tot}</span></div>`;
+    const menuOpen = sbMenuTeamId === t.id;
+    h += `<div class="score-row${cb}${rc ? " " + rc : ""}${menuOpen ? " sr-menu-open" : ""}" data-ti="${ti}" title="${tip.join(" | ")}" onclick="onScoreRowClick(event,${ti})" oncontextmenu="onScoreRowContextMenu(event,${ti})"><span class="sr-rank ${rc}">${rank}</span><span class="sr-name sr-name-clickable" role="button" tabindex="0" aria-expanded="${menuOpen}" title="${tip.join(" | ")}&#10;${tapWordCap()} for team options">${esc(t.name || "Team " + (ti + 1))}${cbTag}</span><span class="sr-score">${tot}</span>${menuOpen ? sbMenuHtml(ti) : ""}</div>`;
   });
   return h + "</div>";
 }
+
+// The row menu: opens under a team's row on a tap, click or right-click.
+function sbMenuHtml(ti) {
+  const drawing = !!(craftDrawState && craftDrawState.active);
+  const name = esc(gameState.teams[ti].name || "Team " + (ti + 1));
+  return `<div class="sr-menu" role="group" aria-label="Options for ${name}" title="">
+    <button type="button" class="btn sr-menu-btn" onclick="openAuditFromSbMenu(${ti})">Team Report</button>
+    <button type="button" class="btn sr-menu-btn" onclick="chooseCraftWinnerFromSbMenu(${ti})"${drawing ? " disabled" : ""}>${gameState.teams[ti].craftPrize ? "Clear Craft Prize winner" : "Set as Craft Prize winner"}</button>
+    ${drawing ? '<p class="sr-menu-note">Wait for the drumroll to finish.</p>' : ""}
+  </div>`;
+}
+// Redraws the list, then puts keyboard focus back on the row the redraw replaced.
+function setSbMenu(ti, open) {
+  const t = gameState.teams[ti];
+  if (!t) return;
+  const body = document.getElementById("sidebarBody");
+  const hadFocus = !!body && body.contains(document.activeElement);
+  sbMenuTeamId = open ? t.id : null;
+  renderSB();
+  if (hadFocus) body.querySelector(`.score-row[data-ti="${ti}"] .sr-name`)?.focus({ preventScroll: true });
+  // A menu opened on the bottom row would be below the fold. After renderSB's own scroll restore.
+  if (open) setTimeout(revealSbMenu, 60);
+}
+function revealSbMenu() {
+  const list = document.querySelector("#sidebarBody .scores-list");
+  const row = list?.querySelector(".sr-menu-open");
+  if (!row) return;
+  const below = row.getBoundingClientRect().bottom - list.getBoundingClientRect().bottom;
+  if (below > 0) list.scrollTop += below;
+}
+function closeSbMenu() {
+  if (sbMenuTeamId === null) return false;
+  const ti = gameState.teams.findIndex((t) => t.id === sbMenuTeamId);
+  if (ti < 0) sbMenuTeamId = null;
+  else setSbMenu(ti, false);
+  return true;
+}
+function onScoreRowClick(e, ti) {
+  if (e.target.closest(".sr-menu")) return; // the menu's own buttons and the space around them
+  setSbMenu(ti, sbMenuTeamId !== gameState.teams[ti]?.id);
+}
+// Right-click or two-finger click (and a long press on Android) opens the same menu.
+function onScoreRowContextMenu(e, ti) {
+  e.preventDefault();
+  if (sbMenuTeamId !== gameState.teams[ti]?.id) setSbMenu(ti, true);
+}
+function openAuditFromSbMenu(ti) {
+  closeSbMenu();
+  openAudit(ti);
+}
+// Setting a winner by hand asks first when it would replace one, or pick a team the draw would skip.
+async function chooseCraftWinnerFromSbMenu(ti) {
+  const t = gameState.teams[ti];
+  if (!t || craftDrawState?.active) return;
+  closeSbMenu();
+  if (!t.craftPrize) {
+    const name = t.name || "Team " + (ti + 1);
+    const current = gameState.teams.find((x) => x.craftPrize);
+    const notes = [];
+    if (t.paused) notes.push(`${name} is paused.`);
+    else if (!craftEligiblePool().includes(ti))
+      notes.push(`${name} is in a top place that the drawing leaves out.`);
+    if (current)
+      notes.push(`Replace ${current.name || "Team " + (gameState.teams.indexOf(current) + 1)} with ${name} as the Craft Prize winner?`);
+    else if (notes.length) notes.push("Set them as the Craft Prize winner anyway?");
+    if (notes.length && !(await appConfirm(notes.join("\n\n"), { okLabel: current ? "Replace" : "Set winner" }))) return;
+  }
+  // The roster or a drumroll may have changed while the question was up.
+  const at = gameState.teams.indexOf(t);
+  if (at < 0 || craftDrawState?.active) return;
+  toggleCraftPrize(at);
+}
+// A press anywhere else closes the menu.
+document.addEventListener("click", (e) => {
+  if (!e.target.closest(".score-row")) closeSbMenu();
+});
 
 
 // ============================================================================
@@ -3250,7 +3332,9 @@ bindSheetDrag(document.getElementById("sheetGrabHandle"), false, () => {
 document.addEventListener("keydown", function (e) {
   if (e.key === "Escape") {
     const o = document.getElementById("auditOverlay");
-    if (o && o.classList.contains("show")) closeAudit();
+    // One press closes one layer: the report, then a row menu, then the scores sheet.
+    if (o && o.classList.contains("show")) return closeAudit();
+    if (closeSbMenu()) return;
     const sb = document.getElementById("sidebar");
     if (sb && sb.classList.contains("open")) toggleSidebar();
   }
