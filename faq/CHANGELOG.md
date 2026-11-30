@@ -2,6 +2,12 @@
 
 All notable changes to the Scorekeeper FAQ site are documented here.
 
+## [1.98] - 29 Nov 2026
+
+### Changed
+
+- Retook the dark Round scoring, Beer Round, Halftime Wager, Row Density and Advanced Settings screenshots with the truer green and red points, and trimmed the stray black band from the Row Density shots.
+
 ## [1.97] - 29 Nov 2026
 
 ### Changed
