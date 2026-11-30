@@ -2,6 +2,12 @@
 
 All notable changes to the Scorekeeper FAQ site are documented here.
 
+## [1.95] - 29 Nov 2026
+
+### Changed
+
+- Game Confirmation steps are no longer ticked off: updated that answer, and retook the Game Confirmation and Teams list screenshots (dark and light).
+
 ## [1.94] - 29 Nov 2026
 
 ### Changed

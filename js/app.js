@@ -69,8 +69,8 @@ const FIELD_MAX = {
   timezone: 64,
   locale: 35,
 };
-const APP_VERSION = "v23.10"; // #Version Number — bump this manually when you release a new build
-const APP_VERSION_DATE = "Nov 29, 2026 7:21 PM"; // #Version Date — bump alongside APP_VERSION so folks can spot a stale build
+const APP_VERSION = "v23.11"; // #Version Number — bump this manually when you release a new build
+const APP_VERSION_DATE = "Nov 29, 2026 7:35 PM"; // #Version Date — bump alongside APP_VERSION so folks can spot a stale build
 // version.json (repo root) mirrors these two — see checkForUpdate() below for why, and bump it
 // in the same commit as these two or the update-available check starts lying: it'd either miss
 // a real new release (version.json still saying the old version) or nag a host running the
@@ -1363,7 +1363,6 @@ function startNewGame() {
   resetBoardUi();
   document.getElementById("resumeBanner").classList.remove("show");
   renderAll();
-  refreshFinishChecklist();
 }
 // js/tutorial.js (the ~1400-line guided-tour engine) is lazy-loaded on first actual use rather
 // than a blocking <script> tag — see its own top comment. loadScriptOnce (js/export.js) is the
@@ -1503,17 +1502,15 @@ function toggleStandingsCollapse(type) {
   if (collapsedStandings.has(type)) collapsedStandings.delete(type);
   else collapsedStandings.add(type);
   const el = document.getElementById("standings-" + type);
-  toggleClassPreserveScroll(document.getElementById("mainContent"), el, () => {
-    if (!el) return;
-    const nowCollapsed = el.classList.toggle("collapsed");
-    const row = el.querySelector(".standings-title-row");
-    const label = row?.querySelector(".standings-title")?.textContent || "";
-    if (row) {
-      const verb = nowCollapsed ? "Expand" : "Collapse";
-      row.title = verb + " " + label;
-      row.setAttribute("aria-label", verb + " " + label);
-    }
-  });
+  if (!el) return;
+  toggleCollapse(el, "collapsed", ".standings-collapsible");
+  const row = el.querySelector(".standings-title-row");
+  const label = row?.querySelector(".standings-title")?.textContent || "";
+  if (row) {
+    const verb = el.classList.contains("collapsed") ? "Expand" : "Collapse";
+    row.title = verb + " " + label;
+    row.setAttribute("aria-label", verb + " " + label);
+  }
 }
 
 function setSortMode(mode) {
@@ -2189,10 +2186,7 @@ function toggleQuestion(ri, qi) {
   const key = ri + "-" + qi;
   if (collapsedQuestions.has(key)) collapsedQuestions.delete(key);
   else collapsedQuestions.add(key);
-  const el = document.getElementById("qblock-" + ri + "-" + qi);
-  toggleClassPreserveScroll(document.getElementById("mainContent"), el, () => {
-    if (el) el.classList.toggle("q-collapsed");
-  });
+  toggleCollapse(document.getElementById("qblock-" + ri + "-" + qi), "q-collapsed", ".q-body");
 }
 // "Answered" per sort kind, shared by the sort actions and the Sort button's can-re-sort hint.
 function qAnswered(ri, qi, ti) {
@@ -2252,10 +2246,7 @@ function toggleBonusQ(ri) {
   const key = "b" + ri;
   if (collapsedBonusQuestions.has(key)) collapsedBonusQuestions.delete(key);
   else collapsedBonusQuestions.add(key);
-  const el = document.getElementById("bqblock-" + ri);
-  toggleClassPreserveScroll(document.getElementById("mainContent"), el, () => {
-    if (el) el.classList.toggle("bq-collapsed");
-  });
+  toggleCollapse(document.getElementById("bqblock-" + ri), "bq-collapsed", ".q-body");
 }
 
 
@@ -2428,10 +2419,7 @@ function renderSpecialWager(type) {
 function toggleSpecialWager(type) {
   if (collapsedSpecialWagers.has(type)) collapsedSpecialWagers.delete(type);
   else collapsedSpecialWagers.add(type);
-  const el = document.getElementById("swblock-" + type);
-  toggleClassPreserveScroll(document.getElementById("mainContent"), el, () => {
-    if (el) el.classList.toggle("sw-collapsed");
-  });
+  toggleCollapse(document.getElementById("swblock-" + type), "sw-collapsed", ".sw-body");
 }
 function renderHT() {
   return renderSpecialWager("halftime");
@@ -2800,8 +2788,8 @@ function adjPts(ti, d) {
 // ---- GAME SUBMISSION STEPS (Game Submission) ----------------------------------------------
 // One numbered list, top to bottom, each step carrying its own button: a backup file (Optional),
 // Winner Photos (with the team names to paste under its link), the PDF, then Game Confirmation
-// (submit the saved PDF). Steps tick as the host does them but nothing is gated or forced, so any
-// can be skipped. In memory only; reset by resetBoardUi() for a new game. The guided tour never ticks it.
+// (submit the saved PDF). Nothing is gated or forced, so any step
+// can be skipped. Which steps were tapped is kept in memory only; reset by resetBoardUi() for a new game. The guided tour never ticks it.
 function finishActionHtml(k) {
   const rect = (icon, label, sub) =>
     `${icon}<span class="finish-rect-text"><span class="finish-rect-label">${label}</span>${sub ? `<span class="finish-rect-sub">${sub}</span>` : ""}</span>`;
@@ -2819,41 +2807,17 @@ function finishActionHtml(k) {
 function finishChecklistHtml() {
   let h = `<ol class="finish-list">`;
   FINISH_STEPS.forEach((x, i) => {
-    const done = finishDone.has(x.k);
-    h += `<li class="finish-item${done ? " done" : ""}"><span class="finish-box" aria-hidden="true">${done ? CHECK_ICON_SVG : i + 1}</span><div class="finish-body"><span class="finish-text">${x.label}${done ? '<span class="sr-only"> (done)</span>' : ""}${x.hint ? `<span class="finish-hint">${x.hint}</span>` : ""}</span>${finishActionHtml(x.k)}</div></li>`;
+    h += `<li class="finish-item"><span class="finish-box" aria-hidden="true">${i + 1}</span><div class="finish-body"><span class="finish-text">${x.label}${x.hint ? `<span class="finish-hint">${x.hint}</span>` : ""}</span>${finishActionHtml(x.k)}</div></li>`;
   });
   return h + "</ol>";
 }
+// Remembers which steps were tapped. Nothing is ticked on screen, because the app can't tell whether a
+// form was really submitted; this only drives the "no backup yet" warning and the step 4 clear prompt.
 function markFinish(key) {
   if (typeof Tutorial !== "undefined" && Tutorial.isActive && Tutorial.isActive()) return;
   finishDone.add(key);
-  refreshFinishChecklist();
   // The clear-this-scoresheet prompt only appears once the host taps step 4 (Game Confirmation).
   if (key === "confirm") document.getElementById("exportPrompt")?.classList.add("show");
-}
-// Repaints just the checklist card in place (no full re-render, so the host's scroll position
-// stays put). renderLeft() skips a repaint when its HTML matches the last one it drew, and this
-// writes to the DOM behind its back, so anything that resets finishDone must call this too.
-function refreshFinishChecklist() {
-  const el = document.getElementById("finishChecklist");
-  if (!el) return;
-  // Swapping the HTML drops the button the host just tapped (and its focus), which made the
-  // view jump. Keep the card at the same spot on screen and put focus back on the same control.
-  const ae = document.activeElement;
-  const focusSel = ae && el.contains(ae) ? ae.closest("li") : null;
-  const idx = focusSel ? [...el.querySelectorAll("li")].indexOf(focusSel) : -1;
-  const main = document.getElementById("mainContent");
-  const top0 = el.getBoundingClientRect().top;
-  el.innerHTML = finishChecklistHtml();
-  if (idx >= 0) {
-    const t = el.querySelectorAll("li")[idx]?.querySelector("button, a");
-    if (t) t.focus({ preventScroll: true });
-  }
-  const d = el.getBoundingClientRect().top - top0;
-  if (d) {
-    if (main && main.scrollHeight > main.clientHeight) main.scrollTop += d;
-    else window.scrollBy(0, d);
-  }
 }
 // "Yes" on the post-export prompt: same safety net as Clear Session when no backup was saved.
 function clearAfterExport() {

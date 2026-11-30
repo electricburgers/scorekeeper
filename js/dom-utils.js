@@ -64,13 +64,61 @@ function toggleClassPreserveScroll(scrollEl, anchorEl, mutate) {
   const delta = after - before;
   if (delta) scrollEl.scrollTop += delta;
 }
+// Toggles el's collapsed class `cls` and slides its body (a direct child matching bodySelector) shut or
+// open. The class changes at once, so state, chevron and keyboard handling never wait on the animation;
+// a closing body is just held visible until the slide ends. Instant with Reduce Motion, or where the
+// browser has no element.animate().
+const COLLAPSE_MS = 220;
+function toggleCollapse(el, cls, bodySelector) {
+  if (!el) return;
+  const body = el.querySelector(":scope > " + bodySelector);
+  // A second tap mid-slide: finish the first one off before measuring anything.
+  if (body && body.endCollapse) body.endCollapse();
+  const animate = !!body && typeof body.animate === "function" && !prefersReducedMotion();
+  const closing = !el.classList.contains(cls);
+  const head = el.firstElementChild;
+  const props = ["height", "paddingTop", "paddingBottom", "marginTop", "marginBottom"];
+  const measure = () => {
+    const cs = getComputedStyle(body);
+    const box = { opacity: 1 };
+    props.forEach((p) => (box[p] = cs[p]));
+    box.height = body.getBoundingClientRect().height + "px";
+    return { box, display: cs.display };
+  };
+  const open = animate && closing ? measure() : null;
+  // A few headers change their bottom margin when collapsed; slide that along with the body.
+  const headFrom = animate && head ? getComputedStyle(head).marginBottom : null;
+  toggleClassPreserveScroll(document.getElementById("mainContent"), el, () => {
+    el.classList.toggle(cls);
+    if (open) body.style.display = open.display;
+  });
+  if (!animate) return;
+  const full = (open || measure()).box;
+  const shut = { opacity: 0 };
+  props.forEach((p) => (shut[p] = "0px"));
+  // "clip", not "hidden": hidden would move the sticky question headers while the slide runs.
+  body.style.overflow = "clip";
+  body.style.boxSizing = "border-box";
+  body.style.minHeight = "0";
+  const timing = { duration: COLLAPSE_MS, easing: "ease", fill: "forwards" };
+  const running = [body.animate(closing ? [full, shut] : [shut, full], timing)];
+  const headTo = head ? getComputedStyle(head).marginBottom : null;
+  if (head && head !== body && headFrom !== headTo)
+    running.push(head.animate([{ marginBottom: headFrom }, { marginBottom: headTo }], timing));
+  body.endCollapse = () => {
+    body.endCollapse = null;
+    ["display", "overflow", "boxSizing", "minHeight"].forEach((p) => (body.style[p] = ""));
+    running.forEach((a) => a.cancel());
+  };
+  const end = body.endCollapse;
+  running[0].onfinish = () => {
+    if (body.endCollapse === end) end();
+  };
+}
 function toggleSection(id) {
   if (collapsedSections.has(id)) collapsedSections.delete(id);
   else collapsedSections.add(id);
-  const el = document.getElementById(id);
-  toggleClassPreserveScroll(document.getElementById("mainContent"), el, () => {
-    if (el) el.classList.toggle("collapsed");
-  });
+  toggleCollapse(document.getElementById(id), "collapsed", ".section-body");
 }
 function dl(blob, name) {
   const a = document.createElement("a");

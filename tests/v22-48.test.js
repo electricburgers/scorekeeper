@@ -145,16 +145,20 @@ describe("v22.48 Finish game checklist", () => {
     assert.equal(done(), 0);
   });
 
-  it("ticks as each action happens", () => {
+  it("never ticks a step, since a submitted form can't be verified", () => {
     evalIn(window, "markFinish('photos')");
-    assert.equal(done(), 1);
     evalIn(window, "saveToFile()");
-    assert.equal(done(), 2);
+    evalIn(window, "markFinish('confirm')");
+    evalIn(window, "renderAll()");
+    assert.equal(done(), 0);
+    assert.deepEqual([...window.document.querySelectorAll("#finishChecklist .finish-box")].map((e) => e.textContent), ["1", "2", "3", "4"]);
+    assert.equal(window.document.getElementById("finishChecklist").innerHTML.includes("(done)"), false);
   });
 
-  it("a new game clears the ticks", () => {
+  it("still remembers a saved backup for the clear warning, until a new game", () => {
+    assert.equal(evalIn(window, "finishDone.has('backup')"), true);
     evalIn(window, "startNewGame()");
-    assert.equal(done(), 0);
+    assert.equal(evalIn(window, "finishDone.size"), 0);
   });
 });
 
