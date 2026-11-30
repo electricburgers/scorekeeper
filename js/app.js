@@ -69,8 +69,8 @@ const FIELD_MAX = {
   timezone: 64,
   locale: 35,
 };
-const APP_VERSION = "v23.22"; // #Version Number — bump this manually when you release a new build
-const APP_VERSION_DATE = "Nov 29, 2026 10:18 PM"; // #Version Date — bump alongside APP_VERSION so folks can spot a stale build
+const APP_VERSION = "v23.23"; // #Version Number — bump this manually when you release a new build
+const APP_VERSION_DATE = "Nov 30, 2026 10:52 AM"; // #Version Date — bump alongside APP_VERSION so folks can spot a stale build
 // version.json (repo root) mirrors these two — see checkForUpdate() below for why, and bump it
 // in the same commit as these two or the update-available check starts lying: it'd either miss
 // a real new release (version.json still saying the old version) or nag a host running the
@@ -1460,8 +1460,9 @@ function renderFinalResults() {
   h += "</tbody></table>";
   h +=
     '<details class="fr-details"><summary>* How ties and Diff work</summary>' +
-    `<p class="fr-note">Listed lowest \u2192 highest score (reveal order). Equal scores are broken by whose final guess is closest to their actual score \u2014 the smallest <strong>Diff</strong> takes the higher place (marked <span style="color:var(--badge-green-fg);font-weight:700;">${CHECK_ICON_SVG} closer</span>, with the rest of that tied group marked <strong>tie</strong>). A team tied on BOTH score and Diff shares a place number outright.</p>` +
-    "<p class=\"fr-note\">* <strong>Diff</strong> is minus Bonuses \u2014 Bonus Item (+5) and NJCB (+3) are stripped from a team's score before it's compared to their guess, for every team.</p>" +
+    `<p class="fr-note">If teams tie, the team whose score guess was closer places higher. <strong>Diff</strong> is how far off the guess was, so smaller is better. The winner of the tie is marked <span style="color:var(--badge-green-fg);font-weight:700;">${CHECK_ICON_SVG} closer</span>, and the others are marked <strong>tie</strong>. If the Diff is tied too, those teams share the place.</p>` +
+    '<p class="fr-note">* Bonus Item (+5) and NJCB (+3) points don\u2019t count when working out <strong>Diff</strong>.</p>' +
+    '<p class="fr-note">Tell players: \u201cTiebreakers are about who best predicted their trivia skills, so bonus points don\u2019t count.\u201d</p>' +
     "</details>";
   return h;
 }
@@ -2826,7 +2827,7 @@ function finishActionHtml(k) {
     return `<a class="btn finish-rect jd-upload-btn" href="${FINISH_CONFIRM_URL}" target="_blank" rel="noopener noreferrer" title="Game Confirmation" aria-label="Game Confirmation" onclick="markFinish('confirm')">${rect(ICON_FAWKES, "Open the Game Confirmation Form")}</a>`;
   if (k === "photos") {
     const w = gameState.craftPrizeWinner;
-    const note = w && gameState.teams[w.ti] ? "" : `<p class="finish-warn">No Craft Prize winner drawn yet. Skip that name if this game has none.</p>`;
+    const note = w && gameState.teams[w.ti] ? "" : `<p class="finish-warn">No Craft Prize winner drawn yet.</p>`;
     return `<a class="btn finish-rect photo-upload-btn" href="${FINISH_PHOTOS_URL}" target="_blank" rel="noopener noreferrer" title="Upload winner photos" aria-label="Upload winner photos" onclick="markFinish('photos')">${rect(ICON_CAMERA, "Open the Winner Photos Form")}</a>${winnerCopyButtonsHtml()}${note}`;
   }
   return "";

@@ -2,6 +2,13 @@
 
 All notable changes to the Scorekeeper FAQ site are documented here.
 
+## [1.100] - 30 Nov 2026
+
+### Changed
+
+- Rewrote the Final Results & Ties answers about Diff and ties in plainer words, with a line hosts can read to players.
+- Retook the screenshots to match app v23.23.
+
 ## [1.99] - 29 Nov 2026
 
 ### Changed

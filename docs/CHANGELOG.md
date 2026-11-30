@@ -17,6 +17,12 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.23 - 2026-11-30
+
+- **Plainer help for ties and Diff.** "* How ties and Diff work" under Final Results is rewritten in everyday words, and adds a line hosts can read to players about why bonus points don't count in tiebreakers.
+- **Shorter Craft Prize warning.** The Game Confirmation note now says only "No Craft Prize winner drawn yet."
+- **Help.** Updated the Final Results & Ties answers and retook the help screenshots (FAQ v1.100).
+
 ## v23.22 - 2026-11-29
 
 - **Craft Prize and Game Confirmation help screenshots.** Retook the Craft Prize Drawing (choose, open, drumroll, winner), Game Confirmation list and clear-scoresheet prompt screenshots in Dark and Light themes.
