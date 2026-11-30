@@ -1076,7 +1076,7 @@ function exportFn(ext) {
   const loc = sanitizeFile(gameState.meta.location) || "Trivia";
   const mode = gameModeName(); // every export says which game mode it came from
   const d =
-    isoToMDY(gameState.meta.date) || new Date().toISOString().slice(0, 10);
+    isoToMDY(gameState.meta.date) || localISODate();
   return loc + " - " + d + " - " + mode + "." + ext;
 }
 
@@ -1459,5 +1459,5 @@ function trivStyle(el) {
   return m ? ' s="' + m[1] + '"' : "";
 }
 function fn(ext) {
-  return `trivia-${gameState.meta.quizId || "NOID"}-${gameState.meta.date || new Date().toISOString().slice(0, 10)}.${ext}`;
+  return `trivia-${gameState.meta.quizId || "NOID"}-${gameState.meta.date || localISODate()}.${ext}`;
 }

@@ -17,6 +17,18 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.14 - 2026-11-29
+
+- **Bigger buttons.** On touch phones, score and 0-4 bonus buttons are larger (score buttons are 40px). Timer play and reset, and the score sort buttons in portrait, are at least 44px tall.
+- **Larger names in narrow scoring rows**, with less space above and below them.
+- **CB and Bonus stay side by side.** They shrink sideways instead of stacking, and the Guess box is narrower on phones. On the smallest phones, "Bonus" shortens to "BON".
+- **Tablets.** Beside the score sidebar, each scoring row stays on one line and long names are cut off with an ellipsis. In wide columns, question and wager cards are centered, and CB and Bonus sit on the same line as the team name. Host Name and Location share a row.
+- **Landscape phones.** A slimmer header and one-line timer show more scores; the "Entry order" caption is hidden.
+- **Settings on short screens.** The version and notice now scroll with the list instead of covering it.
+- **Final Results.** The "Diff *" button is now "* How ties and Diff work".
+- **Game Confirmation** has smaller icons and shorter buttons on touch and narrow screens.
+- **Date fix.** New games and exports without a date now use your local date. Evening games in the Americas could get tomorrow's.
+
 ## v23.13 - 2026-11-29
 
 - **Resume banner.** "Resume or start fresh?" is now always on its own line.

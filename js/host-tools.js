@@ -648,7 +648,7 @@ function drawChartCanvas(canvasArg) {
 }
 
 function chartImageName() {
-  const d = gameState.meta.date || new Date().toISOString().slice(0, 10);
+  const d = gameState.meta.date || localISODate();
   return "score-progression-" + d + ".png";
 }
 // Draws a fresh full-size canvas (never the on-screen element, which CSS may scale) and hands
