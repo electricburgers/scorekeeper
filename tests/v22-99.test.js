@@ -124,9 +124,9 @@ describe("v22.99 keyboard scoring", () => {
     run("toggleShortcutsHelp(false)");
   });
 
-  it("craft beer chip reads CB when tight and Craft Beer otherwise, never anything longer", () => {
+  it("craft beer chip reads CB +3 at every width, never anything longer", () => {
     const chip = window.document.querySelector(".njcb-check");
-    assert.deepEqual([...chip.querySelectorAll('[class^="cb-"]')].map((e) => e.textContent), ["CB", "Craft Beer"]);
+    assert.equal(chip.textContent.trim(), "CB +3");
     for (const f of ["js/app.js", "css/styles.css", "faq/index.html", "faq/screenshots/README.md"])
       assert.doesNotMatch(read(f), /craft beer card|cb-lg/i, f);
   });
