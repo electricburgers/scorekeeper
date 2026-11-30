@@ -2,6 +2,12 @@
 
 All notable changes to the Scorekeeper FAQ site are documented here.
 
+## [1.103] - 30 Nov 2026
+
+### Changed
+
+- Site address, link previews and the open-from-the-website link now use scorekeeper.revolutionontap.com.
+
 ## [1.102] - 30 Nov 2026
 
 ### Added
