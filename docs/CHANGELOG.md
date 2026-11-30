@@ -17,6 +17,10 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.13 - 2026-11-29
+
+- **Resume banner.** "Resume or start fresh?" is now always on its own line.
+
 ## v23.12 - 2026-11-29
 
 - **New warning triangle.** In Pictograph style, the triangle with an exclamation mark is now a tinted orange drawing, including the missing-guess warning in the Teams list, which was a text symbol. Emoji style shows ⚠️.
