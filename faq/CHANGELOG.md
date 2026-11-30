@@ -2,6 +2,12 @@
 
 All notable changes to the Scorekeeper FAQ site are documented here.
 
+## [1.99] - 29 Nov 2026
+
+### Changed
+
+- Retook the Craft Prize Drawing, Game Confirmation and clear-scoresheet prompt screenshots in Dark and Light themes.
+
 ## [1.98] - 29 Nov 2026
 
 ### Changed
