@@ -17,6 +17,10 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.17 - 2026-11-29
+
+- **Dialogs pop in.** Settings and the save, load, clear and delete team dialogs now scale in with a quick pop instead of sliding. Nothing animates if your device is set to reduce motion.
+
 ## v23.16 - 2026-11-29
 
 - **No more box when scoring.** Tapping a score button on a touch screen no longer outlines the team's row. That outline marks the row picked for keyboard scoring, which a tap no longer picks. Clicking with a mouse and pressing N work as before.

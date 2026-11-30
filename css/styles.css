@@ -495,7 +495,7 @@ button,[role="button"]{touch-action:manipulation}
    Redeclaring the property (not one calc with a fallback function) is the safe way to prefer it:
    a browser that doesn't parse `dvh` discards that whole second declaration and simply keeps the
    100vh one above it, rather than the whole rule breaking. */
-.settings-panel{display:none;position:absolute;top:100%;left:16px;right:16px;margin-top:8px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));border:1px solid var(--border-strong);border-radius:var(--radius-lg);background:var(--bg-card);box-shadow:var(--shadow-lg);z-index:150;max-height:calc(100vh - var(--header-h,80px) - 8px - env(safe-area-inset-bottom));max-height:calc(100dvh - var(--header-h,80px) - 8px - env(safe-area-inset-bottom));overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;animation:slideDown .18s ease}
+.settings-panel{display:none;position:absolute;top:100%;left:16px;right:16px;margin-top:8px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));border:1px solid var(--border-strong);border-radius:var(--radius-lg);background:var(--bg-card);box-shadow:var(--shadow-lg);z-index:150;max-height:calc(100vh - var(--header-h,80px) - 8px - env(safe-area-inset-bottom));max-height:calc(100dvh - var(--header-h,80px) - 8px - env(safe-area-inset-bottom));overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;animation:dialogPop .22s cubic-bezier(.2,.9,.3,1.2)}
 /* Deployed-panel-over-page shadows: a plain dark shadow disappears against this app's
    near-black dark background, so it gets its own pale glow to read as "floating above" the
    page instead; light mode already has a light background to contrast against, so it just
@@ -568,6 +568,8 @@ button,[role="button"]{touch-action:manipulation}
 .settings-range:focus-visible{outline:2px solid var(--accent-cyan);outline-offset:2px}
 .settings-range-val{font-family:var(--font-display);font-size:max(12px,.78rem);font-weight:700;color:var(--txt-cyan);min-width:2.7rem;text-align:right;font-variant-numeric:tabular-nums}
 @keyframes slideDown{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+@keyframes dialogPop{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.settings-panel,.audit-modal,.confirm-modal{animation:none}}
 /* ADVANCED SETTINGS — collapsible group holding the rarer controls (point adjustments,
    legacy CSV/XLSM export) so the default settings list stays short. */
 .settings-advanced-toggle-row{grid-column:1/-1;margin-top:2px}
@@ -2591,7 +2593,7 @@ input.at-limit,textarea.at-limit{border-color:var(--accent-orange);box-shadow:0 
    all rem-sized — so a fixed pixel cap would be luxuriously wide at the small end of Settings >
    Size and too tight at the large end, where the row would overflow. 32rem is the widest row plus
    comfortable slack at every step of the range. */
-.audit-modal{background:var(--bg-card);border:1px solid var(--border-light);border-radius:var(--radius-lg);width:100%;max-width:32rem;box-shadow:var(--shadow);margin:20px auto 0;animation:auditPop .18s ease-out}
+.audit-modal{background:var(--bg-card);border:1px solid var(--border-light);border-radius:var(--radius-lg);width:100%;max-width:32rem;box-shadow:var(--shadow);margin:20px auto 0;animation:dialogPop .22s cubic-bezier(.2,.9,.3,1.2)}
 @keyframes auditPop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 /* Themed confirm()/alert() replacement (appConfirm/appAlert, js/app.js) — centered, not
    flex-start like .audit-overlay above, since this is a short one-off message rather than
@@ -2601,7 +2603,7 @@ input.at-limit,textarea.at-limit{border-color:var(--accent-orange);box-shadow:0 
    whichever of those is currently up. */
 .confirm-overlay{display:none;position:fixed;inset:0;z-index:800;background:rgba(0,0,0,.72);align-items:center;justify-content:center;padding:20px}
 .confirm-overlay.show{display:flex}
-.confirm-modal{background:var(--bg-card);border:1px solid var(--border-light);border-radius:var(--radius-lg);width:100%;max-width:22rem;box-shadow:var(--shadow);padding:20px;animation:auditPop .18s ease-out}
+.confirm-modal{background:var(--bg-card);border:1px solid var(--border-light);border-radius:var(--radius-lg);width:100%;max-width:22rem;box-shadow:var(--shadow);padding:20px;animation:dialogPop .22s cubic-bezier(.2,.9,.3,1.2)}
 .confirm-message{font-family:var(--font-body);font-size:max(12px,.9rem);line-height:1.5;color:var(--text-primary);white-space:pre-line;margin:0 0 16px}
 .confirm-actions{display:flex;justify-content:flex-end;gap:8px}
 .import-modal{max-width:26rem;max-height:90vh;overflow:auto}
