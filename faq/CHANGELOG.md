@@ -2,6 +2,12 @@
 
 All notable changes to the Scorekeeper FAQ site are documented here.
 
+## [1.104] - 30 Nov 2026
+
+### Changed
+
+- Retook the Teams list screenshots (dark and light) so the CB +3 and Bonus +5 chips show their new points badge.
+
 ## [1.103] - 30 Nov 2026
 
 ### Changed
