@@ -17,6 +17,11 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.19 - 2026-11-29
+
+- **Light theme points readable.** The flat points beside the answer buttons were near-white on Light theme; they now use the solid green or red.
+- **New help screenshots.** Retook the Round scoring, Beer Round, Halftime Wager, Row Density and Advanced Settings screenshots (dark and light) to show the flat points and the sliding Advanced Settings build.
+
 ## v23.18 - 2026-11-29
 
 - **Advanced settings slide.** Expanding or collapsing Advanced Settings now slides the section open and shut instead of snapping. Nothing animates if your device is set to reduce motion.
