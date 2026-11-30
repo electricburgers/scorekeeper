@@ -76,9 +76,9 @@ Legend: **Platform** = Desktop / Mobile / Both.
 23. **(Both)** With at least one team having Bonus Item and/or NJCB checked, open Final
     Results — the `|Diff|*` column value equals `|(score − bonuses) − guess|`, not
     `|score − guess|`.
-24. **(Both)** Confirm the footnote reading "*|Diff| is minus Bonuses — Bonus Item (+5) and
-    NJCB (+3) are stripped from a team's score before it's compared to their guess, for every
-    team." is visible under the Final Results table.
+24. **(Both)** Open "* How ties and Diff work" under the Final Results table — it explains ties
+    and Diff, says "Bonus Item (+5) and NJCB (+3) points don't count when working out Diff.",
+    and ends with the "Tell players" line.
 25. **(Both)** Create a tie in total score between two teams with different guesses — the
     team whose bonus-adjusted diff is smaller is marked "✓ closer" and placed higher.
 26. **(Both)** Leave a team's score guess blank — its Guess and `|Diff|*` cells show "—"
