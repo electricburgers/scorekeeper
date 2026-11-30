@@ -2,6 +2,12 @@
 
 All notable changes to the Scorekeeper FAQ site are documented here.
 
+## [1.97] - 29 Nov 2026
+
+### Changed
+
+- Retook the Round scoring, Beer Round, Halftime Wager, Row Density and Advanced Settings screenshots (dark and light) with the flat points readouts.
+
 ## [1.96] - 29 Nov 2026
 
 ### Changed
