@@ -931,8 +931,7 @@ function renderDevTools() {
       "</div></div>",
   ).join("");
 }
-// 7 quick taps on the version label toggle Developer Tools (a tap on the update link / Reload
-// button inside the label doesn't count).
+// 7 quick taps on the version label toggle Developer Tools.
 (function initDevToolsTap() {
   let taps = 0;
   let last = 0;

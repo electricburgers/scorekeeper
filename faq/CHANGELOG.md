@@ -2,6 +2,12 @@
 
 All notable changes to the Scorekeeper FAQ site are documented here.
 
+## [1.101] - 30 Nov 2026
+
+### Changed
+
+- The "how do I get the latest version" answer now covers the new-version banner and its Reload now button.
+
 ## [1.100] - 30 Nov 2026
 
 ### Changed
