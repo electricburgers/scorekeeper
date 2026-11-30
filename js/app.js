@@ -69,8 +69,8 @@ const FIELD_MAX = {
   timezone: 64,
   locale: 35,
 };
-const APP_VERSION = "v23.27"; // #Version Number — bump this manually when you release a new build
-const APP_VERSION_DATE = "Nov 30, 2026 5:44 PM"; // #Version Date — bump alongside APP_VERSION so folks can spot a stale build
+const APP_VERSION = "v23.28"; // #Version Number — bump this manually when you release a new build
+const APP_VERSION_DATE = "Nov 30, 2026 6:19 PM"; // #Version Date — bump alongside APP_VERSION so folks can spot a stale build
 // version.json (repo root) mirrors these two — see checkForUpdate() below for why, and bump it
 // in the same commit as these two or the update-available check starts lying: it'd either miss
 // a real new release (version.json still saying the old version) or nag a host running the
@@ -1795,10 +1795,10 @@ function renderLeftBody(keepId) {
         <input type="text" maxlength="40" value="${esc(t.name)}" placeholder="Team name" aria-label="Team ${i + 1} name" onchange="setTeamName(${i},this.value)">
         <div class="team-checks">
           <label class="check-label njcb-check${t.njcb ? " is-checked" : ""}">
-            <input type="checkbox" class="check-input" id="nj${i}" ${t.njcb ? "checked" : ""} onchange="gameState.teams[${i}].njcb=this.checked;this.closest('.check-label').classList.toggle('is-checked',this.checked);autosave();renderSB();"><span class="check-box" aria-hidden="true"></span><span>CB +3</span>
+            <input type="checkbox" class="check-input" id="nj${i}" ${t.njcb ? "checked" : ""} onchange="gameState.teams[${i}].njcb=this.checked;this.closest('.check-label').classList.toggle('is-checked',this.checked);autosave();renderSB();"><span class="check-box" aria-hidden="true"></span><span class="chk-name">CB</span> <span class="chk-pts">+3</span>
           </label>
           <label class="check-label item-check${t.bonusItem ? " is-checked" : ""}">
-            <input type="checkbox" class="check-input" id="bi${i}" ${t.bonusItem ? "checked" : ""} onchange="gameState.teams[${i}].bonusItem=this.checked;this.closest('.check-label').classList.toggle('is-checked',this.checked);autosave();renderSB();"><span class="check-box" aria-hidden="true"></span><span><span class="lbl-full">Bonus</span><span class="lbl-short" aria-hidden="true">BON</span> +5</span>
+            <input type="checkbox" class="check-input" id="bi${i}" ${t.bonusItem ? "checked" : ""} onchange="gameState.teams[${i}].bonusItem=this.checked;this.closest('.check-label').classList.toggle('is-checked',this.checked);autosave();renderSB();"><span class="check-box" aria-hidden="true"></span><span class="chk-name"><span class="lbl-full">Bonus</span><span class="lbl-short" aria-hidden="true">BON</span></span> <span class="chk-pts">+5</span>
           </label>
         </div>
       </div>
