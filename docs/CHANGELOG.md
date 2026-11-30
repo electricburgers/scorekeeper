@@ -19,7 +19,7 @@ app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
 ## v23.26 - 2026-11-30
 
-- **New web address.** The site moves to https://scorekeeper.revolutionontap.com/ (new `CNAME`). Canonical, share and preview-image tags, the FAQ's open-from-the-website link and the Page not found links use it. Service-worker cache bumped to `shell-v22`. (FAQ v1.103)
+- **New web address.** The site moves to https://scorekeeper.revolutionontap.com/ (new `CNAME`). Canonical, share and preview-image tags, the FAQ's open-from-the-website link and the Page not found links use it. Service-worker cache bumped to `shell-v22`. The exported score image's footer now reads "Scorekeeper · revolutionontap.com". (FAQ v1.103)
 
 ## v23.25 - 2026-11-30
 
