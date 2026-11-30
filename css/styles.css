@@ -422,7 +422,7 @@ button,[role="button"]{touch-action:manipulation}
 .logo span{color:var(--accent-magenta)}
 .toolbar{display:flex;gap:6px;align-items:center;flex-wrap:nowrap}
 .toolbar>button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4em;font-family:var(--font-body);font-size:max(12px,.78rem);font-weight:600;padding:5px 10px;border:1px solid var(--border-control);border-radius:var(--radius);background:var(--bg-card);color:var(--text-primary);cursor:pointer;transition:var(--transition);white-space:nowrap}
-.toolbar>button:hover,.btn:hover{background:var(--bg-hover);border-color:var(--border-light)}
+@media (hover:hover) and (pointer:fine){.toolbar>button:hover,.btn:hover{background:var(--bg-hover);border-color:var(--border-light)}}
 .btn-accent{background:var(--accent-cyan-solid)!important;color:var(--on-accent-cyan)!important;border-color:var(--accent-cyan-solid)!important;font-weight:700!important}
 .btn-accent:hover{filter:brightness(.92)}
 .btn-danger{border-color:var(--accent-red)!important;color:var(--txt-red)!important}
@@ -1897,7 +1897,7 @@ input.at-limit,textarea.at-limit{border-color:var(--accent-orange);box-shadow:0 
 .adj-wrap{display:flex;flex-direction:column;align-items:center;gap:5px;align-self:center}
 .remove-team{align-self:center}
 .adj-chip{font-family:var(--font-display);font-size:max(12px,.72rem);font-weight:700;padding:5px 7px;border-radius:6px;border:1px solid var(--border-control);background:var(--bg-input);color:var(--text-muted);cursor:pointer;transition:var(--transition);white-space:nowrap;min-width:34px;text-align:center;line-height:1}
-.adj-chip:hover{background:var(--bg-hover);border-color:var(--border-light);color:var(--text-primary)}
+@media (hover:hover) and (pointer:fine){.adj-chip:hover{background:var(--bg-hover);border-color:var(--border-light);color:var(--text-primary)}}
 .adj-chip.adj-active{color:var(--txt-orange);border-color:var(--accent-orange);background:color-mix(in srgb,var(--accent-orange) 10%,transparent)}
 .adj-stepper button{width:1.5rem;height:1.5rem;border:1px solid var(--border-control);background:var(--bg-input);color:var(--text-primary);font-size:max(12px,.9rem);font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:var(--transition)}
 .adj-stepper button:first-child{border-radius:5px 0 0 5px}
@@ -2100,7 +2100,7 @@ input.at-limit,textarea.at-limit{border-color:var(--accent-orange);box-shadow:0 
 /* WAGER BUTTONS */
 .ta-wagers{display:flex;gap:.2rem;flex-shrink:0;margin-left:auto}
 .wager-btn{min-width:var(--wager-size);min-height:var(--wager-size);width:var(--wager-size);height:var(--wager-size);border:1px solid var(--border-control);border-radius:6px;background:var(--btn-idle-bg);color:var(--text-primary);font-family:var(--font-display);font-size:1.1rem;font-weight:700;cursor:pointer;transition:var(--transition);display:flex;align-items:center;justify-content:center;flex-shrink:0;position:relative;touch-action:manipulation}
-.wager-btn:hover:not(.used):not(.correct):not(.incorrect):not(.selected){background:var(--bg-hover);border-color:var(--accent-cyan)}
+@media (hover:hover) and (pointer:fine){.wager-btn:hover:not(.used):not(.correct):not(.incorrect):not(.selected){background:var(--bg-hover);border-color:var(--accent-cyan)}}
 .wager-btn.correct{background:var(--btn-correct-bg);border:2px solid var(--accent-green)}
 .wager-btn.incorrect{background:var(--btn-incorrect-bg);border:2px solid var(--accent-red)}
 /* Revolution Rivals place picker: same audited .wager-btn colours; each button is wider so it can hold "#1" plus its points. */
@@ -2386,7 +2386,7 @@ input.at-limit,textarea.at-limit{border-color:var(--accent-orange);box-shadow:0 
    here, unlike the old inset box-shadow (--border-light was only ~1.8–2.7:1). Standings-only —
    Final Results dropped the whole-row outline (it read as a distracting box around already-
    colorful medal/tiebreak rows) and relies on the magnifying glass alone as its hover cue. */
-.standings-row:hover{outline:2px solid var(--accent-cyan-solid);outline-offset:-2px}
+@media (hover:hover) and (pointer:fine){.standings-row:hover{outline:2px solid var(--accent-cyan-solid);outline-offset:-2px}}
 .standings-row:hover .ta-name-clickable,.final-table tbody tr:hover .ta-name-clickable{color:var(--txt-cyan);text-decoration:underline}
 .standings-row:hover .ta-name-clickable::after,.final-table tbody tr:hover .ta-name-clickable::after{opacity:1}
 
@@ -2412,7 +2412,7 @@ input.at-limit,textarea.at-limit{border-color:var(--accent-orange);box-shadow:0 
 .bonus-zero{font-family:var(--font-display);font-size:max(12px,.72rem);font-weight:700;padding:0 8px;height:1.9rem;border:1px solid var(--accent-green);border-radius:6px;background:color-mix(in srgb,var(--accent-green) 8%,transparent);color:var(--badge-green-fg);cursor:pointer;transition:var(--transition);white-space:nowrap;flex-shrink:0;touch-action:manipulation}
 .bonus-zero:hover{background:color-mix(in srgb,var(--accent-green) 18%,transparent)}
 .bonus-clear{width:1.9rem;height:1.9rem;border:1px solid var(--border-control);border-radius:6px;background:var(--bg-input);color:var(--text-muted);cursor:pointer;font-size:max(12px,.95rem);display:flex;align-items:center;justify-content:center;transition:var(--transition);flex-shrink:0;touch-action:manipulation}
-.bonus-clear:hover{background:color-mix(in srgb,var(--accent-red) 12%,transparent);color:var(--txt-red);border-color:var(--accent-red)}
+@media (hover:hover) and (pointer:fine){.bonus-clear:hover{background:color-mix(in srgb,var(--accent-red) 12%,transparent);color:var(--txt-red);border-color:var(--accent-red)}}
 
 /* BONUS ONE-CLICK CHOICE (R1 & R3) — one tap sets 0-4 correct, tap again to unselect */
 .bonus-choice{display:flex;gap:.18rem;flex-shrink:0}
@@ -2639,11 +2639,12 @@ input.at-limit,textarea.at-limit{border-color:var(--accent-orange);box-shadow:0 
 .audit-head h2{font-family:var(--font-display);font-size:1.05rem;color:var(--txt-cyan);text-transform:uppercase;letter-spacing:1px;line-height:1.2;word-break:break-word}
 .audit-head h2{min-width:0;flex:1}
 .aud-name-input{width:100%;font:inherit;color:inherit;text-transform:inherit;letter-spacing:inherit;background:transparent;border:1px solid transparent;border-bottom-color:var(--border-light);border-radius:4px;padding:2px 4px;margin-left:-4px}
-.aud-name-input:hover,.aud-name-input:focus{border-color:var(--accent-cyan-solid)}
+@media (hover:hover) and (pointer:fine){.aud-name-input:hover{border-color:var(--accent-cyan-solid)}}
+.aud-name-input:focus{border-color:var(--accent-cyan-solid)}
 .aud-name-row{display:flex;align-items:center;gap:8px;min-width:0}
 .aud-name{min-width:0;word-break:break-word}
 .aud-edit-btn{flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;width:1.9rem;height:1.9rem;padding:0;background:transparent;border:1px solid var(--border-strong);border-radius:6px;color:var(--txt-cyan);cursor:pointer}
-.aud-edit-btn:hover{border-color:var(--accent-cyan-solid)}
+@media (hover:hover) and (pointer:fine){.aud-edit-btn:hover{border-color:var(--accent-cyan-solid)}}
 .aud-edit-btn .icon-ui{width:1rem;height:1rem}
 .team-sort-row{display:inline-flex;gap:6px;margin:0 0 0 auto;flex-shrink:0;cursor:default}
 #sec-teams>.section-header{position:sticky;top:var(--qbar-top);z-index:50;border-bottom:1px solid var(--border-strong);padding-block:8px}
@@ -3055,7 +3056,7 @@ input.at-limit,textarea.at-limit{border-color:var(--accent-orange);box-shadow:0 
 .banter-text{font-size:max(12px,.9rem);line-height:1.35;color:var(--text-primary);min-height:3.6rem;display:flex;align-items:center}
 .banter-sm .banter-text{min-height:2.45rem;font-size:max(12px,.85rem)}
 .banter-refresh{flex-shrink:0;width:2.6rem;height:2.6rem;min-width:2.6rem;border:1px solid var(--border-control);border-radius:8px;background:var(--bg-input);color:var(--txt-cyan);font-size:1.2rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;touch-action:manipulation;transition:var(--transition)}
-.banter-refresh:hover{background:var(--bg-hover);border-color:var(--accent-cyan)}
+@media (hover:hover) and (pointer:fine){.banter-refresh:hover{background:var(--bg-hover);border-color:var(--accent-cyan)}}
 .banter-refresh:active{transform:scale(.94)}
 .banter-refresh .icon-ui{width:1.15em;height:1.15em}
 .banter-refresh .icon-emoji{transform:scale(1.15)}
