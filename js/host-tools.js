@@ -644,7 +644,7 @@ function drawChartCanvas(canvasArg) {
   ctx.textAlign = "right";
   ctx.fillStyle = MUTED;
   ctx.font = font(16, 400);
-  ctx.fillText("Scorekeeper · triviarevolution.com", W - 40, H - 22);
+  ctx.fillText("Scorekeeper · revolutionontap.com", W - 40, H - 22);
   ctx.textAlign = "left";
 }
 
