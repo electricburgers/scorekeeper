@@ -244,7 +244,7 @@ const ICON_SHEET_PICT =
 // fixed-colour platform pictograph, and the autosave banner in particular draws its own amber
 // palette, which the emoji's baked-in orange-and-black never matched.
 const ICON_ALERT_PICT =
-  '<svg class="icon-ui" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>';
+  '<svg class="icon-ui icon-tinted icon-alert" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path class="ip-2" d="M12 9v4"/><path class="ip-2" d="M12 17h.01"/></svg>';
 
 // ============================== ICON STYLE (pictograph / emoji) ==============================
 // Settings > Icon Style swaps every drawn pictograph above back for the platform emoji it
@@ -457,6 +457,8 @@ function applyIconStyle(style) {
   ICON_SHEET = emoji ? ICON_SHEET_EMOJI : ICON_SHEET_PICT;
   ICON_ALERT = emoji ? ICON_ALERT_EMOJI : ICON_ALERT_PICT;
   CORRECT_BADGE_SVG = emoji ? CORRECT_BADGE_EMOJI : CORRECT_BADGE_SVG_PICT;
+  // The hover magnifier on team names is drawn by CSS, so it reads the style from here.
+  document.documentElement.dataset.icons = emoji ? "emoji" : "pictograph";
 
   if (!staticIconPictCache) {
     staticIconPictCache = STATIC_ICON_TARGETS.map((t) => {

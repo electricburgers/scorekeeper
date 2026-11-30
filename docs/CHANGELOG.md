@@ -17,6 +17,12 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.12 - 2026-11-29
+
+- **New warning triangle.** In Pictograph style, the triangle with an exclamation mark is now a tinted orange drawing, including the missing-guess warning in the Teams list, which was a text symbol. Emoji style shows ⚠️.
+- **New magnifying glass.** In Pictograph style, the magnifier that appears when you hover over a team name is now a tinted blue drawing. Emoji style still shows 🔍; the round badge on wide question rows is drawn in both styles.
+- **FAQ** triangles updated to match, with the Resume banner screenshots retaken (FAQ v1.96).
+
 ## v23.11 - 2026-11-29
 
 - **Narrower bonus buttons.** CB +3 and Bonus +5 now stop at 9.5rem wide (was 13.5rem), so they no longer stretch on wider screens. Phone sizes are unchanged.

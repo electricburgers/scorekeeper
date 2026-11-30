@@ -119,6 +119,7 @@
   --tint-clipboard:#c98f52;--tint-clipboard-2:#dfe3e7;
   --tint-plane:#4db8ff;--tint-plane-2:#d4efff;--tint-plane-3:#8fd0ff;
   --tint-pdf:#e0574f;
+  --tint-alert:#ffaa00;--tint-alert-2:#ffd24d;
   /* Try Example's flask and Save's floppy disk (--icon-save below), plus the shuffle icon's
      decorative (non-button) copy — see the note on --tint-shuffle below. --tint-cap originally
      tinted Take the Tour's own icon too (a graduation cap, then an ℹ️) before that button moved
@@ -226,6 +227,7 @@
   --tint-heart:#c62741;
   --tint-clipboard:#8a5f2c;--tint-clipboard-2:#b9a48c;
   --tint-plane:#1b6fb8;--tint-plane-2:#a9d2f2;--tint-plane-3:#5a9fd4;
+  --tint-alert:#c45900;--tint-alert-2:#8a3d00;
   --tint-pdf:#c0332b;
   /* Light counterparts — see the dark block's note. Darkened to clear 3:1 against a near-white
      card instead of near-black: 4.4-6.0:1 and 4.0-5.5:1. */
@@ -971,6 +973,7 @@ body.col-resizing *{cursor:col-resize!important;user-select:none!important}
 .icon-trophy{--icon-tint:var(--tint-trophy);--icon-tint-2:var(--tint-trophy-2)}
 .icon-mic{--icon-tint:var(--tint-mic);--icon-tint-2:var(--tint-mic-2)}
 .icon-heart{--icon-tint:var(--tint-heart)}
+.icon-alert{--icon-tint:var(--tint-alert);--icon-tint-2:var(--tint-alert-2)}
 .icon-clipboard{--icon-tint:var(--tint-clipboard);--icon-tint-2:var(--tint-clipboard-2)}
 /* Game Submission's paper plane: sky-blue outline, pale keel fold (.ip-2), lighter wind lines (.ip-3). */
 .icon-plane{--icon-tint:var(--tint-plane);--icon-tint-2:var(--tint-plane-2);--icon-tint-3:var(--tint-plane-3)}
@@ -1889,6 +1892,7 @@ input[list]::-webkit-calendar-picker-indicator{opacity:0}
    so unlike .field-invalid the field keeps a plain border and only gains the ring; what was
    typed is valid, there is just no room for more of it. */
 .team-guess-cell>.guess-warn{text-align:center;font-size:max(15px,1rem)}
+.guess-warn .icon-ui{width:1.35em;height:1.35em}
 #addTeamBtn .add-plus{font-size:1.8em;line-height:0;vertical-align:-.1em;margin-right:4px}
 .guess-warn,.limit-note{display:block;font-size:max(12px,.58rem);font-weight:700;color:var(--txt-orange);letter-spacing:.3px;margin-top:2px}
 input.at-limit,textarea.at-limit{border-color:var(--accent-orange);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent-orange) 18%,transparent)}
@@ -2350,10 +2354,13 @@ input.at-limit,textarea.at-limit{border-color:var(--accent-orange);box-shadow:0 
 /* CLICKABLE TEAM NAME (opens audit) */
 .ta-name-clickable{cursor:pointer}
 .ta-name-clickable:hover{color:var(--txt-cyan);text-decoration:underline}
-/* \FE0F (VS16) forces full-color emoji presentation — without it some platforms fall
-   back to a plain monochrome glyph, which can end up low-contrast against a theme's
-   background instead of the intended colorful magnifying glass. */
-.ta-name-clickable::after{content:'\1F50D\FE0F';font-size:1.25em;opacity:0;margin-left:4px;transition:opacity .15s}
+.ta-name-clickable::after{content:'';display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;margin-left:4px;opacity:0;transition:opacity .15s;background:var(--tint-cap);-webkit-mask:var(--magnifier-mask) center/contain no-repeat;mask:var(--magnifier-mask) center/contain no-repeat}
+/* The drawn magnifier above is the Pictograph one: a mask, so the 38% lens fill matches the other
+   tinted pictographs and the colour follows the theme. Emoji style swaps the platform glyph back.
+   \FE0F (VS16) forces full-color emoji presentation — without it some platforms fall back to a
+   plain monochrome glyph. */
+:root{--magnifier-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-linecap='round'%3E%3Ccircle cx='10' cy='10' r='7' stroke-width='2.6' fill='%23000' fill-opacity='.38'/%3E%3Cpath d='M6.6 9.4a3.6 3.6 0 0 1 2.8-2.8' stroke-width='1.6'/%3E%3Cpath d='M15.4 15.4 21 21' stroke-width='3.6'/%3E%3C/svg%3E")}
+[data-icons="emoji"] .ta-name-clickable::after{content:'\1F50D\FE0F';width:auto;height:auto;vertical-align:baseline;font-size:1.25em;background:none;-webkit-mask:none;mask:none}
 /* ...but not on the question rows' team names, where it cost more than it was worth. Reserving
    room for it (as padding, or inline as it used to be) makes names wrap earlier than they need
    to in an 11rem column, and NOT reserving room means it sits on top of the name it belongs to.
@@ -2370,7 +2377,7 @@ input.at-limit,textarea.at-limit{border-color:var(--accent-orange);box-shadow:0 
   .ta-name.ta-name-clickable{position:relative}
   .ta-name.ta-name-clickable::before,.ta-name.ta-name-clickable::after{content:'';position:absolute;top:50%;opacity:0;transition:opacity .15s;pointer-events:none}
   .ta-name.ta-name-clickable::before{right:2px;width:1.7em;height:1.7em;margin-top:-.85em;border-radius:50%;box-sizing:border-box;background:var(--bg-card);border:1px solid var(--hover-ring)}
-  .ta-name.ta-name-clickable::after{right:calc(2px + .35em);width:1em;height:1em;margin:-.5em 0 0;font-size:inherit;background:var(--txt-cyan);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-linecap='round'%3E%3Ccircle cx='10' cy='10' r='6.5' stroke-width='2.8'/%3E%3Cpath d='M15.2 15.2 21 21' stroke-width='3.2'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-linecap='round'%3E%3Ccircle cx='10' cy='10' r='6.5' stroke-width='2.8'/%3E%3Cpath d='M15.2 15.2 21 21' stroke-width='3.2'/%3E%3C/svg%3E") center/contain no-repeat}
+  .ta-name.ta-name-clickable::after{right:calc(2px + .35em);width:1em;height:1em;margin:-.5em 0 0;font-size:inherit;background:var(--tint-cap);-webkit-mask:var(--magnifier-mask) center/contain no-repeat;mask:var(--magnifier-mask) center/contain no-repeat}
   .ta-name.ta-name-clickable:hover::before,.ta-name.ta-name-clickable:hover::after{opacity:1}
 }
 
