@@ -17,6 +17,10 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.27 - 2026-11-30
+
+- **Centred check labels.** "CB +3" and "BON +5" are now horizontally centred between the checkbox and the right end of their chip.
+
 ## v23.26 - 2026-11-30
 
 - **New web address.** The site moves to https://scorekeeper.revolutionontap.com/ (new `CNAME`). Canonical, share and preview-image tags, the FAQ's open-from-the-website link and the Page not found links use it. Service-worker cache bumped to `shell-v22`. The exported score image's footer now reads "Scorekeeper · revolutionontap.com". (FAQ v1.103)
