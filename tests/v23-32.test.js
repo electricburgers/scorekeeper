@@ -18,7 +18,8 @@ describe("v23.32", () => {
   it("R2 Q1 stays locked on a scored Q4 until the Round 1 Bonus has a score", () => {
     assert.equal(evalIn(window, "questionLocked(1,0)"), true);
     assert.match(evalIn(window, "questionLockedMessage(1,0)"), /R1 Bonus/);
-    assert.equal(evalIn(window, "questionLockedBadge(1,0)"), "Score Bonus first");
+    assert.equal(evalIn(window, "questionLockedBadge(1,0)"), "SCORE R1 BONUS FIRST");
+    assert.equal(evalIn(window, "questionLockedBadge(3,0)"), "SCORE R3 BONUS FIRST");
     evalIn(window, "gameState.rounds[0].bonus[0] = 3");
     assert.equal(evalIn(window, "questionLocked(1,0)"), false);
   });
