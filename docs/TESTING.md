@@ -14,6 +14,23 @@ once on each.
 
 Legend: **Platform** = Desktop / Mobile / Both.
 
+## Automated test commands
+
+Run from the repo root (Node's built-in `node:test` runner with jsdom; no build step).
+
+```sh
+npm test                                                    # whole suite
+node --test tests/unit-score-accuracy.test.js               # 25 unit tests: scoring edge cases
+node --test tests/integration-score-accuracy.test.js        # 25 integration tests: scripted games, every surface and export
+node --test tests/unit-score-accuracy.test.js tests/integration-score-accuracy.test.js   # both score-accuracy files
+node --test tests/score-calculations.test.js                # random games checked against an independent oracle
+node --test --test-name-pattern="Theme Night" tests/integration-score-accuracy.test.js   # one test by name
+npm run lint                                                # JS, CSS and HTML lint
+```
+
+The score-accuracy files check totals in the sidebar, Final Results, Team Report, CSV rows,
+XLSX cells and PDF standings against hand-computed numbers, in all four game modes.
+
 ## Event Details & Location Field
 
 1. **(Both)** Open the app — the section previously called "Session Info" now reads
