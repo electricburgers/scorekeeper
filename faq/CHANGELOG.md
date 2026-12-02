@@ -2,6 +2,15 @@
 
 All notable changes to the Scorekeeper FAQ site are documented here.
 
+## [1.105] - 1 Dec 2026
+
+### Changed
+
+- Rewrote the FAQ in a more casual voice for a bar trivia crowd, with plainer wording and fewer fragments.
+- Fixed the Score Guess answer: scoring stays locked until every active team has a guess (it said you could score without one).
+- Explained what wagers and Diff actually are, with a worked Diff example, and spelled out what the NJCB card is.
+- Added the missing Theme Name length limit (40), explained Q5 scoring (5 points a part, up to 20), and noted that a team with no guess ranks below tied teams that made one.
+
 ## [1.104] - 30 Nov 2026
 
 ### Changed
