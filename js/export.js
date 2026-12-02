@@ -174,6 +174,104 @@ function expCols() {
   return isRivals() ? cols.flatMap((c) => (/^R\dQ\dCorrect$/.test(c) ? [c, c.replace("Correct", "Place")] : [c])) : cols;
 }
 
+// Per-team totals for the PDF (entry order in `rec`, ranked order in `standings`). Pulled out of
+// exportPDF() so a test can check them against grandTotal(): the PDF once left the manual
+// adjustment out of every running total and broke ties by entry order instead of guess closeness.
+function pdfScoreRecords() {
+  const teams = gameState.teams,
+    N = teams.length;
+  const TRIV_WAGERS = isTheme()
+    ? [...THEME_ROUND_WAGERS, []]
+    : [
+        [1, 2, 3, 4],
+        [1, 3, 5, 7],
+        [2, 4, 6, 8],
+        [3, 6, 9, 12],
+      ];
+
+  // ---- per-entry computed totals (entry order) ----
+  const qpts = (ri, t) => {
+    const out = [];
+    const ws = TRIV_WAGERS[ri];
+    for (let k = 0; k < 4; k++) {
+      const W = ws[k];
+      let p = 0;
+      const qq = gameState.rounds[ri].questions;
+      if (isRivals()) {
+        out.push(answerPoints(qq[k][t]));
+        continue;
+      }
+      for (let qi = 0; qi < 4; qi++) {
+        const a = qq[qi][t];
+        if (a && a.wager === W) {
+          p = a.correct === true ? W : 0;
+          break;
+        }
+      }
+      out.push(p);
+    }
+    return out;
+  };
+  const rec = [];
+  for (let t = 0; t < N; t++) {
+    const tm = teams[t];
+    const r1 = qpts(0, t),
+      r2 = qpts(1, t),
+      r3 = qpts(2, t),
+      r4 = isTheme() ? [0, 0, 0, 0] : qpts(3, t); // Theme Night has no Round 4; leftover data never counts
+    const theme = isTheme(),
+      q5 = hasQ5Wagers();
+    const r1b = q5 ? w1Pts(t) : (gameState.rounds[0].bonus[t] || 0) * 5,
+      r3b = theme ? fwPts(t) : isTune() || isRivals() ? w3Pts(t) : (gameState.rounds[2].bonus[t] || 0) * 5;
+    const ht = htPts(t),
+      fw = theme ? 0 : fwPts(t);
+    const njcb3 = tm.njcb ? 3 : 0,
+      item5 = tm.bonusItem ? 5 : 0;
+    const sum = (a) => a[0] + a[1] + a[2] + a[3];
+    const adj = parseInt(tm.adjustment, 10) || 0; // manual +/- points, counted like grandTotal() does
+    const tK = njcb3 + adj + item5 + sum(r1) + r1b;
+    const tP = tK + sum(r2);
+    const tR = tP + ht;
+    const tY = tR + sum(r3) + r3b;
+    const tAD = tY + sum(r4);
+    const tAF = tAD + fw;
+    const guess =
+      tm.scoreGuess === "" || tm.scoreGuess == null
+        ? 0
+        : parseInt(tm.scoreGuess, 10);
+    rec.push({
+      num: t + 1,
+      name: tm.name || "Team " + (t + 1),
+      craft: !!tm.craftPrize,
+      njcb3,
+      adj,
+      item5,
+      r1,
+      r2,
+      r3,
+      r4,
+      r1b,
+      r3b,
+      ht,
+      fw,
+      tK,
+      tP,
+      tR,
+      sub1: tK - r1b,
+      sub3: tR + sum(r3),
+      tY,
+      tAD,
+      fw2: fw,
+      tAF,
+      guess,
+      tAH: tAF - njcb3 - item5 - guess,
+    });
+  }
+  // Same order as the sidebar and Final Results: total, then closest guess, then entry order.
+  const standings = ranked().map((r) => rec[r.index]);
+  return { rec, standings };
+}
+
 async function exportPDF() {
   try {
     await loadExportLibs();
@@ -533,14 +631,6 @@ async function exportPDF() {
       SPEC.find((c) => c.k === "r3bonus").l4 = "W 1-15";
       SPEC.find((c) => c.k === "fwpts").l4 = "W 1-20";
     }
-    const TRIV_WAGERS = isTheme()
-      ? [...THEME_ROUND_WAGERS, []]
-      : [
-          [1, 2, 3, 4],
-          [1, 3, 5, 7],
-          [2, 4, 6, 8],
-          [3, 6, 9, 12],
-        ];
 
     function hx(h) {
       return [
@@ -570,85 +660,7 @@ async function exportPDF() {
     const teams = gameState.teams,
       N = teams.length;
 
-    // ---- per-entry computed totals (entry order) ----
-    const qpts = (ri, t) => {
-      const out = [];
-      const ws = TRIV_WAGERS[ri];
-      for (let k = 0; k < 4; k++) {
-        const W = ws[k];
-        let p = 0;
-        const qq = gameState.rounds[ri].questions;
-        if (isRivals()) {
-          out.push(answerPoints(qq[k][t]));
-          continue;
-        }
-        for (let qi = 0; qi < 4; qi++) {
-          const a = qq[qi][t];
-          if (a && a.wager === W) {
-            p = a.correct === true ? W : 0;
-            break;
-          }
-        }
-        out.push(p);
-      }
-      return out;
-    };
-    const rec = [];
-    for (let t = 0; t < N; t++) {
-      const tm = teams[t];
-      const r1 = qpts(0, t),
-        r2 = qpts(1, t),
-        r3 = qpts(2, t),
-        r4 = qpts(3, t);
-      const theme = isTheme(),
-        q5 = hasQ5Wagers();
-      const r1b = q5 ? w1Pts(t) : (gameState.rounds[0].bonus[t] || 0) * 5,
-        r3b = theme ? fwPts(t) : isTune() || isRivals() ? w3Pts(t) : (gameState.rounds[2].bonus[t] || 0) * 5;
-      const ht = htPts(t),
-        fw = theme ? 0 : fwPts(t);
-      const njcb3 = tm.njcb ? 3 : 0,
-        item5 = tm.bonusItem ? 5 : 0;
-      const sum = (a) => a[0] + a[1] + a[2] + a[3];
-      const tK = njcb3 + item5 + sum(r1) + r1b;
-      const tP = tK + sum(r2);
-      const tR = tP + ht;
-      const tY = tR + sum(r3) + r3b;
-      const tAD = tY + sum(r4);
-      const tAF = tAD + fw;
-      const guess =
-        tm.scoreGuess === "" || tm.scoreGuess == null
-          ? 0
-          : parseInt(tm.scoreGuess, 10);
-      rec.push({
-        num: t + 1,
-        name: tm.name || "Team " + (t + 1),
-        craft: !!tm.craftPrize,
-        njcb3,
-        item5,
-        r1,
-        r2,
-        r3,
-        r4,
-        r1b,
-        r3b,
-        ht,
-        fw,
-        tK,
-        tP,
-        tR,
-        sub1: tK - r1b,
-        sub3: tR + sum(r3),
-        tY,
-        tAD,
-        fw2: fw,
-        tAF,
-        guess,
-        tAH: tAF - njcb3 - item5 - guess,
-      });
-    }
-    const standings = rec
-      .slice()
-      .sort((a, b) => b.tAF - a.tAF || a.num - b.num);
+    const { rec, standings } = pdfScoreRecords();
 
     // ---- value getter by kind for entry-row t ----
     const val = (k, t) => {
@@ -659,7 +671,8 @@ async function exportPDF() {
         case "teamname":
           return r.name;
         case "njcb3":
-          return String(r.njcb3);
+          // The CB column also carries the manual adjustment, the way the XLSX export does.
+          return String(r.njcb3 + r.adj);
         case "item5":
           return String(r.item5);
         case "r1q0":
