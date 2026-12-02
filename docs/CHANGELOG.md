@@ -17,6 +17,10 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.33 - 2026-12-02
+
+- **Bonus lock badge.** The lock badge on Q1 of Rounds 2-4 now reads "SCORE R1 BONUS FIRST", naming the round whose Bonus it is waiting on (R2, R3 and so on).
+
 ## v23.32 - 2026-12-02
 
 - **Q1 lock.** Q1 of Rounds 2-4 now waits for the previous round's Bonus (the Q5 Bonus Question or wager) to have a score, instead of its Q4. The badge reads "Score Bonus first".

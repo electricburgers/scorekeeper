@@ -430,9 +430,9 @@ function questionLocked(ri, qi) {
   const prev = previousQuestion(ri, qi);
   return !!prev && questionResponseCount(prev.ri, prev.qi) < lockTeamsNeeded() && !questionHasResponse(ri, qi);
 }
-// Short badge text for a locked question: "Score Q3 first", or "Score Bonus first" on a Q1.
+// Short badge text for a locked question: "Score Q3 first", or "SCORE R1 BONUS FIRST" on a Q1.
 function questionLockedBadge(ri, qi) {
-  if (qi === 0 && ri > 0 && prevRoundBonusCount(ri) != null) return "Score Bonus first";
+  if (qi === 0 && ri > 0 && prevRoundBonusCount(ri) != null) return "SCORE R" + ri + " BONUS FIRST";
   const prev = previousQuestion(ri, qi);
   return "Score Q" + (prev.qi + 1) + " first";
 }
