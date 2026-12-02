@@ -17,6 +17,10 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.30 - 2026-12-01
+
+- **Sidebar totals.** The Scores sidebar now uses the same grand total as Final Results. It had been leaving out the Round 1 and Round 3 wagers in Theme Night, Name That Tune and Revolution Rivals. A regression test covers every game mode.
+
 ## v23.29 - 2026-11-30
 
 - **Help screenshots.** The Teams list screenshots in the FAQ (dark and light) are retaken to show the points badge on the CB +3 and Bonus +5 chips. (FAQ v1.104)
