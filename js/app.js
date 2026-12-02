@@ -69,8 +69,8 @@ const FIELD_MAX = {
   timezone: 64,
   locale: 35,
 };
-const APP_VERSION = "v23.31"; // #Version Number — bump this manually when you release a new build
-const APP_VERSION_DATE = "Dec 1, 2026 8:05 PM"; // #Version Date — bump alongside APP_VERSION so folks can spot a stale build
+const APP_VERSION = "v23.32"; // #Version Number — bump this manually when you release a new build
+const APP_VERSION_DATE = "Dec 2, 2026 2:12 PM"; // #Version Date — bump alongside APP_VERSION so folks can spot a stale build
 // version.json (repo root) mirrors these two — see checkForUpdate() below for why, and bump it
 // in the same commit as these two or the update-available check starts lying: it'd either miss
 // a real new release (version.json still saying the old version) or nag a host running the
@@ -1610,12 +1610,49 @@ function renderAll() {
     renderSB();
   });
   applyPrefs();
+  syncShuffleBtn();
   syncGameModeSelect();
   syncWakeLock();
 }
 
+// STUCK HEADERS: a question header is "stuck" while it sits pinned at its sticky offset with its
+// block still running underneath it. The class drives the fading "Round N" tag (styles.css).
+function updateStuckHeaders() {
+  const heads = document.querySelectorAll("#mainContent :is(.q-header, .sw-header)");
+  if (!heads.length) return;
+  // Every header sticks at the same offset, so read the (slow) computed style once.
+  const top = parseFloat(getComputedStyle(heads[0]).top) || 0;
+  heads.forEach((hd) => {
+    const r = hd.getBoundingClientRect();
+    const stuck = Math.abs(r.top - top) < 1.5 && hd.parentElement.getBoundingClientRect().top < r.top - 3;
+    if (stuck !== hd.classList.contains("is-stuck")) hd.classList.toggle("is-stuck", stuck);
+  });
+}
+let stuckFrame = 0,
+  stuckTimer = 0;
+// Scrolling updates on the next frame. A redraw (many per scoring tap, and in tests hundreds) is
+// debounced instead: reading the computed style and layout is the costly part.
+function scheduleStuckUpdate(afterRender) {
+  if (afterRender === true) {
+    // Nothing can be stuck while the page is scrolled to the top.
+    const mc = document.getElementById("mainContent");
+    if (!(mc && mc.scrollTop > 0) && !window.scrollY) return;
+    clearTimeout(stuckTimer);
+    stuckTimer = setTimeout(updateStuckHeaders, 120);
+    return;
+  }
+  if (stuckFrame) return;
+  stuckFrame = requestAnimationFrame(() => {
+    stuckFrame = 0;
+    updateStuckHeaders();
+  });
+}
+document.addEventListener("scroll", scheduleStuckUpdate, { capture: true, passive: true });
+window.addEventListener("resize", scheduleStuckUpdate);
+
 function renderLeft(keepId) {
   withScoreMemo(() => renderLeftBody(keepId));
+  scheduleStuckUpdate(true);
   fitNameColumn();
   watchHeaderTitles();
   // Re-mark the keyboard-scoring row, which the redraw above replaced (js/host-tools.js loads later).
@@ -2137,8 +2174,9 @@ function renderWQ(ri, qi) {
     <div class="q-header-left" role="button" tabindex="0" onclick="toggleQuestion(${ri},${qi})">
       <span class="q-chevron">▼</span>
       <div class="question-title">
+        <span class="q-round-tag" aria-hidden="true">${esc(roundTitle(ri))}</span>
         <span>Q${qi + 1}</span>
-        ${locked ? `<span class="q-badge q-locked-badge" title="${esc(questionLockedMessage(ri, qi))}">Score Q${previousQuestion(ri, qi).qi + 1} first</span>` : qs.total ? `<span class="${badgeCls}">${badgeText}</span>` : ""}
+        ${locked ? `<span class="q-badge q-locked-badge" title="${esc(questionLockedMessage(ri, qi))}">${questionLockedBadge(ri, qi)}</span>` : qs.total ? `<span class="${badgeCls}">${badgeText}</span>` : ""}
       </div>
     </div>
     <div class="q-header-right">
@@ -2317,7 +2355,7 @@ function renderBQ(ri) {
   const bqStyle = BONUS_Q_STYLE[ri] || { cls: "" };
   const bqKey = "b" + ri;
   const sortBtns = `${sortBtnHtml(bqKey, (ti) => bonusAnswered(ri, ti), `sortBonusQuestion(${ri})`)}`;
-  let h = `<div class="${blockCls}" id="bqblock-${ri}"><div class="q-header"><div class="q-header-left" role="button" tabindex="0" onclick="toggleBonusQ(${ri})"><span class="q-chevron">\u25BC</span><div class="question-title bonus-title"><div class="bonus-title-top"><span class="${bqStyle.cls}">Q5</span>${badge}</div><span class="${bqStyle.cls} bonus-title-sub">BONUS (0-4 \u00D7 5)</span></div></div><div class="q-header-right">${sortBtns}</div>${loadPrefs().qResultToggle ? renderQStatsRow(bonusBreakdown(gameState.rounds[ri].bonus, gameState.teams.length), " parts") : ""}</div><div class="q-body">`;
+  let h = `<div class="${blockCls}" id="bqblock-${ri}"><div class="q-header"><div class="q-header-left" role="button" tabindex="0" onclick="toggleBonusQ(${ri})"><span class="q-chevron">\u25BC</span><div class="question-title bonus-title"><span class="q-round-tag" aria-hidden="true">${esc(roundTitle(ri))}</span><div class="bonus-title-top"><span class="${bqStyle.cls}">Q5</span>${badge}</div><span class="${bqStyle.cls} bonus-title-sub">BONUS (0-4 \u00D7 5)</span></div></div><div class="q-header-right">${sortBtns}</div>${loadPrefs().qResultToggle ? renderQStatsRow(bonusBreakdown(gameState.rounds[ri].bonus, gameState.teams.length), " parts") : ""}</div><div class="q-body">`;
   const bqTeamOrder = questionTeamOrder(questionSortPending[bqKey]);
   bqTeamOrder.forEach((ti) => {
     const t = gameState.teams[ti];
@@ -2411,7 +2449,7 @@ function renderSpecialWager(type) {
   // everywhere else.
   const swResultToggle = !!loadPrefs().qResultToggle;
   const sortBtns = `${sortBtnHtml(swKey, (ti) => swAnswered(type, ti), `sortSpecialWager('${type}')`)}`;
-  let h = `<div class="${sectionCls}${beer ? " beer-round" : ""}${swLocked ? " q-locked" : ""}${swCollapsed ? " sw-collapsed" : ""}" id="swblock-${type}"><div class="sw-header"><div class="sw-header-left" role="button" tabindex="0" onclick="toggleSpecialWager('${type}')"><span class="q-chevron">\u25BC</span><h3 class="sw-title"><span class="sw-title-row">Q5${swBadge}</span><span class="sw-title-sub">${titleSub}</span></h3></div><div class="q-header-right">${sortBtns}</div>${swResultToggle ? renderQStatsRow(scoreBreakdown(data, swN)) : ""}</div>`;
+  let h = `<div class="${sectionCls}${beer ? " beer-round" : ""}${swLocked ? " q-locked" : ""}${swCollapsed ? " sw-collapsed" : ""}" id="swblock-${type}"><div class="sw-header"><div class="sw-header-left" role="button" tabindex="0" onclick="toggleSpecialWager('${type}')"><span class="q-chevron">\u25BC</span><h3 class="sw-title">${swRi >= 0 ? `<span class="q-round-tag" aria-hidden="true">${esc(roundTitle(swRi))}</span>` : ""}<span class="sw-title-row">Q5${swBadge}</span><span class="sw-title-sub">${titleSub}</span></h3></div><div class="q-header-right">${sortBtns}</div>${swResultToggle ? renderQStatsRow(scoreBreakdown(data, swN)) : ""}</div>`;
   // No "Beer Round! Everyone got it right!" stripe under the header. The header's own Beer Round
   // badge is two inches away and says the same thing, and the whole block is already washed gold
   // with a gold border — three statements of one fact. Same call, same reasoning, as removing the
@@ -2861,6 +2899,37 @@ function removeTeamAt(ti) {
   const maxExcludeN = Math.max(1, activeTeamCount() - 1);
   if ((gameState.meta.excludeTopN || 2) > maxExcludeN)
     gameState.meta.excludeTopN = maxExcludeN;
+}
+// Advanced Settings > Shuffle Teams: randomise the entry order (Fisher-Yates), e.g. after importing
+// the same regulars from a previous game. Only before scoring starts, so no score is ever
+// reattached to a different team; per-team state that follows a team by position is reset.
+function syncShuffleBtn() {
+  const b = document.getElementById("shuffleTeamsBtn");
+  if (b) b.disabled = gameState.teams.length < 2 || checkGameStarted();
+}
+function shuffleTeams() {
+  if (gameState.teams.length < 2) return showToast("Add at least two teams to shuffle.");
+  if (checkGameStarted()) return showToast("Scoring has started, so the team order is locked.");
+  const order = gameState.teams.map((_, i) => i);
+  for (let i = order.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [order[i], order[j]] = [order[j], order[i]];
+  }
+  const newIdx = new Map(order.map((old, ni) => [old, ni]));
+  gameState.teams = order.map((old) => gameState.teams[old]);
+  const cw = gameState.craftPrizeWinner;
+  if (cw && cw.teamId) {
+    const at = gameState.teams.findIndex((t) => t.id === cw.teamId);
+    if (at < 0) gameState.craftPrizeWinner = null;
+    else cw.ti = at;
+  }
+  adjOpenTeams = new Set([...adjOpenTeams].map((i) => newIdx.get(i)).filter((i) => i != null));
+  for (const key in questionSortPending)
+    questionSortPending[key] = new Set([...questionSortPending[key]].map((i) => newIdx.get(i)).filter((i) => i != null));
+  teamSortSnapshot = undefined;
+  announce("Team order shuffled");
+  autosave();
+  renderAll();
 }
 // Advanced Settings: delete every team that has no Final score guess (never leaves the roster empty).
 async function removeTeamsWithoutGuess() {

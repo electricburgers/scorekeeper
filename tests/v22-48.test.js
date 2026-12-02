@@ -18,7 +18,8 @@ describe("v22.48 scoring-order guard", () => {
     evalIn(
       window,
       `gameState = migrateState(JSON.parse(SAMPLE_GAME_JSON));
-       gameState.rounds.forEach(r => { r.questions = [{}, {}, {}, {}]; });
+       gameState.rounds.forEach(r => { r.questions = [{}, {}, {}, {}]; r.bonus = {}; });
+       gameState.halftime = {}; gameState.finalWager = {};
        gameState.gameStarted = true; renderAll();`,
     );
   });
@@ -28,7 +29,7 @@ describe("v22.48 scoring-order guard", () => {
     assert.equal(evalIn(window, "questionLocked(0,0)"), false);
     assert.equal(evalIn(window, "questionLocked(0,1)"), true);
     assert.equal(evalIn(window, "questionLocked(0,3)"), true);
-    assert.equal(evalIn(window, "questionLocked(1,0)"), true, "Round 2 Q1 waits on Round 1 Q4");
+    assert.equal(evalIn(window, "questionLocked(1,0)"), true, "Round 2 Q1 waits on the Round 1 Bonus");
   });
 
   it("a blocked tap changes nothing and shows the toast with its shrinking bar", () => {

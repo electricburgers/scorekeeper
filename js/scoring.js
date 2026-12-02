@@ -405,9 +405,36 @@ function previousQuestion(ri, qi) {
   if (ri > 0) return { ri: ri - 1, qi: 3 };
   return null;
 }
+// Round 1+ Q1 waits on the previous round's Bonus (the Q5 Bonus Question, or the Q5 wager in the
+// rounds that have one instead), not its Q4. Returns the teams scored there, or null when that
+// round has no Q5 at all (then Q4 is the gate, as before).
+function prevRoundBonusCount(ri) {
+  const pr = ri - 1;
+  const type = roundWagerType(pr);
+  let store = null;
+  if (hasBonusQ(pr)) store = gameState.rounds[pr] && gameState.rounds[pr].bonus;
+  else if (type) store = wagerStore(type);
+  if (!store) return null;
+  let n = 0;
+  for (const k in store) {
+    const v = store[k];
+    if (v && typeof v === "object" ? v.wager != null && v.wager !== "" && v.correct != null : v != null) n++;
+  }
+  return n;
+}
 function questionLocked(ri, qi) {
+  if (qi === 0 && ri > 0) {
+    const n = prevRoundBonusCount(ri);
+    if (n != null) return n < lockTeamsNeeded() && !questionHasResponse(ri, qi);
+  }
   const prev = previousQuestion(ri, qi);
   return !!prev && questionResponseCount(prev.ri, prev.qi) < lockTeamsNeeded() && !questionHasResponse(ri, qi);
+}
+// Short badge text for a locked question: "Score Q3 first", or "Score Bonus first" on a Q1.
+function questionLockedBadge(ri, qi) {
+  if (qi === 0 && ri > 0 && prevRoundBonusCount(ri) != null) return "Score Bonus first";
+  const prev = previousQuestion(ri, qi);
+  return "Score Q" + (prev.qi + 1) + " first";
 }
 // The round's Q5 Bonus Question follows the same rule: locked until that round's Q4 has a response (two teams if the Unlock setting asks for it)
 // (and, like the questions, never locked once it already holds a score).
@@ -426,6 +453,12 @@ function questionLockedMessage(ri, qi) {
   const prev = previousQuestion(ri, qi);
   if (!prev) return "";
   const name = "R" + (prev.ri + 1) + "-Q" + (prev.qi + 1);
+  if (qi === 0 && ri > 0 && prevRoundBonusCount(ri) != null) {
+    const b = "R" + ri + " Bonus";
+    return lockTeamsNeeded() > 1
+      ? b + " needs 2 teams scored first so you stay on the right question."
+      : b + " has no responses yet. Score it first so you stay on the right question.";
+  }
   return lockTeamsNeeded() > 1
     ? name + " needs 2 teams scored first so you stay on the right question."
     : name + " has no responses yet. Score it first so you stay on the right question.";
