@@ -3715,3 +3715,12 @@ button:disabled,.cp-preview-btn{cursor:not-allowed}
   .col-right .qtimer-desktop{flex-wrap:wrap;gap:6px;padding:2px 8px calc(4px + env(safe-area-inset-bottom))}
   .col-right .qtimer-desktop .qtimer-display{font-size:1.5rem;padding:0 2px;border-width:2px}
 }
+
+/* ROUND TAG — small "Round N" label that fades in above a question's label while its header is
+   stuck to the top of the scroll pane, and fades out again once the header scrolls away with its
+   block. Absolutely placed in the header's own padding, so the header never changes height. */
+.question-title,.sw-title{position:relative}
+.q-round-tag{position:absolute;left:0;bottom:100%;font-size:9px;line-height:1;font-weight:600;letter-spacing:.6px;white-space:nowrap;color:var(--text-secondary);opacity:0;transition:opacity .25s ease;pointer-events:none}
+.q-header.is-stuck .q-round-tag,.sw-header.is-stuck .q-round-tag{opacity:1}
+@media (prefers-reduced-motion:reduce){.q-round-tag{transition:none}}
+.settings-btn:disabled{opacity:.45;cursor:not-allowed}

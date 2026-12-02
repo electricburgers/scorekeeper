@@ -9,7 +9,7 @@ const { loadAppWindow, evalIn } = require("./helpers/load-app");
 // v22.48: Q1-4 must be scored in order, and most of these tests score Round 2 Q1 directly.
 // Seeding one (zero-point) response on Round 1 Q4 puts the game "at" Round 2 Q1, so those tests
 // still exercise scoring itself rather than the order guard (which has its own tests in v22-48).
-const SEED = "gameState.rounds[0].questions[3][0] = { wager: 1, correct: false };";
+const SEED = "gameState.rounds[0].questions[3][0] = { wager: 1, correct: false }; gameState.rounds[0].bonus[0] = 0;";
 describe("integration: scoring flows", () => {
   let w;
   const E = (expr) => evalIn(w, expr);

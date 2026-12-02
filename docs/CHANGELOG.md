@@ -17,6 +17,12 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.32 - 2026-12-02
+
+- **Q1 lock.** Q1 of Rounds 2-4 now waits for the previous round's Bonus (the Q5 Bonus Question or wager) to have a score, instead of its Q4. The badge reads "Score Bonus first".
+- **Round tag.** Each question header fades in a small "Round N" label above its Q label while it is pinned to the top, and fades out when it scrolls away. Name That Tune shows the song title too.
+- **Shuffle Team Order.** New button in Advanced Settings > Scoring randomizes the entry order of the teams, for hosts who import the same regulars every week. One tap, disabled once scoring starts.
+
 ## v23.31 - 2026-12-01
 
 - **PDF export totals.** The PDF left manual point adjustments out of every running total and the Standings score, and broke ties by entry order instead of closest score guess. It now matches the app. A new test file checks every score total, ranking and export against an independent calculation in all four game modes.

@@ -323,7 +323,7 @@ describe("integration: score accuracy during, after and in every export", () => 
     });
 
     it("13. wager boxes clamp to their caps (halftime 10, final 20) and the clamped value is what scores", () => {
-      E(`gameState.rounds[0].questions[3][0] = { wager: 1, correct: false }`); // puts the game at Round 2
+      E(`gameState.rounds[0].questions[3][0] = { wager: 1, correct: false }; gameState.rounds[0].bonus[0] = 0`); // puts the game at Round 2 (Q1 waits on the Round 1 Bonus)
       answer(1, 0, 0, 1, true);
       answer(1, 1, 0, 3, true);
       answer(1, 2, 0, 5, true);
@@ -443,11 +443,16 @@ describe("integration: score accuracy during, after and in every export", () => 
         [[[2, 1], [4, 0], [6, 1], [8, 1]], [[8, 1], [6, 1], [4, 1], [2, 0]]],
         [[[3, 0], [6, 1], [9, 1], [12, 1]], [[12, 1], [9, 0], [6, 0], [3, 1]]],
       ];
-      for (let ri = 0; ri < 3; ri++)
+      // Q1 of the next round waits on the previous round's Q5, so each round's wager goes in before the next round.
+      const Q5 = [
+        `setW1(0,5); setC1(0,true); setW1(1,3); setC1(1,false)`,
+        `setHW(0,10); setHC(0,false); setHW(1,6); setHC(1,true)`,
+        `setFW(0,20); setFC(0,true); setFW(1,15); setFC(1,false)`,
+      ];
+      for (let ri = 0; ri < 3; ri++) {
         for (let qi = 0; qi < 4; qi++) for (let ti = 0; ti < 2; ti++) answer(ri, qi, ti, ...R[ri][ti][qi]);
-      E(`setW1(0,5); setC1(0,true); setW1(1,3); setC1(1,false)`);
-      E(`setHW(0,10); setHC(0,false); setHW(1,6); setHC(1,true)`);
-      E(`setFW(0,20); setFC(0,true); setFW(1,15); setFC(1,false)`);
+        E(Q5[ri]);
+      }
       E(`gameState.rounds[3].questions[0][0] = {wager:12,correct:true}; gameState.rounds[3].bonus[0] = 4; renderAll()`);
       // Ada: R1 1+2+4=7, +5 | R2 2+6+8=16, -10 | R3 6+9+12=27, +20  => 7+5+16-10+27+20 = 65
       // Bo:  R1 4+2=6, -3    | R2 8+6+4=18, +6   | R3 12+3=15, -15    => 6-3+18+6+15-15 = 27
@@ -462,11 +467,15 @@ describe("integration: score accuracy during, after and in every export", () => 
           answer(ri, qi, 0, ws[qi], true);
           answer(ri, qi, 1, ws[qi], qi % 2 === 0);
         }
+        E(
+          [
+            `setW1(0,5); setC1(0,true); setW1(1,2); setC1(1,false)`,
+            `setHW(0,10); setHC(0,true); setHW(1,4); setHC(1,false)`,
+            `setW3(0,15); setC3(0,false); setW3(1,9); setC3(1,true)`,
+            `setFW(0,20); setFC(0,true); setFW(1,7); setFC(1,false)`,
+          ][ri],
+        );
       }
-      E(`setW1(0,5); setC1(0,true); setW1(1,2); setC1(1,false)`);
-      E(`setHW(0,10); setHC(0,true); setHW(1,4); setHC(1,false)`);
-      E(`setW3(0,15); setC3(0,false); setW3(1,9); setC3(1,true)`);
-      E(`setFW(0,20); setFC(0,true); setFW(1,7); setFC(1,false)`);
       // Ada: Q1-4 totals 10 + 16 + 20 + 30 = 76; wagers +5 +10 -15 +20 = +20  => 96
       // Bo (even questions only: Q1 and Q3 of each round): 1+3 | 1+5 | 2+6 | 3+9 = 30; wagers -2 -4 +9 -7 = -4  => 26
       await surfacesAgree([96, 26], "tune");
@@ -476,12 +485,14 @@ describe("integration: score accuracy during, after and in every export", () => 
 
     it("24. Revolution Rivals: places 10/7/4/0 flow to the sidebar, CSV Place columns, XLSX and PDF", async () => {
       fresh(["Ada", "Bo"], "rivals");
-      for (let ri = 0; ri < 4; ri++)
+      const Q5 = [`setW1(0,5); setC1(0,true)`, `setHW(1,10); setHC(1,true)`, `setW3(0,15); setC3(0,false)`, `setFW(1,20); setFC(1,true)`];
+      for (let ri = 0; ri < 4; ri++) {
         for (let qi = 0; qi < 4; qi++) {
           E(`setPlace(${ri},${qi},0,${[1, 2, 3, 0][(qi + ri) % 4]})`);
           E(`setPlace(${ri},${qi},1,${[0, 3, 1, 2][(qi + ri) % 4]})`);
         }
-      E(`setW1(0,5); setC1(0,true); setHW(1,10); setHC(1,true); setW3(0,15); setC3(0,false); setFW(1,20); setFC(1,true)`);
+        E(Q5[ri]);
+      }
       // Each team's 16 answers cycle through its place list four times: Ada (10+7+4+0)=21 x4 = 84, Bo (0+4+10+7)=21 x4 = 84.
       // Ada wagers +5 -15 = -10 => 74; Bo wagers +10 +20 = +30 => 114.
       await surfacesAgree([74, 114], "rivals");
