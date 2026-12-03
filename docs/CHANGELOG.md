@@ -17,6 +17,11 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.34 - 2026-12-02
+
+- **Round ribbon.** The "Round N" label on a pinned question header is now a bold 11px ribbon across the header's top edge, instead of 9px grey text floating above Q. It uses --text-primary on --bg-primary (inverted), so it clears 18:1 in Light and 21:1 in Dark with every color-vision palette and game mode. The header reserves 14px of top padding for it at all times, so pinning never changes its height.
+- **Craft Prize note contrast.** "No Craft Prize winner drawn yet." on the Finish checklist used --accent-gold, about 1.8:1 in Light mode. It now uses the AA text token --badge-gold-fg (5.86:1 or better in every theme and color-vision palette).
+
 ## v23.33 - 2026-12-02
 
 - **Bonus lock badge.** The lock badge on Q1 of Rounds 2-4 now reads "SCORE R1 BONUS FIRST", naming the round whose Bonus it is waiting on (R2, R3 and so on).
