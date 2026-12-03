@@ -25,6 +25,13 @@ describe("WCAG AA fixes stay fixed", () => {
     assert.doesNotMatch(css.match(/\.pts-zero,\.bonus-pts\.pts-zero\{[^}]*\}/)[0], /opacity/);
     assert.doesNotMatch(css.match(/\.cp-note\{[^}]*\}/)[0], /opacity/);
   });
+  it("the Finish checklist's no-Craft-Prize note uses the AA gold text token, not the bright fill gold", () => {
+    assert.match(css, /\.finish-warn\{[^}]*color:var\(--badge-gold-fg\)/);
+  });
+  it("the round ribbon is inverse neutral colors and its space is always reserved", () => {
+    assert.match(css, /\.q-round-tag\{[^}]*background:var\(--text-primary\);color:var\(--bg-primary\)/);
+    assert.match(css, /\.q-header,\.special-section \.sw-header[^{]*\{padding-top:22px\}/);
+  });
   it("sort buttons use the AA text token, not the fill token", () => {
     assert.match(css, /\.q-sort-btn,\.q-alpha-btn\{background:transparent;color:var\(--txt-cyan\)/);
   });
