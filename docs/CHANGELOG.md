@@ -17,6 +17,10 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.38 - 2026-12-03
+
+- **Import team names from past games.** Settings > Advanced > Tools > Saved Team Names > Manage has a new "Import from past games" button that takes many saved-game .json files at once and adds their team names to the autofill list in one write. Only teams that were scored count (a question response, Bonus, halftime/final/wager entry; a Final guess or point adjustment alone does not), "Team N" placeholders and blanks are skipped, and a file's own `teamNameHistory` is merged too. Each name is dated by the game's `meta.date` (else `createdAt`; undated files rank oldest so they can't push out recent teams). Names already saved keep their spelling and take the newer date. A summary says how many names were added and how many files were skipped. The current game is never touched.
+
 ## v23.37 - 2026-12-03
 
 - **No lock with one team.** When the game has only one active team (or none), Unlock Next Question is off in every mode: questions, Bonuses and the Round Q1 gate are all open. Before, a lone team still had to be scored on a question before the next one unlocked.
