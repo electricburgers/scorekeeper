@@ -3733,16 +3733,18 @@ button:disabled,.cp-preview-btn{cursor:not-allowed}
 .special-section .q-round-tag{padding:0 12px;border-radius:10px 10px 0 0}
 .special-section.sw-collapsed .q-round-tag{border-radius:10px}
 .q-header.is-stuck .q-round-tag,.sw-header.is-stuck .q-round-tag{opacity:1}
-/* BIG AT REST, SMALLER WHEN PINNED (question headers, not the Q5 bonus or special wagers). The 14px
-   ribbon band stays reserved at the top, then the row gets equal padding above and below so "Q1"
-   and its Done / N left badge sit centered in the space under the ribbon. While stuck, the title,
-   badge and padding ease down to the compact size. */
-.q-header{padding-top:22px;padding-bottom:8px;transition:var(--transition),padding .28s}
-.q-header .question-title:not(.bonus-title){font-size:1.15rem;line-height:1}
-.q-header .question-title:not(.bonus-title) .q-badge:not(.q-locked-badge){font-size:1.45rem;padding:6px 16px;border-width:2px;border-radius:8px;transition:font-size .28s,padding .28s,border-radius .28s,border-width .28s}
+/* QUESTION HEADER SIZE + CENTERING (not the Q5 bonus or special wagers). At rest the ribbon is hidden,
+   so the header gets equal padding above and below and "Q1" with its Done / N left badge sit truly
+   centered, at a modest size. When the header pins, the ribbon band (14px) is added on top, the
+   padding underneath shrinks, and the title and badge ease down to the compact size, so the row
+   stays centered in the space under the ribbon and the bar height barely changes. The ribbon
+   itself is still absolutely placed (see .q-round-tag). */
+.q-header{padding-top:10px;padding-bottom:10px;transition:var(--transition),padding .28s}
+.q-header .question-title:not(.bonus-title){font-size:1.05rem;line-height:1}
+.q-header .question-title:not(.bonus-title) .q-badge:not(.q-locked-badge){font-size:1.2rem;padding:4px 12px;border-width:2px;border-radius:6px;transition:font-size .28s,padding .28s,border-radius .28s,border-width .28s}
 .q-header.is-stuck{padding-top:20px;padding-bottom:6px}
 .q-header.is-stuck .question-title:not(.bonus-title){font-size:max(12px,.82rem)}
-.q-header.is-stuck .question-title:not(.bonus-title) .q-badge:not(.q-locked-badge){font-size:1rem;padding:3px 9px;border-width:1px;border-radius:4px}
+.q-header.is-stuck .question-title:not(.bonus-title) .q-badge:not(.q-locked-badge){font-size:1rem;padding:2px 9px;border-width:1px;border-radius:4px}
 @media (prefers-reduced-motion:reduce){.q-header,.q-header .q-badge{transition:none}}
 @media (prefers-reduced-motion:reduce){.q-round-tag{transition:none}}
 .settings-btn:disabled{opacity:.45;cursor:not-allowed}
