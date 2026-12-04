@@ -29,11 +29,16 @@ describe("v23.36 lock until n-1 teams answered", () => {
     assert.equal(evalIn(window, "lockTeamsNeeded()"), 2);
     evalIn(window, "gameState.teams[3].paused = false");
   });
-  it("never goes below 1 team, so a 2-team or 1-team game cannot deadlock", () => {
+  it("needs at least 1 team in a 2-team game, and no lock at all with one team", () => {
     evalIn(window, "gameState.teams = gameState.teams.slice(0,2)");
     assert.equal(evalIn(window, "lockTeamsNeeded()"), 1);
-    evalIn(window, "gameState.teams = gameState.teams.slice(0,1)");
-    assert.equal(evalIn(window, "lockTeamsNeeded()"), 1);
+    evalIn(window, "gameState.teams = gameState.teams.slice(0,1); gameState.rounds[0].questions[0] = {}");
+    assert.equal(evalIn(window, "lockTeamsNeeded()"), 0);
+    assert.equal(evalIn(window, "questionLocked(0,1)"), false);
+    assert.equal(evalIn(window, "bonusLocked(0, null)"), false);
+    evalIn(window, "savePrefs({lockMode:'two'})");
+    assert.equal(evalIn(window, "questionLocked(0,1)"), false);
+    evalIn(window, "TRStore.removeItem(PREFS_KEY)");
   });
   it("toggle cycles most -> one -> two -> most, and an old lockTwoTeams pref means two", () => {
     evalIn(window, `gameState.teams = ["A","B","C","D"].map(n => freshTeam(n))`);
