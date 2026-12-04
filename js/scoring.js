@@ -388,7 +388,7 @@ function questionHasResponse(ri, qi) {
 }
 // Teams scored on a question. The next question / bonus stays locked until one team is scored,
 // or two, or all active teams but one (the default), per Settings > Advanced > Scoring > Unlock
-// Next Question (capped at the active team count, floor 1, so a small game never deadlocks).
+// Next Question (capped at the active team count, floor 1). With one active team (or none) the lock is off.
 function questionResponseCount(ri, qi) {
   const q = gameState.rounds[ri] && gameState.rounds[ri].questions[qi];
   if (!q) return 0;
@@ -404,6 +404,7 @@ function lockMode() {
 }
 function lockTeamsNeeded() {
   const active = activeTeamCount();
+  if (active <= 1) return 0; // a lone team has nothing to wait for: the lock is off
   const mode = lockMode();
   const want = mode === "one" ? 1 : mode === "two" ? 2 : active - 1;
   return Math.max(1, Math.min(want, active));

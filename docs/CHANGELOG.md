@@ -17,6 +17,10 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.37 - 2026-12-03
+
+- **No lock with one team.** When the game has only one active team (or none), Unlock Next Question is off in every mode: questions, Bonuses and the Round Q1 gate are all open. Before, a lone team still had to be scored on a question before the next one unlocked.
+
 ## v23.36 - 2026-12-03
 
 - **Unlock Next Question: All but 1.** The lock on the next question, Bonus, and Round Q1 now has a third mode, "All but 1", and it is the new default. It waits until every active team but one is scored (paused teams don't count, floor of 1, capped at the active team count). The Advanced Settings toggle cycles 1 team, 2 teams, All but 1. A saved "2 teams" choice stays; a saved "1 team" (the old default) now reads as All but 1 until it is chosen again. Lock messages name the real number ("needs 3 teams scored first").
