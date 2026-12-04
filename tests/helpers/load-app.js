@@ -51,6 +51,9 @@ class LocalFileResourceLoader extends ResourceLoader {
  * parse time — actually runs; a post-construction call raced the async script-fetch queue and
  * missed it intermittently. */
 function beforeParse(window) {
+  // Older tests were written when Unlock Next Question defaulted to 1 team, so they get that
+  // pref seeded. A test of the real default (v23-36) clears it again.
+  if (window.localStorage) window.localStorage.setItem("trivRev6_prefs", JSON.stringify({ lockMode: "one" }));
   // NOT `window.TextEncoder = TextEncoder` (the outer Node process's own class) — jsdom's
   // runScripts:"dangerously" runs every <script> in its own separate vm realm, with its own
   // Uint8Array constructor distinct from the outer process's. Assigning the outer TextEncoder
