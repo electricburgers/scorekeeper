@@ -66,7 +66,7 @@ describe("v21.42 Theme Night report + Advanced settings", () => {
       ["Scoring", ["Point Adjustments", "Crowd-Wisdom Percentage", "Unlock Next Question", "Edit Locked Fields", "Shuffle Team Order", "Teams Without a Guess"]],
       ["Timer", ["Question Timer", "Timer Widget", "Timer Stepper Buttons", "Timer Pulse"]],
       ["Craft Prize", ["Craft Prize Eligible List", "Prize Winners for Photos", "Manual Drumroll Control", "Drumroll Crossfade", "Sound Test Buttons"]],
-      ["Tools", ["Score progression", "Keyboard shortcuts"]],
+      ["Tools", ["Score progression", "Keyboard shortcuts", "Saved Team Names"]],
     ]);
     const mainLabels = [...d.querySelectorAll("#settingsPanel .settings-row .size-label")].filter((l) => !l.closest("#advancedGroup")).map((l) => l.textContent.trim());
     assert.ok(!mainLabels.includes("Icon Style"), "Icon Style should no longer be in the main list");

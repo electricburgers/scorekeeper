@@ -273,6 +273,7 @@ function pdfScoreRecords() {
 }
 
 async function exportPDF() {
+  rememberTeamNames();
   try {
     await loadExportLibs();
     if (typeof window.jspdf === "undefined" || !window.jspdf.jsPDF) {
@@ -1431,6 +1432,7 @@ function trivInjectXlsx(templateBytes, gs, rk) {
   return fflate.zipSync(files, { level: 6 });
 }
 async function exportXLSXBackup() {
+  rememberTeamNames();
   try {
     await loadExportLibs();
     if (typeof fflate === "undefined") {

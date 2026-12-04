@@ -2627,6 +2627,8 @@ input.at-limit,textarea.at-limit{border-color:var(--accent-orange);box-shadow:0 
 .import-val{font-size:max(12px,.8rem);color:var(--text-secondary);overflow-wrap:anywhere}
 .import-row input:disabled+.import-text{opacity:1}
 .import-row input:disabled+.import-text .import-val{font-style:italic}
+.tn-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.tn-name{min-width:0;overflow-wrap:anywhere}
 .import-warn{font-size:max(12px,.8rem);line-height:1.4;color:var(--text-primary);margin:0 0 14px}
 #importOkBtn:disabled{opacity:.5;cursor:not-allowed}
 /* alert() has nothing to cancel — appAlert hides Cancel outright rather than leaving a button
