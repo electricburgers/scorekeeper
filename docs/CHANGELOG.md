@@ -17,6 +17,12 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.35 - 2026-12-03
+
+- **Team name autofill.** Team name fields (Teams section and Team Report rename) suggest names from past games through a native datalist. Names are remembered in `trivRev6_teamNames` (newest first, capped at 200, case-insensitive dedupe, "Team N" placeholders skipped) only when the game is exported: Save backup, PDF or XLSX.
+- **Backup files carry the list.** Save backup adds a `teamNameHistory` array; loading a file or importing from one merges it into the device's list instead of replacing it.
+- **Saved Team Names manager.** Advanced Settings > Saved Team Names lists every remembered name with a Delete button and a Forget all (asks first).
+
 ## v23.34 - 2026-12-02
 
 - **Round ribbon.** The "Round N" label on a pinned question header is now a bold 11px ribbon across the header's top edge, instead of 9px grey text floating above Q. It uses --text-primary on --bg-primary (inverted), so it clears 18:1 in Light and 21:1 in Dark with every color-vision palette and game mode. The header reserves 14px of top padding for it at all times, so pinning never changes its height.

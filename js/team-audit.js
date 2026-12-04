@@ -22,7 +22,7 @@ function editAuditName(ti) {
   const row = document.querySelector("#auditModal .aud-name-row");
   const t = gameState.teams[ti];
   if (!row || !t || row.querySelector("input")) return;
-  row.innerHTML = `<input type="text" class="aud-name-input" maxlength="${FIELD_MAX.teamName}" value="${esc(t.name)}" placeholder="Team ${ti + 1}" aria-label="Team name">`;
+  row.innerHTML = `<input type="text" class="aud-name-input" maxlength="${FIELD_MAX.teamName}" value="${esc(t.name)}" placeholder="Team ${ti + 1}" aria-label="Team name" list="teamNameList" autocomplete="off">`;
   const inp = row.querySelector("input");
   let done = false;
   const finish = (save) => {

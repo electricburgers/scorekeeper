@@ -104,6 +104,7 @@
       <h3 class="settings-group-label">Tools</h3>
     <div class="settings-row"><span class="size-label">Score progression</span><div class="settings-controls"><button class="settings-btn" onclick="openProgressChart()" title="Line chart of each team's running score by round, with a shareable image (or press G)"><svg class="icon-ui" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3v18h18"/><path d="m7 15 4-5 3 3 5-7"/></svg> Chart</button></div></div>
     <div class="settings-row"><span class="size-label">Keyboard shortcuts</span><div class="settings-controls"><button class="settings-btn" onclick="toggleShortcutsHelp(true)" title="List the keyboard shortcuts (or press ?)">Show list</button></div></div>
+    <div class="settings-row"><span class="size-label">Saved Team Names</span><div class="settings-controls"><button class="settings-btn" onclick="openTeamNamesDialog()" title="Team names remembered for autofill. Delete typos or teams that stopped playing">Manage</button></div></div>
     <div id="devToolsGroup" hidden>
       <h3 class="settings-group-label">Developer Tools</h3>
       <p class="fr-note">Test games in states a finished game can't show. Each button replaces the current game.</p>
@@ -112,7 +113,7 @@
     </div>
     </div>
     <div class="settings-panel-foot">
-    <div class="settings-meta"><span class="settings-version" id="versionLabel"></span><details class="settings-about"><summary>What's new</summary><div class="about-ver"><b>v23.34</b><ul><li>The round name on a pinned question header is now a bold ribbon across its top edge.</li><li>Fixed the "No Craft Prize winner drawn yet." note being too faint to read in Light mode.</li></ul></div><div class="about-ver"><b>v23.33</b><ul><li>The lock badge on Q1 now names the round it is waiting on, like SCORE R1 BONUS FIRST.</li></ul></div><div class="about-ver"><b>v23.32</b><ul><li>Round 1+ Q1 now waits for the previous round's Bonus to be scored, not its Q4.</li><li>Question headers fade in the round name while pinned.</li><li>New Shuffle Team Order button in Advanced Settings.</li></ul></div></details><span class="settings-disclaimer"><svg class="icon-ui icon-tinted icon-alert" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path class="ip-2" d="M12 9v4"/><path class="ip-2" d="M12 17h.01"/></svg> Built with Anthropic's Claude AI — double-check scores &amp; banter yourself.</span></div>
+    <div class="settings-meta"><span class="settings-version" id="versionLabel"></span><details class="settings-about"><summary>What's new</summary><div class="about-ver"><b>v23.35</b><ul><li>Team name fields now suggest names from past games. Names are saved when you save a backup or export a PDF or XLSX, and they travel inside backup files.</li><li>New Saved Team Names manager in Advanced Settings.</li></ul></div><div class="about-ver"><b>v23.34</b><ul><li>The round name on a pinned question header is now a bold ribbon across its top edge.</li><li>Fixed the "No Craft Prize winner drawn yet." note being too faint to read in Light mode.</li></ul></div><div class="about-ver"><b>v23.33</b><ul><li>The lock badge on Q1 now names the round it is waiting on, like SCORE R1 BONUS FIRST.</li></ul></div></details><span class="settings-disclaimer"><svg class="icon-ui icon-tinted icon-alert" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path class="ip-2" d="M12 9v4"/><path class="ip-2" d="M12 17h.01"/></svg> Built with Anthropic's Claude AI — double-check scores &amp; banter yourself.</span></div>
     </div>
   </div>
 </div>
@@ -122,6 +123,7 @@
 <input type="file" id="importLoadInput" accept=".json" onchange="openImportDialog(event)">
 <input type="file" id="prefsLoadInput" accept=".json" onchange="loadPrefsFromFile(event)">
 
+<datalist id="teamNameList"></datalist>
 <datalist id="locationList">
       <option value="33's Tavern">
       <option value="Angry Erik Brewing">
@@ -605,6 +607,18 @@
      Dark/Light theme or Color Vision mode, the one thing left in the app that did. Built once,
      reused for every confirm/alert call site: the message and button labels are filled in by
      JS per call, not hard-coded here. -->
+<div class="confirm-overlay" id="teamNamesOverlay" onclick="if(event.target===this)closeTeamNamesDialog()">
+  <div class="confirm-modal import-modal" role="dialog" aria-modal="true" aria-labelledby="teamNamesTitle">
+    <p class="confirm-message import-title" id="teamNamesTitle">Saved team names</p>
+    <p class="import-warn">Suggested as you type a team name. Names are saved when you save a backup or export a PDF or XLSX.</p>
+    <div class="import-list" id="teamNamesList"></div>
+    <p class="import-warn" id="teamNamesEmpty" hidden>No saved names yet.</p>
+    <div class="confirm-actions">
+      <button type="button" class="btn" id="teamNamesClearBtn" onclick="clearSavedTeamNames()">Forget all</button>
+      <button type="button" class="btn btn-accent" onclick="closeTeamNamesDialog()">Done</button>
+    </div>
+  </div>
+</div>
 <div class="confirm-overlay" id="importOverlay" onclick="if(event.target===this)closeImportDialog()">
   <div class="confirm-modal import-modal" role="dialog" aria-modal="true" aria-labelledby="importTitle">
     <p class="confirm-message import-title" id="importTitle">Import from saved game</p>
