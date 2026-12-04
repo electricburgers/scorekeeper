@@ -69,7 +69,7 @@ const FIELD_MAX = {
   timezone: 64,
   locale: 35,
 };
-const APP_VERSION = "v23.35"; // #Version Number — bump this manually when you release a new build
+const APP_VERSION = "v23.36"; // #Version Number — bump this manually when you release a new build
 const APP_VERSION_DATE = "Dec 2, 2026 9:54 PM"; // #Version Date — bump alongside APP_VERSION so folks can spot a stale build
 // version.json (repo root) mirrors these two — see checkForUpdate() below for why, and bump it
 // in the same commit as these two or the update-available check starts lying: it'd either miss
@@ -281,8 +281,9 @@ function applyPrefs() {
   }
   const ltt = document.getElementById("lockTeamsToggle");
   if (ltt) {
-    ltt.classList.toggle("active", !!p.lockTwoTeams);
-    ltt.textContent = p.lockTwoTeams ? "2 teams" : "1 team";
+    const lm = lockMode();
+    ltt.classList.toggle("active", lm !== "one");
+    ltt.textContent = { one: "1 team", two: "2 teams", most: "All but 1" }[lm];
   }
   const adt = document.getElementById("adjToggle");
   if (adt) {
@@ -430,10 +431,11 @@ function toggleProgressBar() {
   renderLeft();
 }
 // Settings > Advanced > Scoring > Unlock Next Question: how many teams must be scored on a question
-// before the next question / bonus unlocks (1 by default, 2 optional). See lockTeamsNeeded().
+// before the next question / bonus unlocks (1, 2, or all active teams but one: the default). See lockTeamsNeeded().
 function toggleLockTeams() {
   const p = loadPrefs();
-  p.lockTwoTeams = !p.lockTwoTeams;
+  p.lockMode = { one: "two", two: "most", most: "one" }[lockMode()];
+  delete p.lockTwoTeams;
   savePrefs(p);
   applyPrefs();
   renderAll();

@@ -387,8 +387,8 @@ function questionHasResponse(ri, qi) {
   return questionResponseCount(ri, qi) > 0;
 }
 // Teams scored on a question. The next question / bonus stays locked until one team is scored,
-// or two when Settings > Advanced > Scoring > Unlock Next Question is set to "2 teams"
-// (capped at the team count, so a one-team game never deadlocks).
+// or two, or all active teams but one (the default), per Settings > Advanced > Scoring > Unlock
+// Next Question (capped at the active team count, floor 1, so a small game never deadlocks).
 function questionResponseCount(ri, qi) {
   const q = gameState.rounds[ri] && gameState.rounds[ri].questions[qi];
   if (!q) return 0;
@@ -396,9 +396,21 @@ function questionResponseCount(ri, qi) {
   for (const k in q) if (q[k]) n++;
   return n;
 }
+// Unlock Next Question has three modes: "one" team, "two" teams, or "most" (every active team
+// but one, the default). A saved pre-v23.36 lockTwoTeams:true keeps meaning two teams.
+function lockMode() {
+  const p = loadPrefs();
+  return p.lockMode || (p.lockTwoTeams ? "two" : "most");
+}
 function lockTeamsNeeded() {
-  const want = loadPrefs().lockTwoTeams ? 2 : 1;
-  return Math.max(1, Math.min(want, gameState.teams.length));
+  const active = activeTeamCount();
+  const mode = lockMode();
+  const want = mode === "one" ? 1 : mode === "two" ? 2 : active - 1;
+  return Math.max(1, Math.min(want, active));
+}
+function lockNeedText() {
+  const n = lockTeamsNeeded();
+  return n + " team" + (n > 1 ? "s" : "");
 }
 function previousQuestion(ri, qi) {
   if (qi > 0) return { ri, qi: qi - 1 };
@@ -446,7 +458,7 @@ function bonusLocked(ri, type) {
 }
 function bonusLockedMessage(ri) {
   return lockTeamsNeeded() > 1
-    ? "R" + (ri + 1) + "-Q4 needs 2 teams scored first before the Bonus Question."
+    ? "R" + (ri + 1) + "-Q4 needs " + lockNeedText() + " scored first before the Bonus Question."
     : "R" + (ri + 1) + "-Q4 has no responses yet. Score it first before the Bonus Question.";
 }
 function questionLockedMessage(ri, qi) {
@@ -456,11 +468,11 @@ function questionLockedMessage(ri, qi) {
   if (qi === 0 && ri > 0 && prevRoundBonusCount(ri) != null) {
     const b = "R" + ri + " Bonus";
     return lockTeamsNeeded() > 1
-      ? b + " needs 2 teams scored first so you stay on the right question."
+      ? b + " needs " + lockNeedText() + " scored first so you stay on the right question."
       : b + " has no responses yet. Score it first so you stay on the right question.";
   }
   return lockTeamsNeeded() > 1
-    ? name + " needs 2 teams scored first so you stay on the right question."
+    ? name + " needs " + lockNeedText() + " scored first so you stay on the right question."
     : name + " has no responses yet. Score it first so you stay on the right question.";
 }
 
