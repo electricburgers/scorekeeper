@@ -2,6 +2,12 @@
 
 All notable changes to the Scorekeeper FAQ site are documented here.
 
+## [1.113] - 5 Dec 2026
+
+### Changed
+
+- Event Details section describes one card with Required, Craft Partner, Game Extras and Prizes sections again, instead of two cards. Retook Event Details, tutorial spotlight, Settings panel and theme screenshots (dark and light).
+
 ## [1.112] - 5 Dec 2026
 
 ### Changed

@@ -1773,11 +1773,9 @@ input[list]::-webkit-calendar-picker-indicator{opacity:0}
 [role="button"]{outline:none}
 .meta-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .meta-grid .full{grid-column:1/-1}
-/* v23.62 Event Details split: required card + collapsible Optional card with small headings. The hint (what's filled in) shows only while it's collapsed. */
+/* v23.68 Event Details: one card with small section headings (Required, Craft Partner, Game Extras, Prizes). */
 .meta-sub{font-family:var(--font-display);font-size:max(12px,.8rem);font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--text-secondary);margin:14px 0 8px}
-#sec-meta-opt .section-body>.meta-sub:first-child{margin-top:10px}
-.opt-hint{display:none;font-family:var(--font-body);font-size:max(12px,.75rem);font-weight:600;text-transform:none;letter-spacing:0;color:var(--text-secondary)}
-.section.collapsed .opt-hint{display:inline}
+#sec-meta .section-body>.meta-sub:first-child{margin-top:10px}
 .opt-sub{display:block;flex-basis:100%;font-family:var(--font-body);font-size:max(12px,.7rem);font-weight:500;text-transform:none;letter-spacing:0;color:var(--text-muted);margin-top:1px}
 /* Required-before-scoring fields (Location) — same visual language as the
    team guess-missing state so both validation cues read consistently. */
@@ -1826,7 +1824,7 @@ input[list]::-webkit-calendar-picker-indicator{opacity:0}
 /* Name (CB / Bonus) sits beside the box; the points (+3 / +5) sit in their own pill at the chip's right edge. Ticked, the pill
    inverts (tick colour fill, chip colour text) so the value stays easy to find. */
 .team-checks .chk-name{flex:1 1 auto;min-width:0;text-align:left}
-.team-checks .chk-pts{flex:none;padding:3px 6px;border-radius:999px;border:1px solid currentColor;font-size:max(12px,.8em);font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.team-checks .chk-pts{flex:none;padding:2.5px 6px 3.5px;border-radius:999px;border:1px solid currentColor;font-size:max(12px,.8em);font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
 .team-checks .is-checked .chk-pts{background:var(--check-icon-color);border-color:var(--check-icon-color)}
 .team-checks .njcb-check.is-checked .chk-pts{color:var(--njcb-fill-checked)}
 .team-checks .item-check.is-checked .chk-pts{color:var(--item-fill-checked)}
@@ -3212,7 +3210,7 @@ input.at-limit,textarea.at-limit{border-color:var(--accent-orange);box-shadow:0 
   @container (max-width:150px){
     .team-checks{column-gap:4px}
     .team-checks .check-label{gap:2px;padding:0 1px}
-    .team-checks .chk-pts{padding:2px 4px}
+    .team-checks .chk-pts{padding:1.5px 4px 2.5px}
     .team-checks .check-box{width:13px;height:13px}
     .team-checks .check-input:checked+.check-box::after{left:3px;top:0}
   }
