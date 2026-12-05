@@ -17,6 +17,10 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.58 - 2026-12-05
+
+- **FAQ screenshots retaken** from the example game (dark and light where the FAQ has both): Teams list, Beer Round, Crowd-Wisdom percentage, Unlock Next Question, Locked question and toast, Timer stepper buttons, Scores sheet menu and replace prompt, Mobile bottom dock, Game Confirmation, Clear Scoresheet prompt, Craft Prize drumroll, Manual drumroll control, Sound test buttons, Settings panel, Row Density (3), Row Zebra (3), Save/Load toolbar, Resume banner and the Light/Dark theme pair. Not retaken: the PDF export and the Game Confirmation form, which are not the app.
+
 ## v23.57 - 2026-12-05
 
 - **Advanced Settings descriptions.** Every row has a one-line explanation under its name (`.settings-row-text` / `.settings-desc`). The Craft Prize Eligible List row is hidden for now (still in the markup, `hidden`), since the drawing already shows who is eligible.

@@ -2,6 +2,12 @@
 
 All notable changes to the Scorekeeper FAQ site are documented here.
 
+## [1.111] - 5 Dec 2026
+
+### Changed
+
+- Retook the remaining example-game screenshots (Teams list, Beer Round, Crowd-Wisdom percentage, Unlock Next Question, locked question and toast, timer steppers, Scores sheet menu and replace prompt, mobile dock, Game Confirmation, Clear prompt, Craft Prize drumroll, manual drumroll, sound test, Settings panel, row density and zebra shots, Save/Load toolbar, resume banner and the theme pair), dark and light where the FAQ has both. Image sizes in the page are updated.
+
 ## [1.110] - 5 Dec 2026
 
 ### Changed
