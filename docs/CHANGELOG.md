@@ -17,6 +17,10 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.64 - 2026-12-05
+
+- **Optional card renamed "Event Details: Optional".** The header of the collapsible card below Event Details now says so, making clear it belongs with Event Details.
+
 ## v23.63 - 2026-12-05
 
 - **Smaller Done and Beer Round badges.** The status badge on every question (Q1-5) is smaller at rest and a touch smaller again when pinned, at every width. Beer Round matches Done. Titles keep their size.
