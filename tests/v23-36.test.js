@@ -22,7 +22,8 @@ describe("v23.36 lock until n-1 teams answered", () => {
     assert.equal(evalIn(window, "lockTeamsNeeded()"), 3);
     score(2);
     assert.equal(evalIn(window, "questionLocked(0,1)"), true);
-    assert.match(evalIn(window, "questionLockedMessage(0,1)"), /needs 3 teams/);
+    assert.match(evalIn(window, "questionLockedMessage(0,1)"), /needs 1 more team scored \(2 of 3 done\)/);
+    assert.match(evalIn(window, "questionLockedMessage(0,1)"), /Did a team leave\? Pause them and they stop counting/);
     score(3);
     assert.equal(evalIn(window, "questionLocked(0,1)"), false);
   });

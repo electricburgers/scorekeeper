@@ -458,24 +458,25 @@ function bonusLocked(ri, type) {
   const b = type ? wagerStore(type) : gameState.rounds[ri] && gameState.rounds[ri].bonus;
   return !(b && Object.keys(b).length);
 }
+// Locked-tap toast text. With more than one team needed it says how many MORE teams to score and how
+// far along the count is ("needs 2 more teams scored (3 of 5 done)"), plus a pause hint: a team that
+// left or never answers can be paused and stops counting. With one team needed it stays "no responses yet".
+const LOCK_PAUSE_HINT = " Did a team leave? Pause them and they stop counting.";
+function lockProgressMessage(name, have, after) {
+  const need = lockTeamsNeeded();
+  if (need <= 1) return name + " has no responses yet. Score it first " + after + ".";
+  const more = Math.max(1, need - have);
+  return name + " needs " + more + " more team" + (more > 1 ? "s" : "") + " scored (" + have + " of " + need + " done) " + after + "." + LOCK_PAUSE_HINT;
+}
 function bonusLockedMessage(ri) {
-  return lockTeamsNeeded() > 1
-    ? "R" + (ri + 1) + "-Q4 needs " + lockNeedText() + " scored first before the Bonus Question."
-    : "R" + (ri + 1) + "-Q4 has no responses yet. Score it first before the Bonus Question.";
+  return lockProgressMessage("R" + (ri + 1) + "-Q4", questionResponseCount(ri, 3), "before the Bonus Question");
 }
 function questionLockedMessage(ri, qi) {
   const prev = previousQuestion(ri, qi);
   if (!prev) return "";
-  const name = "R" + (prev.ri + 1) + "-Q" + (prev.qi + 1);
-  if (qi === 0 && ri > 0 && prevRoundBonusCount(ri) != null) {
-    const b = "R" + ri + " Bonus";
-    return lockTeamsNeeded() > 1
-      ? b + " needs " + lockNeedText() + " scored first so you stay on the right question."
-      : b + " has no responses yet. Score it first so you stay on the right question.";
-  }
-  return lockTeamsNeeded() > 1
-    ? name + " needs " + lockNeedText() + " scored first so you stay on the right question."
-    : name + " has no responses yet. Score it first so you stay on the right question.";
+  const after = "before this question unlocks";
+  if (qi === 0 && ri > 0 && prevRoundBonusCount(ri) != null) return lockProgressMessage("R" + ri + " Bonus", prevRoundBonusCount(ri), after);
+  return lockProgressMessage("R" + (prev.ri + 1) + "-Q" + (prev.qi + 1), questionResponseCount(prev.ri, prev.qi), after);
 }
 
 // BEER ROUND: question is a beer round if every team has been marked AND all are correct

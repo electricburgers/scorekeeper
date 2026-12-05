@@ -17,6 +17,11 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.43 - 2026-12-05
+
+- **Locked-question message shows progress.** Tapping a locked question, Bonus or wager now says how many more teams need scoring and how far along it is ("R1-Q3 needs 3 more teams scored (2 of 5 done) before this question unlocks. Did a team leave? Pause them and they stop counting."). With only one team needed it keeps "has no responses yet". The padlock tooltip uses the same text.
+- **FAQ v1.107.** Shows the message with a screenshot (dark and light) and the tutorial spotlight screenshot is retaken (the tour is 40 steps).
+
 ## v23.42 - 2026-12-05
 
 - **Unlock Next Question defaults to All but 3.** A new "All but 3" mode (every active team except three, never fewer than 1) is now the default; tapping the setting cycles 1 team, 2 teams, All but 1, All but 3. Paused teams don't count toward the total. Saved settings (a chosen mode, or the old two-teams flag) are unchanged.
