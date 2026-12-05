@@ -72,8 +72,8 @@ const FIELD_MAX = {
   locale: 35,
 };
 const LOCK_BADGE_SVG = '<svg class="icon-ui" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="16" height="11" x="4" y="11" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
-const APP_VERSION = "v23.64"; // #Version Number — bump this manually when you release a new build
-const APP_VERSION_DATE = "Dec 5, 2026 1:32 PM"; // #Version Date — bump alongside APP_VERSION so folks can spot a stale build
+const APP_VERSION = "v23.67"; // #Version Number — bump this manually when you release a new build
+const APP_VERSION_DATE = "Dec 5, 2026 1:47 PM"; // #Version Date — bump alongside APP_VERSION so folks can spot a stale build
 // version.json (repo root) mirrors these two — see checkForUpdate() below for why, and bump it
 // in the same commit as these two or the update-available check starts lying: it'd either miss
 // a real new release (version.json still saying the old version) or nag a host running the
@@ -1456,9 +1456,9 @@ function prizeFieldsHtml() {
   let h = "";
   for (let i = 0; i < n; i++) {
     const lbl = ordinal(i + 1) + " place prize";
-    h += `<div class="prize-row prize-c${(i % 5) + 1} full"><div class="field" title="${PRIZE_HINT}"><label>${ICON_GIFT} ${lbl} <span class="field-opt">(optional)</span></label><input type="text" maxlength="${FIELD_MAX.prize}" aria-label="${lbl}" title="${PRIZE_HINT}" value="${esc(pr[i] || "")}" placeholder="e.g., ${PRIZE_EXAMPLES[Math.min(i, 2)]}" onchange="setPrize(${i},this.value)"></div>${i >= 3 ? `<button class="btn prize-remove" type="button" aria-label="Remove ${lbl}" title="Remove ${lbl}" onclick="removePrize(${i})">${X_ICON_SVG}</button>` : ""}</div>`;
+    h += `<div class="prize-row prize-c${(i % 5) + 1} full"><div class="field" title="${PRIZE_HINT}"><label>${ICON_GIFT} ${lbl}</label><input type="text" maxlength="${FIELD_MAX.prize}" aria-label="${lbl}" title="${PRIZE_HINT}" value="${esc(pr[i] || "")}" placeholder="e.g., ${PRIZE_EXAMPLES[Math.min(i, 2)]}" onchange="setPrize(${i},this.value)"></div>${i >= 3 ? `<button class="btn prize-remove" type="button" aria-label="Remove ${lbl}" title="Remove ${lbl}" onclick="removePrize(${i})">${X_ICON_SVG}</button>` : ""}</div>`;
   }
-  h += `<div class="field full prize-actions"><button class="btn" type="button" onclick="addPrize()" ${n >= MAX_PRIZES ? "disabled" : ""}><span class="add-plus" aria-hidden="true">+</span> Add prize</button><span class="fr-note" title="${PRIZE_HINT}">${PRIZE_HINT}</span></div>`;
+  h += `<div class="field full prize-actions"><button class="btn" type="button" onclick="addPrize()" ${n >= MAX_PRIZES ? "disabled" : ""}><span class="add-plus" aria-hidden="true">+</span> Add prize</button></div>`;
   return h;
 }
 // The place's prize, then "CB Prize" when the team won the craft beer drawing (like any other prize).
@@ -1856,7 +1856,7 @@ function renderLeftBody(keepId) {
   // Once scoring starts, Event Details normally locks (so it can't drift mid-game) — but a
   // typo can still happen, so the "Edit Locked Fields" setting lets the host reopen just these.
   const metaLocked = gs && !loadPrefs().unlockEventDetails;
-  h += `<div class="section ${collapsedSections.has("sec-meta") ? "collapsed" : ""}" id="sec-meta"><div class="section-header" role="button" tabindex="0" onclick="toggleSection('sec-meta')"><span class="chevron">▼</span><h2>Event Details - ${gameModeName()}</h2></div><div class="section-body"><div class="meta-grid">
+  h += `<div class="section ${collapsedSections.has("sec-meta") ? "collapsed" : ""}" id="sec-meta"><div class="section-header" role="button" tabindex="0" onclick="toggleSection('sec-meta')"><span class="chevron">▼</span><h2>Event Details - ${gameModeName()}<span class="opt-sub">(Required)</span></h2></div><div class="section-body"><div class="meta-grid">
     <div class="field"><label>Date</label><div class="date-native-wrap"><input type="date" class="date-native" aria-label="Date" value="${esc(gameState.meta.date || "")}" ${metaLocked ? "disabled" : ""} onchange="setGameDateISO(this.value)"><span class="date-display-text${gameState.meta.date ? "" : " is-placeholder"}">${esc(isoToPretty(gameState.meta.date) || "Select date")}</span></div></div>
     <div class="field${quizIdInvalid ? " field-invalid" : quizIdWarn ? " field-warn" : quizIdGood ? " field-good" : ""}"><label>Quiz ID</label><input type="text" class="quiz-id-input" maxlength="24" aria-label="Quiz ID" value="${esc(gameState.meta.quizId)}" placeholder="AB-123" ${metaLocked ? "disabled" : ""} onchange="gameState.meta.quizId=this.value;autosave();renderLeft();">${quizIdInvalid ? '<span class="guess-warn">&#9888; required</span>' : quizIdWarn ? '<span class="guess-warn">&#9888; unusual format — typically 1-5 letters + 1-4 numbers, e.g. AB-123</span>' : quizIdGood ? `<span class="guess-good">${CHECK_ICON_SVG} looks good</span>` : ""}</div>
     ${isTheme() ? `<div class="field full${themeInvalid ? " field-invalid" : ""}"><label>Theme Name</label><input type="text" maxlength="${FIELD_MAX.themeName}" aria-label="Theme Name" value="${esc(gameState.meta.themeName || "")}" placeholder="e.g., 80s Music, Simpsons, Star Wars" onchange="gameState.meta.themeName=this.value;autosave();renderLeft();">${themeInvalid ? '<span class="guess-warn">&#9888; required</span>' : ""}</div>` : ""}
@@ -1874,16 +1874,16 @@ function renderLeftBody(keepId) {
     if ((m.staffNames || "").trim()) optBits.push("Staff");
     if (nPrizes) optBits.push(nPrizes + (nPrizes === 1 ? " prize" : " prizes"));
     const optHint = optBits.length ? optBits.join(", ") : "Nothing filled in yet";
-    h += `<div class="section ${collapsedSections.has("sec-meta-opt") ? "collapsed" : ""}" id="sec-meta-opt"><div class="section-header" role="button" tabindex="0" onclick="toggleSection('sec-meta-opt')"><span class="chevron">▼</span><h2>Event Details: Optional <span class="opt-hint">${esc(optHint)}</span></h2></div><div class="section-body">
+    h += `<div class="section ${collapsedSections.has("sec-meta-opt") ? "collapsed" : ""}" id="sec-meta-opt"><div class="section-header" role="button" tabindex="0" onclick="toggleSection('sec-meta-opt')"><span class="chevron">▼</span><h2>Event Details: Optional <span class="opt-hint">${esc(optHint)}</span><span class="opt-sub">(but helpful)</span></h2></div><div class="section-body">
     <h3 class="meta-sub">Craft Partner</h3><div class="meta-grid">
-    <div class="field"><label>Craft Partner</label><input type="text" maxlength="50" aria-label="Craft Partner" list="craftPartnerList" autocomplete="off" value="${esc(gameState.meta.craftPartner)}" placeholder="Brewery — search or type your own" ${metaLocked ? "disabled" : ""} onchange="gameState.meta.craftPartner=this.value;autosave();"></div>
+    <div class="field"><label>Partner Name</label><input type="text" maxlength="50" aria-label="Partner Name" list="craftPartnerList" autocomplete="off" value="${esc(gameState.meta.craftPartner)}" placeholder="Brewery — search or type your own" ${metaLocked ? "disabled" : ""} onchange="gameState.meta.craftPartner=this.value;autosave();"></div>
     <div class="field"><label>Partner Town</label><input type="text" maxlength="40" aria-label="Partner Town" list="partnerTownList" autocomplete="off" value="${esc(gameState.meta.craftPartnerTown)}" placeholder="Town — search or type your own" ${metaLocked ? "disabled" : ""} onchange="gameState.meta.craftPartnerTown=this.value;autosave();"></div>
     </div>
     <h3 class="meta-sub">Game Extras</h3><div class="meta-grid">
     <div class="field full"><label>Bonus Item (+5)</label><input type="text" maxlength="60" aria-label="Bonus Item description" value="${esc(gameState.meta.bonusItem)}" placeholder="e.g., something red, deck of cards" onchange="gameState.meta.bonusItem=this.value;autosave();"></div>
     <div class="field full"><label>Restaurant Staff</label><textarea class="meta-textarea staff-names-input" maxlength="200" aria-label="Restaurant staff names" rows="2" placeholder="Server / bartender names to shout out" oninput="setStaffNames(this.value)">${esc(gameState.meta.staffNames || "")}</textarea></div>
     </div>
-    <h3 class="meta-sub">Prizes</h3><div class="meta-grid">
+    <h3 class="meta-sub">Prizes<span class="opt-sub">(Displays in Final Results)</span></h3><div class="meta-grid">
     ${prizeFieldsHtml()}
     </div>${metaLocked ? `<p class="fr-note">Craft Partner and Partner Town are locked too. <a href="#" onclick="event.preventDefault();toggleUnlockEventDetails();">Unlock to fix it</a>.</p>` : ""}</div></div>`;
   }

@@ -111,13 +111,13 @@ describe("Theme Night: heading, icons, Try Example", () => {
   it("heading and Theme Name field order follow the mode", () => {
     evalIn(window, 'gameState = freshState(); gameState.meta.mode = "theme"; renderAll();');
     const d = window.document;
-    assert.equal(d.querySelector("#sec-meta h2").textContent, "Event Details - Theme Night");
+    assert.equal(d.querySelector("#sec-meta h2").textContent, "Event Details - Theme Night(Required)");
     const labels = [...d.querySelectorAll("#sec-meta .meta-grid .field label")].map((l) => l.textContent);
     // v21.42: Quiz ID sits right after Date (so they share a row); Theme Name follows.
     assert.ok(labels.indexOf("Theme Name") > labels.indexOf("Quiz ID"));
     assert.ok(labels.indexOf("Quiz ID") > labels.indexOf("Date"));
     evalIn(window, 'gameState.meta.mode = "regular"; renderAll();');
-    assert.equal(d.querySelector("#sec-meta h2").textContent, "Event Details - Regular Trivia");
+    assert.equal(d.querySelector("#sec-meta h2").textContent, "Event Details - Regular Trivia(Required)");
   });
 
   it("Game Mode shows a pictograph, and an emoji in Emoji icon style", () => {

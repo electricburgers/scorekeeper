@@ -127,7 +127,7 @@ describe("Name That Tune: rendering", () => {
 
   it("Event Details heading, no Theme Name field, guess input capped at 126", () => {
     const d = window.document;
-    assert.equal(d.querySelector("#sec-meta h2").textContent, "Event Details - Name That Tune");
+    assert.equal(d.querySelector("#sec-meta h2").textContent, "Event Details - Name That Tune(Required)");
     assert.ok(!d.querySelector("input[aria-label='Theme Name']"));
     const g = d.querySelector(".team-guess-cell input");
     assert.equal(g.max, "126");

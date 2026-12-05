@@ -17,6 +17,20 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.67 - 2026-12-05
+
+- **"(Required)" under Event Details.** A small line under the card title, matching "(but helpful)" under Event Details: Optional.
+- **Prizes tidy-up.** "(Displays in Final Results)" now sits under the Prizes heading instead of beside Add prize, and the "(optional)" tag is gone from each prize label.
+- **Tutorial and FAQ updated.** Tour text for Event Details and prizes describes the two cards, and the FAQ field list uses Partner Name. Event Details, tour, Settings and theme screenshots retaken (FAQ v1.112).
+
+## v23.66 - 2026-12-05
+
+- **Partner Name label.** The field under the Craft Partner heading is now labelled "Partner Name" instead of repeating "Craft Partner".
+
+## v23.65 - 2026-12-05
+
+- **"(but helpful)" under Event Details: Optional.** A small line under the card title.
+
 ## v23.64 - 2026-12-05
 
 - **Optional card renamed "Event Details: Optional".** The header of the collapsible card below Event Details now says so, making clear it belongs with Event Details.
