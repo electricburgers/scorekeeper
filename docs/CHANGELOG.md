@@ -17,6 +17,10 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.61 - 2026-12-05
+
+- **Craft Prize Drawing on phones:** each excluded team's prize now sits under its name instead of beside it.
+
 ## v23.60 - 2026-12-05
 
 - **Bigger question titles.** Q5's title and Done badge are larger at rest, using the space before the round ribbon appears, and shrink once pinned. Q1-4 titles now match the height of their Done badge.
