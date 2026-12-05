@@ -72,8 +72,8 @@ const FIELD_MAX = {
   locale: 35,
 };
 const LOCK_BADGE_SVG = '<svg class="icon-ui" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="16" height="11" x="4" y="11" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
-const APP_VERSION = "v23.71"; // #Version Number — bump this manually when you release a new build
-const APP_VERSION_DATE = "Dec 5, 2026 2:43 PM"; // #Version Date — bump alongside APP_VERSION so folks can spot a stale build
+const APP_VERSION = "v23.72"; // #Version Number — bump this manually when you release a new build
+const APP_VERSION_DATE = "Dec 5, 2026 2:47 PM"; // #Version Date — bump alongside APP_VERSION so folks can spot a stale build
 // version.json (repo root) mirrors these two — see checkForUpdate() below for why, and bump it
 // in the same commit as these two or the update-available check starts lying: it'd either miss
 // a real new release (version.json still saying the old version) or nag a host running the
@@ -1873,7 +1873,7 @@ function renderLeftBody(keepId) {
     </div>
     <h3 class="meta-sub"><span class="meta-pill">Prizes</span><span class="meta-rule"></span><span class="opt-sub">(Displays in Final Results)</span></h3><div class="meta-grid">
     ${prizeFieldsHtml()}
-    </div><p class="fr-note${metaLocked ? "" : " fr-note-pending"}"><svg class="icon-ui" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Once scoring starts, these lock so they can't drift mid-game: Date, Quiz ID, Host Name, Location, Partner Name and Partner Town. Typo? <a href="#" onclick="event.preventDefault();toggleUnlockEventDetails();">Unlock to fix it</a>.</p></div></div>`;
+    </div><p class="fr-note${metaLocked ? "" : " fr-note-pending"}"><svg class="icon-ui" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Once scoring starts, these lock so they can't drift mid-game: Date, Quiz ID, Host Name, Location, Partner Name and Partner Town.<br>Typo? <a href="#" onclick="event.preventDefault();toggleUnlockEventDetails();">Unlock to fix it</a>.</p></div></div>`;
   cut();
 
   // Flagged the whole game, not just before scoring starts — a guess left blank stops blocking

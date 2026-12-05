@@ -17,6 +17,10 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.72 - 2026-12-05
+
+- **"Typo? Unlock to fix it" on its own line** in Event Details' lock note.
+
 ## v23.71 - 2026-12-05
 
 - **Removed the "Required" header** from Event Details; the main fields sit right under the card title, and Craft Partner, Game Extras and Prizes keep their pills.
