@@ -17,6 +17,10 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.56 - 2026-12-05
+
+- **Example games carry prizes.** Regular and Name That Tune examples have three prizes, Theme Night and Revolution Rivals have two (a mix of gift cards, bar tabs, swag and drinks). The Dev Tools fixtures set the same per mode.
+
 ## v23.55 - 2026-12-05
 
 - **Pinned question header** rounds its top corners like the Q5 ribbon and reaches over the block's side borders (the block clips with `overflow:clip` and a 6px margin while pinned), so no vertical line runs up beside the ribbon. A thin sliver of the left stripe still shows outside the curve at the very corner.
