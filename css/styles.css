@@ -2896,6 +2896,8 @@ input.at-limit,textarea.at-limit{border-color:var(--accent-orange);box-shadow:0 
 .final-table th,.final-table td{padding:7px 8px;border-bottom:1px solid var(--border);text-align:center}
 .final-table thead th{color:var(--text-muted);font-weight:600;font-size:max(12px,.7rem);text-transform:uppercase;letter-spacing:.04em}
 .final-table td.fr-name{text-align:left;color:var(--text-primary)}
+/* v23.46 Tablet and desktop: the table is only as wide as its contents (the longest team name sets the Team column), so the score is not stranded far from the names. Phones keep the full-width table. */
+@media (min-width:601px){.final-table{width:max-content;max-width:100%}}
 .final-table td.fr-place{color:var(--text-secondary);font-weight:700;white-space:nowrap}
 .final-table td.fr-score{font-family:var(--font-display);font-size:1.1rem;font-weight:700;color:var(--txt-cyan)}
 /* Guess/Diff sit close together (tight inner padding) with a vertical rule between them,
