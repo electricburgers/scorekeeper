@@ -717,6 +717,7 @@ function scaleSampleGuesses(s, limit) {
 function toThemeSample(s) {
   s.meta.mode = "theme";
   s.meta.themeName = "The Simpsons";
+  s.meta.prizes = ["$30 bar tab", "Trivia Rev swag bag"];
   s.wager1 = {};
   // The Regular example's guesses run higher than Theme Night's 95-point ceiling, so scale them
   // all down together (highest guess becomes 95) rather than piling several teams onto 95.
@@ -749,6 +750,7 @@ function toThemeSample(s) {
 function toTuneSample(s) {
   s.meta.mode = "tune";
   s.meta.themeName = "";
+  s.meta.prizes = ["$25 gift card", "Round of drinks", "$10 gift card"];
   scaleSampleGuesses(s, 126);
   s.wager1 = {};
   s.wager3 = {};
@@ -767,6 +769,7 @@ function toTuneSample(s) {
 function toRivalsSample(s) {
   toTuneSample(s);
   s.meta.mode = "rivals";
+  s.meta.prizes = ["$40 bar tab", "$20 gift card"];
   scaleSampleGuesses(s, 210);
   s.rounds.forEach((r, ri) =>
     r.questions.forEach((q, qi) =>
