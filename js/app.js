@@ -70,8 +70,8 @@ const FIELD_MAX = {
   locale: 35,
 };
 const LOCK_BADGE_SVG = '<svg class="icon-ui" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="16" height="11" x="4" y="11" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
-const APP_VERSION = "v23.41"; // #Version Number — bump this manually when you release a new build
-const APP_VERSION_DATE = "Dec 4, 2026 7:15 PM"; // #Version Date — bump alongside APP_VERSION so folks can spot a stale build
+const APP_VERSION = "v23.42"; // #Version Number — bump this manually when you release a new build
+const APP_VERSION_DATE = "Dec 5, 2026 5:06 AM"; // #Version Date — bump alongside APP_VERSION so folks can spot a stale build
 // version.json (repo root) mirrors these two — see checkForUpdate() below for why, and bump it
 // in the same commit as these two or the update-available check starts lying: it'd either miss
 // a real new release (version.json still saying the old version) or nag a host running the
@@ -284,7 +284,7 @@ function applyPrefs() {
   if (ltt) {
     const lm = lockMode();
     ltt.classList.toggle("active", lm !== "one");
-    ltt.textContent = { one: "1 team", two: "2 teams", most: "All but 1" }[lm];
+    ltt.textContent = { one: "1 team", two: "2 teams", most: "All but 1", most3: "All but 3" }[lm];
   }
   const adt = document.getElementById("adjToggle");
   if (adt) {
@@ -432,10 +432,10 @@ function toggleProgressBar() {
   renderLeft();
 }
 // Settings > Advanced > Scoring > Unlock Next Question: how many teams must be scored on a question
-// before the next question / bonus unlocks (1, 2, or all active teams but one: the default). See lockTeamsNeeded().
+// before the next question / bonus unlocks (1, 2, all active teams but one, or all but three: the default). See lockTeamsNeeded().
 function toggleLockTeams() {
   const p = loadPrefs();
-  p.lockMode = { one: "two", two: "most", most: "one" }[lockMode()];
+  p.lockMode = { one: "two", two: "most", most: "most3", most3: "one" }[lockMode()];
   delete p.lockTwoTeams;
   savePrefs(p);
   applyPrefs();

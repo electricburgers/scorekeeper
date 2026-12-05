@@ -387,7 +387,7 @@ function questionHasResponse(ri, qi) {
   return questionResponseCount(ri, qi) > 0;
 }
 // Teams scored on a question. The next question / bonus stays locked until one team is scored,
-// or two, or all active teams but one (the default), per Settings > Advanced > Scoring > Unlock
+// or two, or all active teams but one or three (but 3 is the default), per Settings > Advanced > Scoring > Unlock
 // Next Question (capped at the active team count, floor 1). With one active team (or none) the lock is off.
 function questionResponseCount(ri, qi) {
   const q = gameState.rounds[ri] && gameState.rounds[ri].questions[qi];
@@ -396,17 +396,18 @@ function questionResponseCount(ri, qi) {
   for (const k in q) if (q[k]) n++;
   return n;
 }
-// Unlock Next Question has three modes: "one" team, "two" teams, or "most" (every active team
-// but one, the default). A saved pre-v23.36 lockTwoTeams:true keeps meaning two teams.
+// Unlock Next Question has four modes: "one" team, "two" teams, "most" (every active team but
+// one) or "most3" (every active team but three, the default since v23.42: a few teams that left
+// or never answer don't hold the game up). A saved pre-v23.36 lockTwoTeams:true keeps meaning two.
 function lockMode() {
   const p = loadPrefs();
-  return p.lockMode || (p.lockTwoTeams ? "two" : "most");
+  return p.lockMode || (p.lockTwoTeams ? "two" : "most3");
 }
 function lockTeamsNeeded() {
   const active = activeTeamCount();
   if (active <= 1) return 0; // a lone team has nothing to wait for: the lock is off
   const mode = lockMode();
-  const want = mode === "one" ? 1 : mode === "two" ? 2 : active - 1;
+  const want = mode === "one" ? 1 : mode === "two" ? 2 : mode === "most" ? active - 1 : active - 3;
   return Math.max(1, Math.min(want, active));
 }
 function lockNeedText() {

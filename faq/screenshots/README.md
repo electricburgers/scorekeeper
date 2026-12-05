@@ -39,7 +39,8 @@ comparison it exists to make.
 | `beer-round.webp` | A bonus (Q5) question where every team is marked correct, showing the gold wash and the 🍺 Beer Round! badge. The standalone "Everyone got it right!" banner was removed in app v18.57 — the badge and the gold block are the whole treatment now. Round 3's Q5 in the sample game is one; otherwise mark a question correct for every team by hand. | Scoring Rounds |
 | `sort-buttons.webp` | Close-up of a single question's header showing the badge and the Unanswered sort button on one row (the header pins as one piece). | Tips & Tricks |
 | `crowd-wisdom-percentage.webp` | Close-up of a single question's header with Advanced Settings → Crowd-Wisdom Percentage on: the Unanswered sort button, with the correct/incorrect counts as a line of text under them. | Tips & Tricks |
-| `unlock-next-question.webp` | Scoring group of Advanced Settings with Unlock Next Question set to 2 teams. | Advanced Settings |
+| `unlock-next-question.webp` | Scoring group of Advanced Settings with Unlock Next Question at its default, All but 3. | Advanced Settings |
+| `locked-question.webp` | A locked Q4 (R1 mid-round fixture, 6 teams): padlock badge, dashed frame, hatching, grayed answers, with Q3 above it. Dark + light. | Pausing teams / the lock |
 | `question-timer.webp` | The desktop-sidebar question timer mid-countdown: large digits, with the rectangular Pause and Reset buttons (same 3rem x 2.5rem rectangle docked or deployed). | Question Timer |
 | `timer-stepper-buttons.webp` | The question timer with the −30/+30 stepper buttons visible (Advanced Settings → Timer Stepper Buttons on), same rectangular Pause/Reset buttons. | Tips & Tricks |
 | `halftime-wager.webp` | The Halftime Wager card header (Q5 name, DONE badge, bonus description, Unanswered sort button) and the first team rows — wager amount field plus the correct/incorrect toggle. | Halftime & Final Wager |

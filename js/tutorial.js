@@ -604,7 +604,7 @@ const Tutorial = (function () {
         // The last auto-added team, not the host's own. Pause then resume, so the rest of the
         // practice game still has all five. togglePause() calls renderAll(), which is hooked.
         target: '.team-entry[data-ti="4"] .pause-team',
-        text: `If a team leaves early, you can pause them. They come off the scoring lists and the Craft Prize Drawing, but their points are kept and they stay in Final Results. Try it: ${tapWord()} the pause button for ${gameState.teams[4]?.name || PRACTICE_TEAMS[3]}, then ${tapWord()} it again to bring them back.`,
+        text: `If a team leaves early, you can pause them. They come off the scoring lists, the question lock (it only waits on teams still playing) and the Craft Prize Drawing, but their points are kept and they stay in Final Results. Try it: ${tapWord()} the pause button for ${gameState.teams[4]?.name || PRACTICE_TEAMS[3]}, then ${tapWord()} it again to bring them back.`,
         advance: "on-click",
         fill: () => {
           sawTeamPaused = false;
@@ -662,6 +662,15 @@ const Tutorial = (function () {
             a.correct === true
           );
         },
+      },
+      {
+        // Q2 is locked here: only one of the five practice teams is scored on Q1, and the default
+        // Unlock Next Question needs all but 3 (two of five). The step explains the lock and why
+        // a team that left or never answers has to be paused (paused teams stop counting).
+        target: "#qblock-0-1 .q-header",
+        calloutPosition: "above",
+        text: `See the padlock on Q2? Questions unlock in order: Q2 waits until enough teams are scored on Q1. By default that is every team but three (Settings > Advanced > Unlock Next Question changes it). Teams that left or never answer would hold things up, so pause them with the pause button on their row and they stop counting. ${tapWordCap()} Next.`,
+        advance: "manual",
       },
       {
         // Right after the host scores their first real question — a natural pause to show
