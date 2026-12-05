@@ -3828,4 +3828,4 @@ button:disabled,.cp-preview-btn{cursor:not-allowed}
 .cp-excluded-list li{display:grid;grid-template-columns:subgrid;grid-column:1/-1;align-items:center}
 .cp-excluded-prize{margin-left:0}
 /* Final Results prizes sit in a bordered pill so they stand out from the team name above. */
-.fr-prize{align-self:flex-start;width:fit-content;margin-top:4px;padding:2px 8px 2px 6px;border:1px solid var(--border-control);border-radius:999px;background:var(--bg-input);color:var(--text-primary)}
+.fr-prize{align-self:flex-start;width:fit-content;margin-top:4px;padding:2px 8px 2px 6px;border:1px solid var(--text-secondary);border-radius:999px;background:var(--bg-input);color:var(--text-primary)}
