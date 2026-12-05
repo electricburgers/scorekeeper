@@ -17,6 +17,10 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.44 - 2026-12-05
+
+- **One-page Quick-Start guide.** Added `docs/AutoScore-Scorekeeper-Quick-Start.pdf` and `.md`, a one-page summary and tutorial for hosts and new employees (setup, scoring, wagers, the question lock, wrap-up and tips), dated and versioned v23.44.
+
 ## v23.43 - 2026-12-05
 
 - **Locked-question message shows progress.** Tapping a locked question, Bonus or wager now says how many more teams need scoring and how far along it is ("R1-Q3 needs 3 more teams scored (2 of 5 done) before this question unlocks. Did a team leave? Pause them and they stop counting."). With only one team needed it keeps "has no responses yet". The padlock tooltip uses the same text.
