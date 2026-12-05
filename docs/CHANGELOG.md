@@ -17,6 +17,13 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.42 - 2026-12-05
+
+- **Unlock Next Question defaults to All but 3.** A new "All but 3" mode (every active team except three, never fewer than 1) is now the default; tapping the setting cycles 1 team, 2 teams, All but 1, All but 3. Paused teams don't count toward the total. Saved settings (a chosen mode, or the old two-teams flag) are unchanged.
+- **Tutorial explains the lock.** A new step points at the locked Q2 and explains that questions unlock in order and that teams who left or never answer must be paused so they stop counting. The pause step mentions the lock too.
+- **Locked badge fits tablet and desktop.** The padlock badge is slightly smaller so the longest text ("SCORE R1 BONUS FIRST") doesn't widen the header columns, and the pinned header's accent underline no longer makes the bar 1px taller.
+- **FAQ v1.106.** Updated Unlock Next Question and "Why can't I score a question?", added "A team left or never answers", and retook the screenshots (dark and light) that show question headers, the locked look and the setting.
+
 ## v23.41 - 2026-12-04
 
 - **Round ribbon uses the mode color.** The "ROUND N" band on a pinned header was plain black or white. It is now filled with the game mode's accent (`--mode-accent`, so it follows theme, mode and color-vision palette) with a centered label, short rules either side, and an accent underline on the pinned header. New `--on-mode-accent` picks black or white label text per palette.

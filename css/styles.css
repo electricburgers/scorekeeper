@@ -3759,14 +3759,16 @@ button:disabled,.cp-preview-btn{cursor:not-allowed}
 [data-theme="light"][data-cb="1"][data-mode="regular"],[data-theme="light"][data-cb="2"][data-mode="tune"]{--on-mode-accent:#000}
 .q-round-tag{background:var(--mode-accent);color:var(--on-mode-accent);justify-content:center;gap:10px}
 .q-round-tag::before,.q-round-tag::after{content:"";height:1px;width:22px;background:currentColor;opacity:.55;flex:none}
-.q-header.is-stuck,.sw-header.is-stuck{border-bottom:2px solid var(--mode-accent)}
+.q-header.is-stuck,.sw-header.is-stuck{border-bottom-color:var(--mode-accent)}
+.q-header.is-stuck{border-bottom-width:2px;padding-bottom:5px}
 
 /* v23.41 LOCKED QUESTION: dashed frame (an outline, so nothing shifts when it unlocks), diagonal
    hatching on the header and body, grayscale answers, and a solid padlock badge. */
 .question-block.q-locked,.special-section.q-locked{position:relative;outline:2px dashed var(--text-muted);outline-offset:-2px;background-image:repeating-linear-gradient(135deg,transparent 0 9px,color-mix(in srgb,var(--text-primary) 9%,transparent) 9px 11px)}
 .question-block.q-locked .q-header,.special-section.q-locked .sw-header{background-image:repeating-linear-gradient(135deg,transparent 0 9px,color-mix(in srgb,var(--text-primary) 12%,transparent) 9px 11px)}
 .question-block.q-locked .team-answer,.question-block.q-locked .bonus-choice,.special-section.q-locked .special-wager-row>:not(.ta-name){filter:grayscale(1)}
-.q-badge.q-locked-badge{background:var(--text-primary);color:var(--bg-primary);border:2px solid var(--text-primary);font-weight:800}
-.q-badge.q-locked-badge .icon-ui{width:1em;height:1em;margin-right:5px;vertical-align:-.12em;stroke:currentColor;fill:none}
+/* .85rem and tight padding keep the longest text ("SCORE R1 BONUS FIRST") no wider than the old outline badge, so the desktop header columns and the tablet header do not grow. */
+.q-badge.q-locked-badge{background:var(--text-primary);color:var(--bg-primary);border:2px solid var(--text-primary);font-weight:800;font-size:max(12px,.85rem);padding:2px 8px}
+.q-badge.q-locked-badge .icon-ui{width:1em;height:1em;margin-right:4px;vertical-align:-.12em;stroke:currentColor;fill:none}
 
 .settings-btn:disabled{opacity:.45;cursor:not-allowed}

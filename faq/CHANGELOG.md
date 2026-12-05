@@ -2,6 +2,14 @@
 
 All notable changes to the Scorekeeper FAQ site are documented here.
 
+## [1.106] - 5 Dec 2026
+
+### Changed
+
+- Unlock Next Question now defaults to All but 3. The answer lists all four options, and "Why can't I score a question?" explains the padlock look.
+- New answer on pausing a team that left or never answers so the lock stops waiting on it, with a screenshot of a locked question.
+- Retook the screenshots with the new header ribbon and lock look (dark and light).
+
 ## [1.105] - 1 Dec 2026
 
 ### Changed

@@ -1413,10 +1413,37 @@
             <span class="faq-q-text">Why can't I score a question?</span><span class="faq-q-arrow">▼</span>
           </summary>
           <div class="faq-a">
-            <p>Questions get scored in order. A locked question says "Score Qn first" until the one before it has at least one answer (or two, if <a href="#q-unlock-next-question">Unlock Next Question</a> is set to 2 teams). Tap a locked question and a short message tells you why.</p>
+            <p>Questions get scored in order. A locked question has a padlock, a dashed frame and a "Score Qn first" badge. It opens once enough teams are scored on the one before it: by default every active team except three (set in <a href="#q-unlock-next-question">Unlock Next Question</a>). Tap a locked question and a short message tells you how many teams it needs.</p>
+            <p>If it never unlocks, a team probably left or isn't answering. <a href="#q-a-team-left-or-never-answers-how-do-i-keep-the-lock-from-waiting">Pause that team</a> and the lock stops counting them.</p>
             <p>You'll get a similar message if Event Details (Quiz ID, Host Name, Location, and Theme Name in Theme Night) or any team's Score Guess is still missing.</p>
           </div>
         </details>
+
+        <details class="faq-item" id="q-a-team-left-or-never-answers-how-do-i-keep-the-lock-from-waiting">
+          <summary>
+            <span class="faq-q-text">A team left or never answers — how do I keep the lock from waiting on them?</span><span class="faq-q-arrow">▼</span>
+          </summary>
+          <div class="faq-a">
+            <p>
+              The next question unlocks once enough teams are scored on the current one (by default, all but three). A team that left early, or just never turns in an answer, can leave you one team short.
+              Pause that team with the pause button on the right of its row in Teams. A paused team stops counting toward the lock, and drops off the scoring lists and the Craft Prize Drawing. Its points are kept and it stays in Final Results.
+            </p>
+            <p>
+              A locked question shows a padlock, a dashed frame, hatching and a "Score Qn first" badge. Tapping it tells you how many teams it still needs.
+            </p>
+            <div class="faq-shot">
+              <img
+                loading="lazy"
+                width="544" height="392" decoding="async"
+                src="screenshots/locked-question.webp"
+                data-shot-base="locked-question"
+                alt="A locked Q4 with a padlock badge reading Score Q3 first, a dashed frame, hatching and grayed-out team answers"
+                onerror="faqShotFallback(this,'A locked question with its padlock badge')"
+              />
+            </div>
+          </div>
+        </details>
+
 
         <details class="faq-item" id="q-how-do-i-wrap-up-a-finished-game">
           <summary>
@@ -1938,7 +1965,7 @@
         <div class="faq-shot">
           <img
             loading="lazy"
-            width="880" height="3448" decoding="async"
+            width="880" height="3472" decoding="async"
             src="screenshots/advanced-settings.webp"
             data-shot-base="advanced-settings"
             alt="Advanced Settings expanded, with Display, Scoring, Timer, Craft Prize and Tools groups"
@@ -2189,7 +2216,9 @@
           <div class="faq-a">
             <p>
               Sets how many teams must be scored on a question before the next question, and each round's Bonus Question, unlock.
-              The default is <b>1 team</b>. Switch it to <b>2 teams</b> if you want a second answer in before moving on.
+              The default is <b>All but 3</b>: every active team except three. In a game of 8 teams, Q2 unlocks once 5 teams are scored on Q1.
+              Tap the setting to cycle through <b>1 team</b>, <b>2 teams</b>, <b>All but 1</b> and <b>All but 3</b>.
+              Paused teams don't count, so <a href="#q-a-team-left-or-never-answers-how-do-i-keep-the-lock-from-waiting">pause a team that left</a> and the lock stops waiting on them.
             </p>
             <p>
               A question that already has a score stays editable, and a game with only one team never gets stuck.
@@ -2197,11 +2226,11 @@
             <div class="faq-shot">
               <img
             loading="lazy"
-                width="844" height="370" decoding="async"
+                width="812" height="276" decoding="async"
             src="screenshots/unlock-next-question.webp"
                 data-shot-base="unlock-next-question"
-                alt="Advanced Settings, Scoring group, with Unlock Next Question set to 2 teams between Crowd-Wisdom Percentage and Edit Locked Fields"
-                onerror="faqShotFallback(this,'Advanced Settings: Unlock Next Question set to 2 teams')"
+                alt="Advanced Settings, Scoring group, with Unlock Next Question set to All but 3 between Crowd-Wisdom Percentage and Edit Locked Fields"
+                onerror="faqShotFallback(this,'Advanced Settings: Unlock Next Question set to All but 3')"
               />
             </div>
           </div>
