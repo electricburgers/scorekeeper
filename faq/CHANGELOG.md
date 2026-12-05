@@ -2,6 +2,13 @@
 
 All notable changes to the Scorekeeper FAQ site are documented here.
 
+## [1.109] - 5 Dec 2026
+
+### Changed
+
+- Prize answer covers the pill, the five gift-box colors and the beer icon for CB Prize; Team Report answer covers the game date and prize; the pinned-header answer describes the colored round ribbon; the scores-before-wager and CB Prize text note the new layouts; the prize example is "$25 gift card".
+- Retook the Event Details, Final Results, Craft Prize winner, Team Report, Scores sidebar, Before-wager scores and Question timer screenshots, dark and light.
+
 ## [1.108] - 5 Dec 2026
 
 ### Added

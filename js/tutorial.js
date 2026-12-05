@@ -506,7 +506,7 @@ const Tutorial = (function () {
       {
         target: ".prize-row input",
         calloutPosition: "above",
-        text: `Optional: list your prizes here, 1st place, 2nd place and 3rd. ${tapWordCap()} Add prize for more places, up to 10. Each prize shows under the team's name in Final Results. ${tapWordCap()} Next to keep going.`,
+        text: `Optional: list your prizes here, 1st place, 2nd place and 3rd. ${tapWordCap()} Add prize for more places, up to 10. Each prize shows in a colored gift pill under the team's name in Final Results. ${tapWordCap()} Next to keep going.`,
         advance: "manual",
       },
       {
@@ -849,7 +849,7 @@ const Tutorial = (function () {
         // regardless of where that team lands in the ranking, so this is stable no matter the
         // final order.
         target: '#sec-final tr[onclick="openAudit(0)"] .ta-name-clickable',
-        text: `${tapWordCap()} ${team0Name()}'s name to open their Team Report. It shows their rank and where every point came from, which helps if a team questions their score. ${tapWordCap()} a team name during a real game to open it too.`,
+        text: `${tapWordCap()} ${team0Name()}'s name to open their Team Report. It shows their rank, the game date, any prize they won, and where every point came from, which helps if a team questions their score. ${tapWordCap()} a team name during a real game to open it too.`,
         advance: "on-click",
         fill: () => {
           auditOpened = false;
