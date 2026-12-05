@@ -1775,7 +1775,10 @@ input[list]::-webkit-calendar-picker-indicator{opacity:0}
 .meta-grid .full{grid-column:1/-1}
 /* v23.68 Event Details: one card with small section headings (Craft Partner, Game Extras, Prizes). */
 .meta-sub{display:flex;align-items:center;gap:10px;margin:16px 0 8px;font-size:max(12px,.8rem)}
-.meta-pill{flex:none;font-family:var(--font-display);font-size:max(12px,.8rem);font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--text-primary);background:var(--bg-input);border:1px solid var(--border-control);border-radius:999px;padding:3px 12px 5px}
+.meta-pill{flex:none;font-family:var(--font-display);font-size:max(12px,.8rem);font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--meta-pill-fg);background:var(--meta-pill-bg);border:1px solid var(--meta-pill-bg);border-radius:999px;padding:3px 12px 5px}
+/* v23.74 pill colors: blue is safe in every Color Vision mode. Dark 8.47:1, light 10.46:1 (AA needs 4.5:1). */
+:root,[data-theme="dark"]{--meta-pill-bg:#2b4a8f;--meta-pill-fg:#fff}
+[data-theme="light"]{--meta-pill-bg:#cfe0fa;--meta-pill-fg:#0b2a5c}
 #sec-meta .section-body>.meta-grid:first-child{margin-top:12px}
 .meta-rule{flex:1 1 auto;height:1px;background:var(--border-control)}
 .opt-sub{flex:none;font-family:var(--font-body);font-size:max(12px,.7rem);font-weight:500;text-transform:none;letter-spacing:0;color:var(--text-secondary)}

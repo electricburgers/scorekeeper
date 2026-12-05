@@ -2,6 +2,12 @@
 
 All notable changes to the Scorekeeper FAQ site are documented here.
 
+## [1.116] - 5 Dec 2026
+
+### Changed
+
+- Retook Event Details, tutorial spotlight, Settings panel and theme screenshots (dark and light) now that the Event Details section pills are colored.
+
 ## [1.115] - 5 Dec 2026
 
 ### Changed
