@@ -3747,4 +3747,26 @@ button:disabled,.cp-preview-btn{cursor:not-allowed}
 .q-header.is-stuck .question-title:not(.bonus-title) .q-badge:not(.q-locked-badge){font-size:1rem;padding:2px 9px;border-width:1px;border-radius:4px}
 @media (prefers-reduced-motion:reduce){.q-header,.q-header .q-badge{transition:none}}
 @media (prefers-reduced-motion:reduce){.q-round-tag{transition:none}}
+/* v23.41 ROUND RIBBON IN THE MODE COLOR (replaces the neutral inverse band): the band is filled with
+   the game mode's accent (--mode-accent, already tuned per theme x color-vision palette) with a
+   centered label and short rules either side, and the pinned header gets a matching underline.
+   --on-mode-accent is the label color: black on the light accents (every dark-theme accent and a
+   few light ones), white on the darker light-theme accents; each pair clears 4.5:1. */
+:root{--on-mode-accent:#000}
+[data-theme="light"][data-mode="theme"],[data-theme="light"][data-mode="rivals"],
+[data-theme="light"][data-cb="1"][data-mode="theme"],[data-theme="light"][data-cb="1"][data-mode="tune"],[data-theme="light"][data-cb="1"][data-mode="rivals"],
+[data-theme="light"][data-cb="2"][data-mode="regular"],[data-theme="light"][data-cb="2"][data-mode="theme"],[data-theme="light"][data-cb="2"][data-mode="rivals"]{--on-mode-accent:#fff}
+[data-theme="light"][data-cb="1"][data-mode="regular"],[data-theme="light"][data-cb="2"][data-mode="tune"]{--on-mode-accent:#000}
+.q-round-tag{background:var(--mode-accent);color:var(--on-mode-accent);justify-content:center;gap:10px}
+.q-round-tag::before,.q-round-tag::after{content:"";height:1px;width:22px;background:currentColor;opacity:.55;flex:none}
+.q-header.is-stuck,.sw-header.is-stuck{border-bottom:2px solid var(--mode-accent)}
+
+/* v23.41 LOCKED QUESTION: dashed frame (an outline, so nothing shifts when it unlocks), diagonal
+   hatching on the header and body, grayscale answers, and a solid padlock badge. */
+.question-block.q-locked,.special-section.q-locked{position:relative;outline:2px dashed var(--text-muted);outline-offset:-2px;background-image:repeating-linear-gradient(135deg,transparent 0 9px,color-mix(in srgb,var(--text-primary) 9%,transparent) 9px 11px)}
+.question-block.q-locked .q-header,.special-section.q-locked .sw-header{background-image:repeating-linear-gradient(135deg,transparent 0 9px,color-mix(in srgb,var(--text-primary) 12%,transparent) 9px 11px)}
+.question-block.q-locked .team-answer,.question-block.q-locked .bonus-choice,.special-section.q-locked .special-wager-row>:not(.ta-name){filter:grayscale(1)}
+.q-badge.q-locked-badge{background:var(--text-primary);color:var(--bg-primary);border:2px solid var(--text-primary);font-weight:800}
+.q-badge.q-locked-badge .icon-ui{width:1em;height:1em;margin-right:5px;vertical-align:-.12em;stroke:currentColor;fill:none}
+
 .settings-btn:disabled{opacity:.45;cursor:not-allowed}

@@ -69,8 +69,9 @@ const FIELD_MAX = {
   timezone: 64,
   locale: 35,
 };
-const APP_VERSION = "v23.40"; // #Version Number — bump this manually when you release a new build
-const APP_VERSION_DATE = "Dec 4, 2026 11:05 AM"; // #Version Date — bump alongside APP_VERSION so folks can spot a stale build
+const LOCK_BADGE_SVG = '<svg class="icon-ui" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="16" height="11" x="4" y="11" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+const APP_VERSION = "v23.41"; // #Version Number — bump this manually when you release a new build
+const APP_VERSION_DATE = "Dec 4, 2026 7:15 PM"; // #Version Date — bump alongside APP_VERSION so folks can spot a stale build
 // version.json (repo root) mirrors these two — see checkForUpdate() below for why, and bump it
 // in the same commit as these two or the update-available check starts lying: it'd either miss
 // a real new release (version.json still saying the old version) or nag a host running the
@@ -2178,7 +2179,7 @@ function renderWQ(ri, qi) {
       <div class="question-title">
         <span class="q-round-tag" aria-hidden="true">${esc(roundTitle(ri))}</span>
         <span>Q${qi + 1}</span>
-        ${locked ? `<span class="q-badge q-locked-badge" title="${esc(questionLockedMessage(ri, qi))}">${questionLockedBadge(ri, qi)}</span>` : qs.total ? `<span class="${badgeCls}">${badgeText}</span>` : ""}
+        ${locked ? `<span class="q-badge q-locked-badge" title="${esc(questionLockedMessage(ri, qi))}">${LOCK_BADGE_SVG}${questionLockedBadge(ri, qi)}</span>` : qs.total ? `<span class="${badgeCls}">${badgeText}</span>` : ""}
       </div>
     </div>
     <div class="q-header-right">
@@ -2337,7 +2338,7 @@ function renderBQ(ri) {
   const bqLocked = bonusLocked(ri);
   let badge = "";
   if (bqLocked)
-    badge = `<span class="q-badge q-badge-lg q-locked-badge" title="${esc(bonusLockedMessage(ri))}">Score Q4 first</span>`;
+    badge = `<span class="q-badge q-badge-lg q-locked-badge" title="${esc(bonusLockedMessage(ri))}">${LOCK_BADGE_SVG}Score Q4 first</span>`;
   else if (n) {
     if (beer)
       badge =
@@ -2434,7 +2435,7 @@ function renderSpecialWager(type) {
   const swLocked = swRi >= 0 && bonusLocked(swRi, type);
   let swBadge = "";
   if (swLocked)
-    swBadge = `<span class="q-badge q-locked-badge" title="${esc(bonusLockedMessage(swRi))}">Score Q4 first</span>`;
+    swBadge = `<span class="q-badge q-locked-badge" title="${esc(bonusLockedMessage(swRi))}">${LOCK_BADGE_SVG}Score Q4 first</span>`;
   else if (swN) {
     if (beer)
       swBadge = `<span class="q-badge q-beer">${ICON_BEER} Beer Round!</span>`;
