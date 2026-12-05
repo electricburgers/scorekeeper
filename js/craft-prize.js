@@ -847,7 +847,7 @@ function renderCraftPrizeBlock() {
     }
     <div class="cp-excluded"><div class="cp-excluded-title">Excluded from the draw (top ${excludeN})</div><ol class="cp-excluded-list">${ranked()
       .slice(0, excludeN)
-      .map((r, i) => `<li><span class="cp-excluded-rank">#${i + 1}</span><span class="cp-excluded-name">${esc(r.name || "Team " + (r.index + 1))}</span>${(gameState.meta.prizes || [])[i] ? `<span class="cp-excluded-prize">${ICON_GIFT}<span>${esc(gameState.meta.prizes[i])}</span></span>` : ""}</li>`)
+      .map((r, i) => `<li><span class="cp-excluded-rank">#${i + 1}</span><span class="cp-excluded-name">${esc(r.name || "Team " + (r.index + 1))}</span>${(gameState.meta.prizes || [])[i] ? `<span class="cp-excluded-prize prize-c${(i % 5) + 1}">${ICON_GIFT}<span>${esc(gameState.meta.prizes[i])}</span></span>` : ""}</li>`)
       .join("")}</ol></div>
     <p class="fr-note">Note: Not hearing sound? Make sure your device isn't on Silent Mode.</p>`;
   if (drawing) {

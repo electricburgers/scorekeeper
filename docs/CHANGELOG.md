@@ -17,6 +17,10 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.50 - 2026-12-05
+
+- **Prize gift colors everywhere.** The place-based gift box colors from Event Details (gold, blue, green, purple, coral, repeating) now also show on prize pills in Final Results, the Team Report and the Craft Prize draw's excluded list. The pill fill is the same surface the colors were checked on (4.8:1 or better). CB Prize keeps the beer icon.
+
 ## v23.49 - 2026-12-05
 
 - **Round ribbon colors.** The "ROUND N" ribbon (and the pinned header's underline) takes its round's hue: cyan, magenta, gold, purple for rounds 1-4, with the cb2 palette's green and blue for rounds 1 and 3. Every label pair is at least 4.5:1 and every ribbon at least 3:1 against the header fill in dark and light themes, with and without cb2 (cb1 keeps the default hues).

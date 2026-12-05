@@ -72,8 +72,8 @@ const FIELD_MAX = {
   locale: 35,
 };
 const LOCK_BADGE_SVG = '<svg class="icon-ui" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="16" height="11" x="4" y="11" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
-const APP_VERSION = "v23.49"; // #Version Number — bump this manually when you release a new build
-const APP_VERSION_DATE = "Dec 5, 2026 8:33 AM"; // #Version Date — bump alongside APP_VERSION so folks can spot a stale build
+const APP_VERSION = "v23.50"; // #Version Number — bump this manually when you release a new build
+const APP_VERSION_DATE = "Dec 5, 2026 8:34 AM"; // #Version Date — bump alongside APP_VERSION so folks can spot a stale build
 // version.json (repo root) mirrors these two — see checkForUpdate() below for why, and bump it
 // in the same commit as these two or the update-available check starts lying: it'd either miss
 // a real new release (version.json still saying the old version) or nag a host running the
@@ -1459,7 +1459,7 @@ function prizeLineHtml(place, ti) {
   const p = ((gameState.meta.prizes || [])[place - 1] || "").trim();
   const cb = gameState.teams[ti] && gameState.teams[ti].craftPrize;
   return (
-    (p ? `<div class="fr-prize">${ICON_GIFT}<span>${esc(p)}</span></div>` : "") +
+    (p ? `<div class="fr-prize prize-c${((place - 1) % 5) + 1}">${ICON_GIFT}<span>${esc(p)}</span></div>` : "") +
     (cb ? `<div class="fr-prize">${ICON_BEER}<span>CB Prize</span></div>` : "")
   );
 }

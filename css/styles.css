@@ -3825,7 +3825,7 @@ button:disabled,.cp-preview-btn{cursor:not-allowed}
 [data-theme="light"] .prize-c3{--prize-tint:#14733d}
 [data-theme="light"] .prize-c4{--prize-tint:#7335c9}
 [data-theme="light"] .prize-c5{--prize-tint:#b8321f}
-.prize-row .icon-gift{--icon-tint:var(--prize-tint);--icon-tint-2:var(--prize-tint)}
+.prize-row .icon-gift,.fr-prize[class*="prize-c"] .icon-gift,.cp-excluded-prize[class*="prize-c"] .icon-gift{--icon-tint:var(--prize-tint);--icon-tint-2:var(--prize-tint)}
 .prize-row .field{flex:1;min-width:0}
 .prize-remove{flex:none;min-width:44px;min-height:44px}
 .prize-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
