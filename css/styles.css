@@ -2054,7 +2054,7 @@ input.at-limit,textarea.at-limit{border-color:var(--accent-orange);box-shadow:0 
 .q-badge.q-beer{background:color-mix(in srgb,var(--accent-gold) 13%,transparent);color:var(--badge-gold-fg)}
 
 /* BEER ROUND banner */
-.beer-banner{display:flex;align-items:center;gap:8px;padding:6px 10px 8px;background:color-mix(in srgb,var(--accent-gold) 7%,transparent);border-bottom:1px solid color-mix(in srgb,var(--accent-gold) 20%,transparent);animation:beerPop .5s ease-out}
+.beer-banner{display:flex;align-items:center;gap:8px;padding:6px 10px 8px;background:color-mix(in srgb,var(--accent-gold) 7%,transparent);border-bottom:1px solid color-mix(in srgb,var(--accent-gold) 20%,transparent)}
 @keyframes beerPop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
 .beer-banner-icon{font-size:1.3rem;animation:beerWobble 1.2s ease-in-out infinite alternate}
 @keyframes beerWobble{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
@@ -2248,6 +2248,7 @@ input.at-limit,textarea.at-limit{border-color:var(--accent-orange);box-shadow:0 
 .standings-row:nth-child(even){background:var(--row-stripe)}
 .standings-name{text-align:left;font-weight:600}
 .standings-pts{font-family:var(--font-display);font-size:1.1rem;font-weight:700;color:var(--txt-cyan);text-align:right}
+.standings-table .st-score{display:inline-block;min-width:3.7rem;text-align:center}
 
 /* BEER ROUND — Q5 special wagers (Round 2 halftime, Round 4 final) */
 .special-section.beer-round{background:var(--beer-bg)!important;border-color:var(--beer-border)!important}
@@ -3877,6 +3878,8 @@ button:disabled,.cp-preview-btn{cursor:not-allowed}
 .question-block>.q-header.is-stuck::before,.question-block>.q-header.is-stuck::after{content:"";position:absolute;top:0;width:10px;height:10px;pointer-events:none;z-index:2}
 .question-block>.q-header.is-stuck::before{left:-6px;background:radial-gradient(circle at 100% 100%,transparent 9.5px,var(--bg-card) 10px)}
 .question-block>.q-header.is-stuck::after{right:-1px;background:radial-gradient(circle at 0 100%,transparent 9.5px,var(--bg-card) 10px)}
+/* No transition on the side borders, margins or radii that appear when a header pins: animating them from their defaults (white-ish currentColor, 0 width) flashed vertical white lines at both edges. */
+.question-block>.q-header{transition:background-color .18s ease,color .18s ease,opacity .18s ease,border-bottom-color .18s ease,box-shadow .18s ease,padding .28s}
 /* Advanced Settings: a one-line description under each setting's name. */
 .settings-row-text{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 0}
 .settings-desc{font-size:max(12px,.72rem);line-height:1.25;color:var(--text-muted);text-transform:none;letter-spacing:0;font-weight:400}

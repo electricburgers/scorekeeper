@@ -72,8 +72,8 @@ const FIELD_MAX = {
   locale: 35,
 };
 const LOCK_BADGE_SVG = '<svg class="icon-ui" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="16" height="11" x="4" y="11" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
-const APP_VERSION = "v23.58"; // #Version Number — bump this manually when you release a new build
-const APP_VERSION_DATE = "Dec 5, 2026 10:00 AM"; // #Version Date — bump alongside APP_VERSION so folks can spot a stale build
+const APP_VERSION = "v23.59"; // #Version Number — bump this manually when you release a new build
+const APP_VERSION_DATE = "Dec 5, 2026 12:00 PM"; // #Version Date — bump alongside APP_VERSION so folks can spot a stale build
 // version.json (repo root) mirrors these two — see checkForUpdate() below for why, and bump it
 // in the same commit as these two or the update-available check starts lying: it'd either miss
 // a real new release (version.json still saying the old version) or nag a host running the
@@ -1983,7 +1983,18 @@ function renderLeftBody(keepId) {
   // means the anchor's rect can't have moved, so pinAnchor() below measures a delta of ~0 and
   // writes nothing.
   if (h !== lastRenderedLeftHTML) {
+    // A redraw swaps in fresh headers without .is-stuck, which re-arrives ~120ms later: until then the
+    // pinned header is a different height (and animates between them), so the page below it moved up.
+    // Carry the class over to the new header at the same position, before anything is measured.
+    const headSel = ":is(.q-header, .sw-header)";
+    const stuckIdx = [];
+    m.querySelectorAll(headSel).forEach((hd, i) => hd.classList.contains("is-stuck") && stuckIdx.push(i));
+    const headCount = m.querySelectorAll(headSel).length;
     patchPaneSections(m, parts, lastRenderedLeftParts, h, keepId);
+    if (stuckIdx.length) {
+      const heads = m.querySelectorAll(headSel);
+      if (heads.length === headCount) stuckIdx.forEach((i) => heads[i].classList.add("is-stuck"));
+    }
     lastRenderedLeftHTML = h;
     lastRenderedLeftParts = parts;
   }

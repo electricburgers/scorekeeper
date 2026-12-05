@@ -17,6 +17,13 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.59 - 2026-12-05
+
+- **Pinned header flash fixed.** The question header's side borders, margins and radii no longer transition when it pins, which flashed white vertical lines at both edges.
+- **Shuffle no longer moves the page.** A redraw carries `is-stuck` over to the new headers, so a pinned header keeps its size and nothing below it shifts.
+- **Pre-wager score column centered.** The number sits centered under the Score label in the before-halftime and before-final tables at every width.
+- **Beer round banner** no longer replays its pop-in animation on every redraw.
+
 ## v23.58 - 2026-12-05
 
 - **FAQ screenshots retaken** from the example game (dark and light where the FAQ has both): Teams list, Beer Round, Crowd-Wisdom percentage, Unlock Next Question, Locked question and toast, Timer stepper buttons, Scores sheet menu and replace prompt, Mobile bottom dock, Game Confirmation, Clear Scoresheet prompt, Craft Prize drumroll, Manual drumroll control, Sound test buttons, Settings panel, Row Density (3), Row Zebra (3), Save/Load toolbar, Resume banner and the Light/Dark theme pair. Not retaken: the PDF export and the Game Confirmation form, which are not the app.
