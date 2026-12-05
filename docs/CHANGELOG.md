@@ -20,9 +20,9 @@ app. Its first commit subject says "v22.105"; git history isn't rewritten.
 ## v23.48 - 2026-12-05
 
 - **One number font.** Every digit now draws in Space Grotesk (a digits-only `@font-face` placed first in the Inter stack), and the timer and Final Results Guess/Diff columns no longer use the system monospace.
-- **Prize gift colors.** Event Details gift boxes cycle gold, blue, green, purple and coral for places 1-5, then repeat; all clear 4.5:1 on the surfaces in both themes (light gold is 4.14:1 on the hover surface).
+- **Prize gift colors.** Event Details gift boxes cycle gold, blue, green, purple and coral for places 1-5, then repeat; all clear 4.5:1 on every surface in both themes (light gold `#7d5900` is 4.8:1 at its lowest, on the hover surface).
 - **Tablet widths.** Bonus Item and prize entry fields cap at 28rem above 600px.
-- **Prize pills.** Prizes in Final Results sit in a bordered, filled pill so they stand out.
+- **Prize pills.** Prizes in Final Results sit in a bordered, filled pill so they stand out (text 17:1, icons 4.8:1 or better on the pill, border 5.7:1 or better on medal rows).
 - **CB Prize** in Final Results uses the beer icon; the Craft Prize draw's excluded list aligns rank, name and prize in columns.
 
 ## v23.47 - 2026-12-05
