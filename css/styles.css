@@ -2614,7 +2614,7 @@ input.at-limit,textarea.at-limit{border-color:var(--accent-orange);box-shadow:0 
    all rem-sized — so a fixed pixel cap would be luxuriously wide at the small end of Settings >
    Size and too tight at the large end, where the row would overflow. 32rem is the widest row plus
    comfortable slack at every step of the range. */
-.audit-modal{background:var(--bg-card);border:1px solid var(--border-light);border-radius:var(--radius-lg);width:100%;max-width:32rem;box-shadow:var(--shadow);margin:20px auto 0;animation:dialogPop .22s cubic-bezier(.2,.9,.3,1.2)}
+.audit-modal{background:var(--bg-card);border:1px solid var(--border-light);border-radius:var(--radius-lg);width:100%;max-width:24rem;box-shadow:var(--shadow);margin:20px auto 0;animation:dialogPop .22s cubic-bezier(.2,.9,.3,1.2)}
 @keyframes auditPop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 /* Themed confirm()/alert() replacement (appConfirm/appAlert, js/app.js) — centered, not
    flex-start like .audit-overlay above, since this is a short one-off message rather than
