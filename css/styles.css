@@ -3757,21 +3757,20 @@ button:disabled,.cp-preview-btn{cursor:not-allowed}
    itself is still absolutely placed (see .q-round-tag). */
 .q-header{padding-top:10px;padding-bottom:10px;transition:var(--transition),padding .28s}
 .q-header .question-title:not(.bonus-title){font-size:1.6rem;line-height:1;transition:font-size .28s}
-.q-header .question-title:not(.bonus-title) .q-badge:not(.q-locked-badge){font-size:1.2rem;padding:4px 12px;border-width:2px;border-radius:6px;transition:font-size .28s,padding .28s,border-radius .28s,border-width .28s}
+.q-header .question-title:not(.bonus-title) .q-badge:not(.q-locked-badge){font-size:1.05rem;padding:3px 10px;border-width:2px;border-radius:6px;transition:font-size .28s,padding .28s,border-radius .28s,border-width .28s}
 .q-header.is-stuck{padding-top:20px;padding-bottom:6px}
+.q-header.is-stuck :is(.question-title:not(.bonus-title),.bonus-title) .q-badge:not(.q-locked-badge){font-size:.9rem;padding:2px 8px;border-width:1px;border-radius:4px}
 /* Q1-4 shrink once pinned only on phones; tablet and desktop have room, so they keep their size. */
 @media (max-width:768px){
   .q-header.is-stuck .question-title:not(.bonus-title){font-size:max(12px,.82rem)}
-  .q-header.is-stuck .question-title:not(.bonus-title) .q-badge:not(.q-locked-badge){font-size:1rem;padding:2px 9px;border-width:1px;border-radius:4px}
 }
 /* v23.60 Q5 at rest is bigger than Q1-4 (it uses the empty space above the not-yet-shown ribbon) and eases down when pinned. v23.47 Q5 BONUS HEADER: "Q5" and its status badge are as big as Q1-4's, with the small "BONUS (0-4 x 5)" line under them and no gap, so the header is no taller than before. Pinned, Q5 eases down to the compact size like Q1-4 (on every width, since the extra line leaves less room). */
 .q-header .bonus-title{gap:0}
 .q-header .bonus-title .bonus-title-top{gap:10px;flex-wrap:nowrap}
 .q-header .bonus-title .bonus-title-top>span:first-child{font-size:1.9rem;line-height:1;transition:font-size .28s}
-.q-header .bonus-title .q-badge:not(.q-locked-badge){font-size:1.6rem;line-height:1;padding:5px 16px;border-width:2px;border-radius:6px;transition:font-size .28s,padding .28s,border-radius .28s,border-width .28s}
+.q-header .bonus-title .q-badge:not(.q-locked-badge){font-size:1.05rem;line-height:1;padding:3px 10px;border-width:2px;border-radius:6px;transition:font-size .28s,padding .28s,border-radius .28s,border-width .28s}
 .q-header .bonus-title .bonus-title-sub{font-size:max(12px,.72rem);line-height:1}
 .q-header.is-stuck .bonus-title .bonus-title-top>span:first-child{font-size:max(12px,1.05rem)}
-.q-header.is-stuck .bonus-title .q-badge:not(.q-locked-badge){font-size:1rem;padding:2px 9px;border-width:1px;border-radius:4px}
 @media (prefers-reduced-motion:reduce){.q-header,.q-header .q-badge{transition:none}}
 @media (prefers-reduced-motion:reduce){.q-round-tag{transition:none}}
 /* v23.41 ROUND RIBBON IN THE MODE COLOR (replaces the neutral inverse band): the band is filled with
