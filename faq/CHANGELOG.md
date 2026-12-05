@@ -2,6 +2,13 @@
 
 All notable changes to the Scorekeeper FAQ site are documented here.
 
+## [1.107] - 5 Dec 2026
+
+### Changed
+
+- "Why can't I score a question?" now shows the message you get when you tap a locked question (how many more teams it needs, and the tip to pause a team that left), with a screenshot in dark and light.
+- Retook the tutorial spotlight screenshot (the tour is now 40 steps).
+
 ## [1.106] - 5 Dec 2026
 
 ### Changed
