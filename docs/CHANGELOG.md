@@ -17,6 +17,10 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.45 - 2026-12-05
+
+- **Round ribbon on tablet and desktop.** The stuck-header check compared a header's window position to its sticky offset, which is measured from the scroll pane; on tablet and desktop `#mainContent` scrolls below the app header, so headers never counted as pinned and the ribbon never faded in. The check now adds the pane's offset.
+
 ## v23.44 - 2026-12-05
 
 - **One-page Quick-Start guide.** Added `docs/AutoScore-Scorekeeper-Quick-Start.pdf` and `.md`, a one-page summary and tutorial for hosts and new employees (setup, scoring, wagers, the question lock, wrap-up and tips), dated and versioned v23.44.
