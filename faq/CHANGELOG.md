@@ -2,6 +2,16 @@
 
 All notable changes to the Scorekeeper FAQ site are documented here.
 
+## [1.108] - 5 Dec 2026
+
+### Added
+
+- Event Details answer lists the new prize fields, and a new answer "How do I list prizes for the winners?" explains 1st-3rd place prizes, Add prize (up to 10), the gift line under a team's name in Final Results, the CB Prize line, the Craft Prize "Excluded from the draw" list, and importing prizes from a saved game. The field-limit list adds Each prize (40). The import answer lists Prizes.
+
+### Changed
+
+- Retook the Event Details, Final Results, Craft Prize (before and after the draw) and tutorial spotlight screenshots, dark and light (the tour is now 41 steps).
+
 ## [1.107] - 5 Dec 2026
 
 ### Changed

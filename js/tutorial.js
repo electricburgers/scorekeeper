@@ -504,6 +504,12 @@ const Tutorial = (function () {
         done: () => !!(gameState.meta.hostName || "").trim(),
       },
       {
+        target: ".prize-row input",
+        calloutPosition: "above",
+        text: `Optional: list your prizes here, 1st place, 2nd place and 3rd. ${tapWordCap()} Add prize for more places, up to 10. Each prize shows under the team's name in Final Results. ${tapWordCap()} Next to keep going.`,
+        advance: "manual",
+      },
+      {
         // Starts on the ⚙️ gear icon; once the host actually taps it open, follows the
         // spotlight onto the theme toggle inside. toggleSettings() doesn't call any hooked
         // render function (it only flips a class via applyPrefs()), so nothing would otherwise

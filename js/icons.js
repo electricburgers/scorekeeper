@@ -126,6 +126,9 @@ const ICON_MIC_PICT =
   '<svg class="icon-ui icon-tinted icon-mic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path class="ip-2" d="M19 10v2a7 7 0 0 1-14 0v-2"/><line class="ip-2" x1="12" x2="12" y1="19" y2="22"/></svg>';
 const ICON_HEART_PICT =
   '<svg class="icon-ui icon-tinted icon-heart" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>';
+// Gift box (Lucide geometry): lid, ribbon (tinted) and bow. Marks a prize in Final Results and Event Details.
+const ICON_GIFT_PICT =
+  '<svg class="icon-ui icon-tinted icon-gift" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path class="ip-2" d="M12 8v13"/><path class="ip-2" d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></svg>';
 const ICON_BEER_PICT =
   '<svg class="icon-ui icon-tinted icon-beer" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 8v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8"/><path d="M17 9h1a3 5 0 0 1 0 10h-1"/><path d="M9 12v6"/><path d="M13 12v6"/><path class="ip-2" d="M14 7.5c-1 0-1.44.5-3 .5s-2-.5-3-.5-1.72.5-2.5.5a2.5 2.5 0 0 1 0-5c.78 0 1.57.5 2.5.5S9.44 3 11 3s2 .5 3 .5 1.72-.5 2.5-.5a2.5 2.5 0 0 1 0 5c-.78 0-1.5-.5-2.5-.5Z"/></svg>';
 // Red shell as a SOLID fill (not the 38% .icon-tinted wash) with a cream drumhead on top and
@@ -316,6 +319,7 @@ const ICON_MIC_EMOJI = '<span class="icon-emoji">🎤</span>';
 const ICON_HEART_EMOJI = '<span class="icon-emoji">❤️</span>';
 const ICON_BEER_EMOJI = '<span class="icon-emoji">🍺</span>';
 const ICON_DRUM_EMOJI = '<span class="icon-emoji">🥁</span>';
+const ICON_GIFT_EMOJI = '<span class="icon-emoji">🎁</span>';
 const ICON_TROPHY_EMOJI = '<span class="icon-emoji">🏆</span>';
 const ICON_FLAG_EMOJI = '<span class="icon-emoji">🏁</span>';
 const ICON_PDF_EMOJI = '<span class="icon-emoji">📕</span>';
@@ -356,6 +360,7 @@ let ICON_MIC = ICON_MIC_PICT;
 let ICON_HEART = ICON_HEART_PICT;
 let ICON_BEER = ICON_BEER_PICT;
 let ICON_DRUM = ICON_DRUM_PICT;
+let ICON_GIFT = ICON_GIFT_PICT;
 let ICON_TROPHY = ICON_TROPHY_PICT;
 let ICON_FLAG = ICON_FLAG_PICT;
 let ICON_MODE_REGULAR = ICON_MODE_REGULAR_PICT;
@@ -437,6 +442,7 @@ function applyIconStyle(style) {
   ICON_HEART = emoji ? ICON_HEART_EMOJI : ICON_HEART_PICT;
   ICON_BEER = emoji ? ICON_BEER_EMOJI : ICON_BEER_PICT;
   ICON_DRUM = emoji ? ICON_DRUM_EMOJI : ICON_DRUM_PICT;
+  ICON_GIFT = emoji ? ICON_GIFT_EMOJI : ICON_GIFT_PICT;
   ICON_TROPHY = emoji ? ICON_TROPHY_EMOJI : ICON_TROPHY_PICT;
   ICON_FLAG = emoji ? ICON_FLAG_EMOJI : ICON_FLAG_PICT;
   ICON_MODE_REGULAR = emoji ? ICON_MODE_REGULAR_EMOJI : ICON_MODE_REGULAR_PICT;

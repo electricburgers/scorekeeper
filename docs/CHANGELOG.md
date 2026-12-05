@@ -17,6 +17,15 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.47 - 2026-12-05
+
+- **Prizes.** Event Details ends with optional 1st, 2nd and 3rd place prize fields (gift icon, "Displays in Final Results" hover tip and helper text, 40 characters each) and **Add prize** for 4th and up to 10 places; extra lines have a remove button. Stored per game in `meta.prizes` (clamped in `migrateState`, cleared by a new game). Final Results prints a place's prize under the team (the tiebreak winner holds the higher place, so it gets that prize), plus a **CB Prize** line for the Craft Prize winner. The Craft Prize "Excluded from the draw" list shows each team's prize. Not on the PDF. Settings > Import has a **Prizes** checkbox. New gift icon (`ICON_GIFT`, emoji twin 🎁). Tutorial has a new step after Host Name (41 steps).
+- **Q5 bonus header.** "Q5" and its badge are as big as Q1-4's with no taller header, and shrink when pinned. Q1-4 now shrink when pinned only on phones.
+- **Locked questions.** The locked Q5 badge and the round ribbon were recolored by the locked-title rule (`.q-locked .bonus-title span`), dropping them under 4.5:1; both are excluded now (measured at 4.64:1 or better in every theme, color-vision mode and game mode).
+- **Tablet Bonus chip.** The wide Teams row forced the full "Bonus" label next to its +5; the checks column is a little wider and the label becomes "BON" when it is narrower than 16rem.
+- **Final Results table** is centered on tablet and desktop.
+- **FAQ v1.108** adds the prizes answer and retakes the Event Details, Final Results, Craft Prize and tutorial screenshots.
+
 ## v23.46 - 2026-12-05
 
 - **Narrower Final Results table on tablet and desktop.** `.final-table` is now `width:max-content; max-width:100%` above 600px, so the Team column is only as wide as the longest name and the score sits close to it. Phones keep the full-width table.
