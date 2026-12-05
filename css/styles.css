@@ -3862,3 +3862,10 @@ button:disabled,.cp-preview-btn{cursor:not-allowed}
 }
 /* Score sidebar: the CB Prize pill sits on its own line under the team name so a narrow sidebar never cuts it off. */
 .sr-name .cb-tag{display:table;margin:2px 0 0}
+/* Pinned question header: it reaches over the block's own side borders (6px stripe on the left, 1px on the
+   right) and rounds its top corners like the Q5 ribbon, so no vertical line runs up beside the ribbon. The
+   padding gives back what the negative margins take, so nothing shifts when the header pins. */
+.question-block>.q-header.is-stuck{margin-inline:-6px -1px;padding-inline:16px 11px;border-radius:10px 10px 0 0}
+.question-block>.q-header.is-stuck .q-round-tag{border-radius:10px 10px 0 0}
+/* overflow:hidden would clip the header to the padding box, leaving the side borders showing, so while a header is pinned the block clips with overflow:clip and a 6px margin instead (the header reaches over the borders). */
+.question-block:has(>.q-header.is-stuck){overflow:clip;overflow-clip-margin:6px}

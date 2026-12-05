@@ -17,6 +17,12 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.55 - 2026-12-05
+
+- **Pinned question header** rounds its top corners like the Q5 ribbon and reaches over the block's side borders (the block clips with `overflow:clip` and a 6px margin while pinned), so no vertical line runs up beside the ribbon. A thin sliver of the left stripe still shows outside the curve at the very corner.
+- **Prize placeholders** in Event Details read "$25 gift card", "$15 gift card" and "$10 gift card" for 1st-3rd.
+- **FAQ v1.109 and tour text:** prize pills and colors, Team Report date and prize, round ribbon colors, centered scores before a wager, CB Prize pill on its own line; the prize tour step and Team Report step mention the new details. Retook the Event Details, Final Results, Craft Prize winner, Team Report, Scores sidebar, Before-wager scores and Question timer screenshots (dark and light). The tutorial spotlight, Craft Prize pre-draw and other screenshots are unchanged.
+
 ## v23.54 - 2026-12-05
 
 - **Narrower Event Details fields** on tablet and desktop: Bonus Item, Restaurant Staff and the prize fields cap at 21rem (was 28rem, and Restaurant Staff was full width).

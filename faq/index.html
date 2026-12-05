@@ -393,7 +393,7 @@
         <div class="faq-shot">
           <img
             loading="lazy"
-            width="1920" height="1510" decoding="async"
+            width="1920" height="1487" decoding="async"
             src="screenshots/event-details.webp"
             data-shot-base="event-details"
             alt="Event Details section filled in with the sample game's Date, Quiz ID, Host Name, Location, Craft Partner, Partner Town, Bonus Item, and Restaurant Staff"
@@ -441,7 +441,7 @@
               </li>
               <li>
                 <strong>1st, 2nd and 3rd place prize</strong> — optional. Type
-                what each place wins (like "$25 bar tab"). It displays in Final
+                what each place wins (like "$25 gift card"). It displays in Final
                 Results, under the team's name.
               </li>
             </ul>
@@ -465,10 +465,15 @@
             </p>
             <p>
               Whatever you type shows under that place's team name in Final
-              Results, with a gift icon. If two teams tie on score, the team
+              Results, in a bordered pill with a gift icon. The gift box is a
+              different color for 1st, 2nd, 3rd, 4th and 5th place (gold, blue,
+              green, purple, coral), then the colors repeat. The same colors
+              show in Event Details, the Team Report and the Craft Prize
+              drawing. If two teams tie on score, the team
               with the closer guess takes the higher place, so it gets that
               place's prize. The team that wins the Craft Prize drawing gets a
-              "CB Prize" line the same way. The Craft Prize drawing also shows
+              "CB Prize" line the same way, with a beer icon instead of a gift
+              box. The Craft Prize drawing also shows
               each top team's prize beside its name in the "Excluded from the
               draw" list. Prizes are not printed on the PDF.
             </p>
@@ -708,7 +713,7 @@
         <div class="faq-shot">
           <img
             loading="lazy"
-            width="972" height="180" decoding="async"
+            width="998" height="179" decoding="async"
             src="screenshots/question-timer.webp"
             data-shot-base="question-timer"
             alt="The question timer widget showing a running countdown with the Pause and Reset buttons"
@@ -1041,7 +1046,7 @@
         <div class="faq-shot">
           <img
             loading="lazy"
-            width="960" height="1908" decoding="async"
+            width="998" height="2478" decoding="async"
             src="screenshots/scores-sidebar.webp"
             data-shot-base="scores-sidebar"
             alt="Scores sidebar open, showing live team totals and the Entry / Random / Ascending / Descending sort buttons"
@@ -1125,13 +1130,15 @@
             <p>
               A scoreboard frozen right before the wager question. Read it out
               loud so every team knows where they stand and can decide how much
-              to risk.
+              to risk. On a tablet or desktop it is only as wide as the longest
+              team name and its score, centered, so each score sits close to
+              its team.
             </p>
           </div>
           <div class="faq-shot">
             <img
             loading="lazy"
-              width="1102" height="1198" decoding="async"
+              width="1101" height="1198" decoding="async"
             src="screenshots/before-wager-scores.webp"
               data-shot-base="before-wager-scores"
               alt="Pre-Halftime wager scores"
@@ -1176,7 +1183,7 @@
         <div class="faq-shot">
           <img
             loading="lazy"
-            width="1916" height="1279" decoding="async"
+            width="1916" height="1164" decoding="async"
             src="screenshots/final-results.webp"
             data-shot-base="final-results"
             alt="Final Results table showing two teams tied for a place, marked closer and tie, with the How ties and Diff work explanation open"
@@ -1271,8 +1278,13 @@
           <div class="faq-a">
             <p>
               The team's name, their rank (like "Rank #19 of 22"), and the
-              game details. A <strong>Paused</strong> badge shows if the team
-              is paused.
+              game details, including the game date. A <strong>Paused</strong>
+              badge shows if the team is paused.
+            </p>
+            <p>
+              If the team won a prize, it shows under the rank line in the same
+              colored pill as in Final Results. A Craft Prize win shows as
+              "CB Prize" with a beer icon.
             </p>
           </div>
         </details>
@@ -1314,7 +1326,7 @@
             <div class="faq-shot">
               <img
             loading="lazy"
-                width="960" height="3645" decoding="async"
+                width="960" height="3241" decoding="async"
             src="screenshots/score-audit.webp"
                 data-shot-base="score-audit"
                 alt="The Team Report modal open for one team, showing the round-by-round breakdown and the Diff Adj / Adj. Score / Diff / Score Guess tiles"
@@ -1398,7 +1410,7 @@
               <strong>Scores</strong> sidebar, then
               <strong>Set as Craft Prize winner</strong>. The team gets a
               <span class="cb-tag"><svg class="icon-ui icon-tinted icon-beer" viewBox="0 0 24 24" aria-hidden="true" focusable="false" data-emoji="🍺"><use href="#ic-beer"></use></svg> CB Prize</span>
-              tag. See
+              tag on its own line under its name. See
               <a href="#q-sidebar-team-report-or-craft-prize-winner">how the row menu works</a>.
             </p>
             <div class="faq-shot-pair">
@@ -1416,7 +1428,7 @@
               <div class="faq-shot">
                 <img
             loading="lazy"
-                  width="1920" height="944" decoding="async"
+                  width="1916" height="836" decoding="async"
             src="screenshots/craft-prize-winner.webp"
                   data-shot-base="craft-prize-winner"
                   alt="The Craft Prize winner banner after the drumroll finishes, with the Clear button"
@@ -2044,7 +2056,10 @@
             </p>
             <p>
               The question's header stays pinned to the top of the screen as
-              you scroll, so the button is always within reach.
+              you scroll, so the button is always within reach. A colored
+              "Round N" ribbon appears across its top edge, a different color
+              for each round (cyan, magenta, gold, purple), so you always know
+              which round you're in.
             </p>
             <div class="faq-shot">
               <img
