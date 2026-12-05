@@ -17,6 +17,10 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.63 - 2026-12-05
+
+- **Smaller Done and Beer Round badges.** The status badge on every question (Q1-5) is smaller at rest and a touch smaller again when pinned, at every width. Beer Round matches Done. Titles keep their size.
+
 ## v23.62 - 2026-12-05
 
 - **Event Details split in two.** Event Details now holds only Date, Quiz ID, Host Name and Location (plus Theme Name in Theme Night). A new **Optional** card below it holds Craft Partner and Partner Town, Game Extras (Bonus Item, Restaurant Staff) and Prizes, under small headings. It starts expanded, and when collapsed its header shows what is filled in (e.g. "Craft partner, 2 prizes"). Locking after scoring starts is unchanged.
