@@ -3778,9 +3778,27 @@ button:disabled,.cp-preview-btn{cursor:not-allowed}
 [data-theme="light"][data-cb="1"][data-mode="theme"],[data-theme="light"][data-cb="1"][data-mode="tune"],[data-theme="light"][data-cb="1"][data-mode="rivals"],
 [data-theme="light"][data-cb="2"][data-mode="regular"],[data-theme="light"][data-cb="2"][data-mode="theme"],[data-theme="light"][data-cb="2"][data-mode="rivals"]{--on-mode-accent:#fff}
 [data-theme="light"][data-cb="1"][data-mode="regular"],[data-theme="light"][data-cb="2"][data-mode="tune"]{--on-mode-accent:#000}
-.q-round-tag{background:var(--mode-accent);color:var(--on-mode-accent);justify-content:center;gap:10px}
+/* v23.48 ROUND COLORS: the ribbon takes its round's hue (1 cyan, 2 magenta, 3 gold, 4 purple - the same
+   order as the round pills) instead of the game mode's accent; the pinned header's underline follows it.
+   Each --rt-bg / --rt-fg pair clears 4.5:1 for the 11px label, and every ribbon is >=3:1 against the
+   header fill (--bg-input), in dark and light, with and without the cb2 palette (cb1 keeps these hues).
+   cb2 swaps round 1 to green and round 3 to blue, as the .rl-1 / .rl-3 pills do. */
+.rt-1,:is(.q-header,.sw-header):has(.rt-1){--rt-bg:#00ffff;--rt-fg:#000}
+.rt-2,:is(.q-header,.sw-header):has(.rt-2){--rt-bg:#ff44aa;--rt-fg:#000}
+.rt-3,:is(.q-header,.sw-header):has(.rt-3){--rt-bg:#ffee00;--rt-fg:#000}
+.rt-4,:is(.q-header,.sw-header):has(.rt-4){--rt-bg:#b388ff;--rt-fg:#000}
+[data-theme="dark"][data-cb="2"] .rt-1,[data-theme="dark"][data-cb="2"] :is(.q-header,.sw-header):has(.rt-1){--rt-bg:#00cc88}
+[data-theme="dark"][data-cb="2"] .rt-3,[data-theme="dark"][data-cb="2"] :is(.q-header,.sw-header):has(.rt-3){--rt-bg:#8fb2f7}
+[data-theme="light"] .rt-1,[data-theme="light"] :is(.q-header,.sw-header):has(.rt-1){--rt-bg:#006688;--rt-fg:#fff}
+[data-theme="light"] .rt-2,[data-theme="light"] :is(.q-header,.sw-header):has(.rt-2){--rt-bg:#bb0055;--rt-fg:#fff}
+[data-theme="light"] .rt-3,[data-theme="light"] :is(.q-header,.sw-header):has(.rt-3){--rt-bg:#8a6200;--rt-fg:#fff}
+[data-theme="light"] .rt-4,[data-theme="light"] :is(.q-header,.sw-header):has(.rt-4){--rt-bg:#6d28c9;--rt-fg:#fff}
+[data-theme="light"][data-cb="2"] .rt-1,[data-theme="light"][data-cb="2"] :is(.q-header,.sw-header):has(.rt-1){--rt-bg:#008060}
+[data-theme="light"][data-cb="2"] .rt-3,[data-theme="light"][data-cb="2"] :is(.q-header,.sw-header):has(.rt-3){--rt-bg:#234690}
+.q-round-tag{background:var(--rt-bg,var(--mode-accent));color:var(--rt-fg,var(--on-mode-accent));justify-content:center;gap:10px}
 .q-round-tag::before,.q-round-tag::after{content:"";height:1px;width:22px;background:currentColor;opacity:.55;flex:none}
-.q-header.is-stuck,.sw-header.is-stuck{border-bottom-color:var(--mode-accent)}
+.q-header.is-stuck,.sw-header.is-stuck{border-bottom-color:var(--rt-bg,var(--mode-accent))}
+
 .q-header.is-stuck{border-bottom-width:2px;padding-bottom:5px}
 
 /* v23.41 LOCKED QUESTION: dashed frame (an outline, so nothing shifts when it unlocks), diagonal
@@ -3829,3 +3847,12 @@ button:disabled,.cp-preview-btn{cursor:not-allowed}
 .cp-excluded-prize{margin-left:0}
 /* Final Results prizes sit in a bordered pill so they stand out from the team name above. */
 .fr-prize{align-self:flex-start;width:fit-content;margin-top:4px;padding:2px 8px 2px 6px;border:1px solid var(--text-secondary);border-radius:999px;background:var(--bg-input);color:var(--text-primary)}
+/* Scores before a wager (tablet/desktop): the table is only as wide as the longest team name plus its score,
+   centered in the block, so the score sits close to the name instead of far out under the Sort button. */
+@media (min-width:601px){
+  .standings-table{width:fit-content;margin-inline:auto}
+  .standings-table th:first-child,.standings-table td.standings-name{width:auto;padding-right:1.25rem}
+}
+/* Team Report header: prize(s) the team won, as pills under the rank line. */
+.audit-head .aud-prizes{display:flex;flex-wrap:wrap;gap:4px 6px;text-transform:none;letter-spacing:0;font-family:var(--font-body)}
+.audit-head .aud-prizes .fr-prize{margin-top:2px}
