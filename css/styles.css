@@ -3836,9 +3836,9 @@ button:disabled,.cp-preview-btn{cursor:not-allowed}
 .cp-excluded-prize{display:inline-flex;align-items:center;gap:4px;margin-left:8px;color:var(--text-secondary);font-size:max(12px,.85em);font-weight:600}
 .cp-excluded-prize .icon-ui,.cp-excluded-prize .icon-emoji{width:1.1em;height:1.1em;font-size:1em}
 @media (min-width:601px){.final-table{margin-inline:auto}}
-/* Bonus Item and prize entry fields: a short phrase fits in ~28rem; full-width inputs look stretched on tablet/desktop. */
+/* Bonus Item and prize entry fields: a short phrase fits in ~21rem; full-width inputs look stretched on tablet/desktop. */
 @media (min-width:601px){
-  .meta-grid .field:has(>input[aria-label="Bonus Item description"]),.prize-row .field{max-width:28rem}
+  .meta-grid .field:has(>input[aria-label="Bonus Item description"]),.meta-grid .field:has(>.staff-names-input),.prize-row .field{max-width:21rem}
   .prize-row{justify-content:flex-start}
 }
 /* Craft draw's excluded list: rank, name and prize share columns across rows so the prizes line up vertically. */
