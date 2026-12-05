@@ -24,12 +24,12 @@ describe("v23.47 prizes", () => {
   it("Event Details shows three prize fields with the Final Results hint, and Add prize stops at 10", () => {
     evalIn(window, "gameState.meta.prizes=[]; renderLeft()");
     const d = window.document;
-    assert.equal(d.querySelectorAll("#sec-meta-opt .prize-row input").length, 3);
-    assert.match(d.querySelector("#sec-meta-opt .prize-row input").title, /Displays in Final Results/);
+    assert.equal(d.querySelectorAll("#sec-meta .prize-row input").length, 3);
+    assert.match(d.querySelector("#sec-meta .prize-row input").title, /Displays in Final Results/);
     for (let i = 0; i < 12; i++) evalIn(window, "addPrize()");
-    assert.equal(d.querySelectorAll("#sec-meta-opt .prize-row input").length, 10);
+    assert.equal(d.querySelectorAll("#sec-meta .prize-row input").length, 10);
     evalIn(window, "removePrize(9)");
-    assert.equal(d.querySelectorAll("#sec-meta-opt .prize-row input").length, 9);
+    assert.equal(d.querySelectorAll("#sec-meta .prize-row input").length, 9);
   });
   it("Final Results prints the prize under the team in that place, and CB Prize for the drawing winner", () => {
     evalIn(window, `gameState.teams=[freshTeam("Alpha"),freshTeam("Beta")];gameState.meta.prizes=["Round of drinks","Swag"];gameState.teams[1].craftPrize=true;`);

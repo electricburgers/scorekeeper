@@ -17,6 +17,13 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.68 - 2026-12-05
+
+- **Event Details is one card again.** The separate "Event Details: Optional" card is gone. The card is titled "Event Details - <mode>" and has small headings inside: Required, Craft Partner, Game Extras and Prizes.
+- **Lock note lists the locked fields.** It now reads "Once scoring starts, these lock so they can't drift mid-game: Date, Quiz ID, Host Name, Location, Partner Name and Partner Town", and sits at the bottom of the card.
+- **CB +3 and Bonus +5 pills.** The plus value now sits vertically centered in its pill instead of too low.
+- **Tutorial and FAQ updated.** Tour text and FAQ describe one card; Event Details, tutorial spotlight, Settings panel and theme screenshots retaken (FAQ v1.113).
+
 ## v23.67 - 2026-12-05
 
 - **"(Required)" under Event Details.** A small line under the card title, matching "(but helpful)" under Event Details: Optional.
