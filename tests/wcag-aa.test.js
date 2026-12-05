@@ -49,3 +49,14 @@ describe("WCAG AA fixes stay fixed", () => {
     assert.match(faqCss, /\.faq-expand-sep\s*\{[^}]*color:\s*var\(--text-muted\)/);
   });
 });
+
+describe("Event Details section pills pass AA", () => {
+  it("dark and light pill fill/text pairs stay at 4.5:1 or better", () => {
+    const lum = (h) => { const c = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((x) => (x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4)); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
+    const ratio = (a, b) => (Math.max(lum(a), lum(b)) + 0.05) / (Math.min(lum(a), lum(b)) + 0.05);
+    assert.match(css, /\[data-theme="dark"\]\{--meta-pill-bg:#2b4a8f;--meta-pill-fg:#fff\}/);
+    assert.match(css, /\[data-theme="light"\]\{--meta-pill-bg:#cfe0fa;--meta-pill-fg:#0b2a5c\}/);
+    assert.ok(ratio("#2b4a8f", "#ffffff") >= 4.5);
+    assert.ok(ratio("#cfe0fa", "#0b2a5c") >= 4.5);
+  });
+});
