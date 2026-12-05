@@ -72,8 +72,8 @@ const FIELD_MAX = {
   locale: 35,
 };
 const LOCK_BADGE_SVG = '<svg class="icon-ui" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="16" height="11" x="4" y="11" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
-const APP_VERSION = "v23.63"; // #Version Number — bump this manually when you release a new build
-const APP_VERSION_DATE = "Dec 5, 2026 12:32 PM"; // #Version Date — bump alongside APP_VERSION so folks can spot a stale build
+const APP_VERSION = "v23.64"; // #Version Number — bump this manually when you release a new build
+const APP_VERSION_DATE = "Dec 5, 2026 1:32 PM"; // #Version Date — bump alongside APP_VERSION so folks can spot a stale build
 // version.json (repo root) mirrors these two — see checkForUpdate() below for why, and bump it
 // in the same commit as these two or the update-available check starts lying: it'd either miss
 // a real new release (version.json still saying the old version) or nag a host running the
@@ -1874,7 +1874,7 @@ function renderLeftBody(keepId) {
     if ((m.staffNames || "").trim()) optBits.push("Staff");
     if (nPrizes) optBits.push(nPrizes + (nPrizes === 1 ? " prize" : " prizes"));
     const optHint = optBits.length ? optBits.join(", ") : "Nothing filled in yet";
-    h += `<div class="section ${collapsedSections.has("sec-meta-opt") ? "collapsed" : ""}" id="sec-meta-opt"><div class="section-header" role="button" tabindex="0" onclick="toggleSection('sec-meta-opt')"><span class="chevron">▼</span><h2>Optional <span class="opt-hint">${esc(optHint)}</span></h2></div><div class="section-body">
+    h += `<div class="section ${collapsedSections.has("sec-meta-opt") ? "collapsed" : ""}" id="sec-meta-opt"><div class="section-header" role="button" tabindex="0" onclick="toggleSection('sec-meta-opt')"><span class="chevron">▼</span><h2>Event Details: Optional <span class="opt-hint">${esc(optHint)}</span></h2></div><div class="section-body">
     <h3 class="meta-sub">Craft Partner</h3><div class="meta-grid">
     <div class="field"><label>Craft Partner</label><input type="text" maxlength="50" aria-label="Craft Partner" list="craftPartnerList" autocomplete="off" value="${esc(gameState.meta.craftPartner)}" placeholder="Brewery — search or type your own" ${metaLocked ? "disabled" : ""} onchange="gameState.meta.craftPartner=this.value;autosave();"></div>
     <div class="field"><label>Partner Town</label><input type="text" maxlength="40" aria-label="Partner Town" list="partnerTownList" autocomplete="off" value="${esc(gameState.meta.craftPartnerTown)}" placeholder="Town — search or type your own" ${metaLocked ? "disabled" : ""} onchange="gameState.meta.craftPartnerTown=this.value;autosave();"></div>
