@@ -72,8 +72,8 @@ const FIELD_MAX = {
   locale: 35,
 };
 const LOCK_BADGE_SVG = '<svg class="icon-ui" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="16" height="11" x="4" y="11" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
-const APP_VERSION = "v23.47"; // #Version Number — bump this manually when you release a new build
-const APP_VERSION_DATE = "Dec 5, 2026 8:09 AM"; // #Version Date — bump alongside APP_VERSION so folks can spot a stale build
+const APP_VERSION = "v23.48"; // #Version Number — bump this manually when you release a new build
+const APP_VERSION_DATE = "Dec 5, 2026 8:22 AM"; // #Version Date — bump alongside APP_VERSION so folks can spot a stale build
 // version.json (repo root) mirrors these two — see checkForUpdate() below for why, and bump it
 // in the same commit as these two or the update-available check starts lying: it'd either miss
 // a real new release (version.json still saying the old version) or nag a host running the
@@ -1449,7 +1449,7 @@ function prizeFieldsHtml() {
   let h = "";
   for (let i = 0; i < n; i++) {
     const lbl = ordinal(i + 1) + " place prize";
-    h += `<div class="prize-row full"><div class="field" title="${PRIZE_HINT}"><label>${ICON_GIFT} ${lbl} <span class="field-opt">(optional)</span></label><input type="text" maxlength="${FIELD_MAX.prize}" aria-label="${lbl}" title="${PRIZE_HINT}" value="${esc(pr[i] || "")}" placeholder="e.g., $25 bar tab" onchange="setPrize(${i},this.value)"></div>${i >= 3 ? `<button class="btn prize-remove" type="button" aria-label="Remove ${lbl}" title="Remove ${lbl}" onclick="removePrize(${i})">${X_ICON_SVG}</button>` : ""}</div>`;
+    h += `<div class="prize-row prize-c${(i % 5) + 1} full"><div class="field" title="${PRIZE_HINT}"><label>${ICON_GIFT} ${lbl} <span class="field-opt">(optional)</span></label><input type="text" maxlength="${FIELD_MAX.prize}" aria-label="${lbl}" title="${PRIZE_HINT}" value="${esc(pr[i] || "")}" placeholder="e.g., $25 bar tab" onchange="setPrize(${i},this.value)"></div>${i >= 3 ? `<button class="btn prize-remove" type="button" aria-label="Remove ${lbl}" title="Remove ${lbl}" onclick="removePrize(${i})">${X_ICON_SVG}</button>` : ""}</div>`;
   }
   h += `<div class="field full prize-actions"><button class="btn" type="button" onclick="addPrize()" ${n >= MAX_PRIZES ? "disabled" : ""}><span class="add-plus" aria-hidden="true">+</span> Add prize</button><span class="fr-note" title="${PRIZE_HINT}">${PRIZE_HINT}</span></div>`;
   return h;
@@ -1460,7 +1460,7 @@ function prizeLineHtml(place, ti) {
   const cb = gameState.teams[ti] && gameState.teams[ti].craftPrize;
   return (
     (p ? `<div class="fr-prize">${ICON_GIFT}<span>${esc(p)}</span></div>` : "") +
-    (cb ? `<div class="fr-prize">${ICON_GIFT}<span>CB Prize</span></div>` : "")
+    (cb ? `<div class="fr-prize">${ICON_BEER}<span>CB Prize</span></div>` : "")
   );
 }
 // Redraw only the Final Results body, so typing a prize never costs the field its focus.
