@@ -17,6 +17,10 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.52 - 2026-12-05
+
+- **Craft Prize winner line** ("Team won!") uses the beer icon instead of the trophy.
+
 ## v23.51 - 2026-12-05
 
 - **Bigger timer digits** on tablet and desktop: 1.85rem (was 1.5rem) with less vertical padding, so the timer box stays about 42px tall.
