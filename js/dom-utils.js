@@ -74,7 +74,10 @@ function toggleCollapse(el, cls, bodySelector) {
   const body = el.querySelector(":scope > " + bodySelector);
   // A second tap mid-slide: finish the first one off before measuring anything.
   if (body && body.endCollapse) body.endCollapse();
-  const animate = !!body && typeof body.animate === "function" && !prefersReducedMotion();
+  // A body with a long roster (a 100-team night) is tens of thousands of nodes; animating its height re-lays
+  // the whole page out every frame, which stutters on a tablet, so those toggle instantly.
+  const big = !!body && body.childElementCount > 40;
+  const animate = !!body && !big && typeof body.animate === "function" && !prefersReducedMotion();
   const closing = !el.classList.contains(cls);
   const head = el.firstElementChild;
   const props = ["height", "paddingTop", "paddingBottom", "marginTop", "marginBottom"];

@@ -17,6 +17,18 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.57 - 2026-12-05
+
+- **Advanced Settings descriptions.** Every row has a one-line explanation under its name (`.settings-row-text` / `.settings-desc`). The Craft Prize Eligible List row is hidden for now (still in the markup, `hidden`), since the drawing already shows who is eligible.
+- **Saved Team Names** has an A-Z button that sorts the list; off shows newest first as before.
+- **Pinned question header stripe.** The header now carries its own left border in the block's stripe color, with corner patches in the card color, so the green stripe curves around the rounded top-left corner instead of staying square.
+- **Max-teams speed.** Question blocks use `contain:layout style` (a 100-team toggle measured about 3x faster at 6x CPU slowdown), and a body with more than 40 rows toggles instantly instead of animating its height.
+- **Safari stability.** No heap, DOM or listener growth turned up in 450 full redraws, 100 toggles and 60 Team Report opens (headless Chromium, so this is not proof about Safari). The one real defect found: `syncWakeLock()` runs on every render and started a new `wakeLock.request()` while the first was still pending, leaving extra unreleased sentinels. It now ignores calls while a request is pending.
+- **Craft Prize buttons.** Choose Craft Prize Winner and Start Drumroll stay wide bars (icon beside a two-line label) on a vertical tablet instead of squares.
+- **A-Z icon** on the Teams header is larger on a vertical tablet (2.2em, was 1.4em).
+- **No "bar tab" prizes.** The example games and dev fixtures use gift cards, swag and drinks.
+- **Screenshots** retaken from the example game: Advanced Settings, Craft Prize (choose and pre-draw), Sort buttons, Halftime wager and Round scoring, dark and light.
+
 ## v23.56 - 2026-12-05
 
 - **Example games carry prizes.** Regular and Name That Tune examples have three prizes, Theme Night and Revolution Rivals have two (a mix of gift cards, bar tabs, swag and drinks). The Dev Tools fixtures set the same per mode.

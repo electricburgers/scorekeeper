@@ -858,7 +858,7 @@ function devBuildFixture(mode, key) {
     themeName: mode === "theme" ? "Dev Theme Night" : "",
     excludeTopN: 2,
     // Two or three prizes, varying by mode, so Final Results and the Craft Prize list have some to show.
-    prizes: { regular: ["$25 gift card", "$15 gift card", "$10 gift card"], theme: ["$30 bar tab", "Swag bag"], tune: ["$25 gift card", "Round of drinks", "$10 gift card"], rivals: ["$40 bar tab", "$20 gift card"] }[mode],
+    prizes: { regular: ["$25 gift card", "$15 gift card", "$10 gift card"], theme: ["$30 gift card", "Swag bag"], tune: ["$25 gift card", "Round of drinks", "$10 gift card"], rivals: ["$40 gift card", "$20 gift card"] }[mode],
   };
   s.gameStarted = key !== "pregame";
   // tied pairs (0&1, 2&3, ...) share every result; seed is what results are derived from.

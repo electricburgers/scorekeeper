@@ -2551,12 +2551,12 @@ input.at-limit,textarea.at-limit{border-color:var(--accent-orange);box-shadow:0 
 .cp-wide-btn .icon-ui{width:3.2rem;height:3.2rem}
 .cp-wide-btn .icon-emoji{font-size:2.6rem;line-height:1}
 .cp-wide-label{font-family:var(--font-body);font-size:1rem;font-weight:800;line-height:1.1;letter-spacing:.3px;text-align:left}
-/* iPad portrait: the wide bars are too big, so they go back to compact square icon-over-label tiles. */
+/* iPad portrait: Choose Craft Prize Winner and Start Drumroll stay landscape bars (icon beside a two-line label), just a little smaller. */
 @media(pointer:coarse) and (orientation:portrait) and (min-width:601px) and (max-width:1100px){
-.cp-btn-row .cp-wide-btn{flex-direction:column;gap:2px;width:5.5rem;height:5.5rem;min-height:0;padding:6px 4px}
+.cp-btn-row .cp-wide-btn{flex-direction:row;gap:10px;width:auto;min-width:11rem;height:auto;min-height:3.4rem;padding:6px 16px}
 .cp-wide-btn .icon-ui{width:2.4rem;height:2.4rem}
 .cp-wide-btn .icon-emoji{font-size:2.1rem}
-.cp-wide-label{font-size:max(12px,.8rem);text-align:center}
+.cp-wide-label{font-size:max(12px,.9rem);text-align:left}
 }
 .cp-preview-btn{opacity:.35;cursor:not-allowed}
 /* Trophy+name+"won!" are one flowing text span (not separate flex items) so a long team name
@@ -3865,7 +3865,23 @@ button:disabled,.cp-preview-btn{cursor:not-allowed}
 /* Pinned question header: it reaches over the block's own side borders (6px stripe on the left, 1px on the
    right) and rounds its top corners like the Q5 ribbon, so no vertical line runs up beside the ribbon. The
    padding gives back what the negative margins take, so nothing shifts when the header pins. */
-.question-block>.q-header.is-stuck{margin-inline:-6px -1px;padding-inline:16px 11px;border-radius:10px 10px 0 0}
-.question-block>.q-header.is-stuck .q-round-tag{border-radius:10px 10px 0 0}
+.question-block>.q-header.is-stuck{margin-inline:-6px -1px;padding-inline:10px;padding-bottom:7px;border-style:solid;border-width:0 1px 0 6px;border-left-color:inherit;border-right-color:inherit;border-radius:10px 10px 0 0;box-shadow:inset 0 -2px 0 var(--rt-bg,var(--mode-accent))}
+.question-block>.q-header.is-stuck .q-round-tag{border-radius:4px 4px 0 0}
 /* overflow:hidden would clip the header to the padding box, leaving the side borders showing, so while a header is pinned the block clips with overflow:clip and a 6px margin instead (the header reaches over the borders). */
 .question-block:has(>.q-header.is-stuck){overflow:clip;overflow-clip-margin:6px}
+/* Layout containment: opening or closing one question no longer re-lays out every other question's rows
+   (measured 3x faster on a 100-team roster). */
+.question-block{contain:layout style}
+/* The pinned header's outer corners are curved, which would expose the block's own square side borders behind
+   them. These corner patches repaint that spot in the card colour so the green stripe follows the curve. */
+.question-block>.q-header.is-stuck::before,.question-block>.q-header.is-stuck::after{content:"";position:absolute;top:0;width:10px;height:10px;pointer-events:none;z-index:2}
+.question-block>.q-header.is-stuck::before{left:-6px;background:radial-gradient(circle at 100% 100%,transparent 9.5px,var(--bg-card) 10px)}
+.question-block>.q-header.is-stuck::after{right:-1px;background:radial-gradient(circle at 0 100%,transparent 9.5px,var(--bg-card) 10px)}
+/* Advanced Settings: a one-line description under each setting's name. */
+.settings-row-text{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 0}
+.settings-desc{font-size:max(12px,.72rem);line-height:1.25;color:var(--text-muted);text-transform:none;letter-spacing:0;font-weight:400}
+/* Vertical tablet: the A-Z / Z-A icon on the Teams header (and question sort rows) was small beside its 40px button; make it nearly fill it. */
+@media (pointer:coarse) and (orientation:portrait) and (min-width:601px) and (max-width:1100px){
+  .q-alpha-btn:not(.team-guess-btn) .icon-ui{width:2.2em;height:2.2em}
+}
+.settings-row[hidden]{display:none}
