@@ -17,6 +17,11 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.69 - 2026-12-05
+
+- **Event Details section headers are pills.** Required, Craft Partner, Game Extras and Prizes each sit in a small pill with a thin line running to the card edge; "(Displays in Final Results)" moved to the right end of the Prizes line. "(but helpful)" removed.
+- Screenshots retaken (FAQ v1.114).
+
 ## v23.68 - 2026-12-05
 
 - **Event Details is one card again.** The separate "Event Details: Optional" card is gone. The card is titled "Event Details - <mode>" and has small headings inside: Required, Craft Partner, Game Extras and Prizes.
