@@ -70,8 +70,8 @@ const FIELD_MAX = {
   locale: 35,
 };
 const LOCK_BADGE_SVG = '<svg class="icon-ui" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="16" height="11" x="4" y="11" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
-const APP_VERSION = "v23.44"; // #Version Number — bump this manually when you release a new build
-const APP_VERSION_DATE = "Dec 5, 2026 5:36 AM"; // #Version Date — bump alongside APP_VERSION so folks can spot a stale build
+const APP_VERSION = "v23.45"; // #Version Number — bump this manually when you release a new build
+const APP_VERSION_DATE = "Dec 5, 2026 7:45 AM"; // #Version Date — bump alongside APP_VERSION so folks can spot a stale build
 // version.json (repo root) mirrors these two — see checkForUpdate() below for why, and bump it
 // in the same commit as these two or the update-available check starts lying: it'd either miss
 // a real new release (version.json still saying the old version) or nag a host running the
@@ -1624,7 +1624,11 @@ function updateStuckHeaders() {
   const heads = document.querySelectorAll("#mainContent :is(.q-header, .sw-header)");
   if (!heads.length) return;
   // Every header sticks at the same offset, so read the (slow) computed style once.
-  const top = parseFloat(getComputedStyle(heads[0]).top) || 0;
+  // Sticky `top` is measured from the scroll pane's edge. On tablet/desktop #mainContent scrolls on its
+  // own below the app header, so add the pane's viewport offset (on phones the page scrolls: offset 0).
+  const mc = document.getElementById("mainContent");
+  const paneTop = mc && getComputedStyle(mc).overflowY !== "visible" ? mc.getBoundingClientRect().top : 0;
+  const top = (parseFloat(getComputedStyle(heads[0]).top) || 0) + paneTop;
   heads.forEach((hd) => {
     const r = hd.getBoundingClientRect();
     const stuck = Math.abs(r.top - top) < 1.5 && hd.parentElement.getBoundingClientRect().top < r.top - 3;
