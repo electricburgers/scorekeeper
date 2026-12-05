@@ -387,16 +387,16 @@
       <section class="faq-section" id="event-details">
         <h2 class="faq-section-title">Event Details</h2>
         <p class="faq-section-sub">
-          One card at the top of the app, split into sections. <strong>Required</strong> holds Date, Quiz ID, Host Name and Location. <strong>Craft Partner</strong>, <strong>Game Extras</strong> (bonus item, restaurant staff) and <strong>Prizes</strong> are optional, but helpful.
+          One card at the top of the app. The top holds Date, Quiz ID, Host Name and Location. Below that, <strong>Craft Partner</strong>, <strong>Game Extras</strong> (bonus item, restaurant staff) and <strong>Prizes</strong> are optional, but helpful.
         </p>
 
         <div class="faq-shot">
           <img
             loading="lazy"
-            width="1480" height="1732" decoding="async"
+            width="1468" height="1668" decoding="async"
             src="screenshots/event-details.webp"
             data-shot-base="event-details"
-            alt="The Event Details card with its Required, Craft Partner, Game Extras and Prizes sections, filled in with the sample game's Date, Quiz ID, Host Name, Location, Partner Name, Partner Town, Bonus Item, Restaurant Staff and prizes"
+            alt="The Event Details card with Date, Quiz ID, Host Name and Location, then Craft Partner, Game Extras and Prizes sections, filled in with the sample game's Date, Quiz ID, Host Name, Location, Partner Name, Partner Town, Bonus Item, Restaurant Staff and prizes"
             onerror="faqShotFallback(this,'Event Details section, fully filled in using the sample game')"
           />
         </div>
@@ -1752,6 +1752,40 @@
             </p>
           </div>
         </details>
+
+        <details class="faq-item" id="q-save-team-names-to-a-file">
+          <summary>
+            <span class="faq-q-text">Can I save my team names to a file, or load a list of names I already have?</span><span class="faq-q-arrow">▼</span>
+          </summary>
+          <div class="faq-a">
+            <p>
+              Yes. Open <strong>Settings</strong>, tap <strong>Advanced Settings</strong>
+              and tap <strong>Manage</strong> next to <strong>Saved Team Names</strong>.
+              <strong>Export names</strong> downloads the whole saved list as a plain
+              text file, one name per line. Any team names in the game you have open
+              that aren't saved yet are added to the list first.
+              <strong>Import names</strong> reads a text file the same way and adds
+              its names to the saved list.
+            </p>
+            <div class="faq-shot">
+              <img
+                loading="lazy"
+                width="784" height="1187" decoding="async"
+                src="screenshots/team-names-dialog.webp"
+                data-shot-base="team-names-dialog"
+                alt="The Saved team names dialog with the Import from past games, A-Z, Export names and Import names buttons above the list of saved names"
+                onerror="faqShotFallback(this,'Saved team names dialog with the Export names and Import names buttons')"
+              />
+            </div>
+            <p>
+              Names already on the list are skipped, and so are placeholders like
+              "Team 3". An imported file keeps its order, with the first line
+              showing as the newest. Handy for moving your regulars to another
+              device, or for pasting in a list from a spreadsheet.
+            </p>
+          </div>
+        </details>
+
       </section>
 
       <!-- ============================== AUTOSAVE ============================== -->

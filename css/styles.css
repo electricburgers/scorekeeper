@@ -1773,10 +1773,10 @@ input[list]::-webkit-calendar-picker-indicator{opacity:0}
 [role="button"]{outline:none}
 .meta-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .meta-grid .full{grid-column:1/-1}
-/* v23.68 Event Details: one card with small section headings (Required, Craft Partner, Game Extras, Prizes). */
+/* v23.68 Event Details: one card with small section headings (Craft Partner, Game Extras, Prizes). */
 .meta-sub{display:flex;align-items:center;gap:10px;margin:16px 0 8px;font-size:max(12px,.8rem)}
 .meta-pill{flex:none;font-family:var(--font-display);font-size:max(12px,.8rem);font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--text-primary);background:var(--bg-input);border:1px solid var(--border-control);border-radius:999px;padding:3px 12px 5px}
-#sec-meta .section-body>.meta-sub:first-child{margin-top:10px}
+#sec-meta .section-body>.meta-grid:first-child{margin-top:12px}
 .meta-rule{flex:1 1 auto;height:1px;background:var(--border-control)}
 .opt-sub{flex:none;font-family:var(--font-body);font-size:max(12px,.7rem);font-weight:500;text-transform:none;letter-spacing:0;color:var(--text-secondary)}
 /* Required-before-scoring fields (Location) — same visual language as the
