@@ -52,6 +52,7 @@ const BONUS_Q_STYLE = {
 // file. The numbers are sized to what each field is for rather than to a round number — a quiz ID
 // is a code, a team name has to fit the scoresheet's 220pt column, the staff list is a handful of
 // first names, and the winner script is a paragraph read aloud.
+const MAX_PRIZES = 10; // prize lines in Event Details (1st place, 2nd, ...)
 const FIELD_MAX = {
   quizId: 24,
   hostName: 40,
@@ -61,6 +62,7 @@ const FIELD_MAX = {
   bonusItem: 60,
   staffNames: 200,
   themeName: 40,
+  prize: 40,
   teamName: 40,
   craftScript: 600,
   teamNotes: 500,
@@ -70,8 +72,8 @@ const FIELD_MAX = {
   locale: 35,
 };
 const LOCK_BADGE_SVG = '<svg class="icon-ui" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="16" height="11" x="4" y="11" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
-const APP_VERSION = "v23.46"; // #Version Number — bump this manually when you release a new build
-const APP_VERSION_DATE = "Dec 5, 2026 7:47 AM"; // #Version Date — bump alongside APP_VERSION so folks can spot a stale build
+const APP_VERSION = "v23.47"; // #Version Number — bump this manually when you release a new build
+const APP_VERSION_DATE = "Dec 5, 2026 8:09 AM"; // #Version Date — bump alongside APP_VERSION so folks can spot a stale build
 // version.json (repo root) mirrors these two — see checkForUpdate() below for why, and bump it
 // in the same commit as these two or the update-available check starts lying: it'd either miss
 // a real new release (version.json still saying the old version) or nag a host running the
@@ -1438,6 +1440,58 @@ async function startTutorial() {
 // SECTION: STANDINGS + FINAL RESULTS: the halftime/final tables and the end-of-night summary
 // Sort modes (entry order, shuffled, ascending, descending) exist so the host can reveal winners dramatically.
 // ============================================================================
+// PRIZES (Event Details): meta.prizes[i] is the prize for place i+1. 1st-3rd always show; "Add prize"
+// adds 4th, 5th, ... and each extra line has a remove button. All optional.
+function prizeFieldsHtml() {
+  const PRIZE_HINT = "Displays in Final Results";
+  const pr = gameState.meta.prizes || [];
+  const n = Math.max(3, pr.length);
+  let h = "";
+  for (let i = 0; i < n; i++) {
+    const lbl = ordinal(i + 1) + " place prize";
+    h += `<div class="prize-row full"><div class="field" title="${PRIZE_HINT}"><label>${ICON_GIFT} ${lbl} <span class="field-opt">(optional)</span></label><input type="text" maxlength="${FIELD_MAX.prize}" aria-label="${lbl}" title="${PRIZE_HINT}" value="${esc(pr[i] || "")}" placeholder="e.g., $25 bar tab" onchange="setPrize(${i},this.value)"></div>${i >= 3 ? `<button class="btn prize-remove" type="button" aria-label="Remove ${lbl}" title="Remove ${lbl}" onclick="removePrize(${i})">${X_ICON_SVG}</button>` : ""}</div>`;
+  }
+  h += `<div class="field full prize-actions"><button class="btn" type="button" onclick="addPrize()" ${n >= MAX_PRIZES ? "disabled" : ""}><span class="add-plus" aria-hidden="true">+</span> Add prize</button><span class="fr-note" title="${PRIZE_HINT}">${PRIZE_HINT}</span></div>`;
+  return h;
+}
+// The place's prize, then "CB Prize" when the team won the craft beer drawing (like any other prize).
+function prizeLineHtml(place, ti) {
+  const p = ((gameState.meta.prizes || [])[place - 1] || "").trim();
+  const cb = gameState.teams[ti] && gameState.teams[ti].craftPrize;
+  return (
+    (p ? `<div class="fr-prize">${ICON_GIFT}<span>${esc(p)}</span></div>` : "") +
+    (cb ? `<div class="fr-prize">${ICON_GIFT}<span>CB Prize</span></div>` : "")
+  );
+}
+// Redraw only the Final Results body, so typing a prize never costs the field its focus.
+function refreshFinalResults() {
+  const el = document.querySelector("#sec-final .section-body");
+  if (el) el.innerHTML = renderFinalResults();
+}
+function setPrize(i, v) {
+  const pr = (gameState.meta.prizes = gameState.meta.prizes || []);
+  while (pr.length <= i) pr.push("");
+  pr[i] = String(v).trim().slice(0, FIELD_MAX.prize);
+  autosave();
+  refreshFinalResults();
+}
+function addPrize() {
+  const pr = (gameState.meta.prizes = gameState.meta.prizes || []);
+  while (pr.length < 3) pr.push("");
+  if (pr.length >= MAX_PRIZES) return;
+  pr.push("");
+  autosave();
+  renderLeft();
+  const ins = document.querySelectorAll("#sec-meta .prize-row input");
+  if (ins.length) ins[ins.length - 1].focus();
+}
+function removePrize(i) {
+  const pr = gameState.meta.prizes || [];
+  if (i < 3 || i >= pr.length) return;
+  pr.splice(i, 1);
+  autosave();
+  renderLeft();
+}
 function renderFinalResults() {
   if (!gameState.teams.length)
     return '<p class="fr-note">Add teams and score the game to see final results.</p>';
@@ -1458,7 +1512,7 @@ function renderFinalResults() {
     h +=
       `<tr class="${r.tie ? "fr-tie" : ""}${medal}${pausedRowCls(r.index)}" role="button" tabindex="0" title="${esc(r.name)} \u2014 ${tapWord()} to view team report" onclick="openAudit(${r.index})">` +
       `<td class="fr-place" data-label="Place">${ordinal(r.place)}</td>` +
-      `<td class="fr-name" data-label="Team"><span class="ta-name-clickable">${esc(r.name)}</span>${pausedMark(r.index)}${r.tie ? ` <span class="fr-tiebadge${r.tieWinner ? " fr-win" : ""}">${r.tieWinner ? CHECK_ICON_SVG + " closer" : "tie"}</span>` : ""}</td>` +
+      `<td class="fr-name" data-label="Team"><span class="ta-name-clickable">${esc(r.name)}</span>${pausedMark(r.index)}${r.tie ? ` <span class="fr-tiebadge${r.tieWinner ? " fr-win" : ""}">${r.tieWinner ? CHECK_ICON_SVG + " closer" : "tie"}</span>` : ""}${prizeLineHtml(r.place, r.index)}</td>` +
       `<td class="fr-score" data-label="Score">${r.score}</td>` +
       `<td class="fr-guess" data-label="Guess">${r.guess == null ? "\u2014" : r.guess}</td>` +
       `<td class="fr-diff${r.tieWinner ? " fr-diff-win" : ""}" data-label="Diff *">${r.guess == null ? "\u2014" : diffSigned}</td>` +
@@ -1805,6 +1859,7 @@ function renderLeftBody(keepId) {
     <div class="field"><label>Partner Town</label><input type="text" maxlength="40" aria-label="Partner Town" list="partnerTownList" autocomplete="off" value="${esc(gameState.meta.craftPartnerTown)}" placeholder="Town — search or type your own" ${metaLocked ? "disabled" : ""} onchange="gameState.meta.craftPartnerTown=this.value;autosave();"></div>
     <div class="field full"><label>Bonus Item (+5)</label><input type="text" maxlength="60" aria-label="Bonus Item description" value="${esc(gameState.meta.bonusItem)}" placeholder="e.g., something red, deck of cards" onchange="gameState.meta.bonusItem=this.value;autosave();"></div>
     <div class="field full"><label>Restaurant Staff</label><textarea class="meta-textarea staff-names-input" maxlength="200" aria-label="Restaurant staff names" rows="2" placeholder="Server / bartender names to shout out" oninput="setStaffNames(this.value)">${esc(gameState.meta.staffNames || "")}</textarea></div>
+    ${prizeFieldsHtml()}
   </div><p class="fr-note${metaLocked ? "" : " fr-note-pending"}"><svg class="icon-ui" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Locked once scoring starts, so it can't drift mid-game. Typo? <a href="#" onclick="event.preventDefault();toggleUnlockEventDetails();">Unlock to fix it</a>.</p></div></div>`;
   cut();
 

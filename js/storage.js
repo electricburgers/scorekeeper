@@ -545,9 +545,14 @@ const IMPORT_FIELDS = [
   { key: "location", label: "Brewery location", get: (d) => d.meta && d.meta.location },
   { key: "hostName", label: "Host name", get: (d) => d.meta && d.meta.hostName },
   { key: "staffNames", label: "Restaurant staff", get: (d) => d.meta && d.meta.staffNames },
+  { key: "prizes", label: "Prizes", get: (d) => importPrizes(d).filter(Boolean).join(", ") },
   { key: "teams", label: "Team names", get: (d) => importTeamNames(d).join(", ") },
 ];
 let importData = null;
+function importPrizes(d) {
+  const p = d && d.meta && Array.isArray(d.meta.prizes) ? d.meta.prizes : [];
+  return p.slice(0, MAX_PRIZES).map((x) => String(typeof x === "string" ? x : "").trim().slice(0, FIELD_MAX.prize));
+}
 function importTeamNames(d) {
   const seen = new Set();
   return (Array.isArray(d && d.teams) ? d.teams : [])
@@ -622,6 +627,7 @@ function applyImport() {
   ["location", "hostName", "staffNames"].forEach((k) => {
     if (keys.includes(k)) meta[k] = String(d.meta[k] || "").trim().slice(0, FIELD_MAX[k]);
   });
+  if (keys.includes("prizes")) meta.prizes = importPrizes(d);
   if (keys.includes("teams")) {
     const next = freshState();
     next.teams = importTeamNames(d).map((n) => freshTeam(n));

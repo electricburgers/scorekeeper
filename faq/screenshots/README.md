@@ -33,7 +33,7 @@ comparison it exists to make.
 
 | File | What to capture | Used in |
 |---|---|---|
-| `event-details.webp` | The Event Details section, expanded, fully filled in (Date, Quiz ID, Host Name, Location, Craft Partner, Partner Town, Bonus Item, Restaurant Staff). | Event Details |
+| `event-details.webp` | The Event Details section, expanded, fully filled in (Date, Quiz ID, Host Name, Location, Craft Partner, Partner Town, Bonus Item, Restaurant Staff, and the 1st-4th place prize fields with a prize typed in each). | Event Details |
 | `teams-list.webp` | A few rows of the Teams section — name field, the CB +3 / Bonus +5 checkboxes, the Score Guess field, with the grey trash-can delete button on the left of each row and the rounded-rectangle pause button on the right. | Teams |
 | `round-scoring.webp` | One round expanded, with a mix of green (correct), red (incorrect), and idle wager buttons across a few teams/questions. | Scoring Rounds |
 | `beer-round.webp` | A bonus (Q5) question where every team is marked correct, showing the gold wash and the 🍺 Beer Round! badge. The standalone "Everyone got it right!" banner was removed in app v18.57 — the badge and the gold block are the whole treatment now. Round 3's Q5 in the sample game is one; otherwise mark a question correct for every team by hand. | Scoring Rounds |

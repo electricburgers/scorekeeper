@@ -172,6 +172,7 @@ function freshState() {
       craftPartnerTown: "",
       bonusItem: "",
       staffNames: "",
+      prizes: [], // prize text by place: [0] = 1st place; shown under the team in Final Results
       excludeTopN: 2,
       mode: "regular",
       themeName: "",
@@ -271,6 +272,9 @@ function migrateState(s) {
     s.meta[k] = typeof s.meta[k] === "string" ? s.meta[k] : "";
   });
   if (!GAME_MODES.includes(s.meta.mode)) s.meta.mode = "regular";
+  s.meta.prizes = (Array.isArray(s.meta.prizes) ? s.meta.prizes : [])
+    .slice(0, MAX_PRIZES)
+    .map((p) => String(typeof p === "string" ? p : "").slice(0, FIELD_MAX.prize));
   // The same limits the inputs carry as maxlength, applied again to whatever comes IN. maxlength
   // only stops a person typing past it — it does nothing for a value arriving from a loaded .json
   // file, an older session saved before these limits existed, or a paste handled by script. The
