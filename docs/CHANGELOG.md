@@ -17,6 +17,10 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.53 - 2026-12-05
+
+- **CB Prize pill in the score sidebar** sits on its own line under the team name instead of beside it, where it was cut off on a tablet in portrait.
+
 ## v23.52 - 2026-12-05
 
 - **Craft Prize winner line** ("Team won!") uses the beer icon instead of the trophy.
