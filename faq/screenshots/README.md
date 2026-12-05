@@ -33,7 +33,7 @@ comparison it exists to make.
 
 | File | What to capture | Used in |
 |---|---|---|
-| `event-details.webp` | The single Event Details card with its Required, Craft Partner, Game Extras and Prizes sections (Partner Name, Partner Town, Bonus Item, Restaurant Staff, Prizes), sample game loaded. Dark + light. | Event Details |
+| `event-details.webp` | The single Event Details card with Date, Quiz ID, Host Name and Location, then the Craft Partner, Game Extras and Prizes sections (Partner Name, Partner Town, Bonus Item, Restaurant Staff, Prizes), sample game loaded. Dark + light. | Event Details |
 | `teams-list.webp` | A few rows of the Teams section — name field, the CB +3 / Bonus +5 checkboxes, the Score Guess field, with the grey trash-can delete button on the left of each row and the rounded-rectangle pause button on the right. | Teams |
 | `round-scoring.webp` | One round expanded, with a mix of green (correct), red (incorrect), and idle wager buttons across a few teams/questions. | Scoring Rounds |
 | `beer-round.webp` | A bonus (Q5) question where every team is marked correct, showing the gold wash and the 🍺 Beer Round! badge. The standalone "Everyone got it right!" banner was removed in app v18.57 — the badge and the gold block are the whole treatment now. Round 3's Q5 in the sample game is one; otherwise mark a question correct for every team by hand. | Scoring Rounds |
@@ -61,6 +61,7 @@ comparison it exists to make.
 | `pdf-export.webp` | The downloaded PDF scoresheet — same header plus full standings. | Exporting |
 | `jd-upload-form.webp` | The Game Confirmation page, opened in its own browser tab. | Exporting |
 | `sound-test-buttons.webp` | The Craft Prize Drawing's Test Sounds bar — the square Roll / Fade out / Crash / Horn buttons (Advanced Settings → Manual Drumroll Control **and** Sound Test Buttons both on). | Tips & Tricks |
+| `team-names-dialog.webp` | The Saved team names dialog (Settings → Advanced Settings → Saved Team Names → Manage) with the sample game's names saved: the Import from past games, A-Z, Export names and Import names buttons and the list. Dark + light. | Import from a Saved Game |
 | `settings-panel.webp` | The main Settings panel open (gear icon): Game Mode, Theme, Font size, Color Vision, Import info from prev. games, Sample Data, Backups, Help, App Preferences, and the collapsed Advanced Settings toggle. | Getting Started |
 | `tutorial-spotlight.webp` | Mid-tour: the dimmed spotlight overlay around a highlighted control, with the callout box (step text, "Step X of Y", Back/Next, Skip Tutorial) visible. | Interactive Tutorial |
 | `advanced-settings.webp` | Advanced Settings expanded: the Display, Scoring, Timer, Craft Prize and Tools groups, with Manual Drumroll Control on so Drumroll Crossfade and Sound Test Buttons show. | Tips & Tricks |

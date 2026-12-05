@@ -2,6 +2,16 @@
 
 All notable changes to the Scorekeeper FAQ site are documented here.
 
+## [1.115] - 5 Dec 2026
+
+### Changed
+
+- Event Details section text no longer mentions a Required header (the header was removed).
+
+### Added
+
+- New entry "Can I save my team names to a file, or load a list of names I already have?" in Import from a Saved Game, with a Saved team names dialog screenshot (dark and light). Retook the Settings panel and other app screenshots for v23.71.
+
 ## [1.114] - 5 Dec 2026
 
 ### Changed
