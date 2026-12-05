@@ -17,6 +17,10 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.73 - 2026-12-05
+
+- **Narrower Team Report.** The report is no longer as wide, so the points sit closer to correct / incorrect instead of far across the right edge.
+
 ## v23.72 - 2026-12-05
 
 - **"Typo? Unlock to fix it" on its own line** in Event Details' lock note.
