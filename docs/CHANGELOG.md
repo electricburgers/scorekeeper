@@ -17,6 +17,11 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.41 - 2026-12-04
+
+- **Round ribbon uses the mode color.** The "ROUND N" band on a pinned header was plain black or white. It is now filled with the game mode's accent (`--mode-accent`, so it follows theme, mode and color-vision palette) with a centered label, short rules either side, and an accent underline on the pinned header. New `--on-mode-accent` picks black or white label text per palette.
+- **Locked questions are obvious.** A locked Q1-Q4, Q5 bonus or special wager gets a dashed frame (an outline, so nothing shifts on unlock), diagonal hatching on header and body, grayscale answers, and a solid padlock badge ("Score Q3 first"). The existing toast on tap is unchanged.
+
 ## v23.40 - 2026-12-04
 
 - **Q1 badge smaller and centered at rest.** v23.39's badge was too big and looked low because the 14px round-ribbon band was reserved but invisible. The question header now has equal padding above and below at rest, with a smaller Done / N left badge (1.2rem, was 1.45rem). On pin the ribbon band is added on top, the padding under it shrinks and the badge eases down to 1rem, so the row is centered under the ribbon and the bar keeps nearly the same height. Q5 bonus and special-wager headers are unchanged.
