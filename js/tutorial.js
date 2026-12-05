@@ -433,7 +433,7 @@ const Tutorial = (function () {
       } else if (t === "#sec-meta") {
         out.push({
           ...s,
-          text: "Every game starts with Event Details — I've pre-filled the date, location, craft partner, bonus item, and restaurant staff. You'll fill in Theme Name, Quiz ID and Host Name next.",
+          text: "Every game starts with Event Details, the required part. I've pre-filled the date and location. You'll fill in Theme Name, Quiz ID and Host Name next. Craft partner, bonus item, restaurant staff and prizes live in the Event Details: Optional card just below.",
         });
       } else if (t === '.team-entry:first-child input[type="number"]') {
         out.push({ ...s, text: s.text.replace("1-146", "1-95") });
@@ -484,7 +484,7 @@ const Tutorial = (function () {
       },
       {
         target: "#sec-meta",
-        text: "Every game starts with Event Details — I've pre-filled the date, location, craft partner, bonus item, and restaurant staff. You'll fill in Quiz ID and Host Name next.",
+        text: "Every game starts with Event Details, the required part. I've pre-filled the date and location. You'll fill in Quiz ID and Host Name next. Craft partner, bonus item, restaurant staff and prizes live in the Event Details: Optional card just below.",
         advance: "manual",
       },
       {
@@ -506,7 +506,7 @@ const Tutorial = (function () {
       {
         target: ".prize-row input",
         calloutPosition: "above",
-        text: `Optional: list your prizes here, 1st place, 2nd place and 3rd. ${tapWordCap()} Add prize for more places, up to 10. Each prize shows in a colored gift pill under the team's name in Final Results. ${tapWordCap()} Next to keep going.`,
+        text: `In the Event Details: Optional card, list your prizes here, 1st place, 2nd place and 3rd. ${tapWordCap()} Add prize for more places, up to 10. Each prize shows in a colored gift pill under the team's name in Final Results. ${tapWordCap()} Next to keep going.`,
         advance: "manual",
       },
       {

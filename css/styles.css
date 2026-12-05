@@ -1778,6 +1778,7 @@ input[list]::-webkit-calendar-picker-indicator{opacity:0}
 #sec-meta-opt .section-body>.meta-sub:first-child{margin-top:10px}
 .opt-hint{display:none;font-family:var(--font-body);font-size:max(12px,.75rem);font-weight:600;text-transform:none;letter-spacing:0;color:var(--text-secondary)}
 .section.collapsed .opt-hint{display:inline}
+.opt-sub{display:block;flex-basis:100%;font-family:var(--font-body);font-size:max(12px,.7rem);font-weight:500;text-transform:none;letter-spacing:0;color:var(--text-muted);margin-top:1px}
 /* Required-before-scoring fields (Location) — same visual language as the
    team guess-missing state so both validation cues read consistently. */
 .field.field-invalid>label{color:var(--txt-orange)}
@@ -3836,7 +3837,6 @@ button:disabled,.cp-preview-btn{cursor:not-allowed}
 .prize-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .fr-prize{display:flex;align-items:center;gap:4px;margin-top:2px;font-size:max(12px,.78rem);font-weight:600;color:var(--text-secondary);line-height:1.2}
 .fr-prize .icon-ui,.fr-prize .icon-emoji{flex:none;width:1.1em;height:1.1em;font-size:1em}
-.field-opt{font-weight:400;color:var(--text-muted);text-transform:none;letter-spacing:0}
 .prize-row .field label .icon-ui,.prize-row .field label .icon-emoji{width:1.1em;height:1.1em;vertical-align:-.15em}
 .cp-excluded-prize{display:inline-flex;align-items:center;gap:4px;margin-left:8px;color:var(--text-secondary);font-size:max(12px,.85em);font-weight:600}
 .cp-excluded-prize .icon-ui,.cp-excluded-prize .icon-emoji{width:1.1em;height:1.1em;font-size:1em}

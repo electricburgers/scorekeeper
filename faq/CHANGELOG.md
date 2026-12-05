@@ -2,6 +2,12 @@
 
 All notable changes to the Scorekeeper FAQ site are documented here.
 
+## [1.112] - 5 Dec 2026
+
+### Changed
+
+- Event Details section now covers the two cards (Event Details, Required, and Event Details: Optional, but helpful). Craft Partner field renamed Partner Name, Prizes note moved under its heading. Retook Event Details, tutorial spotlight, Settings panel and theme screenshots (dark and light).
+
 ## [1.111] - 5 Dec 2026
 
 ### Changed
