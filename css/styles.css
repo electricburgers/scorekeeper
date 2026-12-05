@@ -3860,3 +3860,5 @@ button:disabled,.cp-preview-btn{cursor:not-allowed}
 @media (min-width:601px){
   .qtimer-display{font-size:1.85rem;padding-block:2px}
 }
+/* Score sidebar: the CB Prize pill sits on its own line under the team name so a narrow sidebar never cuts it off. */
+.sr-name .cb-tag{display:table;margin:2px 0 0}
