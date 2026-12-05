@@ -2629,7 +2629,7 @@ input.at-limit,textarea.at-limit{border-color:var(--accent-orange);box-shadow:0 
 .confirm-actions{display:flex;justify-content:flex-end;gap:8px}
 .import-modal{max-width:26rem;max-height:90vh;overflow:auto}
 .import-title{font-weight:700;margin-bottom:10px}
-.import-bulk{display:flex;gap:8px;margin-bottom:10px}
+.import-bulk{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
 .import-list{display:flex;flex-direction:column;gap:4px;margin-bottom:14px}
 .import-row{display:flex;align-items:flex-start;gap:10px}
 .import-text{display:flex;flex-direction:column;min-width:0}

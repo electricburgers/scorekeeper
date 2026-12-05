@@ -436,6 +436,62 @@ async function onTeamNamesFilesPicked(e) {
       (bad ? " " + bad + " file" + s(bad) + " skipped (not a valid save)." : ""),
   );
 }
+// ---- Team names .txt export / import (Saved team names dialog) ----
+// Export: the current game's team names not already saved are added to the saved list first, then
+// the whole saved list (newest first) downloads as one name per line.
+function exportTeamNames() {
+  const have = new Set(loadTeamNameHistory().map((e) => e.n.toLowerCase()));
+  const now = Date.now();
+  const fresh = [];
+  for (const t of gameState.teams) {
+    const n = String((t && t.name) || "").trim().slice(0, FIELD_MAX.teamName);
+    if (isPlaceholderTeamName(n) || have.has(n.toLowerCase())) continue;
+    have.add(n.toLowerCase());
+    fresh.push({ n, t: now - fresh.length });
+  }
+  if (fresh.length) {
+    importTeamEntries(fresh);
+    renderTeamNamesDialog();
+  }
+  const list = loadTeamNameHistory();
+  if (!list.length) {
+    appAlert("No team names to export yet.");
+    return;
+  }
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([list.map((e) => e.n).join("\n") + "\n"], { type: "text/plain" }));
+  a.download = "Scorekeeper Team Names.txt";
+  a.click();
+}
+function pickTeamNamesTxt() {
+  document.getElementById("teamNamesTxtInput").click();
+}
+// Import: one name per line, added to the saved list (a name already there keeps its spelling).
+// File order is kept: the first line ranks newest.
+async function onTeamNamesTxtPicked(e) {
+  const files = [...e.target.files];
+  e.target.value = "";
+  if (!files.length) return;
+  const now = Date.now();
+  const entries = [];
+  let bad = 0;
+  for (const f of files) {
+    try {
+      (await readFileText(f)).replace(/^\uFEFF/, "").split(/\r?\n/).forEach((line) => {
+        const n = line.trim().slice(0, FIELD_MAX.teamName);
+        if (!isPlaceholderTeamName(n)) entries.push({ n, t: now - entries.length });
+      });
+    } catch (err) {
+      bad++;
+    }
+  }
+  const added = importTeamEntries(entries);
+  renderTeamNamesDialog();
+  appAlert(
+    "Added " + added + " new name" + (added === 1 ? "" : "s") + " to the saved list." +
+      (bad ? " " + bad + " file" + (bad === 1 ? "" : "s") + " could not be read." : ""),
+  );
+}
 function openTeamNamesDialog() {
   renderTeamNamesDialog();
   document.getElementById("teamNamesOverlay").classList.add("show");
