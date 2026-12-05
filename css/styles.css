@@ -3856,3 +3856,7 @@ button:disabled,.cp-preview-btn{cursor:not-allowed}
 /* Team Report header: prize(s) the team won, as pills under the rank line. */
 .audit-head .aud-prizes{display:flex;flex-wrap:wrap;gap:4px 6px;text-transform:none;letter-spacing:0;font-family:var(--font-body)}
 .audit-head .aud-prizes .fr-prize{margin-top:2px}
+/* Tablet/desktop: larger timer digits in the same box height (24px text + 10px padding before; 29.6px + 4px now, ~42px either way). */
+@media (min-width:601px){
+  .qtimer-display{font-size:1.85rem;padding-block:2px}
+}
