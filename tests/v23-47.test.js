@@ -32,11 +32,11 @@ describe("v23.47 prizes", () => {
     assert.equal(d.querySelectorAll("#sec-meta .prize-row input").length, 9);
   });
   it("Final Results prints the prize under the team in that place, and CB Prize for the drawing winner", () => {
-    evalIn(window, `gameState.teams=[freshTeam("Alpha"),freshTeam("Beta")];gameState.meta.prizes=["Bar tab","Swag"];gameState.teams[1].craftPrize=true;`);
+    evalIn(window, `gameState.teams=[freshTeam("Alpha"),freshTeam("Beta")];gameState.meta.prizes=["Round of drinks","Swag"];gameState.teams[1].craftPrize=true;`);
     const html = evalIn(window, "renderFinalResults()");
     const rows = [...new window.DOMParser().parseFromString(html, "text/html").querySelectorAll("tbody tr")];
     const first = rows.find((r) => /1st/.test(r.textContent));
-    assert.match(first.querySelector(".fr-prize").textContent, /Bar tab/);
+    assert.match(first.querySelector(".fr-prize").textContent, /Round of drinks/);
     assert.match(html, /CB Prize/);
   });
   it("importPrizes reads a saved game's prizes", () => {

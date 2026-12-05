@@ -72,8 +72,8 @@ const FIELD_MAX = {
   locale: 35,
 };
 const LOCK_BADGE_SVG = '<svg class="icon-ui" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="16" height="11" x="4" y="11" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
-const APP_VERSION = "v23.56"; // #Version Number — bump this manually when you release a new build
-const APP_VERSION_DATE = "Dec 5, 2026 8:56 AM"; // #Version Date — bump alongside APP_VERSION so folks can spot a stale build
+const APP_VERSION = "v23.57"; // #Version Number — bump this manually when you release a new build
+const APP_VERSION_DATE = "Dec 5, 2026 9:12 AM"; // #Version Date — bump alongside APP_VERSION so folks can spot a stale build
 // version.json (repo root) mirrors these two — see checkForUpdate() below for why, and bump it
 // in the same commit as these two or the update-available check starts lying: it'd either miss
 // a real new release (version.json still saying the old version) or nag a host running the
@@ -962,14 +962,18 @@ function hapticPulse(pattern) {
 // screen awake). The browser drops the lock whenever the page is hidden, so it is re-requested
 // when the page becomes visible again. No-op where navigator.wakeLock doesn't exist.
 let wakeLockSentinel = null;
+// A request is async and this runs on every render, so without this guard each render during the wait
+// started another request, and the extra sentinels were never released (iOS Safari is touchy about that).
+let wakeLockPending = false;
 async function syncWakeLock() {
-  if (!("wakeLock" in navigator)) return;
+  if (!("wakeLock" in navigator) || wakeLockPending) return;
   const want =
     !!loadPrefs().keepAwake &&
     document.visibilityState === "visible" &&
     gameState.teams.length > 0;
   try {
     if (want && !wakeLockSentinel) {
+      wakeLockPending = true;
       const s = await navigator.wakeLock.request("screen");
       wakeLockSentinel = s;
       s.addEventListener("release", () => {
@@ -982,6 +986,8 @@ async function syncWakeLock() {
     }
   } catch (e) {
     wakeLockSentinel = null; // denied (low battery, etc.): fine, try again on the next render
+  } finally {
+    wakeLockPending = false;
   }
 }
 

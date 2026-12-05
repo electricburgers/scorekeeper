@@ -443,8 +443,20 @@ function openTeamNamesDialog() {
 function closeTeamNamesDialog() {
   document.getElementById("teamNamesOverlay").classList.remove("show");
 }
+// A-Z or newest first (the saved order), for Settings > Saved Team Names.
+let teamNamesAlpha = false;
+function toggleTeamNamesSort() {
+  teamNamesAlpha = !teamNamesAlpha;
+  renderTeamNamesDialog();
+}
 function renderTeamNamesDialog() {
   const list = loadTeamNameHistory();
+  if (teamNamesAlpha) list.sort((a, b) => a.n.localeCompare(b.n, undefined, { sensitivity: "base", numeric: true }));
+  const sortBtn = document.getElementById("teamNamesSortBtn");
+  if (sortBtn) {
+    sortBtn.setAttribute("aria-pressed", String(teamNamesAlpha));
+    sortBtn.classList.toggle("active", teamNamesAlpha);
+  }
   const box = document.getElementById("teamNamesList");
   box.replaceChildren(
     ...list.map((e) => {
@@ -717,7 +729,7 @@ function scaleSampleGuesses(s, limit) {
 function toThemeSample(s) {
   s.meta.mode = "theme";
   s.meta.themeName = "The Simpsons";
-  s.meta.prizes = ["$30 bar tab", "Trivia Rev swag bag"];
+  s.meta.prizes = ["$30 gift card", "Trivia Rev swag bag"];
   s.wager1 = {};
   // The Regular example's guesses run higher than Theme Night's 95-point ceiling, so scale them
   // all down together (highest guess becomes 95) rather than piling several teams onto 95.
@@ -769,7 +781,7 @@ function toTuneSample(s) {
 function toRivalsSample(s) {
   toTuneSample(s);
   s.meta.mode = "rivals";
-  s.meta.prizes = ["$40 bar tab", "$20 gift card"];
+  s.meta.prizes = ["$40 gift card", "$20 gift card"];
   scaleSampleGuesses(s, 210);
   s.rounds.forEach((r, ri) =>
     r.questions.forEach((q, qi) =>

@@ -2,6 +2,13 @@
 
 All notable changes to the Scorekeeper FAQ site are documented here.
 
+## [1.110] - 5 Dec 2026
+
+### Changed
+
+- Retook the Advanced Settings (now with a description under each setting), Craft Prize (choose and pre-draw), Sort buttons, Halftime wager and Round scoring screenshots, dark and light, from the example game.
+- Craft Prize Eligible List answer notes the button is hidden for now.
+
 ## [1.109] - 5 Dec 2026
 
 ### Changed
