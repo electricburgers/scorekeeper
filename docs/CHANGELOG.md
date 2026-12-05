@@ -17,6 +17,14 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.48 - 2026-12-05
+
+- **One number font.** Every digit now draws in Space Grotesk (a digits-only `@font-face` placed first in the Inter stack), and the timer and Final Results Guess/Diff columns no longer use the system monospace.
+- **Prize gift colors.** Event Details gift boxes cycle gold, blue, green, purple and coral for places 1-5, then repeat; all clear 4.5:1 on the surfaces in both themes (light gold is 4.14:1 on the hover surface).
+- **Tablet widths.** Bonus Item and prize entry fields cap at 28rem above 600px.
+- **Prize pills.** Prizes in Final Results sit in a bordered, filled pill so they stand out.
+- **CB Prize** in Final Results uses the beer icon; the Craft Prize draw's excluded list aligns rank, name and prize in columns.
+
 ## v23.47 - 2026-12-05
 
 - **Prizes.** Event Details ends with optional 1st, 2nd and 3rd place prize fields (gift icon, "Displays in Final Results" hover tip and helper text, 40 characters each) and **Add prize** for 4th and up to 10 places; extra lines have a remove button. Stored per game in `meta.prizes` (clamped in `migrateState`, cleared by a new game). Final Results prints a place's prize under the team (the tiebreak winner holds the higher place, so it gets that prize), plus a **CB Prize** line for the Craft Prize winner. The Craft Prize "Excluded from the draw" list shows each team's prize. Not on the PDF. Settings > Import has a **Prizes** checkbox. New gift icon (`ICON_GIFT`, emoji twin 🎁). Tutorial has a new step after Host Name (41 steps).
