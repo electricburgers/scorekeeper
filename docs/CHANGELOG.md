@@ -17,6 +17,10 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.70 - 2026-12-05
+
+- **Export and import team names.** The Saved team names dialog has two new buttons. **Export names** adds the current game's team names that aren't saved yet to the saved list, then downloads the whole list as "Scorekeeper Team Names.txt", one name per line. **Import names** reads a .txt file (one name per line) and adds the names to the saved list, skipping repeats and "Team N" placeholders.
+
 ## v23.69 - 2026-12-05
 
 - **Event Details section headers are pills.** Required, Craft Partner, Game Extras and Prizes each sit in a small pill with a thin line running to the card edge; "(Displays in Final Results)" moved to the right end of the Prizes line. "(but helpful)" removed.

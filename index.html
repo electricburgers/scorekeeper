@@ -610,8 +610,9 @@
 <div class="confirm-overlay" id="teamNamesOverlay" onclick="if(event.target===this)closeTeamNamesDialog()">
   <div class="confirm-modal import-modal" role="dialog" aria-modal="true" aria-labelledby="teamNamesTitle">
     <p class="confirm-message import-title" id="teamNamesTitle">Saved team names</p>
-    <p class="import-warn">Suggested as you type a team name. Names are saved when you save a backup or export a PDF or XLSX, or import them from saved game files.</p>
+    <p class="import-warn">Suggested as you type a team name. Names are saved when you save a backup or export a PDF or XLSX, or import them from saved game files. Export names and Import names use a plain .txt file, one name per line.</p>
     <div class="import-bulk"><button type="button" class="settings-btn" onclick="pickTeamNamesFiles()">Import from past games</button><button type="button" class="settings-btn" id="teamNamesSortBtn" aria-pressed="false" onclick="toggleTeamNamesSort()" title="Sort the saved names A to Z, or newest first">A-Z</button><input type="file" id="teamNamesFilesInput" accept=".json,application/json" multiple hidden onchange="onTeamNamesFilesPicked(event)"></div>
+    <div class="import-bulk"><button type="button" class="settings-btn" onclick="exportTeamNames()" title="Download the saved names, plus this game's team names, as a .txt file">Export names</button><button type="button" class="settings-btn" onclick="pickTeamNamesTxt()" title="Add names from a .txt file, one per line">Import names</button><input type="file" id="teamNamesTxtInput" accept=".txt,text/plain" multiple hidden onchange="onTeamNamesTxtPicked(event)"></div>
     <div class="import-list" id="teamNamesList"></div>
     <p class="import-warn" id="teamNamesEmpty" hidden>No saved names yet.</p>
     <div class="confirm-actions">
