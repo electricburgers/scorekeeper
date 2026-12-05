@@ -1773,6 +1773,11 @@ input[list]::-webkit-calendar-picker-indicator{opacity:0}
 [role="button"]{outline:none}
 .meta-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .meta-grid .full{grid-column:1/-1}
+/* v23.62 Event Details split: required card + collapsible Optional card with small headings. The hint (what's filled in) shows only while it's collapsed. */
+.meta-sub{font-family:var(--font-display);font-size:max(12px,.8rem);font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--text-secondary);margin:14px 0 8px}
+#sec-meta-opt .section-body>.meta-sub:first-child{margin-top:10px}
+.opt-hint{display:none;font-family:var(--font-body);font-size:max(12px,.75rem);font-weight:600;text-transform:none;letter-spacing:0;color:var(--text-secondary)}
+.section.collapsed .opt-hint{display:inline}
 /* Required-before-scoring fields (Location) — same visual language as the
    team guess-missing state so both validation cues read consistently. */
 .field.field-invalid>label{color:var(--txt-orange)}
