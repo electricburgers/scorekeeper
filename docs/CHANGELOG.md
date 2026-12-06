@@ -17,6 +17,12 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.104 - 2026-12-06
+
+- **Craft Partner is the default.** On Question difficulty, Round 4 Q4 starts out labeled "Craft"; switch it off if that question was real trivia.
+- **Chart file names** are now date, location, quiz ID, then chart, e.g. `2024-02-29_the-fawkes-and-firkin_XYZ-000_score-progression.png`. Blank parts are left out.
+- **Number of teams** is in the chart subtitle (location · date · 11 teams), replacing the team count that was in the Question difficulty note.
+
 ## v23.103 - 2026-12-06
 
 - **Chart options are switches.** Light mode and "R4 Q4 was the Craft Partner question" are now on/off switches in the Options sheet. The line under the chart (Teams, As of, Theme) is plain text, with a single Options button.

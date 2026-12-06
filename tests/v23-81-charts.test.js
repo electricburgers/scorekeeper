@@ -19,6 +19,7 @@ describe("chart types", () => {
       const pressed = window.document.querySelector("#chartKindSel option:checked").textContent;
       assert.equal(pressed, evalIn(window, `CHART_KINDS["${k}"].tab`));
       assert.equal(evalIn(window, "typeof chartImageName()"), "string");
+      assert.match(evalIn(window, "chartImageName()"), /^2024-02-29_the-fawkes-and-firkin_XYZ-000_.+\.png$/);
     }
   });
   it("every type draws on a canvas, with and without teams picked", () => {
