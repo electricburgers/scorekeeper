@@ -147,7 +147,9 @@ describe("No answer", () => {
     assert.equal(E("gameState.rounds[0].questions[0][0]"), undefined);
   });
 
-  it("the menu: opens under the row, one at a time, closes on a second tap and on Esc", () => {
+  it("the menu: opens under the row, one at a time, closes on a second tap and on Esc", async () => {
+    // Closing slides the drawer up first and removes it when the slide ends (jsdom has no animationend, so a timer)
+    const slid = () => new Promise((r) => setTimeout(r, 400));
     const name = (key) => $(`[data-tak="${key}"]`);
     name("q-0-0-1").click();
     assert.deepEqual(menuButtons(), ["Team Report", "No answer"]);
@@ -158,9 +160,13 @@ describe("No answer", () => {
     assert.equal(w.document.querySelectorAll(".ta-menu").length, 1);
     assert.ok($('[data-ta="0-0-2"] .ta-menu'));
     name("q-0-0-2").click();
+    assert.ok($(".ta-menu.ta-menu-out"), "the open drawer slides up before it goes");
+    await slid();
     assert.equal(w.document.querySelectorAll(".ta-menu").length, 0);
     name("q-0-0-3").click();
+    assert.ok($(".ta-menu.ta-menu-in"), "a freshly opened drawer slides down");
     escape();
+    await slid();
     assert.equal(w.document.querySelectorAll(".ta-menu").length, 0);
     assert.equal(w.document.activeElement, name("q-0-0-3"));
     assert.equal(name("q-0-0-3").getAttribute("aria-expanded"), "false");

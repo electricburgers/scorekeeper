@@ -318,8 +318,11 @@ function taNoAnswerHtml() {
 }
 function taMenuHtml(ti, isNo, hasScore, toggleCall) {
   const name = esc(gameState.teams[ti].name || "Team " + (ti + 1));
-  const label = isNo ? "Clear no answer" : hasScore ? "No answer (replaces score)" : "No answer";
-  return `<div class="sr-menu ta-menu" role="group" aria-label="Options for ${name}">
+  // The tail goes in a span so a phone can break the label onto a second line (see .ta-sub)
+  const label = isNo ? `Clear<span class="ta-sub"> no answer</span>` : hasScore ? `No answer<span class="ta-sub"> (replaces score)</span>` : "No answer";
+  const anim = taMenuAnimate ? " ta-menu-in" : "";
+  taMenuAnimate = false;
+  return `<div class="sr-menu ta-menu${anim}" role="group" aria-label="Options for ${name}">
     <button type="button" class="btn sr-menu-btn" onclick="openAuditFromTaMenu(${ti})">Team Report</button>
     <button type="button" class="btn sr-menu-btn" onclick="${toggleCall}">${label}</button>
   </div>`;
@@ -327,18 +330,34 @@ function taMenuHtml(ti, isNo, hasScore, toggleCall) {
 function focusTaName(key) {
   document.querySelector(`[data-tak="${key}"]`)?.focus({ preventScroll: true });
 }
+// Drawer motion: a freshly opened menu slides down (taMenuAnimate is read once, by taMenuHtml) and the
+// open one slides up before it is removed. Re-renders while it stays open do not replay the slide.
+// Skipped with reduced motion, and where matchMedia is missing (the jsdom tests), so state stays synchronous.
+let taMenuAnimate = false;
+function taMenuSet(next, key) {
+  const el = document.querySelector(".ta-menu");
+  const slide = typeof matchMedia === "function" && !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const go = () => {
+    taMenuKey = next;
+    taMenuAnimate = next !== null && slide;
+    renderAll();
+    focusTaName(key);
+  };
+  if (next !== null || !el || !slide) return go();
+  if (el.classList.contains("ta-menu-out")) return;
+  el.classList.add("ta-menu-out");
+  let done = false;
+  const finish = () => { if (!done) { done = true; go(); } };
+  el.addEventListener("animationend", finish, { once: true });
+  setTimeout(finish, 320);
+}
 function toggleTaMenu(key) {
-  taMenuKey = taMenuKey === key ? null : key;
-  renderAll();
-  focusTaName(key);
+  taMenuSet(taMenuKey === key ? null : key, key);
 }
 // Esc: close the open menu and put focus back on the name that opened it. False when none is open.
 function closeTaMenu() {
   if (taMenuKey === null) return false;
-  const key = taMenuKey;
-  taMenuKey = null;
-  renderAll();
-  focusTaName(key);
+  taMenuSet(null, taMenuKey);
   return true;
 }
 function openAuditFromTaMenu(ti) {
