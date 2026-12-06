@@ -17,6 +17,12 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.103 - 2026-12-06
+
+- **Chart options are switches.** Light mode and "R4 Q4 was the Craft Partner question" are now on/off switches in the Options sheet. The line under the chart (Teams, As of, Theme) is plain text, with a single Options button.
+- **Light mode colors.** Blue is now #0969DA and the yellow is a deeper amber (#9A6700); both still pass WCAG AA on white.
+- **Copy image** shows the game's checkmark icon in "Copied".
+
 ## v23.102 - 2026-12-06
 
 - **Chart window is easier to use on phones.** The six chart tabs are now one full-width "Chart" menu. Under the chart, a row of buttons shows what is set (Teams, As of, Theme, and R4 Q4 on Question difficulty). Tapping any of them, or Options, opens a bottom sheet with the team presets and picks, As of, Light mode and the Craft Partner toggle. Changes show on the chart live, and Done closes the sheet.
