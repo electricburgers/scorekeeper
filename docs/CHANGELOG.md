@@ -17,6 +17,13 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.113 - 2026-12-06
+
+- **AutoScore tagline.** "AutoScore" sits under the Scorekeeper logo in the top left, in the logo's colors swapped.
+- **No answer on phones.** The No answer menu button wraps to two lines (e.g. "No answer" / "(replaces score)") instead of clipping.
+- **Tappable menu buttons.** Team Report and No answer are raised keys with a cyan outline and tint, 44px tall, and press down when tapped.
+- **Drawer motion.** Tapping a team's name slides the menu down like a drawer, and closing it slides it back up. Reduced-motion settings skip the slide.
+
 ## v23.112 - 2026-12-06
 
 - **Tests.** Real-browser (Playwright) specs for the four game modes, paused teams, the phone scores sheet and the keyboard shortcuts. No app code changed.
