@@ -95,8 +95,10 @@ function beforeParse(window) {
       return Promise.resolve({});
     }
   };
-  window.matchMedia = () => ({
-    matches: false,
+  // Reduced motion is on by default so the menu drawers open and close synchronously; a test that checks the
+  // slide sets window.__motion = true first.
+  window.matchMedia = (q) => ({
+    matches: /prefers-reduced-motion/.test(q) && !window.__motion,
     addListener() {},
     removeListener() {},
     addEventListener() {},
