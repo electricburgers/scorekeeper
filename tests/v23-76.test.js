@@ -11,7 +11,7 @@ const tok = (t, name) => resolve(t, t["--" + name.replace(/^--/, "")]);
 // Round ribbon --rt-bg / --rt-fg per round, applying the same overrides the stylesheet declares.
 function ribbon(theme, cb, n) {
   let bg, fg;
-  const apply = (sel, re) => {
+  const apply = (sel) => {
     const m = CSS.match(new RegExp(sel.replace(/[.[\]"=()]/g, "\\$&") + "[^{]*\\{([^}]*)\\}"));
     if (!m) return;
     const b = m[1].match(/--rt-bg:(#[0-9a-f]{3,6})/i), f = m[1].match(/--rt-fg:(#[0-9a-f]{3,6})/i);
