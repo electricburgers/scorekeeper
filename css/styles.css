@@ -2619,6 +2619,8 @@ input.at-limit,textarea.at-limit{border-color:var(--accent-orange);box-shadow:0 
    the "transparent while scrolling on mobile" fix alongside html's own background above. */
 .audit-overlay{display:none;position:fixed;inset:0;z-index:500;background:rgba(0,0,0,.72);align-items:flex-start;justify-content:center;padding:0 10px calc(20px + env(safe-area-inset-bottom));overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 .audit-overlay.show{display:flex}
+/* Lock the page behind an open overlay (chart, shortcuts, backups) so wheel/touch scrolling can't move it. */
+html:has(.audit-overlay.show),html:has(.audit-overlay.show) body{overflow:hidden;overscroll-behavior:none}
 /* max-width in rem, not px. One column only has to fit its widest row, and that row's parts are
    all rem-sized — so a fixed pixel cap would be luxuriously wide at the small end of Settings >
    Size and too tight at the large end, where the row would overflow. 32rem is the widest row plus
