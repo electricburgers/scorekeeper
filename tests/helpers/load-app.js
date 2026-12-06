@@ -241,8 +241,7 @@ function open(htmlPath, url, extraBeforeParse) {
   return whenLoaded(dom.window);
 }
 
-// extraBeforeParse(window) runs before any page script, e.g. to inject window.TRDesktopStore the
-// way desktop/preload.js does.
+// extraBeforeParse(window) runs before any page script, e.g. to stub browser APIs.
 function loadAppWindow(extraBeforeParse) {
   return open(path.join(ROOT, "index.html"), ORIGIN + "/index.html", extraBeforeParse);
 }
