@@ -17,6 +17,10 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.92 - 2026-12-05
+
+- **Chart team buttons light up.** Top 3, Top 5, Top 7, Top 10, All or None is highlighted whenever it matches the teams shown.
+
 ## v23.91 - 2026-12-05
 
 - **The page no longer scrolls behind an open chart.** While the Question difficulty chart (or any chart, shortcuts or backups panel) is open, the app behind it stays put.
