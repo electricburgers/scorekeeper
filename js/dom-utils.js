@@ -76,7 +76,10 @@ function toggleCollapse(el, cls, bodySelector) {
   if (body && body.endCollapse) body.endCollapse();
   // A body with a long roster (a 100-team night) is tens of thousands of nodes; animating its height re-lays
   // the whole page out every frame, which stutters on a tablet, so those toggle instantly.
-  const big = !!body && body.childElementCount > 40;
+  const big = !!body && body.childElementCount > 100;
+  // 13-100 rows: animating height re-lays the page out every frame and stutters, so those use a wipe
+  // (clip-path + opacity, both compositor-only) while the layout itself changes once, not per frame.
+  const wipe = !!body && body.childElementCount > 12;
   const animate = !!body && !big && typeof body.animate === "function" && !prefersReducedMotion();
   const closing = !el.classList.contains(cls);
   const head = el.firstElementChild;
@@ -88,6 +91,26 @@ function toggleCollapse(el, cls, bodySelector) {
     box.height = body.getBoundingClientRect().height + "px";
     return { box, display: cs.display };
   };
+  if (animate && wipe) {
+    const display = getComputedStyle(body).display;
+    toggleClassPreserveScroll(document.getElementById("mainContent"), el, () => {
+      el.classList.toggle(cls);
+      if (closing) body.style.display = display; // held visible until the wipe ends
+    });
+    const hid = { clipPath: "inset(0 0 100% 0)", opacity: 0 };
+    const shown = { clipPath: "inset(0 0 0 0)", opacity: 1 };
+    const anim = body.animate(closing ? [shown, hid] : [hid, shown], { duration: COLLAPSE_MS, easing: "ease", fill: "forwards" });
+    body.endCollapse = () => {
+      body.endCollapse = null;
+      body.style.display = "";
+      anim.cancel();
+    };
+    const done = body.endCollapse;
+    anim.onfinish = () => {
+      if (body.endCollapse === done) done();
+    };
+    return;
+  }
   const open = animate && closing ? measure() : null;
   // A few headers change their bottom margin when collapsed; slide that along with the body.
   const headFrom = animate && head ? getComputedStyle(head).marginBottom : null;
