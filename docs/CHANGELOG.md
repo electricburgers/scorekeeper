@@ -17,6 +17,10 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.87 - 2026-12-05
+
+- **Selected teams stand out on the charts.** Teams shown on the chart now have a bold name and an accent outline, and teams that are left out are dimmed.
+
 ## v23.86 - 2026-12-05
 
 - **Chart buttons react when tapped.** The chart type tabs pop when tapped and the active one has a ring around it. Tab, preset and team buttons also shrink slightly while pressed (not with reduced motion on).
