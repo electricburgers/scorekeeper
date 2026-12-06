@@ -3787,7 +3787,7 @@ button:disabled,.cp-preview-btn{cursor:not-allowed}
 .q-header.is-stuck :is(.question-title:not(.bonus-title),.bonus-title) .q-badge:not(.q-locked-badge){font-size:.9rem;padding:2px 8px;border-width:1px;border-radius:4px}
 /* Q1-4 shrink once pinned only on phones; tablet and desktop have room, so they keep their size. */
 @media (max-width:768px){
-  .q-header.is-stuck .question-title:not(.bonus-title){font-size:max(12px,.82rem)}
+  .q-header.is-stuck .question-title:not(.bonus-title){font-size:1.2rem}
 }
 /* v23.60 Q5 at rest is bigger than Q1-4 (it uses the empty space above the not-yet-shown ribbon) and eases down when pinned. v23.47 Q5 BONUS HEADER: "Q5" and its status badge are as big as Q1-4's, with the small "BONUS (0-4 x 5)" line under them and no gap, so the header is no taller than before. Pinned, Q5 eases down to the compact size like Q1-4 (on every width, since the extra line leaves less room). */
 .q-header .bonus-title{gap:0}
