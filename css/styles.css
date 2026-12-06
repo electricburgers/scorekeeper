@@ -3890,6 +3890,8 @@ button:disabled,.cp-preview-btn{cursor:not-allowed}
 /* Layout containment: opening or closing one question no longer re-lays out every other question's rows
    (measured 3x faster on a 100-team roster). */
 .question-block{contain:layout style}
+/* The Q5 bonus question block (rounds 1 and 3) has square top corners, matching the square ribbon above it. */
+.question-block:has(>.q-header .bonus-title){border-top-left-radius:0;border-top-right-radius:0}
 /* No transition on the side borders, margins or radii that appear when a header pins: animating them from their defaults (white-ish currentColor, 0 width) flashed vertical white lines at both edges. */
 .question-block>.q-header{transition:background-color .18s ease,color .18s ease,opacity .18s ease,border-bottom-color .18s ease,box-shadow .18s ease,padding .28s}
 /* Advanced Settings: a one-line description under each setting's name. */
