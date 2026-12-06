@@ -1,143 +1,107 @@
 # Scorekeeper
 
-A live scoring tool for trivia nights — a static, no-build-step web app built with plain HTML, CSS, and JavaScript. Scorekeeper runs in any modern browser and works on both desktop and mobile devices.
+A live scoring tool for trivia nights. It is a static, no-build-step web app in plain HTML, CSS and JavaScript. It runs in any modern browser, on phones, tablets and desktops, and installs as a PWA.
 
-**Current version:** v23.25 (as of 2026-11-30) — see [CHANGELOG.md](docs/CHANGELOG.md)
+**Current version:** v23.104 (2026-12-06). See the [CHANGELOG](docs/CHANGELOG.md).
+**Live site:** <https://scorekeeper.revolutionontap.com/> (the host's name for it is "AutoScore Scorekeeper"; the [FAQ & Tips](faq/index.html) site lives under `/faq/`).
 
 ## What it does
 
-Scorekeeper is designed for a trivia host managing a game with multiple teams:
+Scorekeeper is built for a trivia host running a game with many teams. All game state stays in the browser. There is no login, account or server, and nothing syncs between devices (move a game with Save to file / Load).
 
-- **Real-time score tracking** — enter team names, track scores, and watch standings update live across all devices.
-- **Four game modes** — pick from the Game Mode dropdown: **Regular Trivia** (4 rounds, 4-part bonuses, halftime/final wagers), **Theme Night** (3 rounds, each closed by a Q5 wager), **Name That Tune** (4 rounds, each closed by a Q5 wager) and **Revolution Rivals** (survey-style: Q1–4 score by the answer's place — #1/#2/#3/Other = 10/7/4/0 — with a Q5 wager on the #1 answer; perfect night 210). Each mode has its own accent colour, score-guess limit, exports and tutorial, and switching modes with scores on the board asks first.
-- **Question flow** — mark questions correct/incorrect, adjust scores per team, and navigate through halftime and final standings.
-- **Drumroll & prize drawing** — built-in drumroll animation with Web Audio playback (no HTML5 `<audio>` lag) for announcing prize winners.
-- **Mobile & desktop UI** — responsive design adapts from a phone-sized sidebars-and-scoreboard layout on mobile to a full side-by-side view on tablet/desktop.
-- **Dark & light themes** — built-in theme switcher, plus color-vision accessibility modes (red-green and blue-yellow) for inclusive reading on any display.
-- **Teams tools** — pause a team that sits out, sort the roster A–Z (ignoring a leading The/An/A) or by missing guess, track Bonus Item/CB, and open a per-team Team Report with a rename pencil.
-- **Safety nets** — rolling auto-backups (last 10, restorable from Settings), import team names/host/location from a saved game, and save/load the whole session as a file.
-- **Insights & exports** — score-progression chart (shareable image), keyboard shortcuts (`?` lists them), and a Game Submission section with Download Scoresheet (XLSX / PDF, named after the mode) and Submit Results (Winner Photos / Game Confirmation).
-- **Customizable settings** — adjust text size, sound levels, timer widgets, and manual drumroll controls in Advanced Settings, all persisted to browser storage.
-- **No backend required** — all game state lives in the browser; no login, no account, no server sync needed.
+- **Four game modes**, chosen in Settings > Game Mode:
+  - **Regular Trivia**: 4 rounds, each with a Q5 bonus (rounds 2 and 4 pin it), halftime and final wagers, and a Craft Partner question in R4 Q4.
+  - **Theme Night**: 3 rounds, each closed by a Q5 wager, plus a Theme Name field.
+  - **Name That Tune**: 4 rounds, each closed by a Q5 wager.
+  - **Revolution Rivals**: survey style. Q1-4 score by the answer's place (#1 / #2 / #3 / Other = 10 / 7 / 4 / 0) and Q5 is a wager on the #1 answer. A perfect night is 210.
+
+  Each mode has its own accent color, score-guess limit, exports and guided tour. Switching modes always clears the board (Event Details and team names stay) and asks first if there are scores.
+- **Question flow.** Mark teams correct or incorrect, set wagers, adjust points per team, and review or undo. **Unlock Next Question** (Settings > Advanced > Scoring: 1 team, 2 teams, All but 1, All but 3) keeps questions, Bonuses and each round's Q1 in order, and locked questions say how many teams still need scoring.
+- **Teams tools.** Pause a team that sits out, sort A-Z (ignoring a leading The / An / A) or by missing guess, shuffle entry order, track the CB +3 and Bonus +5 chips, and open a per-team **Team Report** (rename pencil, game date, prize won). Team names autofill from past games, with a Saved Team Names manager that can export and import `.txt` lists or pull names from saved games.
+- **Event Details.** One card for Date, Quiz ID, Host Name and Location, with sections for Craft Partner, Game Extras and 1st-3rd place Prizes. Fields lock once scoring starts so they can't drift mid-game.
+- **Standings and results.** A live Scores sidebar (always visible on wide screens, a bottom sheet on phones), halftime and final standings, and Final Results with prize pills. Tap a sidebar row for Team Report or Set as Craft Prize winner.
+- **Craft Prize drawing.** A drumroll animation with gapless Web Audio playback (start, loop and end clips plus a horn), with automatic or manual finish and guards against replacing a winner by accident.
+- **Charts** (Advanced Settings > Tools > Score progression), picked from one Chart menu:
+  - Score progression
+  - Points by round
+  - Gap to leader
+  - Catch leaders (clinched / alive / out, percent chance of 1st or top 3, and points needed, as of now, any round or any question)
+  - Rank by round
+  - Question difficulty (includes bonus questions; R4 Q4 can be labeled Craft Partner)
+
+  Choose the teams (Top 3 / 5 / 7 / 10 / All / None, or tick individual teams), switch the chart image to Light mode, then Download, Copy or Share it. Titles carry the quiz ID, and files are named `date_location_quiz-id_chart.png`. Colors use the Okabe-Ito set and work under red-green and blue-yellow color blindness.
+- **Exports.** The Game Submission section offers Download Scoresheet (XLSX or PDF, named after the mode) and Submit Results (Winner Photos, Game Confirmation).
+- **Safety nets.** Autosave, rolling backups (last 10, restorable from Settings), Save to file / Load, a resume banner, and import of team names, host and location from a saved game.
+- **Timer and shortcuts.** An optional question timer with stepper buttons, and keyboard shortcuts (press `?` for the list).
+- **Themes and accessibility.** Dark and Light themes, Red-Green and Blue-Yellow Color Vision modes, text size A- / A / A+, row density and zebra options, and touch-friendly targets. Colors are checked against WCAG AA in tests, in every theme and mode.
+- **Help built in.** A guided tour (about 40 steps, per mode), a "What's new" list in Settings, and the standalone FAQ with dark and light screenshots. A one-page [Quick-Start guide](docs/AutoScore-Scorekeeper-Quick-Start.md) ([PDF](docs/AutoScore-Scorekeeper-Quick-Start.pdf)) is for new hosts.
 
 ## Running locally
 
-No build step — it's plain HTML/CSS/JS. Serve the folder over HTTP (so `localStorage` and service worker registration work properly):
+There is no build step. Serve the folder over HTTP so `localStorage` and the service worker work:
 
 ```bash
 python3 -m http.server 8000
 ```
 
-Then open `http://localhost:8000/index.html`.
-
-Or use any other HTTP server you prefer (`npx http-server`, Node.js, Ruby, PHP, etc.).
+Then open `http://localhost:8000/index.html`. Any other static server works too.
 
 ## Project structure
 
 | Path | What it is |
 |---|---|
-| `index.html` | The main app — markup only. |
-| `css/styles.css` | Shared design system (colors, fonts, buttons, settings panel). |
-| `js/app.js` | Main app: rendering, settings, event handling and the score-changing actions. |
+| `index.html` | The app's markup: settings panel, modals and containers that JS fills in. |
+| `css/styles.css`, `css/tutorial.css` | Design system (themes, color-vision modes, layout) and guided-tour styles. |
+| `js/app.js` | Rendering, settings, event handlers, score-changing actions and startup. Loads last. |
 | `js/scoring.js` | Pure scoring, ranking and game-mode rules. |
-| `js/storage.js` | Autosave, rolling backups, save/load, import and sample games. |
-| `js/export.js`, `js/craft-prize.js`, `js/team-audit.js`, `js/question-timer.js`, `js/tutorial*.js`, … | Exports (XLSX/PDF), Craft Prize drawing, Team Report, timer and guided tour. See [ARCHITECTURE.md](docs/ARCHITECTURE.md). |
-| `js/data/` | Bundled XLSX templates for export. |
-| `assets/audio/` | Drumroll start/loop/end and horn clips. |
-| `desktop/` | Electron wrapper for the desktop app (see `desktop/README.md`). |
-| `tests/` | Node test suite (jsdom exercises of the real app). |
-| `sw.js` | Service worker for offline use. |
-| `icons/` | App icon in multiple sizes (`icon-192.png`, `icon-512.png`, `apple-touch-icon.png`). |
-| `fonts/` | Self-hosted variable fonts (`inter-var.woff2`, `space-grotesk-var.woff2`) — no Google Fonts request at runtime. |
-| `assets/` | Static assets (social sharing images, etc.). |
-| `faq/` | Standalone FAQ & Tips site — searchable, collapsible sections, screenshots, and the same design system as the main app. |
-| `manifest.json` | Web app manifest for PWA installation and home-screen bookmarking. |
-| `docs/CHANGELOG.md` | Full version history. |
+| `js/storage.js` | Autosave, rolling backups, save/load, import, team-name history and sample games. |
+| `js/host-tools.js` | Charts, keyboard shortcuts and the backups dialog. |
+| `js/export.js`, `js/craft-prize.js`, `js/team-audit.js`, `js/question-timer.js` | XLSX / PDF export, Craft Prize drawing and drumroll, Team Report, and the timer. |
+| `js/tutorial.js`, `js/tutorial-firstrun.js`, `js/content.js` | Guided tour and shared text. |
+| `js/confirm-dialog.js`, `js/dom-utils.js`, `js/icons.js`, `js/shared-ui.js` | Shared UI helpers (also used by the FAQ). |
+| `js/data/`, `js/vendor/` | Bundled XLSX templates and the fflate and jsPDF libraries. |
+| `assets/audio/` | Drumroll start / loop / end and horn WAV clips. |
+| `fonts/`, `icons/` | Self-hosted Inter and Space Grotesk (no Google Fonts request) and the app icons. |
+| `sw.js`, `manifest.json`, `version.json` | Service worker (offline), PWA manifest, and the version file the app checks for stale builds. |
+| `faq/` | Standalone FAQ & Tips site with its own `CHANGELOG.md` and version. |
+| `docs/` | [ARCHITECTURE](docs/ARCHITECTURE.md), [CHANGELOG](docs/CHANGELOG.md), [TESTING](docs/TESTING.md) (manual QA checklist), the Quick-Start guide and planning notes (`rivals-mode-plan.md`, `native-ios-plan.md`). |
+| `tests/` | Node test suite that runs the real page in jsdom. |
+| `desktop/` | Electron wrapper (see `desktop/README.md`). It is not the main way to run the app. |
+| `.github/workflows/` | GitHub Pages deploy and desktop build workflows. |
 
-## Features
+## Deployment
 
-### Core Scoring
-- Add teams and track scores in real time.
-- Entry by entry: log who answered, mark correct/incorrect, adjust score per team.
-- Sort teams and standings by score (ascending/descending) or restore entry order.
-- Mode-specific scoring: wagers per question (Regular/Theme/Tune) or survey places (Rivals).
+The site is deployed from `main` with GitHub Pages (`.github/workflows/pages.yml`) at the custom domain in `CNAME`. Pushing to `main` publishes it.
 
-### Question Answering Flow
-- **Before the question:** Set up the points and confirm the team.
-- **During:** Hit the correct/incorrect button when a team answers.
-- **Per-team adjustments:** Award or deduct bonus points for any team without re-entering the Q/A flow.
-- **Question review:** See all Q/A history and undo if needed.
-
-### Standings
-- Live main scoreboard (desktop: always visible on the right; mobile: tap to see).
-- Halftime and final standings screens — show the full team list, sorted by score.
-- Craft Prize winner drawing — built-in drumroll with Web Audio engine, manual or automatic finish.
-
-### Settings & Customization
-- **Theme:** Dark (default) or Light.
-- **Color Vision:** Off, Red-Green (deuteranopia/protanopia), or Blue-Yellow (tritanopia).
-- **Text Size:** A−, A (default), A+.
-- **Advanced Settings:**
-  - Manual Drumroll Control — start/stop/fade the drumroll on demand.
-  - Sound Test Buttons — quick audio checks without a full game setup.
-  - Timer Widget — optional question timer with manual stepper buttons.
-  - Sound adjustments — separate volume controls for drumroll, effects, and alerts.
-
-### Accessibility
-- High-contrast, readable in any light.
-- Color-vision-safe palettes (tested against CVD simulators).
-- Text-size adjustment built-in (no browser zoom needed).
-- Touch-friendly on mobile (large hit targets, no hover-only controls).
-- Full keyboard navigation (Tab, Enter, Escape all work).
-- Works without JavaScript (core HTML structure remains interactive).
-
-### Progressive Web App
-- Installable on home screen on iOS, Android, and desktop (Chrome, Edge, etc.).
-- Works offline once loaded (service worker caches all assets).
-- Runs at full screen, hides browser chrome for a native app feel.
+Each release bumps `APP_VERSION` and `APP_VERSION_DATE` in `js/app.js`, mirrors them in `version.json`, and adds a `docs/CHANGELOG.md` entry. The FAQ has its own version in `faq/js/faq.js`.
 
 ## Development
 
-### Linting & Testing
 ```bash
-# Install dev dependencies
 npm install
-
-# Lint everything (JavaScript, CSS, HTML)
-npm run lint
-
-# Run tests
-npm test
+npm run lint   # ESLint, Stylelint, html-validate
+npm test       # node --test "tests/**/*.test.js"
 ```
 
-- **ESLint** for JavaScript code style.
-- **Stylelint** for CSS consistency.
-- **html-validate** for HTML structure and accessibility.
-- **Node.js test runner + jsdom** — `npm test` loads the real page and covers scoring/ranking unit tests (`tests/unit-scoring.test.js`), end-to-end flows (`tests/integration-flows.test.js`), exports, PWA/service-worker integrity, accessibility contrast and HTML/CSS structure. `docs/TESTING.md` holds the manual QA checklist.
-
-### No build step required
-All HTML, CSS, and JS are served as-is. The only pre-processing is:
-- Audio clips are plain WAV files under `assets/audio/`, precached by the service worker.
-- Icons are pre-generated at standard sizes (`icon-192.png` from `icons/icon-source.svg`).
+Tests cover scoring and ranking, end-to-end flows, score accuracy across the sidebar, exports and Final Results, charts, PWA and service-worker integrity, HTML and CSS structure, and color contrast (WCAG AA, including color-vision simulation). See [ARCHITECTURE](docs/ARCHITECTURE.md) for a short orientation before reading the code.
 
 ## Browser support
 
-- Modern browsers (Chrome, Firefox, Safari, Edge) on desktop and mobile.
-- iOS 12.2+ (Web Audio, localStorage, service workers all supported).
-- Android 5.0+ (Chrome/Firefox with the same features).
+Current Chrome, Firefox, Safari and Edge on desktop and mobile. It needs Web Audio, `localStorage` and service workers, and installs to the home screen on iOS, Android and desktop. Once loaded it works offline.
 
 ## License
 
-MIT — see [LICENSE](LICENSE) (if one exists in the project root).
+MIT. See [LICENSE](LICENSE).
 
 ## Built with
 
-- **Claude AI** — the app and FAQ were developed with AI assistance.
-- Pure **JavaScript** (no frameworks, no build tools).
-- **Web Audio API** for gapless drumroll playback.
-- **CSS custom properties** for theming and color-vision modes.
-- **Service Worker** for offline support and PWA functionality.
+- Plain JavaScript, with no frameworks and no build tools.
+- Web Audio API for the drumroll.
+- Canvas for the chart images.
+- CSS custom properties for themes and color-vision modes.
+- A service worker for offline use.
+- Developed with AI assistance (Claude), so double-check anything that matters.
 
 ---
 
-**Questions?** Check the [FAQ & Tips](faq/index.html) in the app, or open an issue on GitHub.
+**Questions?** Open the [FAQ & Tips](faq/index.html) or file an issue on GitHub.
