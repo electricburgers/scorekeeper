@@ -1216,20 +1216,24 @@ function drawDifficultyPlot(g) {
     hi = Math.max(...pcts);
   const slot = (px1 - px0) / items.length;
   const bw = Math.min(70, slot * 0.7);
+  // Only say "Easiest" in words when exactly one question is the easiest; ties keep the color + percent.
+  const easyCount = items.filter((d) => d.pct === hi).length;
+  const EASY = "#F0E442"; // yellow: far lighter than the red/blue bars, so it holds up for color blindness
   let lastRound = 0;
   items.forEach((d, i) => {
     const cx = px0 + slot * (i + 0.5);
     const hard = lo !== hi && d.pct === lo,
       easy = lo !== hi && d.pct === hi;
-    ctx.fillStyle = hard ? "#FF6B5B" : easy ? "#2ECC9A" : "#56B4E9";
+    ctx.fillStyle = hard ? "#FF6B5B" : easy ? EASY : "#56B4E9";
+    const word = hard || (easy && easyCount === 1);
     ctx.fillRect(cx - bw / 2, Y(d.pct), bw, Y(0) - Y(d.pct));
     ctx.textAlign = "center";
     ctx.fillStyle = FG;
     ctx.font = font(slot >= 48 ? 18 : 14, 700);
-    ctx.fillText(d.pct + "%", cx, Y(d.pct) - (hard || easy ? 28 : 8));
-    if (hard || easy) {
+    ctx.fillText(d.pct + "%", cx, Y(d.pct) - (word ? 28 : 8));
+    if (word) {
       ctx.font = font(slot >= 48 ? 14 : 11, 700);
-      ctx.fillStyle = hard ? "#FF6B5B" : "#2ECC9A";
+      ctx.fillStyle = hard ? "#FF6B5B" : EASY;
       ctx.fillText(hard ? "Hardest" : "Easiest", cx, Y(d.pct) - 10);
     }
     ctx.fillStyle = MUTED;
@@ -1245,7 +1249,8 @@ function drawDifficultyPlot(g) {
   const name = (d) => "R" + d.round + " " + d.label + " (" + d.pct + "%)";
   const hardest = items.find((d) => d.pct === lo),
     easiest = items.find((d) => d.pct === hi);
-  return lo === hi ? "Every scored question was answered right by " + lo + "% of teams." : "Hardest: " + name(hardest) + "  ·  Easiest: " + name(easiest);
+  const easyNote = easyCount === 1 ? name(easiest) : easyCount + " questions tied (" + hi + "%)";
+  return lo === hi ? "Every scored question was answered right by " + lo + "% of teams." : "Hardest: " + name(hardest) + "  ·  Easiest: " + easyNote;
 }
 
 // Catch the leaders: for each picked team, the most points it could still add, and what it would
