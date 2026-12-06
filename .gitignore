@@ -30,4 +30,8 @@ venv/
 Thumbs.db
 ehthumbs.db
 Desktop.ini
-# Electron build output
+
+# Test output
+coverage/
+test-results/
+playwright-report/

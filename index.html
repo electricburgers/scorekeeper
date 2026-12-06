@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<!-- Safe-minimum CSP: no plugins, no <base> hijack, forms only post to this site. GitHub Pages can't send headers, and the app's inline onclick handlers rule out a script-src, so this is the strongest policy a meta tag can carry here. -->
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#000000">
@@ -113,7 +115,7 @@
     </div>
     </div>
     <div class="settings-panel-foot">
-    <div class="settings-meta"><span class="settings-version" id="versionLabel"></span><details class="settings-about"><summary>What's new</summary><div class="about-ver"><b>v23.104</b><ul><li>Question difficulty starts with Round 4 Q4 marked as the Craft Partner question.</li><li>Chart file names now read date, location, quiz ID, then chart.</li><li>Chart subtitle shows the number of teams.</li></ul></div><div class="about-ver"><b>v23.103</b><ul><li>Chart Options: Light mode and the Craft Partner question are now on/off switches, and the settings line under the chart reads as text, not buttons.</li><li>Light mode charts use a cleaner blue and amber.</li><li>Copy image shows the same checkmark as the game.</li></ul></div><div class="about-ver"><b>v23.102</b><ul><li>Chart window is tidier on phones: pick the chart from one menu, and teams, theme and other settings live in an Options sheet.</li><li>Question difficulty shows how many teams were scored.</li></ul></div></details><span class="settings-disclaimer"><svg class="icon-ui icon-tinted icon-alert" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path class="ip-2" d="M12 9v4"/><path class="ip-2" d="M12 17h.01"/></svg> Built with Anthropic's Claude AI — double-check scores &amp; banter yourself.</span></div>
+    <div class="settings-meta"><span class="settings-version" id="versionLabel"></span><details class="settings-about"><summary>What's new</summary><div class="about-ver"><b>v23.105</b><ul><li>Files over 5 MB are refused when loading; damaged saves are repaired instead of crashing.</li><li>Safer handling of typed text, plus a basic security policy on every page.</li><li>Many more automated tests, including real-browser checks.</li></ul></div><div class="about-ver"><b>v23.104</b><ul><li>Question difficulty starts with Round 4 Q4 marked as the Craft Partner question.</li><li>Chart file names now read date, location, quiz ID, then chart.</li><li>Chart subtitle shows the number of teams.</li></ul></div><div class="about-ver"><b>v23.103</b><ul><li>Chart Options: Light mode and the Craft Partner question are now on/off switches, and the settings line under the chart reads as text, not buttons.</li><li>Light mode charts use a cleaner blue and amber.</li><li>Copy image shows the same checkmark as the game.</li></ul></div></details><span class="settings-disclaimer"><svg class="icon-ui icon-tinted icon-alert" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path class="ip-2" d="M12 9v4"/><path class="ip-2" d="M12 17h.01"/></svg> Built with Anthropic's Claude AI — double-check scores &amp; banter yourself.</span></div>
     </div>
   </div>
 </div>

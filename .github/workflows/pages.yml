@@ -2,7 +2,19 @@ name: Deploy Pages
 on: { push: { branches: [main] }, workflow_dispatch: {} }
 permissions: { contents: read, pages: write, id-token: write }
 jobs:
+  # A failing lint or unit test stops the deploy.
+  test:
+    if: github.repository == 'electricburgers/scorekeeper-backup'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
   deploy:
+    needs: test
     if: github.repository == 'electricburgers/scorekeeper-backup'
     runs-on: ubuntu-latest
     environment: { name: github-pages, url: "${{ steps.d.outputs.page_url }}" }

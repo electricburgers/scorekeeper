@@ -26,6 +26,12 @@ node --test tests/unit-score-accuracy.test.js tests/integration-score-accuracy.t
 node --test tests/score-calculations.test.js                # random games checked against an independent oracle
 node --test --test-name-pattern="Theme Night" tests/integration-score-accuracy.test.js   # one test by name
 npm run lint                                                # JS, CSS and HTML lint
+npm run test:e2e                                            # real-browser tests (Playwright; first run: npx playwright install chromium)
+npm run test:visual                                         # light/dark screenshot diff; refresh with -- --update-snapshots
+node --test tests/property-ranking.test.js                  # random games: ranking and place invariants
+node --test tests/fuzz-import.test.js                       # malformed saves and oversized files
+node --test tests/xss.test.js                               # attack strings in every text field
+node --test tests/perf-budget.test.js                       # scoring and render time budgets
 ```
 
 The score-accuracy files check totals in the sidebar, Final Results, Team Report, CSV rows,
