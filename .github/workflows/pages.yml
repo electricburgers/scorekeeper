@@ -2,9 +2,9 @@ name: Deploy Pages
 on: { push: { branches: [main] }, workflow_dispatch: {} }
 permissions: { contents: read, pages: write, id-token: write }
 jobs:
-  # A failing lint or unit test stops the deploy.
+  # A failing lint or unit test stops the deploy. Pages is set to "GitHub Actions" as its source
+  # (Settings > Pages), so this workflow is the only thing that publishes the site.
   test:
-    if: github.repository == 'electricburgers/scorekeeper-backup'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -15,7 +15,6 @@ jobs:
       - run: npm test
   deploy:
     needs: test
-    if: github.repository == 'electricburgers/scorekeeper-backup'
     runs-on: ubuntu-latest
     environment: { name: github-pages, url: "${{ steps.d.outputs.page_url }}" }
     steps:
