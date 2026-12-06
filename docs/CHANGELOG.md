@@ -17,7 +17,10 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
-## v23.99 - 2026-12-05
+## v23.100 - 2026-12-05
+
+- **Line charts and Score race: colors for color blindness.** The team colors are now the Okabe-Ito set, which stays apart under red-green and blue-yellow color blindness. Charts show 7 solid colors, then teams 8-10 repeat the first three as dashed lines (the old palette had pairs that looked alike). Score race uses the same colors in dark and light.
+\n## v23.99 - 2026-12-05
 
 - **Catch the leaders: colors work for color blindness.** The "in" color is now blue instead of green, so in, alive and out (blue, yellow, red) no longer rely on telling red from green. The words (Clinched, Out, needs) were already there.
 

@@ -774,10 +774,11 @@ function difficultyData() {
 // Chart modal (team picker + canvas preview + share/download)
 // ---------------------------------------------------------------------------------------------
 const CHART_COLORS = [
-  "#56B4E9", "#E69F00", "#2ECC9A", "#F0E442", "#CC79A7",
-  "#FF6B5B", "#9AA8FF", "#B0B0B0", "#7FD1B9", "#F4A6C0",
+  "#56B4E9", "#E69F00", "#009E73", "#F0E442", "#CC79A7",
+  "#D55E00", "#F2F4F7", "#56B4E9", "#E69F00", "#009E73",
 ];
-const CHART_DASHES = [[], [], [], [], [], [], [], [], [7, 5], [7, 5]];
+// Seven distinct colors (Okabe-Ito, checked for color blindness); teams 8-10 repeat the first three as dashed lines.
+const CHART_DASHES = [[], [], [], [], [], [], [], [7, 5], [7, 5], [7, 5]];
 const CHART_KINDS = {
   progress: { tab: "Score progression", title: "Score progression", file: "score-progression" },
   rounds: { tab: "Points by round", title: "Points by round", file: "points-by-round" },
