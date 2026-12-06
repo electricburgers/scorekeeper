@@ -17,6 +17,12 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.81 - 2026-12-05
+
+- **Five new chart types.** The score progression window now has tabs for Points by round (grouped bars of what each team earned in each round, wager included), Rank by round (each team's place after every round, leader on top), Gap to leader (points behind whoever led, 0 at the top), Question difficulty (percent of teams that got each scored question right, hardest and easiest labeled) and Catch the leaders. They share the team picker, presets, dark card and image download, copy and share. The saved image is named for the chart.
+- **Catch the leaders.** For each picked team: its total, the most points it could still add (unscored Q1-4 at the biggest wager it has left, unscored bonus questions and wagers at their cap), and whether it can still reach 1st or the top 3. Each cell reads Leading, In top 3, "needs N (X%)" (points to catch up and their share of what is left) or Out. It is a best case for the team and a worst case for the others, so Out means mathematically out. It is not a probability.
+- New `tests/v23-81-charts.test.js` draws every chart type and checks the numbers.
+
 ## v23.80 - 2026-12-05
 
 - **Smoother expand and collapse with many teams.** Sections and questions with more than 12 rows (about 12 teams and up) now open and close with a fade and wipe instead of sliding their height, which made the page re-layout every frame and stutter at 20+ teams. Smaller ones keep the height slide, and bodies over 100 rows still toggle instantly. When closing, the rows below move up once the wipe ends.
