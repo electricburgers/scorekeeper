@@ -17,6 +17,12 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.101 - 2026-12-06
+
+- **Difficulty chart: Craft Partner toggle.** A new "Was Craft Partner question" button leaves Round 4 Q4 out of the chart, since that question is a freebie and would always look easiest.
+- **Chart titles include the quiz ID.** The quiz ID (no "Quiz" label) moved from the subtitle line into the title of every chart image.
+- **Chart light mode.** A "Light mode" button in the chart window switches the chart image to a white card with darker colors for yellow and near-white. It is separate from the app theme.
+
 ## v23.100 - 2026-12-05
 
 - **Line charts and Score race: colors for color blindness.** The team colors are now the Okabe-Ito set, which stays apart under red-green and blue-yellow color blindness. Charts show 7 solid colors, then teams 8-10 repeat the first three as dashed lines (the old palette had pairs that looked alike). Score race uses the same colors in dark and light.

@@ -29,7 +29,7 @@ describe("catch the leaders as-of", () => {
     evalIn(window, `catchupSetBy("question")`);
     assert.match(evalIn(window, "chartTitle()"), /after r\d/);
     evalIn(window, `catchupSetBy("now")`);
-    assert.match(evalIn(window, "chartTitle()"), /^Can they catch the leaders\? · (top \d+|all teams|\d+ teams?)$/);
+    assert.match(evalIn(window, "chartTitle()"), /^Can they catch the leaders\? · (top \d+|all teams|\d+ teams?)( · .+)?$/);
   });
   it("difficulty includes a bonus bar", () => {
     assert.ok(evalIn(window, `difficultyData().some(d => d.label === "Bonus")`));
