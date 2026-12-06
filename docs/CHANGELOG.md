@@ -17,6 +17,10 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.77 - 2026-12-05
+
+- **FAQ scoring answers regrouped.** "Why can't I score a question?", "A team left or never answers — how do I keep the lock from waiting on them?" and "Use the Sort button to find who still hasn't answered" moved into the Scoring Rounds section. The "Craft Prize Eligible List" entry is removed from Tips and Tricks. FAQ v1.117.
+
 ## v23.76 - 2026-12-05
 
 - **Color contrast audit.** Checked every color added in v23.66 through v23.75 in headless Chromium across Dark and Light with each Color Vision mode, including protanopia, deuteranopia and tritanopia simulations. All of it meets WCAG 2.1 AA, so no colors changed. New `tests/v23-76.test.js` pins the Event Details pills, note and rule line, the +3/+5 point pills and the pinned round ribbon in all six combinations.

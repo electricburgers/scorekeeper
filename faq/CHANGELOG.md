@@ -2,6 +2,16 @@
 
 All notable changes to the Scorekeeper FAQ site are documented here.
 
+## [1.117] - 5 Dec 2026
+
+### Changed
+
+- Moved "Why can't I score a question?", "A team left or never answers" and "Use the Sort button to find who still hasn't answered" into Scoring Rounds.
+
+### Removed
+
+- The "Craft Prize Eligible List" entry in Tips and Tricks, and its two unused sprite icons.
+
 ## [1.116] - 5 Dec 2026
 
 ### Changed
