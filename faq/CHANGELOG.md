@@ -2,6 +2,12 @@
 
 All notable changes to the Scorekeeper FAQ site are documented here.
 
+## [1.119] - 5 Dec 2026
+
+### Changed
+
+- Unlock Next Question screenshot and text now show the drop-down instead of a button you tap to cycle.
+
 ## [1.118] - 5 Dec 2026
 
 ### Changed
