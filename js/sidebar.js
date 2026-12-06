@@ -177,6 +177,7 @@ function setSbMenu(ti, open) {
   const el = document.querySelector("#sidebarBody .sb-menu");
   if (!open && el && slide) {
     if (el.classList.contains("ta-menu-out")) return;
+    el.style.setProperty("--ta-h", el.offsetHeight + "px"); // collapse from the real height so there is no dead time, then a snap
     el.classList.add("ta-menu-out");
     let done = false;
     const finish = () => { if (!done) { done = true; applySbMenu(ti, t, false); } };

@@ -129,6 +129,7 @@ function collectUsedCustomProps(file) {
     "--qt-n2",
     "--qt-refill-dur", // question-timer.js sets the bar refill duration per refill
     "--title-w", // setTitleWidth() in app.js: a question header title's real width
+    "--ta-h", // taMenuSet() / setSbMenu(): the open drawer's real height, so the close slide has no dead time
     "--name-col", // fitNameColumn() in app.js: the longest team name's width
   ]);
   test("every var(--x) in css/styles.css resolves to a --x defined in that same file (or is one of the small set app.js computes and sets directly)", () => {
