@@ -17,6 +17,10 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.89 - 2026-12-05
+
+- **The chart team list keeps its place.** Ticking or unticking a team no longer jumps the list back to the top.
+
 ## v23.88 - 2026-12-05
 
 - **Chart titles say which teams are shown.** The title on the chart image ends with "top 3", "top 10", "all teams" or a team count. Copy image now pops and shows "Copied ✓" for a moment.

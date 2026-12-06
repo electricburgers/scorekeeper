@@ -845,6 +845,10 @@ function renderChartModal(keepFocus) {
   const o = document.getElementById("chartOverlay");
   if (!o) return;
   const prevFocus = keepFocus && document.activeElement?.id;
+  // Re-rendering rebuilds the modal, which would snap both scrollers back to the top.
+  const prevChipScroll = o.querySelector(".ht-chips")?.scrollTop || 0;
+  const prevModalScroll = o.querySelector(".ht-modal")?.scrollTop || 0;
+  const prevOverlayScroll = o.scrollTop;
   // Already open: this is a re-render (chart type, team picks), so skip the opening pop-in.
   const reopen = o.classList.contains("show") && o.firstElementChild ? " no-pop" : "";
   const { labels, series } = chartSeriesData();
@@ -896,7 +900,12 @@ function renderChartModal(keepFocus) {
   if (copy && navigator.clipboard && typeof ClipboardItem === "function")
     copy.hidden = false;
   drawChartCanvas();
-  if (prevFocus) document.getElementById(prevFocus)?.focus();
+  const chipBox = o.querySelector(".ht-chips");
+  if (chipBox) chipBox.scrollTop = prevChipScroll;
+  const modalBox = o.querySelector(".ht-modal");
+  if (modalBox) modalBox.scrollTop = prevModalScroll;
+  o.scrollTop = prevOverlayScroll;
+  if (prevFocus) document.getElementById(prevFocus)?.focus({ preventScroll: true });
 }
 
 function catchupControls() {
