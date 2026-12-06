@@ -3295,7 +3295,9 @@ input.at-limit,textarea.at-limit{border-color:var(--accent-orange);box-shadow:0 
 .ht-sub{font-size:max(12px,.78rem);font-weight:700;color:var(--text-secondary);margin-right:4px}
 .ht-chips{display:flex;flex-wrap:wrap;gap:6px;max-height:9.5rem;overflow-y:auto}
 .ht-chip{display:inline-flex;align-items:center;gap:6px;font-size:max(12px,.78rem);padding:4px 9px;border:1px solid var(--border-control);border-radius:999px;background:var(--bg-card-alt);color:var(--text-primary);cursor:pointer}
-.ht-chip.on{background:var(--bg-hover)}
+.ht-chip:not(.on){opacity:.55}
+.ht-chip:not(.on) .ht-dot{opacity:.45}
+.ht-chip.on{background:var(--bg-hover);border-color:var(--accent-cyan-solid);box-shadow:0 0 0 1px var(--accent-cyan-solid);font-weight:700;opacity:1}
 .ht-chip input{accent-color:currentColor}
 .ht-dot{width:10px;height:10px;border-radius:50%;flex:none}
 .ht-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
