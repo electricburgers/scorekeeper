@@ -3,10 +3,8 @@
 "use strict";
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
-const fs = require("fs");
-const path = require("path");
 
-const src = fs.readFileSync(path.join(__dirname, "..", "js/app.js"), "utf8");
+const src = require("./helpers/app-source").readAppSource();
 const at = (needle) => {
   const i = src.indexOf(needle);
   assert.ok(i > -1, "missing " + needle);

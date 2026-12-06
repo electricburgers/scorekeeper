@@ -212,17 +212,17 @@ for (const file of CSS_FILES) {
 // ---- Every .icon-* tint class referenced from js/app.js's ICON_*/STATIC_ICON_TARGETS actually
 // has a CSS rule (a renamed/removed class here would silently leave an icon uncolored) ----
 {
-  const appSrc = fs.readFileSync(path.join(ROOT, "js", "app.js"), "utf8");
+  const appSrc = require("./helpers/app-source").readAppSource();
   const iconClasses = [
     ...new Set(
-      [...appSrc.matchAll(/class="icon-ui icon-tinted (icon-[a-z]+)/g)].map(
+      [...appSrc.matchAll(/class="icon-ui icon-tinted (icon-[a-z-]+)/g)].map(
         (m) => m[1],
       ),
     ),
   ];
   const cssSrc = read("css/styles.css");
   for (const cls of iconClasses) {
-    test(`css/styles.css defines a rule for .${cls} (referenced from js/app.js)`, () => {
+    test(`css/styles.css defines a rule for .${cls} (referenced from the app's js files)`, () => {
       assert.match(cssSrc, new RegExp(`\\.${cls}\\{`));
     });
   }

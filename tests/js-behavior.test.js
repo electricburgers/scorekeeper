@@ -1267,7 +1267,7 @@ describe('Desktop "scroll void" bug (--layout-top sync)', () => {
   });
 
   it("the sync IIFE observes both .header and #resumeBanner for resize (the two things in flow above .app-layout)", () => {
-    const appSrc = fs.readFileSync(path.join(ROOT, "js", "app.js"), "utf8");
+    const appSrc = require("./helpers/app-source").readAppSource();
     const m = appSrc.match(/Keeps --layout-top in sync[\s\S]*?\n\}\)\(\);/);
     assert.ok(m, "the --layout-top sync IIFE was not found in js/app.js");
     const block = m[0];
@@ -1277,7 +1277,7 @@ describe('Desktop "scroll void" bug (--layout-top sync)', () => {
   });
 
   it("the sync IIFE re-syncs on window resize, document.fonts.ready, and window load (the font-swap race's own fix)", () => {
-    const appSrc = fs.readFileSync(path.join(ROOT, "js", "app.js"), "utf8");
+    const appSrc = require("./helpers/app-source").readAppSource();
     const m = appSrc.match(/Keeps --layout-top in sync[\s\S]*?\n\}\)\(\);/);
     assert.ok(m, "the --layout-top sync IIFE was not found in js/app.js");
     const block = m[0];
@@ -1641,7 +1641,7 @@ describe("Update check (checkForUpdate)", () => {
 // since every other <script> tag has already fully run, top to bottom, by the time js/app.js
 // itself starts executing).
 describe("Static TDZ sweep: applyPrefs()'s load-time call chain (js/app.js)", () => {
-  const src = fs.readFileSync(path.join(ROOT, "js", "app.js"), "utf8");
+  const src = require("./helpers/app-source").readAppSource();
 
   function extractTopLevelFunctions(text) {
     const map = new Map();

@@ -679,6 +679,19 @@
 <script src="js/question-timer.js"></script>
 <script src="js/craft-prize.js"></script>
 <script src="js/export.js"></script>
+<!--
+  The next seven are js/app.js's own sections (preferences, standings, the render pipeline, the
+  question renderers, the sidebar, team management, score actions), moved out of it unchanged. Like
+  the ten above they only declare functions and data, so they must load before js/app.js, which
+  keeps the game state, the resume banner and the whole startup sequence.
+-->
+<script src="js/settings.js"></script>
+<script src="js/standings.js"></script>
+<script src="js/render.js"></script>
+<script src="js/question-render.js"></script>
+<script src="js/sidebar.js"></script>
+<script src="js/teams.js"></script>
+<script src="js/score-actions.js"></script>
 <script src="js/app.js"></script>
 <script src="js/host-tools.js"></script>
 <script src="js/tutorial-firstrun.js"></script>

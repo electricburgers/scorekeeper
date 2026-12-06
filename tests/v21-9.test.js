@@ -7,7 +7,7 @@ const path = require("path");
 const read = (f) => fs.readFileSync(path.join(__dirname, "..", f), "utf8");
 
 describe("team name A-Z view", () => {
-  const app = read("js/app.js");
+  const app = require("./helpers/app-source").readAppSource();
   it("is view-only: ordering comes from teamEntryOrder, rows keep their entry index", () => {
     assert.match(app, /function teamEntryOrder\(\)/);
     assert.match(app, /teamEntryOrder\(\)\.forEach\(\(i\) => \{/);
@@ -20,7 +20,7 @@ describe("Team Report rename", () => {
     const ta = read("js/team-audit.js");
     assert.match(ta, /class="aud-edit-btn" onclick="editAuditName\(\$\{ti\}\)"/);
     assert.match(ta, /setAuditTeamName\(ti, inp\.value\)/);
-    assert.match(read("js/app.js"), /function setAuditTeamName/);
+    assert.match(require("./helpers/app-source").readAppSource(), /function setAuditTeamName/);
   });
 });
 

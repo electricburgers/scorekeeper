@@ -17,7 +17,13 @@ Plain HTML, CSS and JavaScript. No framework, no bundler, no build step.
 
 `index.html` loads the scripts as classic `<script>` tags, not ES modules. Every top-level function
 and `const` is therefore a global shared by every file, and there are no imports. `js/app.js` loads
-last, because it holds the startup code and calls into the others.
+last of the app files, because it holds the startup code and calls into the others.
+
+Because of that, load order matters for anything that runs at load time. The section files loaded
+before `app.js` (`settings.js`, `render.js`, ...) only declare functions and register event
+listeners; anything that reads `gameState` while the page is loading belongs in `app.js`.
+`tests/script-load-order.test.js` enforces this. Note that in a real browser a promise such as
+`document.fonts.ready` can resolve between two `<script>` tags, which jsdom does not reproduce.
 
 ## The data model
 
@@ -25,12 +31,12 @@ One global object, `gameState`, holds everything about the current game. `freshS
 `js/scoring.js` shows its shape: `meta` (date, location, quiz ID...), `teams[]`, `rounds[]`, plus the
 halftime and final wager stores. Teams, rounds and questions are addressed by index: `ti`, `ri`, `qi`.
 
-Preferences (theme, text size, toggles) are stored separately from the game. See `loadPrefs()` in `app.js`.
+Preferences (theme, text size, toggles) are stored separately from the game. See `loadPrefs()` in `js/settings.js`.
 
 ## The core loop
 
 ```
-click -> handler in app.js -> mutate gameState -> autosave() -> renderAll()
+click -> handler in score-actions.js -> mutate gameState -> autosave() -> renderAll()
 ```
 
 1. A button in the HTML has an inline handler such as `onclick="cycleW(ri, qi, ti, w)"`.
@@ -49,7 +55,14 @@ Anything a user typed must go through `esc()` (`js/dom-utils.js`) before it goes
 |---|---|
 | Rules, wagers, totals, ranking | `js/scoring.js` (mostly pure functions of `gameState`) |
 | Saving: autosave, backups, save/load file, import | `js/storage.js` |
-| Rendering, handlers, startup | `js/app.js` |
+| Preferences, settings panel, game mode | `js/settings.js` |
+| The render pipeline (`renderAll`, `renderLeft`, `renderLeftBody`) | `js/render.js` |
+| Question, bonus and wager renderers | `js/question-render.js` |
+| Standings and Final Results | `js/standings.js` |
+| Sidebar scoreboard | `js/sidebar.js` |
+| Team management | `js/teams.js` |
+| Score-changing handlers, `canScore()`, bonus/wager setters | `js/score-actions.js` |
+| Game state, resume banner, scroll handling, startup | `js/app.js` |
 | Craft prize draw + drumroll audio | `js/craft-prize.js` |
 | PDF and Excel export | `js/export.js` (libraries load on first use) |
 | Shortcuts, progress chart, backups dialog | `js/host-tools.js` |
