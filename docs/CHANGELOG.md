@@ -17,6 +17,10 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.112 - 2026-12-06
+
+- **Tests.** Real-browser (Playwright) specs for the four game modes, paused teams, the phone scores sheet and the keyboard shortcuts. No app code changed.
+
 ## v23.111 - 2026-12-06
 
 - **Tests.** New `finish-flow` (finishActionHtml, finishChecklistHtml, markFinish, and clearAfterExport including its no-backup confirm) and `score-actions-validators` (isQuizIdEntered, isLocationValid, isHostNameValid and their use in canScore). No app code changed.
