@@ -743,6 +743,8 @@ function renderChartModal(keepFocus) {
   const o = document.getElementById("chartOverlay");
   if (!o) return;
   const prevFocus = keepFocus && document.activeElement?.id;
+  // Already open: this is a re-render (chart type, team picks), so skip the opening pop-in.
+  const reopen = o.classList.contains("show") && o.firstElementChild ? " no-pop" : "";
   const { labels, series } = chartSeriesData();
   const kind = CHART_KINDS[chartKind];
   const diff = chartKind === "difficulty";
@@ -760,7 +762,7 @@ function renderChartModal(keepFocus) {
     })
     .join("");
   o.innerHTML =
-    `<div class="audit-modal ht-modal ht-modal-wide" role="dialog" aria-modal="true" aria-label="${kind.title}">` +
+    `<div class="audit-modal ht-modal ht-modal-wide${reopen}" role="dialog" aria-modal="true" aria-label="${kind.title}">` +
     `<div class="ht-head"><h2>${kind.title}</h2><button type="button" class="btn" onclick="closeProgressChart()">Close</button></div>` +
     `<div class="ht-tabs" role="group" aria-label="Chart type">` +
     Object.keys(CHART_KINDS)

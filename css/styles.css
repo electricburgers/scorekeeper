@@ -3274,6 +3274,7 @@ input.at-limit,textarea.at-limit{border-color:var(--accent-orange);box-shadow:0 
 .qtimer-mobile .qtimer-btn.qtimer-toggle,.qtimer-mobile .qtimer-btn.qtimer-reset{width:3rem;min-width:3rem;height:max(44px,2.5rem);min-height:max(44px,2.5rem)}
 
 /* Host tools (js/host-tools.js): shortcuts list + score progression chart modal */
+.audit-modal.no-pop{animation:none}
 .ht-modal{padding:14px 16px 16px}
 .ht-modal-wide{max-width:46rem}
 .ht-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}

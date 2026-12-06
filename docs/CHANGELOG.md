@@ -17,6 +17,10 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.83 - 2026-12-05
+
+- **No opening animation when switching chart types.** Changing the chart type, picking teams or using the Top 3/5/7/10 presets redrew the whole window, so its pop-in animation replayed each time. It now plays only when the window first opens (`.audit-modal.no-pop`).
+
 ## v23.82 - 2026-12-05
 
 - **Chances in Catch the leaders.** Each cell now shows a percent chance of finishing 1st or in the top 3, plus the points needed to draw level, for example "35%, needs 12". A team already in position shows its chance of staying there ("Leading 82%"). The app plays out the rest of the game 2,000 times, using each team's hit rate so far pulled toward the field's rate, its unused wagers spread over its open questions at random and unpicked closing wagers at a random amount up to the cap. Revolution Rivals draws Q1-4 places from how the whole field has placed. Ties count in the team's favor. The same game always gives the same figures.
