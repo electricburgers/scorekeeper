@@ -727,6 +727,15 @@ function catchupRows() {
 }
 // Percent of scoring teams that got each scored question right, in game order. A question nobody
 // has been scored on yet is left out, as are Revolution Rivals places (no right/wrong there).
+let diffSkipCraft = false; // true = leave Round 4 Q4 out (it was the Craft Partner question, not real trivia)
+function diffSetSkipCraft(on) {
+  diffSkipCraft = !!on;
+  renderChartModal();
+}
+function difficultyControls() {
+  return `<div class="ht-presets"><span class="ht-sub">Round 4 Q4</span>` +
+    `<button type="button" class="btn${diffSkipCraft ? " btn-accent" : ""}" aria-pressed="${diffSkipCraft}" onclick="diffSetSkipCraft(${!diffSkipCraft})">Was Craft Partner question${diffSkipCraft ? " (left out)" : ""}</button></div>`;
+}
 function difficultyData() {
   const items = [];
   const add = (label, round, answers) => {
@@ -738,6 +747,7 @@ function difficultyData() {
   };
   for (let ri = 0; ri < roundCount(); ri++) {
     for (let qi = 0; qi < 4; qi++) {
+      if (diffSkipCraft && ri === 3 && qi === 3) continue;
       const answers = [];
       gameState.teams.forEach((t, ti) => {
         if (!isPaused(ti)) answers.push(gameState.rounds[ri].questions[qi][ti]);
@@ -778,6 +788,19 @@ const CHART_COLORS = [
   "#D55E00", "#F2F4F7", "#56B4E9", "#E69F00", "#009E73",
 ];
 // Seven distinct colors (Okabe-Ito, checked for color blindness); teams 8-10 repeat the first three as dashed lines.
+// Chart-only light mode (independent of the app theme). Yellow and near-white need darker twins on white.
+let chartLight = false;
+const CHART_LIGHT_SWAP = { "#F0E442": "#A68A00", "#F2F4F7": "#3A4048", "#56B4E9": "#1E88C8", "#FF6B5B": "#D93B2B" };
+function cc(c) {
+  return chartLight && CHART_LIGHT_SWAP[c] ? CHART_LIGHT_SWAP[c] : c;
+}
+function chartSetLight(on) {
+  chartLight = !!on;
+  renderChartModal();
+}
+function chartLightControl() {
+  return `<div class="ht-presets"><span class="ht-sub">Chart theme</span><button type="button" class="btn${chartLight ? " btn-accent" : ""}" aria-pressed="${chartLight}" onclick="chartSetLight(${!chartLight})">Light mode</button></div>`;
+}
 const CHART_DASHES = [[], [], [], [], [], [], [], [7, 5], [7, 5], [7, 5]];
 const CHART_KINDS = {
   progress: { tab: "Score progression", title: "Score progression", file: "score-progression" },
@@ -891,6 +914,8 @@ function renderChartModal(keepFocus) {
       ? `<canvas id="chartCanvas" class="ht-canvas" width="1200" height="675" role="img" aria-label="${esc(chartAltText(series, labels))}"></canvas>`
       : `<p class="fr-note">${diff ? "Score a question to see how hard each one was." : "Score a round to see how the teams are doing."}</p>`) +
     (chartKind === "catchup" ? catchupControls() : "") +
+    (diff ? difficultyControls() : "") +
+    chartLightControl() +
     (diff ? "" : `<div class="ht-presets"><span class="ht-sub">Teams</span>` +
     [["top3","Top 3"],["top5","Top 5"],["top7","Top 7"],["top10","Top 10"],["all","All"]].map(([k,t])=>chartPresetBtn(k,t)).join("") +
     chartPresetBtn("none","None") + `</div>` +
@@ -937,7 +962,8 @@ function chartTeamsLabel() {
 }
 function chartTitle() {
   const pick = chartKind === "catchup" ? catchupPick() : null;
-  return CHART_KINDS[chartKind].title + (pick ? " · " + pick.label.toLowerCase() : "") + (chartKind === "difficulty" ? "" : " · " + chartTeamsLabel());
+  const quizId = (gameState.meta.quizId || "").trim();
+  return CHART_KINDS[chartKind].title + (pick ? " · " + pick.label.toLowerCase() : "") + (chartKind === "difficulty" ? "" : " · " + chartTeamsLabel()) + (quizId ? " · " + quizId : "");
 }
 
 function chartAltText(series, labels) {
@@ -971,7 +997,7 @@ function niceTicks(min, max, want) {
 }
 
 // The one renderer for both the on-screen preview and the exported PNG. Always drawn on a fixed
-// dark card (not the app theme) so the image looks and reads the same wherever it is shared.
+// card (dark by default, light via the chart's own toggle; never the app theme) so the image looks and reads the same wherever it is shared.
 function drawChartCanvas(canvasArg) {
   const cv = canvasArg || document.getElementById("chartCanvas");
   const ctx = cv && cv.getContext && cv.getContext("2d");
@@ -982,10 +1008,10 @@ function drawChartCanvas(canvasArg) {
   const picked = order.filter((ti) => chartSelection.has(ti));
   const W = cv.width,
     H = cv.height;
-  const BG = "#111418",
-    FG = "#F2F4F7",
-    MUTED = "#A9B0BB",
-    GRID = "#2A2F37";
+  const BG = chartLight ? "#FFFFFF" : "#111418",
+    FG = chartLight ? "#14181D" : "#F2F4F7",
+    MUTED = chartLight ? "#5A626D" : "#A9B0BB",
+    GRID = chartLight ? "#DDE1E6" : "#2A2F37";
   ctx.fillStyle = BG;
   ctx.fillRect(0, 0, W, H);
   ctx.textBaseline = "alphabetic";
@@ -996,11 +1022,9 @@ function drawChartCanvas(canvasArg) {
   ctx.fillStyle = FG;
   ctx.font = font(34, 700);
   ctx.fillText(chartTitle(), 40, 56);
-  const quizId = (gameState.meta.quizId || "").trim();
   const sub = [
     gameState.meta.location,
     isoToPretty(gameState.meta.date),
-    quizId && "Quiz " + quizId,
   ]
     .filter(Boolean)
     .join("  ·  ");
@@ -1092,7 +1116,7 @@ function drawChartCanvas(canvasArg) {
     const groupW = ((px1 - px0) / labels.length) * 0.8;
     const bw = groupW / picked.length;
     picked.forEach((ti, n) => {
-      const col = CHART_COLORS[order.indexOf(ti) % CHART_COLORS.length];
+      const col = cc(CHART_COLORS[order.indexOf(ti) % CHART_COLORS.length]);
       series[ti].pts.forEach((v, i) => {
         const x = X(i) - groupW / 2 + n * bw;
         const top = Y(v),
@@ -1112,7 +1136,7 @@ function drawChartCanvas(canvasArg) {
     // Lines. Colors follow the team's overall rank so the legend order and colors line up.
     picked.forEach((ti) => {
       const rank = order.indexOf(ti);
-      const col = CHART_COLORS[rank % CHART_COLORS.length];
+      const col = cc(CHART_COLORS[rank % CHART_COLORS.length]);
       const pts = series[ti].pts;
       ctx.strokeStyle = col;
       ctx.fillStyle = col;
@@ -1150,7 +1174,7 @@ function drawChartCanvas(canvasArg) {
   shown.forEach((ti, n) => {
     const y = 140 + n * Math.max(rowH, 18);
     const rank = order.indexOf(ti);
-    ctx.fillStyle = CHART_COLORS[rank % CHART_COLORS.length];
+    ctx.fillStyle = cc(CHART_COLORS[rank % CHART_COLORS.length]);
     ctx.fillRect(lx, y - fs * 0.7, 14, 14);
     ctx.fillStyle = FG;
     ctx.font = font(fs, 400);
@@ -1219,13 +1243,13 @@ function drawDifficultyPlot(g) {
   const bw = Math.min(70, slot * 0.7);
   // Only say "Easiest" in words when exactly one question is the easiest; ties keep the color + percent.
   const easyCount = items.filter((d) => d.pct === hi).length;
-  const EASY = "#F0E442"; // yellow: far lighter than the red/blue bars, so it holds up for color blindness
+  const EASY = cc("#F0E442"); // yellow: far lighter than the red/blue bars, so it holds up for color blindness
   let lastRound = 0;
   items.forEach((d, i) => {
     const cx = px0 + slot * (i + 0.5);
     const hard = lo !== hi && d.pct === lo,
       easy = lo !== hi && d.pct === hi;
-    ctx.fillStyle = hard ? "#FF6B5B" : easy ? EASY : "#56B4E9";
+    ctx.fillStyle = hard ? cc("#FF6B5B") : easy ? EASY : cc("#56B4E9");
     const word = hard || (easy && easyCount === 1);
     ctx.fillRect(cx - bw / 2, Y(d.pct), bw, Y(0) - Y(d.pct));
     ctx.textAlign = "center";
@@ -1234,7 +1258,7 @@ function drawDifficultyPlot(g) {
     ctx.fillText(d.pct + "%", cx, Y(d.pct) - (word ? 28 : 8));
     if (word) {
       ctx.font = font(slot >= 48 ? 14 : 11, 700);
-      ctx.fillStyle = hard ? "#FF6B5B" : EASY;
+      ctx.fillStyle = hard ? cc("#FF6B5B") : EASY;
       ctx.fillText(hard ? "Hardest" : "Easiest", cx, Y(d.pct) - 10);
     }
     ctx.fillStyle = MUTED;
@@ -1288,7 +1312,7 @@ function drawCatchupPlot(g, picked) {
   const fs = Math.max(12, Math.min(20, Math.floor(rowH * 0.58)));
   const fit = Math.max(1, Math.floor(avail / Math.max(rowH, 18)));
   const shown = list.length > fit ? list.slice(0, fit - 1) : list;
-  const col = { in: "#56B4E9", alive: "#F0E442", out: "#FF6B5B" };
+  const col = { in: cc("#56B4E9"), alive: cc("#F0E442"), out: cc("#FF6B5B") };
   shown.forEach((r, n) => {
     const y = top + 40 + n * Math.max(rowH, 18);
     ctx.font = font(fs, 400);

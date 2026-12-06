@@ -42,7 +42,7 @@ describe("chart types", () => {
     assert.match(r["catchup-all"], /Catch top 3/);
     assert.match(r["progress-none"], /Pick one or more teams/);
     assert.match(r["catchup-none"], /Pick one or more teams/);
-    assert.match(r["progress-all"], /Quiz XYZ-000/);
+    assert.match(r["progress-all"], / · XYZ-000/);
   });
   it("points by round add up to the total minus the round-less extras", () => {
     const ok = evalIn(window, `(function(){const r=roundPointsData(),p=progressionData();
