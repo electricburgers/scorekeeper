@@ -324,7 +324,7 @@ function taMenuHtml(ti, isNo, hasScore, toggleCall) {
   taMenuAnimate = false;
   return `<div class="sr-menu ta-menu${anim}" role="group" aria-label="Options for ${name}">
     <button type="button" class="btn sr-menu-btn" onclick="openAuditFromTaMenu(${ti})">Team Report</button>
-    <button type="button" class="btn sr-menu-btn" onclick="${toggleCall}">${label}</button>
+    <button type="button" class="btn sr-menu-btn sr-menu-noanswer" onclick="${toggleCall}">${label}</button>
   </div>`;
 }
 function focusTaName(key) {
@@ -349,7 +349,7 @@ function taMenuSet(next, key) {
   let done = false;
   const finish = () => { if (!done) { done = true; go(); } };
   el.addEventListener("animationend", finish, { once: true });
-  setTimeout(finish, 320);
+  setTimeout(finish, 200);
 }
 function toggleTaMenu(key) {
   taMenuSet(taMenuKey === key ? null : key, key);
