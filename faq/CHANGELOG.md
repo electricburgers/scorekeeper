@@ -2,6 +2,12 @@
 
 All notable changes to the Scorekeeper FAQ site are documented here.
 
+## [1.118] - 5 Dec 2026
+
+### Changed
+
+- The FAQ calls the app "Scorekeeper: AutoScore" in the page title, descriptions, intro, back link, "What is it for?" question, home-screen tip and screenshot descriptions.
+
 ## [1.117] - 5 Dec 2026
 
 ### Changed

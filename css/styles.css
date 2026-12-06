@@ -280,6 +280,9 @@
      incorrect badge as a control. #b16000 is the most saturated orange at that hue keeping white
      on it at AA (4.62:1) while clearing 3:1 on every dark surface (3.36-3.99:1). */
   --danger-solid-bg:#b16000;
+  /* Icon tints that were plain green or red (Sheets, Crash drum, heart, PDF): blue / orange / pink
+     in this mode, same family as the pass/fail swap above. */
+  --tint-sheet:#55bbff;--vivid-drum:#ff9a1f;--tint-drum:#ff9a1f;--tint-heart:#ff77c8;--tint-pdf:#ff9a1f;
 }
 [data-theme="light"][data-cb="1"]{
   --accent-green:#0067c5;--accent-red:#cc6600;
@@ -287,6 +290,7 @@
   --pts-pos-bg:#0067c5;--pts-pos-border:#005aae;--pts-pos-fg:#fff;
   --pts-neg-bg:#b35900;--pts-neg-border:#9c4e00;--pts-neg-fg:#fff;
   --badge-green-fg:#004585;--txt-red:#6d3600;--danger-solid-bg:#8c4600;
+  --tint-sheet:#0067c5;--vivid-drum:#cc6600;--tint-drum:#a85200;--tint-heart:#b0006a;--tint-pdf:#a85200;
 }
 /* Unlike the theme-qualified blocks above/below, --correct-badge-bg isn't split per theme in the
    first place (see its definition up top) — it's the same fixed blue in cb1 regardless of which
@@ -1782,6 +1786,8 @@ input[list]::-webkit-calendar-picker-indicator{opacity:0}
 #sec-meta .section-body>.meta-grid:first-child{margin-top:12px}
 .meta-rule{flex:1 1 auto;height:1px;background:var(--border-control)}
 .opt-sub{flex:none;font-family:var(--font-body);font-size:max(12px,.7rem);font-weight:500;text-transform:none;letter-spacing:0;color:var(--text-secondary)}
+/* Wide displays: the "(Displays in Final Results)" hint sits right after the Prizes pill instead of at the far right edge, with the rule filling the rest of the line. */
+@media (min-width:601px){.meta-sub .opt-sub{order:1}.meta-sub .meta-rule{order:2}}
 /* Required-before-scoring fields (Location) — same visual language as the
    team guess-missing state so both validation cues read consistently. */
 .field.field-invalid>label{color:var(--txt-orange)}
@@ -3894,3 +3900,15 @@ button:disabled,.cp-preview-btn{cursor:not-allowed}
   .q-alpha-btn:not(.team-guess-btn) .icon-ui{width:2.2em;height:2.2em}
 }
 .settings-row[hidden]{display:none}
+
+/* Red-green Color Vision mode (data-cb="1") for the few red/green values that are written as plain
+   colors in a rule instead of a token. Guarded by tests/color-vision-red-green.test.js. */
+[data-theme="dark"][data-cb="1"] :is(.ta-pts,.bonus-pts).pts-pos{color:#66b8ff}
+[data-theme="dark"][data-cb="1"] :is(.ta-pts,.bonus-pts):is(.pts-neg,.pts-nil,.submitted-zero){color:#ff9a1f}
+[data-theme="light"][data-cb="1"] .settings-x-btn,[data-theme="light"][data-cb="1"] .resume-banner-close,[data-theme="light"][data-cb="1"] .audit-close,[data-theme="light"][data-cb="1"] .remove-team button{color:#6d3600}
+[data-theme="light"][data-cb="1"] .settings-x-btn:hover,[data-theme="light"][data-cb="1"] .resume-banner-close:hover,[data-theme="light"][data-cb="1"] .audit-close:hover,[data-theme="light"][data-cb="1"] .remove-team button:hover{background:#ffe1bf}
+[data-theme="light"][data-cb="1"] .remove-team button:not(.pause-team):hover,[data-theme="light"][data-cb="1"] :is(.settings-x-btn,.audit-close,.resume-banner-close):hover{background:#ffcf99;color:#6d3600}
+[data-cb="1"] .prize-c3{--prize-tint:#2ee6d6}
+[data-cb="1"] .prize-c5{--prize-tint:#ff77c8}
+[data-theme="light"][data-cb="1"] .prize-c3{--prize-tint:#00706a}
+[data-theme="light"][data-cb="1"] .prize-c5{--prize-tint:#b0006a}

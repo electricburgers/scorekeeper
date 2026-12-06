@@ -17,6 +17,13 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.78 - 2026-12-05
+
+- **Red-green Color Vision mode covers every red and green.** The Sheets, Crash drum, heart and PDF icon tints, the Prizes colors for 3rd and 5th place, the dark-theme +/- point numbers on answer rows and the Light-theme close and remove buttons were fixed red or green and did not change in Color Vision 1. They now switch to blue, orange or pink with the rest of that mode.
+- **Color-blindness tests.** New `tests/color-vision-red-green.test.js` and `tests/helpers/cvd.js` check, for Dark and Light and every game mode, that each default red or green token changes in Color Vision 1, that Color Vision 2 leaves red and green alone, and that a literal red or green color in a rule has a Color Vision 1 override. They also run a Machado 2009 protanopia, deuteranopia and tritanopia simulation to confirm pass and fail, and gold and cyan, stay clearly apart.
+- **Prizes header hint.** On wide screens "(Displays in Final Results)" sits right after the Prizes pill instead of at the far right edge.
+- **FAQ naming.** The FAQ calls the app Scorekeeper: AutoScore. FAQ v1.118.
+
 ## v23.77 - 2026-12-05
 
 - **FAQ scoring answers regrouped.** "Why can't I score a question?", "A team left or never answers — how do I keep the lock from waiting on them?" and "Use the Sort button to find who still hasn't answered" moved into the Scoring Rounds section. The "Craft Prize Eligible List" entry is removed from Tips and Tricks. FAQ v1.117.
