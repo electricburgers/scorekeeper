@@ -16,7 +16,7 @@ describe("chart types", () => {
   it("every type renders without throwing and has its own tab", () => {
     for (const k of ["progress", "rounds", "rank", "gap", "difficulty", "catchup"]) {
       evalIn(window, `chartSetKind("${k}")`);
-      const pressed = window.document.querySelector('.ht-tabs [aria-pressed="true"]').textContent;
+      const pressed = window.document.querySelector("#chartKindSel option:checked").textContent;
       assert.equal(pressed, evalIn(window, `CHART_KINDS["${k}"].tab`));
       assert.equal(evalIn(window, "typeof chartImageName()"), "string");
     }

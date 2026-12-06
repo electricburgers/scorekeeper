@@ -793,6 +793,22 @@ const CHART_LIGHT_SWAP = { "#F0E442": "#7A6500", "#F2F4F7": "#3A4048", "#56B4E9"
 function cc(c) {
   return chartLight && CHART_LIGHT_SWAP[c] ? CHART_LIGHT_SWAP[c] : c;
 }
+let chartSheetOpen = false; // the Options bottom sheet (teams, as-of, theme, Craft Partner)
+function chartSheet(on) {
+  chartSheetOpen = !!on;
+  renderChartModal();
+  document.getElementById(on ? "chartSheet" : "chartOptionsBtn")?.querySelector?.("button,select")?.focus?.({ preventScroll: true });
+}
+// One row under the chart: what is currently set, each a button that opens the Options sheet.
+function chartSummaryRow(diff) {
+  const pick = chartKind === "catchup" ? catchupPick() : null;
+  const chip = (t) => `<button type="button" class="btn ht-sum" onclick="chartSheet(true)">${esc(t)}</button>`;
+  return `<div class="ht-summary" id="chartOptionsBtn">` +
+    (diff ? chip("R4 Q4: " + (diffCraftQ ? "Craft" : "trivia")) : chip("Teams: " + chartTeamsLabel())) +
+    (chartKind === "catchup" ? chip("As of: " + (pick ? pick.label : "Now")) : "") +
+    chip("Theme: " + (chartLight ? "Light" : "Dark")) +
+    `<button type="button" class="btn btn-accent ht-sum" aria-expanded="${chartSheetOpen}" onclick="chartSheet(true)">Options</button></div>`;
+}
 function chartSetLight(on) {
   chartLight = !!on;
   renderChartModal();
@@ -902,28 +918,32 @@ function renderChartModal(keepFocus) {
     })
     .join("");
   o.innerHTML =
-    `<div class="audit-modal ht-modal ht-modal-wide${reopen}" role="dialog" aria-modal="true" aria-label="${kind.title}">` +
+    `<div class="audit-modal ht-modal ht-modal-wide${reopen}${chartSheetOpen ? " sheet-open" : ""}" role="dialog" aria-modal="true" aria-label="${kind.title}">` +
     `<div class="ht-head"><h2>${kind.title}</h2><button type="button" class="btn" onclick="closeProgressChart()">Close</button></div>` +
-    `<div class="ht-tabs" role="group" aria-label="Chart type">` +
+    `<div class="ht-tabs"><label class="ht-sub" for="chartKindSel">Chart</label><select id="chartKindSel" class="ht-kind" onchange="chartSetKind(this.value)">` +
     Object.keys(CHART_KINDS)
-      .map((k) => `<button type="button" class="btn${k === chartKind ? " btn-accent" : ""}${k === chartTabPop ? " ht-pop" : ""}" aria-pressed="${k === chartKind}" onclick="chartSetKind('${k}')">${CHART_KINDS[k].tab}</button>`)
+      .map((k) => `<option value="${k}"${k === chartKind ? " selected" : ""}>${CHART_KINDS[k].tab}</option>`)
       .join("") +
-    `</div>` +
+    `</select></div>` +
     (hasData
       ? `<canvas id="chartCanvas" class="ht-canvas" width="1200" height="675" role="img" aria-label="${esc(chartAltText(series, labels))}"></canvas>`
       : `<p class="fr-note">${diff ? "Score a question to see how hard each one was." : "Score a round to see how the teams are doing."}</p>`) +
-    (chartKind === "catchup" ? catchupControls() : "") +
-    (diff ? difficultyControls() : "") +
-    chartLightControl() +
-    (diff ? "" : `<div class="ht-presets"><span class="ht-sub">Teams</span>` +
-    [["top3","Top 3"],["top5","Top 5"],["top7","Top 7"],["top10","Top 10"],["all","All"]].map(([k,t])=>chartPresetBtn(k,t)).join("") +
-    chartPresetBtn("none","None") + `</div>` +
-    `<div class="ht-chips">${chips}</div>`) +
+    chartSummaryRow(diff) +
     (hasData
       ? `<div class="ht-actions"><button type="button" class="btn btn-accent" onclick="downloadChartImage()">Download image</button>` +
         `<button type="button" class="btn" id="chartCopyBtn" onclick="copyChartImage()" hidden>Copy image</button>` +
         `<button type="button" class="btn" id="chartShareBtn" onclick="shareChartImage()" hidden>Share…</button></div>`
       : "") +
+    `</div>` +
+    `<div class="ht-sheet" id="chartSheet" role="dialog" aria-label="Chart options"${chartSheetOpen ? "" : " hidden"}>` +
+    `<div class="ht-head"><h2>Options</h2><button type="button" class="btn btn-accent" onclick="chartSheet(false)">Done</button></div>` +
+    (chartKind === "catchup" ? catchupControls() : "") +
+    (diff ? difficultyControls() : "") +
+    (diff ? "" : `<div class="ht-presets"><span class="ht-sub">Teams</span>` +
+    [["top3","Top 3"],["top5","Top 5"],["top7","Top 7"],["top10","Top 10"],["all","All"]].map(([k,t])=>chartPresetBtn(k,t)).join("") +
+    chartPresetBtn("none","None") + `</div>` +
+    `<div class="ht-chips">${chips}</div>`) +
+    chartLightControl() +
     `</div>`;
   const share = document.getElementById("chartShareBtn");
   if (share && navigator.canShare && typeof File === "function")
@@ -1274,7 +1294,9 @@ function drawDifficultyPlot(g) {
   const hardest = items.find((d) => d.pct === lo),
     easiest = items.find((d) => d.pct === hi);
   const easyNote = easyCount === 1 ? name(easiest) : easyCount + " questions tied (" + hi + "%)";
-  return lo === hi ? "Every scored question was answered right by " + lo + "% of teams." : "Hardest: " + name(hardest) + "  ·  Easiest: " + easyNote;
+  const teamsN = Math.max(...items.filter((d) => d.label !== "Bonus").map((d) => d.n), 0);
+  const teamsNote = teamsN ? teamsN + (teamsN === 1 ? " team" : " teams") + "  ·  " : "";
+  return teamsNote + (lo === hi ? "Every scored question was answered right by " + lo + "% of teams." : "Hardest: " + name(hardest) + "  ·  Easiest: " + easyNote);
 }
 
 // Catch the leaders: for each picked team, the most points it could still add, and what it would
