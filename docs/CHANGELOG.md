@@ -17,6 +17,10 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.116 - 2026-12-06
+
+- **Menu buttons.** The drawer now closes faster. Team Report, No answer and Set as Craft Prize winner each get their own color (cyan, magenta, gold).
+
 ## v23.115 - 2026-12-06
 
 - **Settings header.** The Settings title is now centered in the panel header, with the close button staying on the right.
