@@ -17,6 +17,12 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.108 - 2026-12-06
+
+- **XLSX export removed.** The Excel backup, its template data and the fflate zip library are gone (about 90 KB less to cache); the PDF scoresheet and the save-file backup are unchanged. The README, testing checklist and service worker no longer mention it.
+- **Fix: the tutorial could overwrite your saved game.** Typing a team name during the tour (or closing the tab mid-tour) wrote the practice game over the saved real game. The tour now silences every save path (`persistGameStateNow`) and flushes any pending save before it starts.
+- **Tests.** New `feature-team-removal` (every per-team record follows its team; delete teams with no guess), `feature-tutorial-state-restore`, `feature-settings-persistence` and an e2e Download PDF check. The XLSX tests were removed.
+
 ## v23.107 - 2026-12-06
 
 - **No answer.** Tapping a team's name on a question row opens a small menu under the row with **Team Report** and **No answer** (it reads "Clear no answer" once set, and "No answer (replaces score)" when the team already has a score). One menu is open at a time; tap the name again or press Esc to close it (focus goes back to the name). It works on Q1-4 in every game mode, the Round 1 / Round 3 Q5 Bonus, and the halftime, final and Theme / Tune Q5 wagers. A team marked No answer scores 0 with no wager, shows a dashed "No answer" pill in place of the wager or result buttons, counts as a response for Unlock Next Question (including the previous round's Bonus / wager gate), and counts as answered in the "N left" / Done badges and round progress. Scoring the team normally replaces it. It follows the same scoring locks and toasts as the other setters, is announced to screen readers, and autosaves.

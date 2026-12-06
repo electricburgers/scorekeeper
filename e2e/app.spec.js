@@ -104,3 +104,30 @@ test("no horizontal scrolling at this viewport", async ({ page }) => {
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(overflow).toBeLessThanOrEqual(1);
 });
+
+test("Download PDF loads jsPDF on first use and saves a real, readable scoresheet", async ({ page }) => {
+  const errors = [];
+  page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
+  await page.goto("/index.html");
+  await loadSample(page);
+  // jsPDF is lazy-loaded, so it must not be on the page until someone actually exports.
+  expect(await page.evaluate(() => typeof window.jspdf)).toBe("undefined");
+  // The real button in the Game Submission list, expanded if the section starts collapsed.
+  await page.evaluate(() => collapsedSections.delete("sec-export") && renderAll());
+  const button = page.getByRole("button", { name: "Download PDF" });
+  await button.scrollIntoViewIfNeeded();
+  const downloadPromise = page.waitForEvent("download");
+  await button.click();
+  const download = await downloadPromise;
+  expect(download.suggestedFilename()).toMatch(/ - \d{2}-\d{2}-\d{4} - Regular Trivia\.pdf$/);
+  const fs = require("fs");
+  const bytes = fs.readFileSync(await download.path());
+  expect(bytes.subarray(0, 5).toString("latin1")).toBe("%PDF-");
+  expect(bytes.length).toBeGreaterThan(5000);
+  const text = bytes.toString("latin1");
+  expect(text).toContain("(STANDINGS - ");
+  const firstTeam = await page.evaluate(() => ranked()[0] && gameState.teams[ranked()[0].index].name);
+  expect(text).toContain("(" + firstTeam.replace(/([()\\])/g, "\\$1") + ")");
+  expect(await page.evaluate(() => typeof window.jspdf)).toBe("object");
+  expect(errors.filter((e) => !/favicon|fonts\.g/.test(e))).toEqual([]);
+});

@@ -2,8 +2,7 @@
 // performance pass: sw.js's decision-expiry (the other half of tests/pwa.test.js's TTL
 // coverage), Manual Drumroll Control's full stop/play-horn/winner flow, the Craft Fade slider's
 // clamping/persistence, Sound Test Buttons' visibility gating, exiting the (now lazy-loaded)
-// tutorial mid-tour, team-audit boundary content, XLSX GrandTotal correctness (guarding the
-// v19.54 trivXPatchAll batching refactor) both at a normal team count and at MAX_TEAMS, the
+// tutorial mid-tour, team-audit boundary content, the
 // FAQ's image-error fallback, and atomic Craft Prize winner assignment.
 "use strict";
 const { describe, it, before, after } = require("node:test");
@@ -265,115 +264,6 @@ describe("Team Report (buildAudit): boundary content", () => {
   });
 });
 
-// ============================================================================
-// export.js: XLSX GrandTotal cells match grandTotal(ti) — guards the v19.54 trivXPatchAll
-// batching refactor (trivInjectXlsx used to call trivXSet once per cell; now queues patches and
-// applies them in one indexed pass — this is the correctness check that the rewrite didn't
-// silently drop or misplace any cell).
-// ============================================================================
-describe("XLSX export: GrandTotal (AL column) cells match grandTotal(ti) for every team", () => {
-  it("a normal 11-team export's AL cells equal grandTotal(ti) for each team, keyed by rank order", async () => {
-    const window = await loadAppWindow();
-    try {
-      evalIn(window, "gameState = migrateState(JSON.parse(SAMPLE_GAME_JSON)); renderAll();");
-      await evalIn(window, "exportXLSXBackup()");
-      const result = JSON.parse(
-        evalIn(
-          window,
-          `JSON.stringify((function () {
-            const blob = [...window.__mockBlobUrls.values()].find((b) => b.type.includes("spreadsheetml"));
-            const unzipped = fflate.unzipSync(blob.parts[0]);
-            const xml = new TextDecoder("utf-8").decode(unzipped["xl/worksheets/sheet1.xml"]);
-            const rm = rankMap();
-            const rk = ranked();
-            return rk.map((row, i) => {
-              const rr = i + 5;
-              const m = xml.match(new RegExp('<c r="AL' + rr + '"[^>]*><v>(\\\\d+)</v></c>'));
-              return { ti: row.index, cellVal: m ? parseInt(m[1], 10) : null, expected: grandTotal(row.index) };
-            });
-          })())`,
-        ),
-      );
-      assert.ok(result.length === 11);
-      for (const row of result) {
-        assert.equal(row.cellVal, row.expected, `AL cell for team ${row.index} did not match grandTotal()`);
-      }
-    } finally {
-      window.close();
-    }
-  });
-
-  it("MAX_TEAMS (100) exports without throwing (the real stress case the trivXPatchAll batching fix targets)", async () => {
-    const window = await loadAppWindow();
-    try {
-      // Built directly on gameState.teams rather than 100x addTeam() — addTeam() autosaves and
-      // fully re-renders on every single call, which is its own real cost (~39s for 100 calls
-      // in this jsdom harness) that has nothing to do with what THIS test is actually timing:
-      // trivInjectXlsx/trivXPatchAll's own performance against a 100-team sheet.
-      evalIn(
-        window,
-        `gameState = freshState();
-         for (let i = 0; i < MAX_TEAMS; i++) gameState.teams.push(freshTeam("Team " + i));
-         gameState.teams.forEach((t, i) => { t.adjustment = i % 5; });
-         renderAll();`,
-      );
-      const started = Date.now();
-      await assert.doesNotReject(() => evalIn(window, "exportXLSXBackup()"));
-      // Generous ceiling, not a tight benchmark assertion — this just guards against the
-      // pre-batching O(cells-per-team × teams) behavior regressing back in, where 100 teams
-      // × ~25 cells each meant ~2500 sequential whole-sheet regex rescans.
-      assert.ok(Date.now() - started < 5000, "XLSX export at MAX_TEAMS took too long — the trivXPatchAll batching may have regressed");
-    } finally {
-      window.close();
-    }
-  });
-
-  // The embedded XLSX backup template (js/data/xlsx-templates.js) now carries pre-built, styled
-  // team rows through row 104 — team rows are index+5, so every team up to storage.js's
-  // MAX_TEAMS (100) has real B/…/AL/AM cells (and the shared-formula K/P/R/S/Z/AE/AG/AI ranges
-  // extend to match). This used to stop at row 44 (40 teams), and trivXSet/trivXPatchAll's
-  // correct "no match -> leave unchanged" no-op meant a game past 40 teams silently dropped
-  // those teams' rows from the XLSX with no error. This test drives a full MAX_TEAMS export and
-  // asserts every ranked AL GrandTotal cell exists and equals grandTotal(ti).
-  it("a full MAX_TEAMS (100) export writes an AL GrandTotal cell for every team matching grandTotal(ti)", async () => {
-    const window = await loadAppWindow();
-    try {
-      evalIn(
-        window,
-        `gameState = freshState();
-         for (let i = 0; i < MAX_TEAMS; i++) gameState.teams.push(freshTeam("Team " + i));
-         gameState.teams.forEach((t, i) => { t.adjustment = i % 5; });
-         gameState.rounds[0].questions[0][0] = { wager: 4, correct: true };
-         gameState.rounds[0].questions[0][MAX_TEAMS - 1] = { wager: 3, correct: true };
-         gameState.rounds[2].questions[1][MAX_TEAMS - 1] = { wager: 4, correct: true };
-         renderAll();`,
-      );
-      await evalIn(window, "exportXLSXBackup()");
-      const result = JSON.parse(
-        evalIn(
-          window,
-          `JSON.stringify((function () {
-            const blob = [...window.__mockBlobUrls.values()].find((b) => b.type.includes("spreadsheetml"));
-            const unzipped = fflate.unzipSync(blob.parts[0]);
-            const xml = new TextDecoder("utf-8").decode(unzipped["xl/worksheets/sheet1.xml"]);
-            const rk = ranked();
-            return rk.map((row, i) => {
-              const rr = i + 5;
-              const m = xml.match(new RegExp('<c r="AL' + rr + '"[^>]*><v>(-?\\\\d+)</v></c>'));
-              return { index: row.index, cellVal: m ? parseInt(m[1], 10) : null, expected: grandTotal(row.index) };
-            });
-          })())`,
-        ),
-      );
-      assert.equal(result.length, evalIn(window, "MAX_TEAMS"));
-      for (const row of result) {
-        assert.equal(row.cellVal, row.expected, `AL cell for team ${row.index} did not match grandTotal()`);
-      }
-    } finally {
-      window.close();
-    }
-  });
-});
 
 // ============================================================================
 // FAQ: faqShotFallback() image onerror swaps in the documented text fallback

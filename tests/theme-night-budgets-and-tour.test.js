@@ -22,7 +22,7 @@ describe("Theme Night point budgets", () => {
     assert.deepEqual(JSON.parse(evalIn(window, "JSON.stringify(roundWagers(1))")), [1, 3, 5, 7]);
   });
 
-  it("a perfect Theme Night scores 95 and the XLSX uses the new budget columns", async () => {
+  it("a perfect Theme Night scores 95 and the PDF still builds", async () => {
     evalIn(
       window,
       `gameState = freshState(); gameState.meta.mode = "theme"; gameState.meta.themeName = "T";
@@ -32,22 +32,6 @@ describe("Theme Night point budgets", () => {
        setW1(0,5); setC1(0,true); setHW(0,10); setHC(0,true); setFW(0,20); setFC(0,true); renderAll();`,
     );
     assert.equal(evalIn(window, "grandTotal(0)"), 95);
-    await evalIn(window, "exportXLSXBackup()");
-    const sheet = evalIn(
-      window,
-      `(function () {
-        const blob = [...window.__mockBlobUrls.values()].filter((b) => b.type.includes("spreadsheetml")).pop();
-        return new TextDecoder().decode(fflate.unzipSync(blob.parts[0])["xl/worksheets/sheet1.xml"]);
-      })()`,
-    );
-    // Round 2 Q1 (wager 2) lands in column L, Round 3 Q4 (wager 12) in column W; AG = grand total.
-    assert.match(sheet, /<c r="L5"[^>]*><v>2<\/v>/);
-    assert.match(sheet, /<c r="W5"[^>]*><v>12<\/v>/);
-    assert.match(sheet, /<c r="AG5"[^>]*>(<f[^>]*>[^<]*<\/f>)?<v>95<\/v>/);
-    assert.match(sheet, /<c r="I5"[^>]*><v>5<\/v>/, "R1 wager cap");
-    assert.match(sheet, /<c r="AG4"[^>]*><is><t[^>]*>Final</, "Final header");
-    assert.match(sheet, /<c r="AE5"[^>]*\/>/, "Round 4 Sub blanked");
-    assert.match(sheet, /<col min="27" max="31"[^>]*hidden="1"/, "Round 4 columns hidden");
     await assert.doesNotReject(() => evalIn(window, "exportPDF()"));
   });
 });

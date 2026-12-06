@@ -210,7 +210,7 @@ describe("toggleClassPreserveScroll: compensates scrollTop by the anchor's own o
 });
 
 // ============================================================================
-// export.js — date formatting, filename generation, and the XLSX template's XML patcher
+// export.js — date formatting and filename generation
 // ============================================================================
 describe("isoToMDY / isoToPretty: date formatting", () => {
   let window;
@@ -263,39 +263,10 @@ describe("exportFn: export filename generation", () => {
        gameState.meta.location = "";
        gameState.meta.date = "2026-08-05";`,
     );
-    assert.equal(evalIn(window, 'exportFn("xlsx")'), "Trivia - 08-05-2026 - Regular Trivia.xlsx");
+    assert.equal(evalIn(window, 'exportFn("pdf")'), "Trivia - 08-05-2026 - Regular Trivia.pdf");
   });
 });
 
-describe("trivXFind / trivXSet: XLSX template XML cell patching", () => {
-  let window;
-  before(async () => {
-    window = await loadAppWindow();
-  });
-  after(() => window.close());
-
-  it("trivXSet replaces a numeric cell's value without touching a sibling cell", () => {
-    const xml = '<row><c r="A1" s="12"/><c r="B1" s="12"/></row>';
-    const out = evalIn(window, `trivXSet(${JSON.stringify(xml)}, "A1", "n", 42)`);
-    assert.equal(out, '<row><c r="A1" s="12"><v>42</v></c><c r="B1" s="12"/></row>');
-  });
-  it("trivXSet replaces a string cell as an escaped inlineStr, preserving the cell's own style", () => {
-    const xml = '<row><c r="C2" s="7"/></row>';
-    const out = evalIn(
-      window,
-      `trivXSet(${JSON.stringify(xml)}, "C2", "s", "Rock & <Roll>")`,
-    );
-    assert.equal(
-      out,
-      '<row><c r="C2" s="7" t="inlineStr"><is><t xml:space="preserve">Rock &amp; &lt;Roll&gt;</t></is></c></row>',
-    );
-  });
-  it("trivXSet returns the XML unchanged when the target ref doesn't exist in it", () => {
-    const xml = '<row><c r="A1" s="1"/></row>';
-    const out = evalIn(window, `trivXSet(${JSON.stringify(xml)}, "Z99", "n", 1)`);
-    assert.equal(out, xml);
-  });
-});
 
 // ============================================================================
 // Team Report (team-audit.js) — internal consistency with the scoreboard's own grandTotal()

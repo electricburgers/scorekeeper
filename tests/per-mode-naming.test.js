@@ -1,5 +1,5 @@
 // v21.1 — the current game mode is named everywhere: per-mode accent colour, tab title, export
-// filenames, Event Details / Final Results / Scores / Team Report headings, PDF + XLSX, and the
+// filenames, Event Details / Final Results / Scores / Team Report headings, PDF, and the
 // Settings tooltips.
 "use strict";
 const { describe, it, before, after } = require("node:test");
@@ -39,7 +39,7 @@ describe("mode is named in the chrome", () => {
     evalIn(window, setup("tune"));
     assert.equal(evalIn(window, 'exportFn("pdf")'), "Bobs Pub - 08-05-2026 - Name That Tune.pdf");
     evalIn(window, setup("regular"));
-    assert.equal(evalIn(window, 'exportFn("xlsx")'), "Bobs Pub - 08-05-2026 - Regular Trivia.xlsx");
+    assert.equal(evalIn(window, 'exportFn("pdf")'), "Bobs Pub - 08-05-2026 - Regular Trivia.pdf");
   });
 });
 
@@ -62,12 +62,6 @@ describe("exports name the mode in every mode", () => {
       assert.ok(!pdf.includes("(THEME)"), "no separate THEME field");
       assert.ok(pdf.includes("(STANDINGS - " + standings.toUpperCase() + ")"));
     });
-  });
-  it("Regular XLSX carries REGULAR TRIVIA in the title cell", async () => {
-    evalIn(window, setup("regular"));
-    await evalIn(window, "exportXLSXBackup()");
-    const x = evalIn(window, `(function(){const b=[...window.__mockBlobUrls.values()].filter(b=>b.type.includes("spreadsheetml")).pop(); return new TextDecoder().decode(fflate.unzipSync(b.parts[0])["xl/worksheets/sheet1.xml"]);})()`);
-    assert.match(x, /<c r="R1"[^>]*><is><t[^>]*>REGULAR TRIVIA</);
   });
 });
 

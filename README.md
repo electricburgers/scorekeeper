@@ -30,7 +30,7 @@ Scorekeeper is built for a trivia host running a game with many teams. All game 
   - Question difficulty (includes bonus questions; R4 Q4 can be labeled Craft Partner)
 
   Choose the teams (Top 3 / 5 / 7 / 10 / All / None, or tick individual teams), switch the chart image to Light mode, then Download, Copy or Share it. Titles carry the quiz ID, and files are named `date_location_quiz-id_chart.png`. Colors use the Okabe-Ito set and work under red-green and blue-yellow color blindness.
-- **Exports.** The Game Submission section offers Download Scoresheet (XLSX or PDF, named after the mode) and Submit Results (Winner Photos, Game Confirmation).
+- **Exports.** The Game Submission section offers Download Scoresheet (PDF, named after the mode) and Submit Results (Winner Photos, Game Confirmation).
 - **Safety nets.** Autosave, rolling backups (last 10, restorable from Settings), Save to file / Load, a resume banner, and import of team names, host and location from a saved game.
 - **Timer and shortcuts.** An optional question timer with stepper buttons, and keyboard shortcuts (press `?` for the list).
 - **Themes and accessibility.** Dark and Light themes, Red-Green and Blue-Yellow Color Vision modes, text size A- / A / A+, row density and zebra options, and touch-friendly targets. Colors are checked against WCAG AA in tests, in every theme and mode.
@@ -57,10 +57,10 @@ Then open `http://localhost:8000/index.html`. Any other static server works too.
 | `js/scoring.js` | Pure scoring, ranking and game-mode rules. |
 | `js/storage.js` | Autosave, rolling backups, save/load, import, team-name history and sample games. |
 | `js/host-tools.js` | Charts, keyboard shortcuts and the backups dialog. |
-| `js/export.js`, `js/craft-prize.js`, `js/team-audit.js`, `js/question-timer.js` | XLSX / PDF export, Craft Prize drawing and drumroll, Team Report, and the timer. |
+| `js/export.js`, `js/craft-prize.js`, `js/team-audit.js`, `js/question-timer.js` | PDF export, Craft Prize drawing and drumroll, Team Report, and the timer. |
 | `js/tutorial.js`, `js/tutorial-firstrun.js`, `js/content.js` | Guided tour and shared text. |
 | `js/confirm-dialog.js`, `js/dom-utils.js`, `js/icons.js`, `js/shared-ui.js` | Shared UI helpers (also used by the FAQ). |
-| `js/data/`, `js/vendor/` | Bundled XLSX templates and the fflate and jsPDF libraries. |
+| `js/vendor/` | The bundled jsPDF library. |
 | `assets/audio/` | Drumroll start / loop / end and horn WAV clips. |
 | `fonts/`, `icons/` | Self-hosted Inter and Space Grotesk (no Google Fonts request) and the app icons. |
 | `sw.js`, `manifest.json`, `version.json` | Service worker (offline), PWA manifest, and the version file the app checks for stale builds. |

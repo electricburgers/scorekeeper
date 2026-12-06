@@ -1036,7 +1036,7 @@ const Tutorial = (function () {
   // additionally repositions the spotlight and checks whether the active 'on-click' step just
   // completed.
   function installHooks() {
-    orig = { renderAll, renderLeft, renderSB, autosave, startNewGame };
+    orig = { renderAll, renderLeft, renderSB, autosave, persistGameStateNow, startNewGame };
     const afterRender = () => {
       if (active) {
         checkOnClickDone();
@@ -1068,6 +1068,13 @@ const Tutorial = (function () {
       afterRender();
     };
     autosave = function () {}; // real gameState is untouched; nothing to persist during a tour
+    // autosave() isn't the only way to write: typing in a team-name field goes through
+    // autosaveDebounced(), and flushAutosave() runs when the page is hidden or closed. Both end
+    // in persistGameStateNow(), so silencing that one function covers every path — otherwise the
+    // practice game would overwrite the host's real saved night in localStorage.
+    persistGameStateNow = function () {
+      return JSON.stringify(gameState);
+    };
     // The last step points the host at Clear Session, which calls startNewGame() — and
     // startNewGame() resets exactly the same module-level vars snapshotAppState() captured
     // (gameState, collapsedSections, sort modes, all of it) plus wipes real storage via
@@ -1087,6 +1094,7 @@ const Tutorial = (function () {
     renderLeft = orig.renderLeft;
     renderSB = orig.renderSB;
     autosave = orig.autosave;
+    persistGameStateNow = orig.persistGameStateNow;
     startNewGame = orig.startNewGame;
     orig = null;
   }
@@ -1108,6 +1116,9 @@ const Tutorial = (function () {
     )
       return;
     if (loadPrefs().settingsOpen) closeSettingsPanel();
+    // A typing burst may still be waiting on its debounce timer; write the real game now, before
+    // the practice game replaces it in memory.
+    flushAutosave();
     snapshot = snapshotAppState();
     document.getElementById("tutorialFirstRun")?.remove();
     syncLayoutTop();

@@ -50,7 +50,6 @@ const browserGlobals = {
   structuredClone: "readonly",
   // Vendored libraries (js/vendor/*.min.js) attach these globals; the vendor files themselves
   // aren't linted (see ignores below).
-  fflate: "readonly",
   jspdf: "readonly",
   jsPDF: "readonly",
 };
@@ -60,8 +59,7 @@ module.exports = [
     ignores: [
       "drumroll-pwa/**",
       "js/vendor/**",
-      "js/data/xlsx-templates.js",
-      "**/node_modules/**",
+        "**/node_modules/**",
       "faq/screenshots/**",
       "coverage/**",
     ],
@@ -154,6 +152,7 @@ module.exports = [
         autosave: "readonly",
         renderAll: "readonly",
         ranked: "readonly",
+        collapsedSections: "readonly",
         finalResultsRows: "readonly",
         resumeSession: "readonly",
         saveToFile: "readonly",

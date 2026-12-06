@@ -17,10 +17,9 @@ describe("v22.54 Game Submission section", () => {
     assert.ok(h.querySelector("svg.icon-ui"), "clipboard pictograph missing");
   });
 
-  it("is one ordered list of steps with no XLSX button: backup, Winner Photos, PDF, Game Confirmation", () => {
+  it("is one ordered list of steps of steps: backup, Winner Photos, PDF, Game Confirmation", () => {
     const body = window.document.querySelector("#sec-export .section-body");
     assert.equal(body.querySelectorAll(".export-group-title").length, 0);
-    assert.ok(!body.querySelector('[onclick*="exportXLSXBackup"]'), "XLSX button should be gone");
     const steps = [...body.querySelectorAll("ol.finish-list > li")];
     assert.equal(steps.length, 4);
     const act = (li) => li.querySelector(".finish-rect").textContent.trim();
