@@ -17,6 +17,11 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.84 - 2026-12-05
+
+- **Catch the leaders as of any point in the game.** A new "As of" row offers Now, By round and By question. Pick a point (for example "After round 2" or "After R3 Q4") and the table, chances and Clinched/Out calls are worked out from the game as it stood then; later scores, Bonus Item, NJCB and adjustments are left out, and the live game is never changed. The point is named in the title and image.
+- **Question difficulty includes bonus questions.** Each bonus gets a bar showing the share of its four parts answered right across all teams.
+
 ## v23.83 - 2026-12-05
 
 - **No opening animation when switching chart types.** Changing the chart type, picking teams or using the Top 3/5/7/10 presets redrew the whole window, so its pop-in animation replayed each time. It now plays only when the window first opens (`.audit-modal.no-pop`).
