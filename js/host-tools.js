@@ -806,7 +806,7 @@ let chartSelection = null; // Set of team indices; null = pick the default on fi
 
 function chartDefaultSelection() {
   const top = ranked().map((r) => r.index);
-  return new Set(top.slice(0, top.length <= 8 ? top.length : 5));
+  return new Set(top.slice(0, 7));
 }
 
 function openProgressChart() {
