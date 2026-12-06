@@ -72,8 +72,8 @@ const FIELD_MAX = {
   locale: 35,
 };
 const LOCK_BADGE_SVG = '<svg class="icon-ui" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="16" height="11" x="4" y="11" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
-const APP_VERSION = "v23.92"; // #Version Number — bump this manually when you release a new build
-const APP_VERSION_DATE = "Dec 5, 2026 10:05 PM"; // #Version Date — bump alongside APP_VERSION so folks can spot a stale build
+const APP_VERSION = "v23.93"; // #Version Number — bump this manually when you release a new build
+const APP_VERSION_DATE = "Dec 5, 2026 9:36 PM"; // #Version Date — bump alongside APP_VERSION so folks can spot a stale build
 // version.json (repo root) mirrors these two — see checkForUpdate() below for why, and bump it
 // in the same commit as these two or the update-available check starts lying: it'd either miss
 // a real new release (version.json still saying the old version) or nag a host running the
@@ -282,12 +282,8 @@ function applyPrefs() {
     pbt.classList.toggle("active", !!p.showProgressBar);
     pbt.textContent = p.showProgressBar ? "Shown" : "Hidden";
   }
-  const ltt = document.getElementById("lockTeamsToggle");
-  if (ltt) {
-    const lm = lockMode();
-    ltt.classList.toggle("active", lm !== "one");
-    ltt.textContent = { one: "1 team", two: "2 teams", most: "All but 1", most3: "All but 3" }[lm];
-  }
+  const lts = document.getElementById("lockTeamsSelect");
+  if (lts) lts.value = lockMode();
   const adt = document.getElementById("adjToggle");
   if (adt) {
     adt.classList.toggle("active", !!p.showAdjustments);
@@ -435,9 +431,10 @@ function toggleProgressBar() {
 }
 // Settings > Advanced > Scoring > Unlock Next Question: how many teams must be scored on a question
 // before the next question / bonus unlocks (1, 2, all active teams but one, or all but three: the default). See lockTeamsNeeded().
-function toggleLockTeams() {
+function setLockMode(mode) {
+  if (!["one", "two", "most", "most3"].includes(mode)) return;
   const p = loadPrefs();
-  p.lockMode = { one: "two", two: "most", most: "most3", most3: "one" }[lockMode()];
+  p.lockMode = mode;
   delete p.lockTwoTeams;
   savePrefs(p);
   applyPrefs();
