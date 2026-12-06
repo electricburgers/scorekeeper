@@ -2,7 +2,7 @@ name: Deploy Pages
 on: { push: { branches: [main] }, workflow_dispatch: {} }
 permissions: { contents: read, pages: write, id-token: write }
 jobs:
-  # A failing lint or unit test stops the deploy. Pages is set to "GitHub Actions" as its source
+  # A failing lint, unit test or browser test stops the deploy. Pages is set to "GitHub Actions" as its source
   # (Settings > Pages), so this workflow is the only thing that publishes the site.
   test:
     runs-on: ubuntu-latest
@@ -13,6 +13,11 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm test
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - if: failure()
+        uses: actions/upload-artifact@v7
+        with: { name: playwright-results, path: test-results/ }
   deploy:
     needs: test
     runs-on: ubuntu-latest

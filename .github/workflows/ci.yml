@@ -1,6 +1,7 @@
 name: CI
+# Pushes to main run the same checks inside pages.yml, where they gate the deploy, so this one
+# only covers pull requests.
 on:
-  push: { branches: [main] }
   pull_request: {}
 permissions: { contents: read }
 jobs:
