@@ -582,6 +582,12 @@ function loadFromFile(e) {
   e.target.value = "";
   if (!f) return;
   readJsonFile(f, "save", (data) => {
+    // Valid JSON that isn't a game object (null, a number, a list) must not become the game:
+    // a list would be saved as "[]" over the real saved copy.
+    if (!data || typeof data !== "object" || Array.isArray(data)) {
+      appAlert("This file isn\u2019t a valid save.");
+      return;
+    }
     try {
       gameState = migrateState(data);
       mergeSavedHistory(data);

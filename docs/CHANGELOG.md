@@ -17,6 +17,11 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.109 - 2026-12-06
+
+- **Fix: loading a list file wiped the saved game.** Load from file accepted any valid JSON, so a file holding a list (`[]`) became the game and was saved over the real one. Anything that is not a game object is now refused with "This file isn't a valid save."
+- **Tests.** New `feature-standings-controls` (sort, collapse, prizes, `roundWagerTypeIndex`; none of it changes who is ranked where) and `feature-storage-save-load-backup` (`stampSave`, `scheduleBackup`, `noteQuestionProgress`, no overwrite with older data, every file picker).
+
 ## v23.108 - 2026-12-06
 
 - **XLSX export removed.** The Excel backup, its template data and the fflate zip library are gone (about 90 KB less to cache); the PDF scoresheet and the save-file backup are unchanged. The README, testing checklist and service worker no longer mention it.
