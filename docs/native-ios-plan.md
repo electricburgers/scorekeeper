@@ -40,7 +40,6 @@ Per the request: **no FAQ, no tour and no XLSX export on iOS.** PDF export stays
 - Keep **Try Example** (loading the bundled sample game) only if it is useful without the tour; decide in Phase 2. The sample is already a valid save file, so it is cheap.
 - Settings > "What's new" is not asked for either way. Default: skip on iOS, revisit later.
 - Android: the requests only named iOS. **Assumption: Android skips the FAQ, tour and XLSX too.** Confirm before the Android phase.
-- Also out: the Electron desktop wrapper (`desktop/`). It stays as it is. Native apps replace it only for phones/tablets.
 
 ## Shared JSON contract
 

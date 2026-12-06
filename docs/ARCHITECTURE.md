@@ -10,7 +10,7 @@ Plain HTML, CSS and JavaScript. No framework, no bundler, no build step.
 - `css/styles.css` holds the styling (themes, color-vision modes, layout).
 - `js/*.js` holds the logic. Each file starts with a "READ ME FIRST" box describing its job.
 - `sw.js` is the service worker that caches the app for offline use. `manifest.json` makes it installable.
-- `faq/` is a separate help site that shares `js/shared-ui.js`. `desktop/` is an Electron wrapper.
+- `faq/` is a separate help site that shares `js/shared-ui.js`.
 - `tests/` runs with `npm test` (Node's test runner plus jsdom). `npm run lint` runs ESLint, Stylelint and html-validate.
 
 ## One shared global scope

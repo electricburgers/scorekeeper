@@ -66,8 +66,7 @@ Then open `http://localhost:8000/index.html`. Any other static server works too.
 | `faq/` | Standalone FAQ & Tips site with its own `CHANGELOG.md` and version. |
 | `docs/` | [ARCHITECTURE](docs/ARCHITECTURE.md), [CHANGELOG](docs/CHANGELOG.md), [TESTING](docs/TESTING.md) (manual QA checklist), the Quick-Start guide and planning notes (`rivals-mode-plan.md`, `native-ios-plan.md`). |
 | `tests/` | Node test suite that runs the real page in jsdom. |
-| `desktop/` | Electron wrapper (see `desktop/README.md`). It is not the main way to run the app. |
-| `.github/workflows/` | GitHub Pages deploy and desktop build workflows. |
+| `.github/workflows/` | GitHub Pages deploy workflow. |
 
 ## Deployment
 
