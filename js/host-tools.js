@@ -1287,7 +1287,7 @@ function drawCatchupPlot(g, picked) {
   const fs = Math.max(12, Math.min(20, Math.floor(rowH * 0.58)));
   const fit = Math.max(1, Math.floor(avail / Math.max(rowH, 18)));
   const shown = list.length > fit ? list.slice(0, fit - 1) : list;
-  const col = { in: "#2ECC9A", alive: "#F0E442", out: "#FF6B5B" };
+  const col = { in: "#56B4E9", alive: "#F0E442", out: "#FF6B5B" };
   shown.forEach((r, n) => {
     const y = top + 40 + n * Math.max(rowH, 18);
     ctx.font = font(fs, 400);

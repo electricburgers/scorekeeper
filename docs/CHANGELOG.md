@@ -17,6 +17,10 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.99 - 2026-12-05
+
+- **Catch the leaders: colors work for color blindness.** The "in" color is now blue instead of green, so in, alive and out (blue, yellow, red) no longer rely on telling red from green. The words (Clinched, Out, needs) were already there.
+
 ## v23.98 - 2026-12-05
 
 - **Difficulty chart: "Easiest" only when there is one.** If several questions tie for easiest, they keep the highlight color and their percent but get no "Easiest" word. Easiest bars are now yellow (more distinct from red/blue for color blindness).
