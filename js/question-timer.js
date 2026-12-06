@@ -18,8 +18,34 @@
    instead of going through renderAll(), so the big score sheet never re-renders just because a
    second passed. No sound — visual state only (flashing background, not a full render). */
 const QT_MIN_SEC = 60,
+  QT_DEV_MIN_SEC = 5, // floor while Dev Tools is on, so the warn/crit/overtime states are quick to see
   QT_MAX_SEC = 900,
   QT_DEFAULT_SEC = 180;
+// Shortest timer allowed right now. 60s normally; Dev Tools (Settings) lowers it to 5s. Reads the
+// flag by its storage key because js/host-tools.js (which owns DEV_TOOLS_KEY) loads after this file
+// and after app.js's own startup read of the saved duration.
+function qtMinSec() {
+  return TRStore.getItem("tr-dev-tools") === "1" ? QT_DEV_MIN_SEC : QT_MIN_SEC;
+}
+// Adds the sub-minute choices to Settings > Question Timer while Dev Tools is on, removes them
+// when it's off (and falls back to the normal floor if one of them was selected).
+function syncQtDurationOptions() {
+  const sel = document.getElementById("qtDurationSelect");
+  if (!sel) return;
+  sel.querySelectorAll("option[data-dev]").forEach((o) => o.remove());
+  if (qtMinSec() < QT_MIN_SEC) {
+    [45, 30, 15, 10, 5].forEach((sec) => {
+      const o = document.createElement("option");
+      o.value = String(sec);
+      o.textContent = "0:" + String(sec).padStart(2, "0") + " (dev)";
+      o.dataset.dev = "";
+      sel.insertBefore(o, sel.firstChild);
+    });
+  } else if (qtDurationSec < QT_MIN_SEC) {
+    setQtDurationSec(QT_MIN_SEC);
+  }
+  sel.value = String(qtDurationSec);
+}
 let qtDurationSec = QT_DEFAULT_SEC,
   qtEndEpoch = 0,
   qtRemainMs = 0,
@@ -253,7 +279,7 @@ function bumpQTimer(deltaSec) {
     qtRemainMs += deltaSec * 1000;
   } else {
     qtDurationSec = Math.max(
-      QT_MIN_SEC,
+      qtMinSec(),
       Math.min(QT_MAX_SEC, qtDurationSec + deltaSec),
     );
     qtTotalMs = qtDurationSec * 1000;
@@ -271,7 +297,7 @@ function bumpQTimer(deltaSec) {
 // shouldn't retroactively change it.
 function setQtDurationSec(sec) {
   const n = Math.max(
-    QT_MIN_SEC,
+    qtMinSec(),
     Math.min(QT_MAX_SEC, parseInt(sec, 10) || QT_DEFAULT_SEC),
   );
   qtDurationSec = n;

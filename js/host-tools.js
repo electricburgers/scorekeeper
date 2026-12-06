@@ -102,6 +102,12 @@ document.addEventListener("keydown", (e) => {
     kbClearRow(true);
     return;
   }
+  // The help list is itself an .audit-overlay, which shortcutsBlocked() treats as "a modal owns the
+  // keyboard", so "?" would never reach the toggle below to close it again. Let that one key through.
+  if (e.key === "?" && !e.ctrlKey && !e.metaKey && !e.altKey && !e.repeat && !e.target.closest?.("input, textarea, select, [contenteditable]") && document.getElementById("shortcutsOverlay")?.classList.contains("show")) {
+    toggleShortcutsHelp(false);
+    return e.preventDefault();
+  }
   if (shortcutsBlocked(e)) return;
   if (kbHandleRowKey(e)) return e.preventDefault();
   if (e.repeat) return;
@@ -1663,6 +1669,7 @@ function renderDevTools() {
   if (!group) return;
   const on = devToolsEnabled();
   group.hidden = !on;
+  syncQtDurationOptions();
   const list = document.getElementById("devFixtureList");
   if (!on || !list || list.childElementCount) return;
   list.innerHTML = DEV_MODES.map(
