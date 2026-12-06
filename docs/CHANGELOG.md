@@ -17,6 +17,13 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.79 - 2026-12-05
+
+- **Tools first in Advanced Settings.** The Tools group (Score progression, Keyboard shortcuts, Saved Team Names) now sits at the top of Advanced Settings, above Display.
+- **Quiz ID on the score progression chart.** The chart header, and the image you download, copy or share, now reads "Location · Date · Quiz ABC-012" when a Quiz ID is set.
+- **Square Q5 corners.** The Q5 bonus question block in rounds 1 and 3 has square top-left and top-right corners instead of rounded.
+- **More chart team presets.** The Teams presets are now Top 3, Top 5, Top 7, Top 10, All and None.
+
 ## v23.78 - 2026-12-05
 
 - **Red-green Color Vision mode covers every red and green.** The Sheets, Crash drum, heart and PDF icon tints, the Prizes colors for 3rd and 5th place, the dark-theme +/- point numbers on answer rows and the Light-theme close and remove buttons were fixed red or green and did not change in Color Vision 1. They now switch to blue, orange or pink with the rest of that mode.

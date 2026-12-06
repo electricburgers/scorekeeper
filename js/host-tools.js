@@ -427,7 +427,7 @@ function chartPickPreset(kind) {
       ? new Set(order)
       : kind === "none"
         ? new Set()
-        : new Set(order.slice(0, kind === "top3" ? 3 : 5));
+        : new Set(order.slice(0, { top3: 3, top5: 5, top7: 7, top10: 10 }[kind] || 5));
   renderChartModal();
 }
 
@@ -457,6 +457,8 @@ function renderChartModal(keepFocus) {
     `<div class="ht-presets"><span class="ht-sub">Teams</span>` +
     `<button type="button" class="btn" onclick="chartPickPreset('top3')">Top 3</button>` +
     `<button type="button" class="btn" onclick="chartPickPreset('top5')">Top 5</button>` +
+    `<button type="button" class="btn" onclick="chartPickPreset('top7')">Top 7</button>` +
+    `<button type="button" class="btn" onclick="chartPickPreset('top10')">Top 10</button>` +
     `<button type="button" class="btn" onclick="chartPickPreset('all')">All</button>` +
     `<button type="button" class="btn" onclick="chartPickPreset('none')">None</button></div>` +
     `<div class="ht-chips">${chips}</div>` +
@@ -526,7 +528,12 @@ function drawChartCanvas(canvasArg) {
   ctx.fillStyle = FG;
   ctx.font = font(34, 700);
   ctx.fillText("Score progression", 40, 56);
-  const sub = [gameState.meta.location, isoToPretty(gameState.meta.date)]
+  const quizId = (gameState.meta.quizId || "").trim();
+  const sub = [
+    gameState.meta.location,
+    isoToPretty(gameState.meta.date),
+    quizId && "Quiz " + quizId,
+  ]
     .filter(Boolean)
     .join("  ·  ");
   if (sub) {
