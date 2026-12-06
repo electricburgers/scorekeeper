@@ -17,6 +17,10 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.95 - 2026-12-05
+
+- **Pinned Q1-Q4 are bigger on phones.** The question number stays at 1.2rem when its header pins, instead of shrinking to about 13px.
+
 ## v23.94 - 2026-12-05
 
 - **FAQ screenshot updated.** The Unlock Next Question picture (dark and light) shows the new drop-down.
