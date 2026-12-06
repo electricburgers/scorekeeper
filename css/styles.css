@@ -3771,8 +3771,8 @@ button:disabled,.cp-preview-btn{cursor:not-allowed}
    positioned ancestor). */
 .q-header,.special-section .sw-header,.special-section.beer-round .sw-header{padding-top:22px}
 .q-round-tag{position:absolute;left:0;right:0;top:0;height:14px;display:flex;align-items:center;padding:0 10px;font-family:var(--font-body);font-size:11px;line-height:1;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;white-space:nowrap;overflow:hidden;background:var(--text-primary);color:var(--bg-primary);opacity:0;transition:opacity .25s ease;pointer-events:none}
-.special-section .q-round-tag{padding:0 12px;border-radius:10px 10px 0 0}
-.special-section.sw-collapsed .q-round-tag{border-radius:10px}
+.special-section .q-round-tag{padding:0 12px;border-radius:0} /* v23.97 square corners on the pinned Q5 ribbon (R2/R4) */
+.special-section.sw-collapsed .q-round-tag{border-radius:0}
 .q-header.is-stuck .q-round-tag,.sw-header.is-stuck .q-round-tag{opacity:1}
 /* QUESTION HEADER SIZE + CENTERING (not the Q5 bonus or special wagers). At rest the ribbon is hidden,
    so the header gets equal padding above and below and "Q1" with its Done / N left badge sit truly
