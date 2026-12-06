@@ -732,9 +732,12 @@ function diffSetCraftQ(on) {
   diffCraftQ = !!on;
   renderChartModal();
 }
+// A labeled on/off switch (a checkbox with role=switch), used for the chart-only options.
+function chartToggle(id, label, on, handler) {
+  return `<label class="ht-toggle"><input type="checkbox" role="switch" id="${id}" ${on ? "checked" : ""} onchange="${handler}(this.checked)"><span>${label}</span></label>`;
+}
 function difficultyControls() {
-  return `<div class="ht-presets"><span class="ht-sub">Round 4 Q4</span>` +
-    `<button type="button" class="btn${diffCraftQ ? " btn-accent" : ""}" aria-pressed="${diffCraftQ}" onclick="diffSetCraftQ(${!diffCraftQ})">Was Craft Partner question</button></div>`;
+  return chartToggle("chartCraftSw", "R4 Q4 was the Craft Partner question", diffCraftQ, "diffSetCraftQ");
 }
 function difficultyData() {
   const items = [];
@@ -789,7 +792,7 @@ const CHART_COLORS = [
 // Seven distinct colors (Okabe-Ito, checked for color blindness); teams 8-10 repeat the first three as dashed lines.
 // Chart-only light mode (independent of the app theme). Each is picked to be 3:1+ on white (4.5:1+ where drawn as text, e.g. Catch the leaders).
 let chartLight = false;
-const CHART_LIGHT_SWAP = { "#F0E442": "#7A6500", "#F2F4F7": "#3A4048", "#56B4E9": "#1A6FA8", "#FF6B5B": "#D93B2B", "#E69F00": "#B36B00" };
+const CHART_LIGHT_SWAP = { "#F0E442": "#9A6700", "#F2F4F7": "#3A4048", "#56B4E9": "#0969DA", "#FF6B5B": "#D93B2B", "#E69F00": "#B36B00" };
 function cc(c) {
   return chartLight && CHART_LIGHT_SWAP[c] ? CHART_LIGHT_SWAP[c] : c;
 }
@@ -802,19 +805,20 @@ function chartSheet(on) {
 // One row under the chart: what is currently set, each a button that opens the Options sheet.
 function chartSummaryRow(diff) {
   const pick = chartKind === "catchup" ? catchupPick() : null;
-  const chip = (t) => `<button type="button" class="btn ht-sum" onclick="chartSheet(true)">${esc(t)}</button>`;
-  return `<div class="ht-summary" id="chartOptionsBtn">` +
-    (diff ? chip("R4 Q4: " + (diffCraftQ ? "Craft" : "trivia")) : chip("Teams: " + chartTeamsLabel())) +
-    (chartKind === "catchup" ? chip("As of: " + (pick ? pick.label : "Now")) : "") +
-    chip("Theme: " + (chartLight ? "Light" : "Dark")) +
-    `<button type="button" class="btn btn-accent ht-sum" aria-expanded="${chartSheetOpen}" onclick="chartSheet(true)">Options</button></div>`;
+  const bits = [
+    diff ? "R4 Q4: " + (diffCraftQ ? "Craft" : "trivia") : "Teams: " + chartTeamsLabel(),
+    chartKind === "catchup" ? "As of: " + (pick ? pick.label : "now") : "",
+    "Theme: " + (chartLight ? "light" : "dark"),
+  ].filter(Boolean);
+  return `<div class="ht-summary" id="chartOptionsBtn"><span class="ht-sumtext">${esc(bits.join("  ·  "))}</span>` +
+    `<button type="button" class="btn btn-accent" aria-expanded="${chartSheetOpen}" onclick="chartSheet(true)">Options</button></div>`;
 }
 function chartSetLight(on) {
   chartLight = !!on;
   renderChartModal();
 }
 function chartLightControl() {
-  return `<div class="ht-presets"><span class="ht-sub">Chart theme</span><button type="button" class="btn${chartLight ? " btn-accent" : ""}" aria-pressed="${chartLight}" onclick="chartSetLight(${!chartLight})">Light mode</button></div>`;
+  return chartToggle("chartLightSw", "Light mode", chartLight, "chartSetLight");
 }
 const CHART_DASHES = [[], [], [], [], [], [], [], [7, 5], [7, 5], [7, 5]];
 const CHART_KINDS = {
@@ -1393,7 +1397,7 @@ async function copyChartImage() {
     const btn = document.getElementById("chartCopyBtn");
     if (btn) {
       btn.style.width = btn.offsetWidth + "px"; // hold the width so the row doesn't shift
-      btn.textContent = "Copied \u2713";
+      btn.innerHTML = ICON_DONE + " Copied";
       btn.classList.remove("ht-copied");
       void btn.offsetWidth; // restart the animation on a second copy
       btn.classList.add("ht-copied");
