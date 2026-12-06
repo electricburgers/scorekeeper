@@ -60,7 +60,9 @@
 // URLs and the FAQ's hosted-app link changed; bump so any installed client refetches the shell.
 // v22: the site moved to https://scorekeeper.revolutionontap.com/ (custom domain) — head-tag URLs and the
 // FAQ's hosted-app link changed; bump so any installed client refetches the shell.
-const CACHE_NAME='trivia-scorekeeper-shell-v22';
+// v23: js/app.js was split into eight files (the shell list below gained seven js/ files), so an
+// installed client has to refetch it.
+const CACHE_NAME='trivia-scorekeeper-shell-v23';
 const STATIC_RE=/\.(?:woff2|wav|png|webp|ico)$|\/js\/vendor\/|\/js\/data\//;
 const SHELL_FILES=['./','./index.html','./manifest.json','./icons/icon-192.png','./icons/icon-512.png',
   './css/styles.css','./css/tutorial.css','./js/shared-ui.js',
@@ -70,6 +72,9 @@ const SHELL_FILES=['./','./index.html','./manifest.json','./icons/icon-192.png',
   './js/storage.js','./js/icons.js','./js/content.js','./js/scoring.js','./js/dom-utils.js',
   './js/confirm-dialog.js','./js/team-audit.js','./js/question-timer.js','./js/craft-prize.js',
   './js/export.js',
+  // The seven sections js/app.js gave up in v23 (see index.html), declared before it loads.
+  './js/settings.js','./js/standings.js','./js/render.js','./js/question-render.js',
+  './js/sidebar.js','./js/teams.js','./js/score-actions.js',
   './js/app.js','./js/host-tools.js','./js/tutorial-firstrun.js',
   // v19.54 lazy-loads this on first Take the Tour click (loadTutorialLib(), js/app.js) rather
   // than a blocking <script> tag — kept here anyway, same as the export libs already were as of

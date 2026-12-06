@@ -6,6 +6,7 @@ const assert = require("node:assert/strict");
 const fs = require("fs");
 const path = require("path");
 const { loadAppWindow, evalIn } = require("./helpers/load-app");
+const { appFiles } = require("./helpers/app-source");
 
 const read = (f) => fs.readFileSync(path.join(__dirname, "..", f), "utf8");
 
@@ -141,7 +142,7 @@ describe("v22.99 keyboard scoring", () => {
   it("craft beer chip reads CB +3 at every width, never anything longer", () => {
     const chip = window.document.querySelector(".njcb-check");
     assert.equal(chip.textContent.trim(), "CB +3");
-    for (const f of ["js/app.js", "css/styles.css", "faq/index.html", "faq/screenshots/README.md"])
+    for (const f of [...appFiles(), "css/styles.css", "faq/index.html", "faq/screenshots/README.md"])
       assert.doesNotMatch(read(f), /craft beer card|cb-lg/i, f);
   });
 });

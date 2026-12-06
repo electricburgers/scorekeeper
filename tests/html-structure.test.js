@@ -19,6 +19,7 @@ function loadDoc(rel) {
   const html = fs.readFileSync(path.join(ROOT, rel), "utf8");
   return new JSDOM(html).window.document;
 }
+const { appFiles, readAppSource } = require("./helpers/app-source");
 function read(rel) {
   return fs.readFileSync(path.join(ROOT, rel), "utf8");
 }
@@ -302,7 +303,7 @@ test("index.html: the confirm/alert modal's Cancel button has an onclick handler
   assert.match(btn.getAttribute("onclick") || "", /confirmDialogRespond\(false\)/);
 });
 test("js/app.js: Clear Session's button calls confirmClearSession(), not window.confirm() directly (the button's markup is a JS template string, not static index.html)", () => {
-  const src = read("js/app.js");
+  const src = readAppSource();
   assert.match(src, /confirmClearSession\(\)/);
   assert.doesNotMatch(src, /onclick="if\(confirm\(/);
 });
@@ -389,24 +390,10 @@ function collectDeclaredFunctionNames(...jsFiles) {
 }
 test("index.html: every onclick=\"fnName(...)\" call references a function defined in one of the app's own <script> files", () => {
   const doc = loadDoc("index.html");
-  const declared = collectDeclaredFunctionNames(
-    "js/shared-ui.js",
-    // The nine files js/app.js was split into (this session's refactor) — same shared global
-    // scope as one file, just organized; onclick="" handlers can call into any of them.
-    "js/storage.js",
-    "js/icons.js",
-    "js/content.js",
-    "js/scoring.js",
-    "js/dom-utils.js",
-    "js/confirm-dialog.js",
-    "js/team-audit.js",
-    "js/question-timer.js",
-    "js/craft-prize.js",
-    "js/export.js",
-    "js/app.js",
-    "js/host-tools.js",
-    "js/tutorial.js",
-  );
+  // Every <script> the page loads (the app was split out of one js/app.js into several files; the
+  // handlers an onclick="" calls can live in any of them) plus the lazy-loaded tutorial.
+  const declared = collectDeclaredFunctionNames(...appFiles(), "js/shared-ui.js", "js/tutorial.js");
+
   const missing = [];
   doc.querySelectorAll("[onclick]").forEach((el) => {
     const code = el.getAttribute("onclick");

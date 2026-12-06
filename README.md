@@ -52,7 +52,8 @@ Then open `http://localhost:8000/index.html`. Any other static server works too.
 |---|---|
 | `index.html` | The app's markup: settings panel, modals and containers that JS fills in. |
 | `css/styles.css`, `css/tutorial.css` | Design system (themes, color-vision modes, layout) and guided-tour styles. |
-| `js/app.js` | Rendering, settings, event handlers, score-changing actions and startup. Loads last. |
+| `js/app.js` | Game state, resume banner, accessibility and scroll handling, and the startup sequence. Loads last of the app files. |
+| `js/settings.js`, `js/standings.js`, `js/render.js`, `js/question-render.js`, `js/sidebar.js`, `js/teams.js`, `js/score-actions.js` | The rest of what was once one big `app.js`: preferences and game mode, standings, the render pipeline, question renderers, the sidebar, team management, and the score-changing actions. They only declare functions and register listeners, so they load before `app.js`. |
 | `js/scoring.js` | Pure scoring, ranking and game-mode rules. |
 | `js/storage.js` | Autosave, rolling backups, save/load, import, team-name history and sample games. |
 | `js/host-tools.js` | Charts, keyboard shortcuts and the backups dialog. |
