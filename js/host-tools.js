@@ -727,14 +727,14 @@ function catchupRows() {
 }
 // Percent of scoring teams that got each scored question right, in game order. A question nobody
 // has been scored on yet is left out, as are Revolution Rivals places (no right/wrong there).
-let diffSkipCraft = false; // true = leave Round 4 Q4 out (it was the Craft Partner question, not real trivia)
-function diffSetSkipCraft(on) {
-  diffSkipCraft = !!on;
+let diffCraftQ = false; // true = Round 4 Q4 was the Craft Partner question: kept, but labeled "Craft"
+function diffSetCraftQ(on) {
+  diffCraftQ = !!on;
   renderChartModal();
 }
 function difficultyControls() {
   return `<div class="ht-presets"><span class="ht-sub">Round 4 Q4</span>` +
-    `<button type="button" class="btn${diffSkipCraft ? " btn-accent" : ""}" aria-pressed="${diffSkipCraft}" onclick="diffSetSkipCraft(${!diffSkipCraft})">Was Craft Partner question${diffSkipCraft ? " (left out)" : ""}</button></div>`;
+    `<button type="button" class="btn${diffCraftQ ? " btn-accent" : ""}" aria-pressed="${diffCraftQ}" onclick="diffSetCraftQ(${!diffCraftQ})">Was Craft Partner question</button></div>`;
 }
 function difficultyData() {
   const items = [];
@@ -747,12 +747,11 @@ function difficultyData() {
   };
   for (let ri = 0; ri < roundCount(); ri++) {
     for (let qi = 0; qi < 4; qi++) {
-      if (diffSkipCraft && ri === 3 && qi === 3) continue;
       const answers = [];
       gameState.teams.forEach((t, ti) => {
         if (!isPaused(ti)) answers.push(gameState.rounds[ri].questions[qi][ti]);
       });
-      add("Q" + (qi + 1), ri + 1, answers);
+      add(diffCraftQ && ri === 3 && qi === 3 ? "Craft" : "Q" + (qi + 1), ri + 1, answers);
     }
     if (hasBonusQ(ri)) {
       // A bonus is four parts per team; the bar is the share of all parts answered right.
@@ -788,9 +787,9 @@ const CHART_COLORS = [
   "#D55E00", "#F2F4F7", "#56B4E9", "#E69F00", "#009E73",
 ];
 // Seven distinct colors (Okabe-Ito, checked for color blindness); teams 8-10 repeat the first three as dashed lines.
-// Chart-only light mode (independent of the app theme). Yellow and near-white need darker twins on white.
+// Chart-only light mode (independent of the app theme). Each is picked to be 3:1+ on white (4.5:1+ where drawn as text, e.g. Catch the leaders).
 let chartLight = false;
-const CHART_LIGHT_SWAP = { "#F0E442": "#A68A00", "#F2F4F7": "#3A4048", "#56B4E9": "#1E88C8", "#FF6B5B": "#D93B2B" };
+const CHART_LIGHT_SWAP = { "#F0E442": "#7A6500", "#F2F4F7": "#3A4048", "#56B4E9": "#1A6FA8", "#FF6B5B": "#D93B2B", "#E69F00": "#B36B00" };
 function cc(c) {
   return chartLight && CHART_LIGHT_SWAP[c] ? CHART_LIGHT_SWAP[c] : c;
 }
