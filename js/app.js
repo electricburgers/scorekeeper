@@ -3524,11 +3524,10 @@ setInterval(tickQTimer, 200);
 (function initQTimer() {
   const p = loadPrefs();
   qtDurationSec = Math.max(
-    QT_MIN_SEC,
+    qtMinSec(),
     Math.min(QT_MAX_SEC, p.qtDurationSec || QT_DEFAULT_SEC),
   );
-  const sel = document.getElementById("qtDurationSelect");
-  if (sel) sel.value = qtDurationSec;
+  syncQtDurationOptions();
   qtTotalMs = qtDurationSec * 1000;
   qtSetDisplayText(fmtQt(qtDurationSec));
   qtSetBar(qtTotalMs);
