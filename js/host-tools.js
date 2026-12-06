@@ -453,29 +453,190 @@ function remainingMax(ti) {
   }
   return left;
 }
-// Can each team still reach 1st, or the top 3? Best case for the team, worst case for the others
-// (they add nothing), so "Out" means mathematically out and "needs" is the share of the points
-// still on offer the team would have to take.
+// ---- Catch the leaders -------------------------------------------------------------------------
+// Each team's hit rate so far (right / scored), pulled toward the whole field's rate so a team that
+// has only answered a few questions is not read as perfect or hopeless. The pull is worth
+// SHRINK_K questions, so it fades as a team's own record builds up.
+const CATCH_SHRINK_K = 8;
+const CATCH_SIMS = 2000;
+function teamRecords() {
+  const rec = new Map();
+  const field = { right: 0, n: 0 };
+  const places = [0, 0, 0, 0]; // Rivals: how often the field landed #1, #2, #3, elsewhere
+  const tally = (ti, right, n) => {
+    const r = rec.get(ti) || { right: 0, n: 0 };
+    r.right += right;
+    r.n += n;
+    rec.set(ti, r);
+    field.right += right;
+    field.n += n;
+  };
+  gameState.teams.forEach((t, ti) => {
+    if (isPaused(ti)) return;
+    for (let ri = 0; ri < roundCount(); ri++) {
+      const rd = gameState.rounds[ri];
+      for (let qi = 0; qi < 4; qi++) {
+        const a = rd.questions[qi][ti];
+        if (!isAnswered(a)) continue;
+        if (a.place !== undefined) places[a.place ? a.place - 1 : 3]++;
+        else tally(ti, a.correct ? 1 : 0, 1);
+      }
+      if (hasBonusQ(ri) && rd.bonus[ti] != null) tally(ti, rd.bonus[ti], 4);
+      const wt = roundWagerType(ri);
+      const w = wt && wagerStore(wt)[ti];
+      if (w && w.correct != null) tally(ti, w.correct ? 1 : 0, 1);
+    }
+  });
+  const fieldRate = field.n ? field.right / field.n : 0.5;
+  const rate = (ti) => {
+    const r = rec.get(ti) || { right: 0, n: 0 };
+    return (r.right + CATCH_SHRINK_K * fieldRate) / (r.n + CATCH_SHRINK_K);
+  };
+  return { rate, fieldRate, places };
+}
+// What is still to be played for one team: the wagers it has not used in each round (it may
+// assign them to the open questions in any order), the open bonus questions, and the closing
+// wagers, with their chosen amount when one is already entered.
+function teamFuture(ti) {
+  const f = { qWagers: [], qOpen: 0, bonus: 0, wagers: [] };
+  for (let ri = 0; ri < roundCount(); ri++) {
+    const rd = gameState.rounds[ri];
+    const unused = roundWagers(ri).slice();
+    let open = 0;
+    for (let qi = 0; qi < 4; qi++) {
+      const a = rd.questions[qi][ti];
+      if (!isAnswered(a)) {
+        open++;
+        continue;
+      }
+      const at = unused.indexOf(a.wager);
+      if (at >= 0) unused.splice(at, 1);
+    }
+    f.qOpen += open;
+    if (open) f.qWagers.push({ open, unused });
+    if (hasBonusQ(ri) && rd.bonus[ti] == null) f.bonus++;
+    const wt = roundWagerType(ri);
+    if (wt) {
+      const w = wagerStore(wt)[ti];
+      if (!w || w.correct == null) {
+        const set = w && w.wager != null && w.wager !== "" ? +w.wager : 0;
+        f.wagers.push({ amount: set, max: wagerMax(wt) });
+      }
+    }
+  }
+  return f;
+}
+// A small seeded generator: the same game always gives the same estimate, so the figures do not
+// wobble each time the chart is redrawn or saved.
+function seededRandom(seed) {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+// Plays the rest of the game CATCH_SIMS times and returns, per team, the share of those games it
+// finishes first and in the top 3. A team's open questions are right with its own (shrunk) hit
+// rate, it spreads its unused wagers over them at random, and a closing wager it has not picked is
+// a random amount up to the cap. Ties count in the team's favor, so the figures lean slightly up.
+function catchupOdds(active) {
+  const { rate, fieldRate, places } = teamRecords();
+  const rivals = isRivals();
+  const placeTotal = places.reduce((t, v) => t + v, 0);
+  const placeWeights = placeTotal ? places.map((v) => v / placeTotal) : [0.1, 0.1, 0.1, 0.7];
+  const placePts = [10, 7, 4, 0];
+  const info = active.map((ti) => ({ ti, p: rivals ? fieldRate : rate(ti), now: grandTotal(ti), fut: teamFuture(ti) }));
+  let seed = 7;
+  info.forEach((x) => (seed = (Math.imul(seed, 31) + x.now * 131 + x.fut.qOpen * 7 + x.fut.wagers.length) >>> 0));
+  const rnd = seededRandom(seed);
+  const sims = info.length > 40 ? 1000 : CATCH_SIMS;
+  const wins = new Array(info.length).fill(0);
+  const podium = new Array(info.length).fill(0);
+  const totals = new Array(info.length);
+  const topN = Math.min(3, info.length);
+  for (let s = 0; s < sims; s++) {
+    info.forEach((x, k) => {
+      let t = x.now;
+      if (rivals) {
+        for (let q = 0; q < x.fut.qOpen; q++) {
+          let u = rnd(),
+            i = 0;
+          while (i < 3 && u >= placeWeights[i]) u -= placeWeights[i++];
+          t += placePts[i];
+        }
+      } else {
+        x.fut.qWagers.forEach((g) => {
+          const pool = g.unused.slice();
+          for (let i = pool.length - 1; i > 0; i--) {
+            const j = Math.floor(rnd() * (i + 1));
+            [pool[i], pool[j]] = [pool[j], pool[i]];
+          }
+          for (let q = 0; q < g.open && q < pool.length; q++) if (rnd() < x.p) t += pool[q];
+        });
+        for (let b = 0; b < x.fut.bonus; b++) for (let q = 0; q < 4; q++) if (rnd() < x.p) t += 5;
+      }
+      x.fut.wagers.forEach((w) => {
+        const amt = w.amount || 1 + Math.floor(rnd() * w.max);
+        t += rnd() < x.p ? amt : -amt;
+      });
+      totals[k] = t;
+    });
+    const sortedDesc = totals.slice().sort((a, b) => b - a);
+    const topBar = sortedDesc[0];
+    const podiumBar = sortedDesc[topN - 1];
+    totals.forEach((t, k) => {
+      if (t >= topBar) wins[k]++;
+      if (t >= podiumBar) podium[k]++;
+    });
+  }
+  return new Map(info.map((x, k) => [x.ti, { first: wins[k] / sims, third: podium[k] / sims }]));
+}
+// Can each team still reach 1st, or the top 3, and how likely is it? Three layers per cell:
+//   - "Clinched": no one else can pass it even with a perfect finish (exact, no estimate).
+//   - "Out": it cannot get there even with a perfect finish while the others add nothing (exact).
+//   - otherwise a percent chance from catchupOdds(), plus how many points it needs to draw level.
+let catchupCache = { key: "", rows: null };
 function catchupData() {
+  // The simulation is the slow part and the chart asks twice per draw (picture and alt text), so
+  // the last answer is kept until the game itself changes.
+  const key = JSON.stringify(gameState);
+  if (catchupCache.key === key) return catchupCache.rows;
+  const rows = catchupRows();
+  catchupCache = { key, rows };
+  return rows;
+}
+function catchupRows() {
   const active = ranked().map((r) => r.index).filter((ti) => !isPaused(ti));
   const total = (ti) => grandTotal(ti);
+  const left = new Map(active.map((ti) => [ti, remainingMax(ti)]));
   const sorted = active.map(total).sort((a, b) => b - a);
-  const first = sorted[0];
-  const third = sorted[Math.min(2, sorted.length - 1)];
-  const target = (ti, bar, inLabel) => {
+  const bars = { first: sorted[0], third: sorted[Math.min(2, sorted.length - 1)] };
+  const odds = catchupOdds(active);
+  const target = (ti, kind, place, label) => {
+    const bar = bars[kind];
     const need = bar - total(ti);
-    const left = remainingMax(ti);
-    if (need <= 0) return { text: inLabel, state: "in" };
-    if (need > left) return { text: "Out (" + need + " back)", state: "out" };
-    return { text: "needs " + need + " (" + Math.round((need / left) * 100) + "%)", state: "alive" };
+    const reach = left.get(ti);
+    // Clinched: fewer than `place` others could still end level with or above this team.
+    const rivalsAbove = active.filter((o) => o !== ti && total(o) + left.get(o) >= total(ti)).length;
+    const clinched = rivalsAbove < place;
+    if (clinched) return { text: "Clinched", state: "in", prob: 1, need: 0 };
+    if (need > reach) return { text: "Out (" + need + " back)", state: "out", prob: 0, need };
+    const prob = odds.get(ti)[kind];
+    const shown = Math.max(1, Math.min(99, Math.round(prob * 100)));
+    return need <= 0
+      ? { text: label + " " + shown + "%", state: "in", prob, need }
+      : { text: shown + "%, needs " + need, state: "alive", prob, need };
   };
   return active.map((ti) => ({
     index: ti,
     name: gameState.teams[ti].name || "Team " + (ti + 1),
     total: total(ti),
-    left: remainingMax(ti),
-    first: target(ti, first, "Leading"),
-    third: target(ti, third, "In top 3"),
+    left: left.get(ti),
+    first: target(ti, "first", 1, "Leading"),
+    third: target(ti, "third", 3, "In top 3"),
   }));
 }
 // Percent of scoring teams that got each scored question right, in game order. A question nobody
@@ -1003,7 +1164,7 @@ function drawCatchupPlot(g, picked) {
     ctx.fillText("+" + (list.length - shown.length) + " more", cols.name, top + 40 + shown.length * Math.max(rowH, 18));
   }
   ctx.textAlign = "left";
-  return "Best case for the team, the others add nothing. Needs = points to catch up, and its share of what is left to win.";
+  return "Chance = share of 2,000 simulated finishes, using each team's hit rate so far. Needs = points to draw level. Clinched and Out are certain.";
 }
 
 function chartImageName() {

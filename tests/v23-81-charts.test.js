@@ -81,4 +81,33 @@ describe("chart types", () => {
     evalIn(window, `gameState.teams[0].adjustment=100`);
     assert.equal(JSON.parse(evalIn(window, "JSON.stringify(catchupData())")).find((r) => r.name === "B").first.state, "alive");
   });
+  it("catch-up odds: stable between calls, between 0 and 1, and a bigger deficit means lower odds", () => {
+    evalIn(window, `gameState = freshState(); gameState.teams=[freshTeam("A"),freshTeam("B"),freshTeam("C")];
+      gameState.teams[0].adjustment=30; gameState.teams[1].adjustment=20; gameState.teams[2].adjustment=0; renderAll();`);
+    const a = evalIn(window, "JSON.stringify(catchupData())");
+    assert.equal(evalIn(window, "JSON.stringify(catchupData())"), a);
+    const rows = JSON.parse(a);
+    const by = (n) => rows.find((r) => r.name === n);
+    assert.ok(rows.every((r) => r.first.prob >= 0 && r.first.prob <= 1 && r.third.prob >= 0 && r.third.prob <= 1));
+    assert.ok(by("A").first.prob > by("B").first.prob && by("B").first.prob >= by("C").first.prob);
+    assert.ok(by("A").first.prob > 0.5);
+    // Three teams: all of them are always in the top 3.
+    assert.ok(rows.every((r) => r.third.prob === 1));
+  });
+  it("catch-up odds: teams on equal footing get about equal odds, and one team's strong record raises its own", () => {
+    evalIn(window, `gameState = freshState(); gameState.teams=[freshTeam("A"),freshTeam("B")]; renderAll();`);
+    const even = JSON.parse(evalIn(window, "JSON.stringify(catchupData())"));
+    assert.ok(Math.abs(even[0].first.prob - even[1].first.prob) < 0.12);
+    evalIn(window, `for (let q=0;q<3;q++){ gameState.rounds[0].questions[q][0]={wager:[1,2,3][q],correct:true}; gameState.rounds[0].questions[q][1]={wager:[1,2,3][q],correct:false}; } renderAll();`);
+    const rows = JSON.parse(evalIn(window, "JSON.stringify(catchupData())"));
+    const a = rows.find((r) => r.name === "A"), b = rows.find((r) => r.name === "B");
+    assert.ok(a.first.prob > b.first.prob);
+    assert.match(b.first.text, /^\d+%, needs \d+$/);
+  });
+  it("catch-up: clinched means certain and the text says so", () => {
+    evalIn(window, `gameState = freshState(); gameState.teams=[freshTeam("A"),freshTeam("B")]; gameState.teams[0].adjustment=1000; renderAll();`);
+    const a = JSON.parse(evalIn(window, "JSON.stringify(catchupData())")).find((r) => r.name === "A");
+    assert.equal(a.first.text, "Clinched");
+    assert.equal(a.first.prob, 1);
+  });
 });
