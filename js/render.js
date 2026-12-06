@@ -480,7 +480,7 @@ function jumpToFirstUnanswered() {
     for (let ti = 0; ti < gameState.teams.length; ti++) {
       if (isPaused(ti)) continue;
       const d = store[ti];
-      if (d && d.wager != null && d.wager !== "" && d.correct != null) done++;
+      if (wagerDone(d)) done++;
     }
     if (done < n) {
       targetSel = "#swblock-" + type;

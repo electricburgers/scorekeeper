@@ -662,7 +662,7 @@ function gameAsOf(pick) {
     const rd = copy.rounds[s.ri];
     const [, what] = s.key.split(":");
     if (what[0] === "q") rd.questions[+what[1]] = {};
-    else if (what === "b") rd.bonus = {};
+    else if (what === "b") (rd.bonus = {}), (rd.bonusNone = {});
     else {
       const wt = roundWagerType(s.ri);
       const store = wt === "wager1" ? copy.wager1 : wt === "wager3" ? copy.wager3 : wt === "final" ? copy.finalWager : copy.halftime;

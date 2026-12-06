@@ -159,6 +159,7 @@ function removeTeamAt(ti) {
     else cw.ti = at;
   }
   const reindex = (list) => list.filter((i) => i !== ti).map((i) => (i > ti ? i - 1 : i));
+  taMenuKey = null; // a question-row menu is keyed by team index, which just shifted
   if (teamSortSnapshot) teamSortSnapshot = reindex(teamSortSnapshot);
   for (const key in questionSortPending) questionSortPending[key] = new Set(reindex([...questionSortPending[key]]));
   const newAdj = new Set();
@@ -177,6 +178,8 @@ function removeTeamAt(ti) {
       gameState.rounds[ri].bonus,
       ti,
     );
+    if (gameState.rounds[ri].bonusNone)
+      gameState.rounds[ri].bonusNone = reindexAfterRemoval(gameState.rounds[ri].bonusNone, ti);
   }
   gameState.wager1 = reindexAfterRemoval(gameState.wager1, ti);
   gameState.wager3 = reindexAfterRemoval(gameState.wager3, ti);
