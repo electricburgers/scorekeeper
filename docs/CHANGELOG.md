@@ -17,6 +17,15 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.105 - 2026-12-06
+
+- **Safer file loading.** Save, Import and Preferences files over 5 MB are refused with a message instead of freezing the tab, and a damaged save no longer crashes on load: odd values in Event Details, teams or rounds are repaired.
+- **Safer text.** Apostrophes are now escaped along with the other special characters, and every page carries a basic Content-Security-Policy (no plugins, no `<base>`, forms post only to this site).
+- **Under the hood.** One shared file reader replaces three copies; wager math, place numbering and the save upgrade (`migrateState`) are split into small shared functions.
+- **Tests.** About 90 new automated tests: random-game ranking properties, malformed-save fuzzing, script-injection checks, speed budgets, plus real-browser tests (offline, save and load, layout) and light/dark screenshot comparisons (`npm run test:e2e`, `npm run test:visual`).
+- **Checks before deploy.** A new CI workflow runs lint, tests and browser tests on every push; the backup deploy waits for lint and tests.
+- **Docs.** Removed leftover mentions of the retired desktop app.
+
 ## v23.104 - 2026-12-06
 
 - **Craft Partner is the default.** On Question difficulty, Round 4 Q4 starts out labeled "Craft"; switch it off if that question was real trivia.

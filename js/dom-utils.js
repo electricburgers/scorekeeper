@@ -159,6 +159,7 @@ function dl(blob, name) {
   a.rel = "noopener";
   a.click();
 }
+// Escapes both quote kinds, so the result is safe inside a double- OR single-quoted attribute too.
 function esc(s) {
   return s
     ? String(s)
@@ -166,6 +167,7 @@ function esc(s) {
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;")
     : "";
 }
 

@@ -245,19 +245,27 @@ function teamLabel(ti) {
   return (gameState.teams[ti] && gameState.teams[ti].name) || "Team " + (ti + 1);
 }
 
+// Brings a game from any older save (or a hand-edited file) up to the current shape, in place,
+// and returns it. Each step fills in or clamps one area and never touches another, so a bad field
+// shows up in the one function that owns it. Order matters: teams must exist before the steps
+// that stamp ids onto them.
 function migrateState(s) {
-  if (!s.meta)
-    s.meta = {
-      date: "",
-      location: "",
-      quizId: "",
-      hostName: "",
-      craftPartner: "",
-      craftPartnerTown: "",
-      bonusItem: "",
-      staffNames: "",
-    };
+  migrateMeta(s);
+  migrateTeams(s);
+  migrateRounds(s);
+  migrateStores(s);
+  migrateIds(s);
+  return s;
+}
+// Event Details: every field present, the right type, and no longer than its input's maxlength.
+function migrateMeta(s) {
+  // A missing or non-object meta (null, a string, an array) is replaced; the string loop below
+  // then fills every field.
+  if (!s.meta || typeof s.meta !== "object" || Array.isArray(s.meta)) s.meta = {};
   [
+    "date",
+    "location",
+    "quizId",
     "hostName",
     "craftPartner",
     "craftPartnerTown",
@@ -285,27 +293,37 @@ function migrateState(s) {
     if (typeof s.meta[k] === "string" && s.meta[k].length > max)
       s.meta[k] = s.meta[k].slice(0, max);
   });
-  if (Array.isArray(s.teams))
-    s.teams.forEach((t) => {
-      if (typeof t.name === "string" && t.name.length > FIELD_MAX.teamName)
-        t.name = t.name.slice(0, FIELD_MAX.teamName);
-    });
   if (!s.meta.excludeTopN) s.meta.excludeTopN = s.meta.giftCardCount || 2;
-  if (!s.teams) s.teams = [];
+}
+// Teams: names clamped, flags and adjustment defaulted.
+function migrateTeams(s) {
+  // Anything that isn't a list of team objects is dropped, so later steps can trust every entry.
+  s.teams = (Array.isArray(s.teams) ? s.teams : []).filter((t) => t && typeof t === "object");
+  s.teams.forEach((t) => {
+    if (typeof t.name === "string" && t.name.length > FIELD_MAX.teamName)
+      t.name = t.name.slice(0, FIELD_MAX.teamName);
+  });
   s.teams.forEach((t) => {
     if (t.adjustment === undefined) t.adjustment = 0;
     if (t.njcb === undefined) t.njcb = false;
     if (t.paused === undefined) t.paused = false;
     if (t.craftPrize === undefined) t.craftPrize = false;
   });
-  if (!s.rounds || s.rounds.length < 4)
+}
+// Rounds: four of them, each with four question slots and a bonus object.
+function migrateRounds(s) {
+  if (!Array.isArray(s.rounds) || s.rounds.length < 4)
     s.rounds = [0, 1, 2, 3].map(
-      (i) => s.rounds?.[i] || { questions: [{}, {}, {}, {}], bonus: {} },
+      (i) => (Array.isArray(s.rounds) && s.rounds[i]) || { questions: [{}, {}, {}, {}], bonus: {} },
     );
+  s.rounds = s.rounds.map((r) => (r && typeof r === "object" ? r : {}));
   s.rounds.forEach((r) => {
     if (!r.questions || r.questions.length < 4) r.questions = [{}, {}, {}, {}];
     if (!r.bonus) r.bonus = {};
   });
+}
+// The wager stores, the started flag and the craft prize winner.
+function migrateStores(s) {
   if (!s.halftime) s.halftime = {};
   if (!s.finalWager) s.finalWager = {};
   if (!s.wager1) s.wager1 = {};
@@ -316,6 +334,9 @@ function migrateState(s) {
       s.craftPrizeDraws && s.craftPrizeDraws.length
         ? s.craftPrizeDraws[s.craftPrizeDraws.length - 1]
         : null;
+}
+// Forward-compat fields and the per-team ids everything else points at.
+function migrateIds(s) {
   // ---- forward-compat fields (v22.45) — every one optional in a file, defaulted here ----
   if (!Number.isInteger(s.schemaVersion) || s.schemaVersion < 1) s.schemaVersion = SCHEMA_VERSION;
   if (typeof s.savedBy !== "string") s.savedBy = "";
@@ -342,9 +363,7 @@ function migrateState(s) {
   };
   stampTeamId(s.craftPrizeWinner);
   if (Array.isArray(s.craftPrizeDraws)) s.craftPrizeDraws.forEach(stampTeamId);
-  return s;
 }
-
 function checkGameStarted() {
   // Once the flag is set the scan below can only ever return true (it falls through to this same
   // flag when it finds nothing), so skip the O(16n) walk over every answer on every render.
@@ -541,40 +560,29 @@ function roundSubRaw(ti, ri) {
   }
   return t;
 }
-function htPts(ti) {
-  const h = gameState.halftime[ti];
-  if (!h || h.wager == null || h.wager === "") return 0;
-  if (h.correct == null) return 0;
-  return h.correct ? +h.wager : -h.wager;
-}
-function fwPts(ti) {
-  const f = gameState.finalWager[ti];
-  if (!f || f.wager == null || f.wager === "") return 0;
-  if (f.correct == null) return 0;
-  return f.correct ? +f.wager : -f.wager;
-}
-function w1Pts(ti) {
-  if (!hasQ5Wagers()) return 0;
-  const w = gameState.wager1[ti];
+// Net points of one wager record ({wager, correct}): +wager if right, -wager if wrong, 0 while the
+// wager or its verdict is still blank. Every wager store shares this shape.
+function wagerNet(w) {
   if (!w || w.wager == null || w.wager === "" || w.correct == null) return 0;
   return w.correct ? +w.wager : -w.wager;
+}
+function htPts(ti) {
+  return wagerNet(gameState.halftime[ti]);
+}
+function fwPts(ti) {
+  return wagerNet(gameState.finalWager[ti]);
+}
+function w1Pts(ti) {
+  return hasQ5Wagers() ? wagerNet(gameState.wager1[ti]) : 0;
 }
 // Name That Tune's Round 3 wager (its own store; Theme Night / Regular never write it).
 function w3Pts(ti) {
-  if (!isTune() && !isRivals()) return 0;
-  const w = gameState.wager3[ti];
-  if (!w || w.wager == null || w.wager === "" || w.correct == null) return 0;
-  return w.correct ? +w.wager : -w.wager;
+  return isTune() || isRivals() ? wagerNet(gameState.wager3[ti]) : 0;
 }
 // Net points of whichever wager store `type` names, for one team.
+const WAGER_PTS = { wager1: w1Pts, wager3: w3Pts, final: fwPts };
 function wagerPts(type, ti) {
-  return type === "wager1"
-    ? w1Pts(ti)
-    : type === "wager3"
-      ? w3Pts(ti)
-      : type === "final"
-        ? fwPts(ti)
-        : htPts(ti);
+  return (WAGER_PTS[type] || htPts)(ti);
 }
 function grandTotal(ti) {
   if (!scoreMemo) return grandTotalRaw(ti);
@@ -642,6 +650,22 @@ function rankedRaw() {
         b.total - a.total || a.guessDiff - b.guessDiff || a.index - b.index,
     );
 }
+// Dense ("1223") place numbers for rows already sorted best-first: a row takes the next place only
+// when its score or its guess distance differs from the row above, so tied rows share a number and
+// the next distinct row follows with no gap. Returns one place per row, in the same order.
+function densePlaces(sorted, scoreOf, diffOf) {
+  let place = 0,
+    prevScore = null,
+    prevDiff = null;
+  return sorted.map((r) => {
+    const score = scoreOf(r),
+      diff = diffOf(r);
+    if (prevScore === null || score !== prevScore || diff !== prevDiff) place++;
+    prevScore = score;
+    prevDiff = diff;
+    return place;
+  });
+}
 // Dense ("1223") ranking on the (total, guessDiff) tie-broken order above: teams tied on BOTH
 // total score and guess-closeness share a place, and the next genuinely-distinct team takes the
 // very next place — no numbers get skipped for however many teams just tied. A closer guess now
@@ -650,16 +674,10 @@ function rankedRaw() {
 // more than one team can hold 1st/2nd/etc. unless their guesses were ALSO tied.
 function rankMap() {
   const rk = ranked();
+  const places = densePlaces(rk, (r) => r.total, (r) => r.guessDiff);
   const rm = {};
-  let place = 0,
-    prevTotal = null,
-    prevDiff = null;
-  rk.forEach((r) => {
-    if (prevTotal === null || r.total !== prevTotal || r.guessDiff !== prevDiff)
-      place++;
-    rm[r.index] = place;
-    prevTotal = r.total;
-    prevDiff = r.guessDiff;
+  rk.forEach((r, i) => {
+    rm[r.index] = places[i];
   });
   return rm;
 }
@@ -692,15 +710,9 @@ function finalResultsRows() {
   // one, so no more than one team can hold 1st/2nd/etc. unless their guesses were ALSO tied.
   // Only a genuinely unbreakable tie (same score AND same diff, or both teams with no guess at
   // all) still shares a place number and gets the "tie" badge below.
-  let place = 0,
-    prevScore = null,
-    prevDiff = null;
-  byPlace.forEach((r) => {
-    const d = dv(r);
-    if (prevScore === null || r.score !== prevScore || d !== prevDiff) place++;
-    r.place = place;
-    prevScore = r.score;
-    prevDiff = d;
+  const places = densePlaces(byPlace, (r) => r.score, dv);
+  byPlace.forEach((r, i) => {
+    r.place = places[i];
   });
   // .tie/.tieWinner are about the SCORE alone (not the compound place key above) — they flag
   // "this team's score was tied with another's" so the host can see at a glance where the

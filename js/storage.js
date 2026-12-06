@@ -2,8 +2,7 @@
    js/storage.js — SAVING: localStorage, autosave, backups, save/load files, import  (READ ME FIRST)
 
      - TRStore: a safe wrapper around localStorage. If the browser blocks it (e.g. opening the
-       file straight from disk), it falls back to memory so the app still runs. The Electron
-       desktop app plugs in its own file-based storage here too.
+       file straight from disk), it falls back to memory so the app still runs.
      - autosave()/autosaveDebounced(): write gameState to storage after every change.
      - addBackup()/loadBackups(): keeps the last 10 automatic snapshots (Settings > Backups).
      - saveToFile()/loadFromFile(): download/upload the game as a .json file.
@@ -375,8 +374,33 @@ function importTeamEntries(entries) {
   refreshTeamNameList();
   return added;
 }
+// Largest file any loader will read. A real save is a few tens of KB; the cap only stops a wrong
+// file (a video, a database dump) from freezing the tab while it is read and parsed.
+const MAX_IMPORT_BYTES = 5 * 1024 * 1024;
+// Reads a picked .json file and hands the parsed value to onData. Every loader (save, import,
+// preferences) goes through here so the size cap and the "Bad JSON" message live in one place.
+// `what` finishes "this file isn't a valid ___".
+function readJsonFile(f, what, onData) {
+  if (f.size > MAX_IMPORT_BYTES) {
+    appAlert("This file is too large to be a save (over 5 MB).");
+    return;
+  }
+  const r = new FileReader();
+  r.onload = function (ev) {
+    let data;
+    try {
+      data = JSON.parse(ev.target.result);
+    } catch (err) {
+      appAlert("Bad JSON \u2014 this file isn\u2019t a valid " + what + ": " + err.message);
+      return;
+    }
+    onData(data);
+  };
+  r.readAsText(f);
+}
 function readFileText(f) {
   return new Promise((res, rej) => {
+    if (f.size > MAX_IMPORT_BYTES) return rej(new Error("file too large"));
     const r = new FileReader();
     r.onload = () => res(String(r.result));
     r.onerror = () => rej(r.error);
@@ -555,18 +579,9 @@ async function triggerLoadFile() {
 }
 function loadFromFile(e) {
   const f = e.target.files[0];
+  e.target.value = "";
   if (!f) return;
-  const r = new FileReader();
-  r.onload = function (ev) {
-    let data;
-    try {
-      data = JSON.parse(ev.target.result);
-    } catch (err) {
-      appAlert(
-        "Bad JSON \u2014 this file isn\u2019t a valid save: " + err.message,
-      );
-      return;
-    }
+  readJsonFile(f, "save", (data) => {
     try {
       gameState = migrateState(data);
       mergeSavedHistory(data);
@@ -578,9 +593,7 @@ function loadFromFile(e) {
       appAlert("Couldn\u2019t load this save: " + err.message);
       console.error("loadFromFile render error:", err);
     }
-  };
-  r.readAsText(f);
-  e.target.value = "";
+  });
 }
 // Settings > Import: pick a saved game (.json from Save), then an overlay lists what can come
 // across - brewery location, host name, restaurant staff, team names - as a checklist. Scores,
@@ -623,15 +636,7 @@ function openImportDialog(e) {
   const f = e.target.files[0];
   e.target.value = "";
   if (!f) return;
-  const r = new FileReader();
-  r.onload = function (ev) {
-    let data;
-    try {
-      data = JSON.parse(ev.target.result);
-    } catch (err) {
-      appAlert("Bad JSON \u2014 this file isn\u2019t a valid save: " + err.message);
-      return;
-    }
+  readJsonFile(f, "save", (data) => {
     if (!data || typeof data !== "object") {
       appAlert("This file isn\u2019t a valid save.");
       return;
@@ -645,8 +650,7 @@ function openImportDialog(e) {
     document.getElementById("importOverlay").classList.add("show");
     updateImportDialog();
     document.querySelector("#importList input:not(:disabled)")?.focus();
-  };
-  r.readAsText(f);
+  });
 }
 function importChecked() {
   return [...document.querySelectorAll("#importList input:checked")].map((c) => c.dataset.key);
@@ -721,29 +725,18 @@ async function triggerLoadPrefsFile() {
 }
 function loadPrefsFromFile(e) {
   const f = e.target.files[0];
+  e.target.value = "";
   if (!f) return;
-  const r = new FileReader();
-  r.onload = function (ev) {
-    let data;
-    try {
-      data = JSON.parse(ev.target.result);
-    } catch (err) {
-      appAlert(
-        "Bad JSON — this file isn’t a valid preferences file: " + err.message,
-      );
-      return;
-    }
+  readJsonFile(f, "preferences file", (data) => {
     try {
       savePrefs(data);
       applyPrefs();
       setQtDurationSec(loadPrefs().qtDurationSec);
     } catch (err) {
-      appAlert("Couldn’t load these preferences: " + err.message);
+      appAlert("Couldn\u2019t load these preferences: " + err.message);
       console.error("loadPrefsFromFile error:", err);
     }
-  };
-  r.readAsText(f);
-  e.target.value = "";
+  });
 }
 // The same finished game, as a Theme Night: identical teams, guesses and Q1-4 results for
 // Rounds 1-3, Simpsons as the theme. Round 1's Q5 wager is derived from that round's bonus score

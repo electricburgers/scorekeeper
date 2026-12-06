@@ -41,7 +41,7 @@ Status: plan only, no code changed. Written against v21.62.
 - **Craft Prize drawing**, drumroll audio, "delete teams with no final score guess" Advanced Setting.
 - **Bonus item (+5) and NJCB**, manual adjustment.
 - **Autosave, backups, save/load .json, resume banner, migrations** (`migrateState` already tolerates an unknown mode by falling back to regular, so it just needs `rivals` added to `GAME_MODES`).
-- **Question timer, progress chart, keyboard shortcuts, jump-to-unanswered, collapse/expand, themes, colour-vision modes, text size, PWA, Electron wrapper**.
+- **Question timer, progress chart, keyboard shortcuts, jump-to-unanswered, collapse/expand, themes, colour-vision modes, text size, PWA**.
 - **Round shell** in `renderLeftBody`: 4 rounds, `ROUND_COLORS`, round progress, banter between rounds.
 
 ### Reused with small, mode-aware tweaks

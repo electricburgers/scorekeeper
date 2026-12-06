@@ -60,7 +60,7 @@ Anything a user typed must go through `esc()` (`js/dom-utils.js`) before it goes
 - `autosave()` is synchronous. It calls `persistGameStateNow()`, which does `JSON.stringify(gameState)`
   and writes only if the string differs from what is already stored. That skips needless disk writes.
 - The write goes through `TRStore`, a wrapper that uses localStorage, falls back to memory if the
-  browser blocks it, and uses a file-backed store in the desktop app.
+  browser blocks it.
 - After each write, `noteQuestionProgress()` checks whether another question has just been fully
   scored. If so it queues a backup. A timer also snapshots every 3 minutes. The last 10 backups
   are kept under their own key and restored from Settings > Backups.

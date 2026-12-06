@@ -140,8 +140,8 @@ describe("esc(): HTML-escapes free text before it's interpolated into rendered m
       "&lt;img src=x onerror=&quot;alert(1)&quot;&gt;&amp;Co",
     );
   });
-  it("does NOT escape a single quote/apostrophe (matches the app's existing behavior)", () => {
-    assert.equal(evalIn(window, `esc("Bob's Team")`), "Bob's Team");
+  it("escapes a single quote/apostrophe so the output is safe inside a single-quoted attribute", () => {
+    assert.equal(evalIn(window, `esc("Bob's Team")`), "Bob&#39;s Team");
   });
   it("returns an empty string for falsy input rather than the literal string 'null'/'undefined'", () => {
     assert.equal(evalIn(window, "esc(null)"), "");
