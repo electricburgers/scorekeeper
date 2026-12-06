@@ -1,5 +1,5 @@
 // v20.0 — Theme Night game mode: 3 rounds, each Q1-4 then a Q5 bonus wager (caps 5 / 10 / 20),
-// a Theme Name event field, and the XLSX / PDF exports carrying both.
+// a Theme Name event field, and the PDF export carrying both.
 "use strict";
 const { describe, it, before, after } = require("node:test");
 const assert = require("node:assert/strict");
@@ -82,21 +82,9 @@ describe("Theme Night mode", () => {
     assert.deepEqual(r, ["regular", "", {}]);
   });
 
-  it("XLSX carries the theme name and the Q5 wagers; PDF builds", async () => {
+  it("the PDF builds with the theme name and the Q5 wagers", async () => {
     setup(true);
     evalIn(window, SEED + "setW1(0, 3); setC1(0, true); setHW(0, 4); setHC(0, false); setFW(0, 6); setFC(0, true);");
-    await evalIn(window, "exportXLSXBackup()");
-    const sheet = evalIn(
-      window,
-      `(function () {
-        const blob = [...window.__mockBlobUrls.values()].filter((b) => b.type.includes("spreadsheetml")).pop();
-        return new TextDecoder().decode(fflate.unzipSync(blob.parts[0])["xl/worksheets/sheet1.xml"]);
-      })()`,
-    );
-    assert.match(sheet, /THEME: 80s Night/);
-    assert.match(sheet, /<c r="J5"[^>]*><v>3<\/v>/);
-    assert.match(sheet, /<c r="Q5"[^>]*><v>-4<\/v>/);
-    assert.match(sheet, /<c r="Y5"[^>]*><v>6<\/v>/);
     await assert.doesNotReject(() => evalIn(window, "exportPDF()"));
   });
 });

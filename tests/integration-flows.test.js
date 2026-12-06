@@ -211,7 +211,7 @@ describe("integration: persistence, modes, files and exports", () => {
   });
   it("exportFn builds '<Location> - <MM-DD-YYYY> - <Mode>.<ext>' from live Event Details", () => {
     E(`gameState.meta.location = "Bob's Pub: East"; gameState.meta.date = "2026-03-09"`);
-    assert.equal(E('exportFn("xlsx")'), "Bobs Pub East - 03-09-2026 - Regular Trivia.xlsx");
+    assert.equal(E('exportFn("pdf")'), "Bobs Pub East - 03-09-2026 - Regular Trivia.pdf");
   });
   it("saveToFile then loadFromFile round-trips the whole game through a real File", async () => {
     E("cycleW(1,0,1,3); adjPts(0,2)");
@@ -233,15 +233,5 @@ describe("integration: persistence, modes, files and exports", () => {
     assert.match($("#auditOverlay").textContent, /Beta/);
     assert.match($("#auditOverlay").textContent, /7/);
     E("closeAudit()");
-  });
-  it("XLSX backup export builds a non-empty blob; clear prompt waits for step 4", async () => {
-    E("cycleW(1,0,0,5)");
-    E("window.__mockBlobUrls.clear()");
-    await E("exportXLSXBackup()");
-    const sizes = JSON.parse(E("JSON.stringify([...window.__mockBlobUrls.values()].map(b => b.parts ? b.parts.length : 0))"));
-    assert.ok(sizes.some((n) => n > 0), "an xlsx blob was produced");
-    assert.ok(!$("#exportPrompt").classList.contains("show"));
-    E("markFinish('confirm')");
-    assert.ok($("#exportPrompt").classList.contains("show"));
   });
 });

@@ -1,8 +1,8 @@
 // 25 integration tests aimed at score ACCURACY end to end. Games are played through the app's real
 // click handlers (cycleW, setB, setHW/HC, setFW/FC, adjPts, setGuess, ...), with every expected
 // number worked out BY HAND in the comments below, then read back from every place a score can
-// appear: the Scores sidebar, Final Results table, Team Report, saved/reloaded state, the CSV rows,
-// the XLSX backup's cells and the PDF's drawn text.
+// appear: the Scores sidebar, Final Results table, Team Report, saved/reloaded state, the CSV rows
+// and the PDF's drawn text.
 // Complements integration-flows.test.js (single flows) and score-calculations.test.js (random
 // games vs. an oracle): these are scripted nights with known answers, during and after the game.
 "use strict";
@@ -109,25 +109,6 @@ describe("integration: score accuracy during, after and in every export", () => 
     });
     return out;
   };
-  // Reads the cached <v> of an XLSX cell (what a viewer that doesn't recalculate would show).
-  const xlsx = async () => {
-    E(`window.__mockBlobUrls.clear()`);
-    await E(`exportXLSXBackup()`);
-    const sheet = E(`(() => {
-      const blob = [...window.__mockBlobUrls.values()].find(b => b.type.includes("spreadsheetml"));
-      return new TextDecoder().decode(fflate.unzipSync(blob.parts[0])["xl/worksheets/sheet1.xml"]);
-    })()`);
-    return {
-      num: (ref) => {
-        const m = sheet.match(new RegExp(`<c r="${ref}"[^>]*>(?:<f[^>]*>[^<]*</f>|<f[^>]*/>)?<v>(-?[\\d.]+)</v>`));
-        return m ? +m[1] : null;
-      },
-      str: (ref) => {
-        const m = sheet.match(new RegExp(`<c r="${ref}"[^>]*t="inlineStr"[^>]*><is><t[^>]*>([^<]*)</t>`));
-        return m ? m[1].replace(/&amp;/g, "&") : null;
-      },
-    };
-  };
   // The Standings table the PDF prints: one row per team, in the PDF's own column order.
   const pdfStandings = async () => {
     E(`window.__pdfText.length = 0`);
@@ -154,15 +135,6 @@ describe("integration: score accuracy during, after and in every export", () => 
     const ft = finalTable();
     names.forEach((n, i) => assert.equal(ft[n].score, want[i], `${label}: Final Results ${n}`));
     assert.deepEqual(J(`buildRows().map(r => r.GrandTotal)`), want, `${label}: CSV rows`);
-    const x = await xlsx();
-    want.forEach((t, i) => {
-      assert.equal(x.num("AG" + (i + 5)), t, `${label}: XLSX grand total row ${i + 5}`);
-      assert.equal(x.str("B" + (i + 5)), names[i].replace(/&/g, "&"), `${label}: XLSX team name row ${i + 5}`);
-    });
-    order.forEach((ti, k) => {
-      assert.equal(x.num("AL" + (k + 5)), want[ti], `${label}: XLSX standings score #${k + 1}`);
-      assert.equal(x.str("AM" + (k + 5)), names[ti], `${label}: XLSX standings name #${k + 1}`);
-    });
     const pdf = await pdfStandings();
     assert.deepEqual(pdf.map((r) => r.name), order.map((ti) => names[ti]), `${label}: PDF standings order`);
     assert.deepEqual(pdf.map((r) => r.score), order.map((ti) => want[ti]), `${label}: PDF standings scores`);
@@ -218,16 +190,6 @@ describe("integration: score accuracy during, after and in every export", () => 
       assert.deepEqual(rows.map((r) => [r.BonusItem, r.NJCB]), [[1, 0], [0, 1], [0, 0]]);
     });
 
-    it("6. the XLSX backup's cached cells hold the same totals, guesses, extras and standings", async () => {
-      const x = await xlsx();
-      assert.deepEqual([5, 6, 7].map((r) => x.num("AG" + r)), NIGHT.totals);
-      assert.deepEqual([5, 6, 7].map((r) => x.num("AH" + r)), NIGHT.guesses);
-      assert.equal(x.num("AI5"), 90 - 95, "the sheet's own diff column is guess minus total");
-      assert.equal(x.num("D5"), 5, "Bonus Item column");
-      assert.equal(x.num("C6"), 3 - 2, "CB column carries NJCB plus the manual adjustment");
-      assert.deepEqual([5, 6, 7].map((r) => x.num("AL" + r)), [95, 65, 64]);
-      assert.deepEqual([5, 6, 7].map((r) => x.str("AM" + r)), ["Ada", "Bo", "Cy"]);
-    });
 
     it("7. the PDF's Standings table prints place, score, guess, Diff and Adj for every team", async () => {
       const rows = await pdfStandings();
@@ -373,15 +335,12 @@ describe("integration: score accuracy during, after and in every export", () => 
       assert.deepEqual(sidebar(), { 0: 95, 1: 65, 2: 64 });
     });
 
-    it("18. a manual adjustment moves the total, is kept in Diff, and shows in the XLSX CB column and PDF", async () => {
+    it("18. a manual adjustment moves the total, is kept in Diff, and shows in the PDF", async () => {
       answer(0, 0, 0, 4, true);
       guess(0, 10);
       E(`adjPts(0, 3); adjPts(0, 3); adjPts(0, -1)`);
       assert.equal(sidebar()[0], 4 + 5);
       assert.equal(finalTable().Ada.diff, "+1", "Diff = guess 10 vs 9 (adjustment is NOT stripped)");
-      const x = await xlsx();
-      assert.equal(x.num("C5"), 5);
-      assert.equal(x.num("AG5"), 9);
       assert.equal((await pdfStandings())[0].score, 9);
     });
 
@@ -420,7 +379,7 @@ describe("integration: score accuracy during, after and in every export", () => 
       tries("rivals", 210);
     });
 
-    it("21. undoing an answer (correct -> wrong -> cleared) removes it from the sidebar, CSV row and XLSX", async () => {
+    it("21. undoing an answer (correct -> wrong -> cleared) removes it from the sidebar, CSV row", async () => {
       answer(0, 0, 0, 4, true);
       assert.equal(total(), 4);
       E(`cycleW(0,0,0,4)`);
@@ -428,7 +387,6 @@ describe("integration: score accuracy during, after and in every export", () => 
       E(`cycleW(0,0,0,4)`);
       assert.equal(total(), 0);
       assert.equal(E(`buildRows()[0].R1Q1Wager`), "");
-      assert.equal((await xlsx()).num("E5"), null, "the wager-4 cell is empty again");
     });
   });
 
@@ -459,7 +417,7 @@ describe("integration: score accuracy during, after and in every export", () => 
       await surfacesAgree([65, 27], "theme");
     });
 
-    it("23. Name That Tune: all four Q5 wagers (5/10/15/20) reach the sidebar, CSV, XLSX and PDF", async () => {
+    it("23. Name That Tune: all four Q5 wagers (5/10/15/20) reach the sidebar, CSV and PDF", async () => {
       fresh(["Ada", "Bo"], "tune");
       for (let ri = 0; ri < 4; ri++) {
         const ws = [[1, 2, 3, 4], [1, 3, 5, 7], [2, 4, 6, 8], [3, 6, 9, 12]][ri];
@@ -479,11 +437,9 @@ describe("integration: score accuracy during, after and in every export", () => 
       // Ada: Q1-4 totals 10 + 16 + 20 + 30 = 76; wagers +5 +10 -15 +20 = +20  => 96
       // Bo (even questions only: Q1 and Q3 of each round): 1+3 | 1+5 | 2+6 | 3+9 = 30; wagers -2 -4 +9 -7 = -4  => 26
       await surfacesAgree([96, 26], "tune");
-      const x = await xlsx();
-      assert.deepEqual(["J5", "Q5", "Y5", "AF5"].map((c) => x.num(c)), [5, 10, -15, 20], "Ada's four Q5 net cells");
     });
 
-    it("24. Revolution Rivals: places 10/7/4/0 flow to the sidebar, CSV Place columns, XLSX and PDF", async () => {
+    it("24. Revolution Rivals: places 10/7/4/0 flow to the sidebar, CSV Place columns and PDF", async () => {
       fresh(["Ada", "Bo"], "rivals");
       const Q5 = [`setW1(0,5); setC1(0,true)`, `setHW(1,10); setHC(1,true)`, `setW3(0,15); setC3(0,false)`, `setFW(1,20); setFC(1,true)`];
       for (let ri = 0; ri < 4; ri++) {

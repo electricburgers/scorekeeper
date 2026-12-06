@@ -41,8 +41,8 @@ node --test tests/feature-no-answer.test.js                  # No answer menu: Q
 node --test tests/script-load-order.test.js                   # section files only declare and register listeners
 ```
 
-The score-accuracy files check totals in the sidebar, Final Results, Team Report, CSV rows,
-XLSX cells and PDF standings against hand-computed numbers, in all four game modes.
+The score-accuracy files check totals in the sidebar, Final Results, Team Report, CSV rows
+and PDF standings against hand-computed numbers, in all four game modes.
 
 ## Event Details & Location Field
 
@@ -55,7 +55,7 @@ XLSX cells and PDF standings against hand-computed numbers, in all four game mod
 4. **(Both)** Type a venue not on the list (e.g. "My Backyard BBQ") and tab out — the value
    is accepted, no validation error appears, and it persists after a page reload.
 5. **(Both)** Confirm the value typed/selected in Location is what appears in the exported
-   CSV/PDF/XLSX `Location` field (Game Submission section).
+   CSV/PDF `Location` field (Game Submission section).
 6. **(Both)** Clear the Location field entirely and tab out — field stays empty, no console
    errors.
 7. **(Both)** Switch through every theme (Dark, Light — via Settings → Theme; "High-Contrast
@@ -136,8 +136,7 @@ XLSX cells and PDF standings against hand-computed numbers, in all four game mod
 
 34. **(Both)** Export PDF — the scoresheet PDF downloads, and the printed "** DIFF is minus
     Bonuses" note is visible near the DIFF column header.
-35. **(Both)** Export XLSX (backup format) — file downloads without throwing a console error.
-36. **(Both)** Click "📷 Photos" (left of XLSX) — opens `form.jotform.com/263015326852050` in new tab; app tab stays open. After export, the "Export complete" prompt also shows an "Upload photos from tonight first" link.
+36. **(Both)** Click "📷 Photos" (left of PDF) — opens `form.jotform.com/263015326852050` in new tab; app tab stays open. After export, the "Export complete" prompt also shows an "Upload photos from tonight first" link.
 36b. **(Both)** Click "🔗 Game Confirmation" — it opens `form.jotform.com/261746701455055` in a
     new tab; the Scorekeeper app tab remains open and unaffected.
 37. **(Both)** After any export, confirm the "Export complete. Clear session?" prompt appears

@@ -1195,13 +1195,8 @@ describe("Autosave round-trip", () => {
 });
 
 // ============================================================================
-// Export smoke test — exportXLSXBackup()/exportPDF() actually run against a real game state
-// end to end (fflate zip, jsPDF page-building) instead of only checking their buttons exist.
-// This is what caught a real bug during this session's work: with a naive cross-realm
-// TextEncoder stub (see tests/helpers/load-app.js's beforeParse), fflate.zipSync silently
-// exploded a 17-entry, 36KB XLSX into a 31MB, 29,148-entry one — entirely a test-harness defect,
-// never reachable by a real user (browsers' native TextEncoder is already same-realm), but only
-// exportXLSXBackup() actually running here would ever have surfaced it.
+// Export smoke test — exportPDF() actually runs against a real game state end to end (jsPDF
+// page-building) instead of only checking its button exists.
 // ============================================================================
 describe("Export smoke test", () => {
   let window;
@@ -1214,49 +1209,10 @@ describe("Export smoke test", () => {
   });
   after(() => window.close());
 
-  it("exportXLSXBackup() produces a zip fflate can read back, with the template's own entry count (no corruption)", async () => {
-    // Everything below runs inside the window's own realm via one evalIn() call, deliberately —
-    // fflate.zipSync/unzipSync do their own `instanceof Uint8Array` checks against THEIR OWN
-    // realm's Uint8Array (see beforeParse's TextEncoder comment for the same issue elsewhere),
-    // so handing them a Node-side-reconstructed typed array here would risk masking exactly the
-    // class of bug this test exists to catch. Only the small JSON summary crosses the boundary.
-    // exportXLSXBackup() is async now (it lazy-loads fflate/jsPDF/the XLSX template on first use
-    // — see js/export.js's loadExportLibs) — evalIn() hands back the promise it returns, and
-    // that's awaited here the same as it would be from a real onclick, just explicit about it.
-    await evalIn(window, "exportXLSXBackup()");
-    const result = JSON.parse(
-      evalIn(
-        window,
-        `JSON.stringify((function () {
-          const blob = [...window.__mockBlobUrls.values()].find((b) =>
-            b.type.includes("spreadsheetml"),
-          );
-          if (!blob) return { found: false };
-          const unzipped = fflate.unzipSync(blob.parts[0]);
-          return {
-            found: true,
-            entries: Object.keys(unzipped).length,
-            hasSheet: !!unzipped["xl/worksheets/sheet1.xml"],
-          };
-        })())`,
-      ),
-    );
-    assert.ok(result.found, "expected exportXLSXBackup to build an xlsx-typed blob");
-    // The unmodified template itself has 17 entries — real injected data only ever overwrites
-    // two existing files (xl/worksheets/sheet1.xml, xl/workbook.xml), never adds new ones, so
-    // this must stay exactly 17 regardless of team/round count.
-    assert.equal(result.entries, 17);
-    assert.ok(result.hasSheet);
-  });
 
-  it("exportXLSXBackup() does not show the clear prompt (only step 4 does)", () => {
-    assert.ok(
-      !window.document.getElementById("exportPrompt").classList.contains("show"),
-    );
-  });
 
   it("exportPDF() runs to completion against an 11-team game without throwing", async () => {
-    // Also async now, for the same lazy-load reason as exportXLSXBackup() above.
+    // Async: it lazy-loads jsPDF on first use (see js/export.js loadExportLibs).
     await assert.doesNotReject(() => evalIn(window, "exportPDF()"));
     const found = evalIn(
       window,

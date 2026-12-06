@@ -289,41 +289,6 @@ describe("Name That Tune: exports", () => {
   });
   after(() => window.close());
 
-  const sheet = async () => {
-    await evalIn(window, "exportXLSXBackup()");
-    return evalIn(
-      window,
-      `(function () {
-        const blob = [...window.__mockBlobUrls.values()].filter((b) => b.type.includes("spreadsheetml")).pop();
-        return new TextDecoder().decode(fflate.unzipSync(blob.parts[0])["xl/worksheets/sheet1.xml"]);
-      })()`,
-    );
-  };
-
-  it("XLSX: all four Q5 wagers in J / Q / Y / AF, caps 5-10-15-20, round bands name the task, Final = grand total", async () => {
-    const x = await sheet();
-    assert.match(x, /<c r="J5"[^>]*><v>5<\/v>/);
-    assert.match(x, /<c r="Q5"[^>]*><v>-4<\/v>/);
-    assert.match(x, /<c r="Y5"[^>]*><v>12<\/v>/);
-    assert.match(x, /<c r="AF5"[^>]*><v>20<\/v>/);
-    assert.match(x, /<c r="I5"[^>]*><v>5<\/v>/, "R1 cap");
-    assert.match(x, /<c r="X5"[^>]*><v>15<\/v>/, "R3 cap");
-    assert.match(x, /<c r="I4"[^>]*><is><t[^>]*>Wager 1-5</);
-    assert.match(x, /<c r="Q4"[^>]*><is><t[^>]*>Wager 1-10</);
-    assert.match(x, /<c r="X4"[^>]*><is><t[^>]*>Wager 1-15</);
-    assert.match(x, /<c r="AF4"[^>]*><is><t[^>]*>Wager 1-20</);
-    assert.match(x, /<c r="E3"[^>]*><is><t[^>]*>Round 1 - Song Title</);
-    assert.match(x, /<c r="L3"[^>]*><is><t[^>]*>Round 2 - Artist</);
-    assert.match(x, /<c r="T3"[^>]*><is><t[^>]*>Round 3 - Song Title</);
-    assert.match(x, /<c r="AA3"[^>]*><is><t[^>]*>Round 4 - Song Title &amp; Artist</);
-    assert.match(x, /NAME THAT TUNE/);
-    // Regular wager columns are untouched: Round 4 Q4 (12) lands in AD, Round 2 Q4 (7) in O.
-    assert.match(x, /<c r="AD5"[^>]*><v>12<\/v>/);
-    assert.match(x, /<c r="O5"[^>]*><v>7<\/v>/);
-    assert.doesNotMatch(x, /<col min="27" max="31"[^>]*hidden="1"/, "Round 4 stays visible");
-    // 76 + 5 - 4 + 12 + 20 = 109 (Round 2 wager lost)
-    assert.match(x, /<c r="AG5"[^>]*>(<f[^>]*>[^<]*<\/f>)?<v>109<\/v>/);
-  });
 
   it("PDF: mode-named Standings title, a Sub before every wager, round bands name the task", async () => {
     await evalIn(window, "exportPDF()");

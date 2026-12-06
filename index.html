@@ -115,7 +115,7 @@
     </div>
     </div>
     <div class="settings-panel-foot">
-    <div class="settings-meta"><span class="settings-version" id="versionLabel"></span><details class="settings-about"><summary>What's new</summary><div class="about-ver"><b>v23.107</b><ul><li>Tap a team's name on a question for a menu with Team Report and No answer.</li><li>No answer scores 0 and counts as a response toward unlocking the next question.</li><li>Team Report shows no answer in muted italics.</li></ul></div><div class="about-ver"><b>v23.106</b><ul><li>Pressing ? a second time now closes the keyboard shortcuts list.</li><li>With Developer Tools on, the question timer can be set as low as 5 seconds.</li><li>Many more automated tests, and the app code is split into smaller files.</li></ul></div><div class="about-ver"><b>v23.105</b><ul><li>Files over 5 MB are refused when loading; damaged saves are repaired instead of crashing.</li><li>Safer handling of typed text, plus a basic security policy on every page.</li><li>Many more automated tests, including real-browser checks.</li></ul></div></details><span class="settings-disclaimer"><svg class="icon-ui icon-tinted icon-alert" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path class="ip-2" d="M12 9v4"/><path class="ip-2" d="M12 17h.01"/></svg> Built with Anthropic's Claude AI — double-check scores &amp; banter yourself.</span></div>
+    <div class="settings-meta"><span class="settings-version" id="versionLabel"></span><details class="settings-about"><summary>What's new</summary><div class="about-ver"><b>v23.108</b><ul><li>XLSX (Excel) backup export removed; PDF and save-file backups remain.</li><li>Fixed: typing during the tutorial could overwrite your saved game with the practice game.</li><li>More automated tests: removing teams, tutorial restore, settings that stick.</li></ul></div><div class="about-ver"><b>v23.107</b><ul><li>Tap a team's name on a question for a menu with Team Report and No answer.</li><li>No answer scores 0 and counts as a response toward unlocking the next question.</li><li>Team Report shows no answer in muted italics.</li></ul></div><div class="about-ver"><b>v23.106</b><ul><li>Pressing ? a second time now closes the keyboard shortcuts list.</li><li>With Developer Tools on, the question timer can be set as low as 5 seconds.</li><li>Many more automated tests, and the app code is split into smaller files.</li></ul></div></details><span class="settings-disclaimer"><svg class="icon-ui icon-tinted icon-alert" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path class="ip-2" d="M12 9v4"/><path class="ip-2" d="M12 17h.01"/></svg> Built with Anthropic's Claude AI — double-check scores &amp; banter yourself.</span></div>
     </div>
   </div>
 </div>
@@ -612,7 +612,7 @@
 <div class="confirm-overlay" id="teamNamesOverlay" onclick="if(event.target===this)closeTeamNamesDialog()">
   <div class="confirm-modal import-modal" role="dialog" aria-modal="true" aria-labelledby="teamNamesTitle">
     <p class="confirm-message import-title" id="teamNamesTitle">Saved team names</p>
-    <p class="import-warn">Suggested as you type a team name. Names are saved when you save a backup or export a PDF or XLSX, or import them from saved game files. Export names and Import names use a plain .txt file, one name per line.</p>
+    <p class="import-warn">Suggested as you type a team name. Names are saved when you save a backup or export a PDF, or import them from saved game files. Export names and Import names use a plain .txt file, one name per line.</p>
     <div class="import-bulk"><button type="button" class="settings-btn" onclick="pickTeamNamesFiles()">Import from past games</button><button type="button" class="settings-btn" id="teamNamesSortBtn" aria-pressed="false" onclick="toggleTeamNamesSort()" title="Sort the saved names A to Z, or newest first">A-Z</button><input type="file" id="teamNamesFilesInput" accept=".json,application/json" multiple hidden onchange="onTeamNamesFilesPicked(event)"></div>
     <div class="import-bulk"><button type="button" class="settings-btn" onclick="exportTeamNames()" title="Download the saved names, plus this game's team names, as a .txt file">Export names</button><button type="button" class="settings-btn" onclick="pickTeamNamesTxt()" title="Add names from a .txt file, one per line">Import names</button><input type="file" id="teamNamesTxtInput" accept=".txt,text/plain" multiple hidden onchange="onTeamNamesTxtPicked(event)"></div>
     <div class="import-list" id="teamNamesList"></div>
@@ -645,13 +645,10 @@
   </div>
 </div>
 <!--
-  fflate.min.js, jspdf.min.js, and js/data/xlsx-templates.js used to load right here as blocking
-  <script> tags on every single page load — ~500KB combined (jsPDF alone is 412KB), for code only
-  ever touched by the Game Submission buttons' PDF/XLSX backup, something most visits never click.
-  js/export.js now fetches these three lazily, on first actual use of exportPDF()/
-  exportXLSXBackup(), and caches the result so a second export in the same session is instant.
-  sw.js still precaches all three under SHELL_FILES so a host who's used export once is covered
-  offline from then on.
+  jspdf.min.js (412KB) used to load right here as a blocking <script> tag on every page load,
+  for code only ever touched by the Game Submission PDF button. js/export.js now fetches it
+  lazily, on first actual use of exportPDF(), and caches the result. sw.js still precaches it
+  under SHELL_FILES so a host who's used export once is covered offline from then on.
 -->
 <script src="js/shared-ui.js"></script>
 <!--
