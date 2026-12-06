@@ -910,9 +910,17 @@ function catchupControls() {
     : "";
   return `<div class="ht-presets"><span class="ht-sub">As of</span>${btn("now", "Now")}${btn("round", "By round")}${btn("question", "By question")}${sel}</div>`;
 }
+// "Top 3", "Top 10", "All teams" when the picked teams are the leaders; otherwise a count.
+function chartTeamsLabel() {
+  const order = ranked().map((r) => r.index);
+  const n = chartSelection ? chartSelection.size : 0;
+  if (n && n === order.length) return "all teams";
+  if (n && order.slice(0, n).every((ti) => chartSelection.has(ti))) return "top " + n;
+  return n + (n === 1 ? " team" : " teams");
+}
 function chartTitle() {
   const pick = chartKind === "catchup" ? catchupPick() : null;
-  return CHART_KINDS[chartKind].title + (pick ? " · " + pick.label.toLowerCase() : "");
+  return CHART_KINDS[chartKind].title + (pick ? " · " + pick.label.toLowerCase() : "") + (chartKind === "difficulty" ? "" : " · " + chartTeamsLabel());
 }
 
 function chartAltText(series, labels) {
@@ -1315,6 +1323,17 @@ async function copyChartImage() {
   try {
     await navigator.clipboard.write([new ClipboardItem({ "image/png": b })]);
     announce("Chart image copied");
+    const btn = document.getElementById("chartCopyBtn");
+    if (btn) {
+      btn.textContent = "Copied \u2713";
+      btn.classList.remove("ht-copied");
+      void btn.offsetWidth; // restart the animation on a second copy
+      btn.classList.add("ht-copied");
+      setTimeout(() => {
+        btn.textContent = "Copy image";
+        btn.classList.remove("ht-copied");
+      }, 1600);
+    }
   } catch (e) {
     appAlert("Could not copy the image — use Download image instead.");
   }

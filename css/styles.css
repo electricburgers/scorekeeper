@@ -3291,6 +3291,9 @@ input.at-limit,textarea.at-limit{border-color:var(--accent-orange);box-shadow:0 
 .ht-tabs .btn.ht-pop{animation:ht-pop .3s ease-out}
 @keyframes ht-pop{0%{transform:scale(.88)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.ht-tabs .btn.ht-pop{animation:none}.ht-tabs .btn,.ht-presets .btn,.ht-chip{transition:none}}
+.ht-actions .btn.ht-copied{animation:ht-copied .45s ease-out}
+@keyframes ht-copied{0%{transform:scale(.9)}55%{transform:scale(1.1)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.ht-actions .btn.ht-copied{animation:none}}
 .ht-presets{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0 8px}
 .ht-sub{font-size:max(12px,.78rem);font-weight:700;color:var(--text-secondary);margin-right:4px}
 .ht-chips{display:flex;flex-wrap:wrap;gap:6px;max-height:9.5rem;overflow-y:auto}
