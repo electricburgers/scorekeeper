@@ -727,7 +727,7 @@ function catchupRows() {
 }
 // Percent of scoring teams that got each scored question right, in game order. A question nobody
 // has been scored on yet is left out, as are Revolution Rivals places (no right/wrong there).
-let diffCraftQ = false; // true = Round 4 Q4 was the Craft Partner question: kept, but labeled "Craft"
+let diffCraftQ = true; // true = Round 4 Q4 was the Craft Partner question: kept, but labeled "Craft"
 function diffSetCraftQ(on) {
   diffCraftQ = !!on;
   renderChartModal();
@@ -1048,6 +1048,7 @@ function drawChartCanvas(canvasArg) {
   const sub = [
     gameState.meta.location,
     isoToPretty(gameState.meta.date),
+    gameState.teams.length && gameState.teams.length + (gameState.teams.length === 1 ? " team" : " teams"),
   ]
     .filter(Boolean)
     .join("  ·  ");
@@ -1298,9 +1299,7 @@ function drawDifficultyPlot(g) {
   const hardest = items.find((d) => d.pct === lo),
     easiest = items.find((d) => d.pct === hi);
   const easyNote = easyCount === 1 ? name(easiest) : easyCount + " questions tied (" + hi + "%)";
-  const teamsN = Math.max(...items.filter((d) => d.label !== "Bonus").map((d) => d.n), 0);
-  const teamsNote = teamsN ? teamsN + (teamsN === 1 ? " team" : " teams") + "  ·  " : "";
-  return teamsNote + (lo === hi ? "Every scored question was answered right by " + lo + "% of teams." : "Hardest: " + name(hardest) + "  ·  Easiest: " + easyNote);
+  return (lo === hi ? "Every scored question was answered right by " + lo + "% of teams." : "Hardest: " + name(hardest) + "  ·  Easiest: " + easyNote);
 }
 
 // Catch the leaders: for each picked team, the most points it could still add, and what it would
@@ -1367,9 +1366,20 @@ function drawCatchupPlot(g, picked) {
   return "Chance = share of 2,000 simulated finishes, using each team's hit rate so far. Needs = points to draw level. Clinched and Out are certain.";
 }
 
+// File name: date, location, quiz ID, then the chart, e.g. 2024-02-29_the-fawkes-and-firkin_XYZ-000_score-progression.png
+// (date first so downloads sort in game order; any part that is blank is left out).
 function chartImageName() {
-  const d = gameState.meta.date || localISODate();
-  return CHART_KINDS[chartKind].file + "-" + d + ".png";
+  const slug = (t) =>
+    String(t || "")
+      .normalize("NFKD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/&/g, " and ")
+      .replace(/[^A-Za-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "")
+      .slice(0, 40);
+  const m = gameState.meta;
+  const parts = [m.date || localISODate(), slug(m.location).toLowerCase(), slug(m.quizId), CHART_KINDS[chartKind].file];
+  return parts.filter(Boolean).join("_") + ".png";
 }
 // Draws a fresh full-size canvas (never the on-screen element, which CSS may scale) and hands
 // back the PNG blob.
