@@ -3283,6 +3283,7 @@ input.at-limit,textarea.at-limit{border-color:var(--accent-orange);box-shadow:0 
 .ht-keys th{width:6.5rem;white-space:nowrap}
 .ht-keys kbd{font-family:var(--font-body);font-weight:700;font-size:max(12px,.78rem);padding:2px 7px;border:1px solid var(--border-control);border-radius:4px;background:var(--bg-input);color:var(--text-primary)}
 .ht-canvas{display:block;width:100%;height:auto;border-radius:var(--radius);border:1px solid var(--border-light)}
+.ht-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
 .ht-presets{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0 8px}
 .ht-sub{font-size:max(12px,.78rem);font-weight:700;color:var(--text-secondary);margin-right:4px}
 .ht-chips{display:flex;flex-wrap:wrap;gap:6px;max-height:9.5rem;overflow-y:auto}
