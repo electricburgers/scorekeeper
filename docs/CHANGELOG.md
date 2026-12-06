@@ -17,6 +17,10 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.117 - 2026-12-06
+
+- **Menu drawer.** Closing the team menu no longer snaps at the end: it now collapses from its real height. The Team Report text is a little darker in the light blue-yellow color vision mode so it passes WCAG AA, and No answer has a dashed outline so it differs from the others by shape as well as color.
+
 ## v23.116 - 2026-12-06
 
 - **Menu buttons.** The drawer now closes faster. Team Report, No answer and Set as Craft Prize winner each get their own color (cyan, magenta, gold).

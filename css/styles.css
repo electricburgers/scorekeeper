@@ -2504,18 +2504,18 @@ input.at-limit,textarea.at-limit{border-color:var(--accent-orange);box-shadow:0 
 .team-answer.ta-menu-open,.bonus-row.ta-menu-open,.special-wager-row.ta-menu-open{flex-wrap:wrap}
 .ta-menu,.sb-menu{padding-bottom:4px}
 /* Raised key (bottom edge, presses down) with an accent outline and tint, so the menu buttons read as tappable */
-.ta-menu .sr-menu-btn,.sb-menu .sr-menu-btn{min-height:44px;font-weight:700;color:var(--accent-cyan);border:2px solid var(--accent-cyan);background:color-mix(in srgb,var(--accent-cyan) 10%,transparent);box-shadow:0 3px 0 var(--accent-cyan)}
+.ta-menu .sr-menu-btn,.sb-menu .sr-menu-btn{min-height:44px;font-weight:700;color:var(--txt-cyan);border:2px solid var(--accent-cyan);background:color-mix(in srgb,var(--accent-cyan) 10%,transparent);box-shadow:0 3px 0 var(--accent-cyan)}
 /* Drawer: slides down on open, up on close (js/question-render.js taMenuSet). Clipped only while moving so the
    raised buttons' bottom edge is not cut off the rest of the time. */
 .ta-menu.ta-menu-in,.ta-menu.ta-menu-out,.sb-menu.ta-menu-in,.sb-menu.ta-menu-out{overflow:hidden;will-change:max-height,opacity,transform}
 .ta-menu.ta-menu-in,.sb-menu.ta-menu-in{animation:taDrawerDown .26s cubic-bezier(.2,.8,.2,1) both}
 .ta-menu.ta-menu-out,.sb-menu.ta-menu-out{animation:taDrawerUp .1s cubic-bezier(.4,0,1,1) both}
 @keyframes taDrawerDown{from{max-height:0;opacity:0;transform:translateY(-10px);padding-top:0;padding-bottom:0}to{max-height:12rem;opacity:1;transform:none}}
-@keyframes taDrawerUp{from{max-height:12rem;opacity:1;transform:none}to{max-height:0;opacity:0;transform:translateY(-10px);padding-top:0;padding-bottom:0}}
+@keyframes taDrawerUp{from{max-height:var(--ta-h,12rem);opacity:1;transform:none}to{max-height:0;opacity:0;transform:translateY(-10px);padding-top:0;padding-bottom:0}}
 @media (prefers-reduced-motion:reduce){.ta-menu.ta-menu-in,.ta-menu.ta-menu-out,.sb-menu.ta-menu-in,.sb-menu.ta-menu-out{animation:none}}
 .sb-menu .sr-menu-btn:disabled{box-shadow:none;opacity:.5;cursor:not-allowed}
 /* Each menu action gets its own color: Team Report stays cyan, No answer is magenta, Craft Prize winner is gold */
-.ta-menu .sr-menu-btn.sr-menu-noanswer{color:var(--txt-magenta);border-color:var(--accent-magenta);background:color-mix(in srgb,var(--accent-magenta) 10%,transparent);box-shadow:0 3px 0 var(--accent-magenta)}
+.ta-menu .sr-menu-btn.sr-menu-noanswer{border-style:dashed;color:var(--txt-magenta);border-color:var(--accent-magenta);background:color-mix(in srgb,var(--accent-magenta) 10%,transparent);box-shadow:0 3px 0 var(--accent-magenta)}
 .sb-menu .sr-menu-btn.sr-menu-craft{color:var(--badge-gold-fg);border-color:var(--badge-gold-fg);background:color-mix(in srgb,var(--accent-gold) 10%,transparent);box-shadow:0 3px 0 var(--badge-gold-fg)}
 .ta-menu .sr-menu-btn.sr-menu-noanswer:active{background:color-mix(in srgb,var(--accent-magenta) 24%,transparent)}
 .sb-menu .sr-menu-btn.sr-menu-craft:active:not(:disabled){background:color-mix(in srgb,var(--accent-gold) 24%,transparent)}
