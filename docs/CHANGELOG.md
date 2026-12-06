@@ -17,6 +17,10 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.96 - 2026-12-05
+
+- **Pinned Q5 and badges are bigger on phones.** The pinned Q5 title, the status badges and the BONUS line now match the pinned Q1-Q4 size.
+
 ## v23.95 - 2026-12-05
 
 - **Pinned Q1-Q4 are bigger on phones.** The question number stays at 1.2rem when its header pins, instead of shrinking to about 13px.
