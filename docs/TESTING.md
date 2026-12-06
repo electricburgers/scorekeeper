@@ -37,6 +37,7 @@ node --test tests/feature-autosave-backup-timer.test.js       # autosave, backup
 node --test tests/feature-craft-prize.test.js                 # craft prize eligibility, draw, copy/export
 node --test tests/feature-keyboard-scoring.test.js            # shortcuts and keyboard scoring
 node --test tests/feature-charts.test.js                      # chart data, image save/copy/share, score race
+node --test tests/feature-no-answer.test.js                  # No answer menu: Q1-4, Bonus, wager stores, unlock gate, report
 node --test tests/script-load-order.test.js                   # section files only declare and register listeners
 ```
 

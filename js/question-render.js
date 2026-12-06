@@ -97,7 +97,9 @@ function renderWQ(ri, qi) {
       lastAction.beerRound &&
       !isFlash;
     let ptsHtml;
-    if (hasW && hasR) {
+    const noAns = ans.noAnswer === true;
+    if (noAns) ptsHtml = `<span class="ta-pts pts-nil">0</span>`;
+    else if (hasW && hasR) {
       const p = answerPoints(ans);
       ptsHtml =
         p > 0
@@ -108,14 +110,18 @@ function renderWQ(ri, qi) {
     let rowCls = "team-answer";
     if (isBeerFlash) rowCls += " beer-flash";
     else if (isFlash) rowCls += " flash";
+    const taKey = "q-" + ri + "-" + qi + "-" + ti;
+    const menuOpen = taMenuKey === taKey;
+    if (menuOpen) rowCls += " ta-menu-open";
 
-    h += `<div class="${rowCls}" data-ta="${ri}-${qi}-${ti}"><span class="ta-name ta-name-clickable" role="button" tabindex="0" title="${esc(t.name || "Team " + (ti + 1))} — ${tapWord()} to view team report" onclick="openAudit(${ti})">${esc(t.name || "T" + (ti + 1))}</span><div class="ta-wagers">`;
-    if (rivals)
+    h += `<div class="${rowCls}" data-ta="${ri}-${qi}-${ti}">${taNameHtml(taKey, ti)}<div class="ta-wagers">`;
+    if (noAns) h += taNoAnswerHtml();
+    else if (rivals)
       RIVALS_PLACES.forEach((pl) => {
         const on = ans.place === pl.place;
         h += `<button class="wager-btn place-btn${on ? " selected" : ""}${pl.place === 0 ? " place-other" : ""}" aria-pressed="${on}" aria-label="${pl.name}, ${RIVALS_PLACE_POINTS[pl.place]} points" onclick="setPlace(${ri},${qi},${ti},${pl.place})"${locked ? ' aria-disabled="true"' : ""}>${pl.label}<span class="place-pts">${RIVALS_PLACE_POINTS[pl.place]}</span>${on ? (pl.place === 0 ? `<span class="wager-badge bg-incorrect">${ICON_INCORRECT}</span>` : `<span class="wager-badge bg-correct">${CORRECT_BADGE_SVG}</span>`) : ""}</button>`;
       });
-    wagers.forEach((w) => {
+    (noAns ? [] : wagers).forEach((w) => {
       const isSel = sel === w,
         isUsed = !isSel && uw.some((u) => u.wager === w && u.qi !== qi);
       let cls = "wager-btn",
@@ -129,7 +135,7 @@ function renderWQ(ri, qi) {
       } else if (isUsed) cls += " used";
       h += `<button class="${cls}" onclick="cycleW(${ri},${qi},${ti},${w})" ${isUsed ? "disabled" : locked ? 'aria-disabled="true"' : ""}>${w}${badge}</button>`;
     });
-    h += `</div>${ptsHtml}</div>`;
+    h += `</div>${ptsHtml}${menuOpen ? taMenuHtml(ti, noAns, ans.wager !== undefined || ans.place !== undefined, `toggleNoAnswer(${ri},${qi},${ti})`) : ""}</div>`;
   });
   // Banter lives inside .q-body (not after it) so collapsing the question via CSS
   // (.q-collapsed .q-body{display:none}) hides the banter along with the rest of
@@ -157,7 +163,7 @@ function bonusAnswered(ri, ti) {
 }
 function swAnswered(type, ti) {
   const d = wagerStore(type)[ti];
-  return !!(d && d.wager != null && d.wager !== "" && d.correct != null);
+  return wagerDone(d);
 }
 // Every question list is A-Z, with the teams in `pending` (unanswered when Sort was tapped) on top.
 // The lists and the Sort button's dot both use this, so the dot always matches what is on screen.
@@ -244,7 +250,7 @@ function renderBQ(ri) {
   const bqStyle = BONUS_Q_STYLE[ri] || { cls: "" };
   const bqKey = "b" + ri;
   const sortBtns = `${sortBtnHtml(bqKey, (ti) => bonusAnswered(ri, ti), `sortBonusQuestion(${ri})`)}`;
-  let h = `<div class="${blockCls}" id="bqblock-${ri}"><div class="q-header"><div class="q-header-left" role="button" tabindex="0" onclick="toggleBonusQ(${ri})"><span class="q-chevron">\u25BC</span><div class="question-title bonus-title"><span class="q-round-tag rt-${Math.min(ri, 3) + 1}" aria-hidden="true">${esc(roundTitle(ri))}</span><div class="bonus-title-top"><span class="${bqStyle.cls}">Q5</span>${badge}</div><span class="${bqStyle.cls} bonus-title-sub">BONUS (0-4 \u00D7 5)</span></div></div><div class="q-header-right">${sortBtns}</div>${loadPrefs().qResultToggle ? renderQStatsRow(bonusBreakdown(gameState.rounds[ri].bonus, gameState.teams.length), " parts") : ""}</div><div class="q-body">`;
+  let h = `<div class="${blockCls}" id="bqblock-${ri}"><div class="q-header"><div class="q-header-left" role="button" tabindex="0" onclick="toggleBonusQ(${ri})"><span class="q-chevron">\u25BC</span><div class="question-title bonus-title"><span class="q-round-tag rt-${Math.min(ri, 3) + 1}" aria-hidden="true">${esc(roundTitle(ri))}</span><div class="bonus-title-top"><span class="${bqStyle.cls}">Q5</span>${badge}</div><span class="${bqStyle.cls} bonus-title-sub">BONUS (0-4 \u00D7 5)</span></div></div><div class="q-header-right">${sortBtns}</div>${loadPrefs().qResultToggle ? renderQStatsRow(bonusBreakdown(gameState.rounds[ri].bonus, gameState.teams.length, gameState.rounds[ri].bonusNone), " parts") : ""}</div><div class="q-body">`;
   const bqTeamOrder = questionTeamOrder(questionSortPending[bqKey]);
   bqTeamOrder.forEach((ti) => {
     const t = gameState.teams[ti];
@@ -252,6 +258,9 @@ function renderBQ(ri) {
     const v = gameState.rounds[ri].bonus[ti];
     const submitted = v != null;
     const c = submitted ? v : 0;
+    const noAns = bonusNoAnswer(ri, ti);
+    const taKey = "bq-" + ri + "-" + ti;
+    const menuOpen = taMenuKey === taKey;
     let ptsHtml;
     if (!submitted) ptsHtml = `<span class="bonus-pts pts-zero">\u2014</span>`;
     else if (c > 0)
@@ -276,9 +285,9 @@ function renderBQ(ri) {
         return `<button class="${cls}" onclick="setB(${ri},${ti},${k})" title="${k} correct \u2014 +${k * 5} pts \u2014 ${tapWord()} again to unselect">${k}${cbadge}</button>`;
       })
       .join("");
-    h += `<div class="bonus-row${submitted ? " is-submitted" : ""}" data-ta="bq-${ri}-${ti}"><span class="ta-name ta-name-clickable" role="button" tabindex="0" title="${esc(t.name || "Team " + (ti + 1))} \u2014 ${tapWord()} to view team report" onclick="openAudit(${ti})">${esc(t.name || "T" + (ti + 1))}</span>
-      <div class="bonus-right"><div class="bonus-choice">${choices}</div>
-      ${ptsHtml}</div></div>`;
+    h += `<div class="bonus-row${submitted ? " is-submitted" : ""}${menuOpen ? " ta-menu-open" : ""}" data-ta="bq-${ri}-${ti}">${taNameHtml(taKey, ti)}
+      <div class="bonus-right"><div class="bonus-choice">${noAns ? taNoAnswerHtml() : choices}</div>
+      ${ptsHtml}</div>${menuOpen ? taMenuHtml(ti, noAns, submitted && !noAns, `toggleNoAnswerBonus(${ri},${ti})`) : ""}</div>`;
   });
   // Only a Beer Round gets banter here — "next question" doesn't fit since a bonus question
   // is immediately followed by a new round, not another question.
@@ -291,6 +300,53 @@ function renderBQ(ri) {
 // SECTION: SPECIAL WAGERS: halftime and final wagers (and Q5 wagers in other modes)
 // A team stakes up to a maximum number of points on one question.
 // ============================================================================
+// ============================================================================
+// SECTION: NO ANSWER MENU: tap a team's name on a question row to open an inline menu
+// The menu holds Team Report and No answer. No answer scores 0 with no wager and counts as a response
+// for the Unlock Next Question gate. It is stored as { noAnswer: true } in a Q1-4 slot or a wager
+// store; a Bonus (a plain 0-4 number) is stored as 0 plus rounds[ri].bonusNone[ti] = true.
+// The setters live in js/score-actions.js. Only one menu is open at a time (taMenuKey).
+// ============================================================================
+let taMenuKey = null;
+function taNameHtml(key, ti) {
+  const t = gameState.teams[ti];
+  const open = taMenuKey === key;
+  return `<span class="ta-name ta-name-clickable" role="button" tabindex="0" data-tak="${key}" aria-expanded="${open}" title="${esc(t.name || "Team " + (ti + 1))} \u2014 ${tapWord()} for team options" onclick="toggleTaMenu('${key}')">${esc(t.name || "T" + (ti + 1))}</span>`;
+}
+function taNoAnswerHtml() {
+  return `<span class="ta-noanswer" title="No answer: 0 points, no wager"><span aria-hidden="true">\u2014</span> No answer</span>`;
+}
+function taMenuHtml(ti, isNo, hasScore, toggleCall) {
+  const name = esc(gameState.teams[ti].name || "Team " + (ti + 1));
+  const label = isNo ? "Clear no answer" : hasScore ? "No answer (replaces score)" : "No answer";
+  return `<div class="sr-menu ta-menu" role="group" aria-label="Options for ${name}">
+    <button type="button" class="btn sr-menu-btn" onclick="openAuditFromTaMenu(${ti})">Team Report</button>
+    <button type="button" class="btn sr-menu-btn" onclick="${toggleCall}">${label}</button>
+  </div>`;
+}
+function focusTaName(key) {
+  document.querySelector(`[data-tak="${key}"]`)?.focus({ preventScroll: true });
+}
+function toggleTaMenu(key) {
+  taMenuKey = taMenuKey === key ? null : key;
+  renderAll();
+  focusTaName(key);
+}
+// Esc: close the open menu and put focus back on the name that opened it. False when none is open.
+function closeTaMenu() {
+  if (taMenuKey === null) return false;
+  const key = taMenuKey;
+  taMenuKey = null;
+  renderAll();
+  focusTaName(key);
+  return true;
+}
+function openAuditFromTaMenu(ti) {
+  taMenuKey = null;
+  renderAll();
+  openAudit(ti);
+}
+
 // Halftime and final wagers are identical except for range, labels and setters.
 function renderSpecialWager(type) {
   const isFinal = type === "final";
@@ -315,7 +371,7 @@ function renderSpecialWager(type) {
   for (let ti = 0; ti < gameState.teams.length; ti++) {
     if (isPaused(ti)) continue;
     const d = data[ti];
-    if (d && d.wager != null && d.wager !== "" && d.correct != null) swDone++;
+    if (wagerDone(d)) swDone++;
   }
   const swRi = roundWagerTypeIndex(type);
   const swLocked = swRi >= 0 && bonusLocked(swRi, type);
@@ -349,9 +405,13 @@ function renderSpecialWager(type) {
     const t = gameState.teams[ti];
     if (t.paused) return;
     const d = data[ti] || {};
+    const noAns = d.noAnswer === true;
+    const taKey = "sw-" + type + "-" + ti;
+    const menuOpen = taMenuKey === taKey;
     const w = d.wager != null && d.wager !== "" ? +d.wager : null;
     let pts = `<span class="ta-pts pts-zero">\u2014</span>`;
-    if (w != null && d.correct != null) {
+    if (noAns) pts = `<span class="ta-pts pts-nil">0</span>`;
+    else if (w != null && d.correct != null) {
       const p = d.correct ? w : -w;
       pts = `<span class="ta-pts ${p > 0 ? "pts-pos" : p < 0 ? "pts-neg" : "pts-nil"}">${p > 0 ? "+" : ""}${p}</span>`;
     }
@@ -360,14 +420,15 @@ function renderSpecialWager(type) {
       selOpts += `<option value="${n}"${w === n ? " selected" : ""}>${n}</option>`;
     }
     const selectHtml = `<select class="sw-select" aria-label="Wager amount (1\u2013${max})" onchange="${wSet}(${ti},this.value)">${selOpts}</select>`;
-    h += `<div class="special-wager-row" data-ta="${type}-${ti}">
-      <span class="ta-name ta-name-clickable" role="button" tabindex="0" title="${esc(t.name || "Team " + (ti + 1))} \u2014 ${tapWord()} to view team report" onclick="openAudit(${ti})">${esc(t.name || "T" + (ti + 1))}</span>
-      ${selectHtml}
-      <div class="ta-result">
+    h += `<div class="special-wager-row${menuOpen ? " ta-menu-open" : ""}" data-ta="${type}-${ti}">
+      ${taNameHtml(taKey, ti)}
+      ${noAns ? taNoAnswerHtml() : selectHtml}
+      ${noAns ? "" : `<div class="ta-result">
         <button class="result-btn ${d.correct === true ? "correct-sel" : ""}" onclick="${cSet}(${ti},true)" aria-label="Mark correct">${ICON_MARK_CORRECT}${d.correct === true ? `<span class="wager-badge bg-correct">${CORRECT_BADGE_SVG}</span>` : ""}</button>
         <button class="result-btn ${d.correct === false ? "incorrect-sel" : ""}" onclick="${cSet}(${ti},false)" aria-label="Mark incorrect">${ICON_MARK_INCORRECT}${d.correct === false ? `<span class="wager-badge bg-incorrect">${ICON_INCORRECT}</span>` : ""}</button>
-      </div>
+      </div>`}
       ${pts}
+      ${menuOpen ? taMenuHtml(ti, noAns, w != null, `toggleNoAnswerSpecial('${type}',${ti})`) : ""}
     </div>`;
   });
   // Only a Beer Round gets banter here — "next question" doesn't fit since this wager is

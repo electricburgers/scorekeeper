@@ -19,7 +19,8 @@ function cycleW(ri, qi, ti, w) {
   if (!canScore()) return;
   if (questionLocked(ri, qi)) return showToast(questionLockedMessage(ri, qi));
   const q = gameState.rounds[ri].questions[qi];
-  const a = q[ti] || {};
+  let a = q[ti] || {};
+  if (a.noAnswer) a = {}; // scoring the team normally replaces No answer
   if (a.wager === w) {
     // same wager re-clicked: correct -> incorrect -> fully cleared (remove the slot entirely)
     if (a.correct === true) a.correct = false;
@@ -162,7 +163,10 @@ function canScore() {
 function setB(ri, ti, v) {
   if (!canScore()) return;
   if (bonusLocked(ri)) return showToast(bonusLockedMessage(ri));
-  const cur = gameState.rounds[ri].bonus[ti];
+  const none = bonusNoAnswer(ri, ti);
+  if (gameState.rounds[ri].bonusNone) delete gameState.rounds[ri].bonusNone[ti];
+  // Tapping 0 on a No answer Bonus scores a real 0 (it is not "the same value again", so it must not clear)
+  const cur = none ? undefined : gameState.rounds[ri].bonus[ti];
   if (cur === v) {
     delete gameState.rounds[ri].bonus[ti];
     announce(`${teamLabel(ti)}, round ${ri + 1} bonus cleared`);
@@ -178,6 +182,7 @@ function setB(ri, ti, v) {
 }
 function clearB(ri, ti) {
   delete gameState.rounds[ri].bonus[ti];
+  if (gameState.rounds[ri].bonusNone) delete gameState.rounds[ri].bonusNone[ti];
   autosave();
   renderAll();
 }
@@ -189,6 +194,7 @@ function setHW(ti, v) {
   if (!canScore()) return;
   if (specialLocked("halftime")) return showToast(bonusLockedMessage(roundWagerTypeIndex("halftime")));
   if (!gameState.halftime[ti]) gameState.halftime[ti] = {};
+  delete gameState.halftime[ti].noAnswer;
   if (("" + v).trim() === "") {
     delete gameState.halftime[ti].wager;
   } else {
@@ -215,6 +221,7 @@ function setW1(ti, v) {
   if (!canScore()) return;
   if (specialLocked("wager1")) return showToast(bonusLockedMessage(roundWagerTypeIndex("wager1")));
   if (!gameState.wager1[ti]) gameState.wager1[ti] = {};
+  delete gameState.wager1[ti].noAnswer;
   if (("" + v).trim() === "") {
     delete gameState.wager1[ti].wager;
   } else {
@@ -240,6 +247,7 @@ function setW3(ti, v) {
   if (!canScore()) return;
   if (specialLocked("wager3")) return showToast(bonusLockedMessage(roundWagerTypeIndex("wager3")));
   if (!gameState.wager3[ti]) gameState.wager3[ti] = {};
+  delete gameState.wager3[ti].noAnswer;
   if (("" + v).trim() === "") {
     delete gameState.wager3[ti].wager;
   } else {
@@ -264,6 +272,7 @@ function setFW(ti, v) {
   if (!canScore()) return;
   if (specialLocked("final")) return showToast(bonusLockedMessage(roundWagerTypeIndex("final")));
   if (!gameState.finalWager[ti]) gameState.finalWager[ti] = {};
+  delete gameState.finalWager[ti].noAnswer;
   if (("" + v).trim() === "") {
     delete gameState.finalWager[ti].wager;
   } else {
@@ -284,6 +293,52 @@ function setFC(ti, v) {
   gameState.gameStarted = true;
   autosave();
   renderAll();
+}
+
+// ============================================================================
+// SECTION: NO ANSWER: a team that sat a question out scores 0 with no wager
+// Opened from the menu under a team's name (see "NO ANSWER MENU" in js/question-render.js). Tapping
+// it again clears it; scoring the team normally replaces it. Same guards and toasts as the setters above.
+// ============================================================================
+function finishNoAnswer(ti, label, now) {
+  taMenuKey = null;
+  announce(`${teamLabel(ti)}, ${label} ${now ? "marked no answer, 0 points" : "no answer cleared"}. Total ${grandTotal(ti)}`);
+  gameState.gameStarted = true;
+  autosave();
+  renderAll();
+}
+function toggleNoAnswer(ri, qi, ti) {
+  if (!canScore()) return;
+  if (questionLocked(ri, qi)) return showToast(questionLockedMessage(ri, qi));
+  const q = gameState.rounds[ri].questions[qi];
+  const now = !(q[ti] && q[ti].noAnswer);
+  if (now) q[ti] = { noAnswer: true };
+  else delete q[ti];
+  finishNoAnswer(ti, `round ${ri + 1} question ${qi + 1}`, now);
+}
+function toggleNoAnswerBonus(ri, ti) {
+  if (!canScore()) return;
+  if (bonusLocked(ri)) return showToast(bonusLockedMessage(ri));
+  const r = gameState.rounds[ri];
+  if (!r.bonusNone) r.bonusNone = {};
+  const now = !bonusNoAnswer(ri, ti);
+  if (now) {
+    r.bonus[ti] = 0;
+    r.bonusNone[ti] = true;
+  } else {
+    delete r.bonus[ti];
+    delete r.bonusNone[ti];
+  }
+  finishNoAnswer(ti, `round ${ri + 1} bonus`, now);
+}
+function toggleNoAnswerSpecial(type, ti) {
+  if (!canScore()) return;
+  if (specialLocked(type)) return showToast(bonusLockedMessage(roundWagerTypeIndex(type)));
+  const store = wagerStore(type);
+  const now = !(store[ti] && store[ti].noAnswer);
+  if (now) store[ti] = { noAnswer: true };
+  else delete store[ti];
+  finishNoAnswer(ti, "wager question", now);
 }
 document.addEventListener("keydown", (e) => {
   if (

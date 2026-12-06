@@ -2496,6 +2496,10 @@ input.at-limit,textarea.at-limit{border-color:var(--accent-orange);box-shadow:0 
 .sr-menu{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px;padding-top:8px;cursor:default}
 .sr-menu-btn{flex:1 1 9rem;justify-content:center}
 .sr-menu-note{flex-basis:100%;margin:0;font-size:max(12px,.75rem);color:var(--text-muted)}
+/* No answer: the inline menu under a team's name on a question row, and the dashed pill that replaces the wager buttons */
+.team-answer.ta-menu-open,.bonus-row.ta-menu-open,.special-wager-row.ta-menu-open{flex-wrap:wrap}
+.ta-menu{padding-bottom:4px}
+.ta-noanswer{display:inline-flex;align-items:center;gap:.35rem;margin-left:auto;padding:.3rem .65rem;border:1px dashed var(--border-control);border-radius:999px;color:var(--text-muted);font-size:max(12px,.85rem);font-weight:600;white-space:nowrap}
 .sr-name-clickable{cursor:pointer}
 .sr-name-clickable:hover{color:var(--badge-gold-fg)}
 .score-row.cb-prize{border:1px solid var(--badge-gold-fg);border-radius:8px;background:color-mix(in srgb,var(--accent-gold) 8%,transparent);margin-left:0;margin-right:0}
@@ -2732,6 +2736,7 @@ html:has(.audit-overlay.show),html:has(.audit-overlay.show) body{overflow:hidden
 .aud-res.aud-correct{color:var(--badge-green-fg)}
 .aud-res.aud-wrong{color:var(--txt-red)}
 .aud-res.aud-none,.aud-res.aud-pending{color:var(--text-muted);font-weight:400;font-style:italic}
+.aud-res.aud-noans{color:var(--text-muted);font-weight:400;font-style:italic}
 .aud-p{font-family:var(--font-display);font-weight:700;min-width:2.8rem;text-align:right;flex-shrink:0}
 .aud-p.pos{color:var(--badge-green-fg)}
 .aud-p.neg{color:var(--txt-red)}
