@@ -17,6 +17,10 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.75 - 2026-12-05
+
+- **Square pinned round ribbon.** The pinned question header and its round ribbon no longer have rounded top-left and top-right corners.
+
 ## v23.74 - 2026-12-05
 
 - **Colored Event Details section headers.** The Craft Partner, Game Extras and Prizes pills now have a blue fill with white text in Dark and dark navy text on pale blue in Light (8.5:1 and 10.5:1, past the WCAG AA 4.5:1 minimum). Blue reads clearly in both Color Vision modes. FAQ v1.116 with retaken screenshots.

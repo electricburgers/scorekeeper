@@ -3876,20 +3876,14 @@ button:disabled,.cp-preview-btn{cursor:not-allowed}
 /* Score sidebar: the CB Prize pill sits on its own line under the team name so a narrow sidebar never cuts it off. */
 .sr-name .cb-tag{display:table;margin:2px 0 0}
 /* Pinned question header: it reaches over the block's own side borders (6px stripe on the left, 1px on the
-   right) and rounds its top corners like the Q5 ribbon, so no vertical line runs up beside the ribbon. The
+   right) with square top corners, so no vertical line runs up beside the ribbon. The
    padding gives back what the negative margins take, so nothing shifts when the header pins. */
-.question-block>.q-header.is-stuck{margin-inline:-6px -1px;padding-inline:10px;padding-bottom:7px;border-style:solid;border-width:0 1px 0 6px;border-left-color:inherit;border-right-color:inherit;border-radius:10px 10px 0 0;box-shadow:inset 0 -2px 0 var(--rt-bg,var(--mode-accent))}
-.question-block>.q-header.is-stuck .q-round-tag{border-radius:4px 4px 0 0}
+.question-block>.q-header.is-stuck{margin-inline:-6px -1px;padding-inline:10px;padding-bottom:7px;border-style:solid;border-width:0 1px 0 6px;border-left-color:inherit;border-right-color:inherit;box-shadow:inset 0 -2px 0 var(--rt-bg,var(--mode-accent))}
 /* overflow:hidden would clip the header to the padding box, leaving the side borders showing, so while a header is pinned the block clips with overflow:clip and a 6px margin instead (the header reaches over the borders). */
 .question-block:has(>.q-header.is-stuck){overflow:clip;overflow-clip-margin:6px}
 /* Layout containment: opening or closing one question no longer re-lays out every other question's rows
    (measured 3x faster on a 100-team roster). */
 .question-block{contain:layout style}
-/* The pinned header's outer corners are curved, which would expose the block's own square side borders behind
-   them. These corner patches repaint that spot in the card colour so the green stripe follows the curve. */
-.question-block>.q-header.is-stuck::before,.question-block>.q-header.is-stuck::after{content:"";position:absolute;top:0;width:10px;height:10px;pointer-events:none;z-index:2}
-.question-block>.q-header.is-stuck::before{left:-6px;background:radial-gradient(circle at 100% 100%,transparent 9.5px,var(--bg-card) 10px)}
-.question-block>.q-header.is-stuck::after{right:-1px;background:radial-gradient(circle at 0 100%,transparent 9.5px,var(--bg-card) 10px)}
 /* No transition on the side borders, margins or radii that appear when a header pins: animating them from their defaults (white-ish currentColor, 0 width) flashed vertical white lines at both edges. */
 .question-block>.q-header{transition:background-color .18s ease,color .18s ease,opacity .18s ease,border-bottom-color .18s ease,box-shadow .18s ease,padding .28s}
 /* Advanced Settings: a one-line description under each setting's name. */
