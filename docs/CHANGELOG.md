@@ -17,6 +17,10 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.90 - 2026-12-05
+
+- **Copy image turns green when copied.** The button turns green with "Copied ✓" and keeps its width, so the buttons beside it no longer move.
+
 ## v23.89 - 2026-12-05
 
 - **The chart team list keeps its place.** Ticking or unticking a team no longer jumps the list back to the top.

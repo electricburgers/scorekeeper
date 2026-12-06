@@ -1334,12 +1334,14 @@ async function copyChartImage() {
     announce("Chart image copied");
     const btn = document.getElementById("chartCopyBtn");
     if (btn) {
+      btn.style.width = btn.offsetWidth + "px"; // hold the width so the row doesn't shift
       btn.textContent = "Copied \u2713";
       btn.classList.remove("ht-copied");
       void btn.offsetWidth; // restart the animation on a second copy
       btn.classList.add("ht-copied");
       setTimeout(() => {
         btn.textContent = "Copy image";
+        btn.style.width = "";
         btn.classList.remove("ht-copied");
       }, 1600);
     }
