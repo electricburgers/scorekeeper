@@ -1,6 +1,6 @@
 // Chart data and controls (js/host-tools.js), checked against a small game whose numbers are
 // worked out by hand below, so a wrong total or rank shows up as a failed number, not just a
-// chart that still draws. Complements tests/v23-81-charts.test.js, which covers rendering of each
+// chart that still draws. Complements tests/chart-types.test.js, which covers rendering of each
 // kind on the sample game.
 //
 // The game (Regular mode, 4 teams). Round 1, wagers 1-4, bonus counts are x5 points... see score():

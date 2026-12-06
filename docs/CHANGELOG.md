@@ -17,6 +17,14 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.106 - 2026-12-06
+
+- **Shortcuts help.** Pressing `?` a second time now closes the keyboard shortcuts list, as the list says. Other shortcuts stay off while it is open, and `?` is ignored while typing in a field.
+- **Dev Tools timer.** With Developer Tools on, the question timer can go as low as 5 seconds (Settings gains 0:05 to 0:45 options marked "dev"), so the warning and overtime states are quick to check. Without Developer Tools the 60-second minimum is unchanged.
+- **Smaller files.** `js/app.js` (3,600 lines) is split into eight files by section: `settings.js`, `standings.js`, `render.js`, `question-render.js`, `sidebar.js`, `teams.js` and `score-actions.js` now hold what used to be in it; `app.js` keeps the shared state, the resume banner, scroll handling and startup. The code is unchanged. The service worker cache is bumped to v23 so installed copies refetch.
+- **Tests.** About 190 new automated tests for the Import and Saved Team Names dialogs, autosave and rolling backups, the question timer, the craft prize drawing, keyboard scoring, and chart data, image save/copy/share and the score race. A new test fails if a file loaded before `app.js` runs anything at load time except registering listeners.
+- **Test cleanup.** Test files named after version numbers (`v19-59.test.js`...) are renamed by feature (`xlsx-export-trim-and-zebra.test.js`...), and the "is this a function" checks are replaced by tests that call the code. Older entries below still mention the old file names.
+
 ## v23.105 - 2026-12-06
 
 - **Safer file loading.** Save, Import and Preferences files over 5 MB are refused with a message instead of freezing the tab, and a damaged save no longer crashes on load: odd values in Event Details, teams or rounds are repaired.
