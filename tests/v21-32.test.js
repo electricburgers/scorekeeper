@@ -121,7 +121,7 @@ describe("score progression chart", () => {
   it("opens with a sensible default selection and honors picks", () => {
     evalIn(window, `gameState = migrateState(JSON.parse(SAMPLE_GAME_JSON)); renderAll(); chartSelection=null; openProgressChart();`);
     const n = evalIn(window, "gameState.teams.length");
-    assert.equal(evalIn(window, "chartSelection.size"), n <= 8 ? n : 5);
+    assert.equal(evalIn(window, "chartSelection.size"), Math.min(n, 7));
     evalIn(window, "chartPickPreset('none')");
     assert.equal(evalIn(window, "chartSelection.size"), 0);
     evalIn(window, "chartPick(0,true)");
