@@ -787,10 +787,13 @@ const CHART_KINDS = {
   difficulty: { tab: "Question difficulty", title: "Question difficulty", file: "question-difficulty" },
 };
 let chartKind = "progress";
+let chartTabPop = null; // tab just tapped, so only it plays the pop animation
 function chartSetKind(k) {
   if (!CHART_KINDS[k]) return;
   chartKind = k;
+  chartTabPop = k;
   renderChartModal();
+  chartTabPop = null;
 }
 // The label/point series for the team charts of the current kind.
 function chartSeriesData() {
@@ -865,7 +868,7 @@ function renderChartModal(keepFocus) {
     `<div class="ht-head"><h2>${kind.title}</h2><button type="button" class="btn" onclick="closeProgressChart()">Close</button></div>` +
     `<div class="ht-tabs" role="group" aria-label="Chart type">` +
     Object.keys(CHART_KINDS)
-      .map((k) => `<button type="button" class="btn${k === chartKind ? " btn-accent" : ""}" aria-pressed="${k === chartKind}" onclick="chartSetKind('${k}')">${CHART_KINDS[k].tab}</button>`)
+      .map((k) => `<button type="button" class="btn${k === chartKind ? " btn-accent" : ""}${k === chartTabPop ? " ht-pop" : ""}" aria-pressed="${k === chartKind}" onclick="chartSetKind('${k}')">${CHART_KINDS[k].tab}</button>`)
       .join("") +
     `</div>` +
     (hasData

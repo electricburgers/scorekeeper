@@ -3285,6 +3285,12 @@ input.at-limit,textarea.at-limit{border-color:var(--accent-orange);box-shadow:0 
 .ht-keys kbd{font-family:var(--font-body);font-weight:700;font-size:max(12px,.78rem);padding:2px 7px;border:1px solid var(--border-control);border-radius:4px;background:var(--bg-input);color:var(--text-primary)}
 .ht-canvas{display:block;width:100%;height:auto;border-radius:var(--radius);border:1px solid var(--border-light)}
 .ht-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.ht-tabs .btn,.ht-presets .btn,.ht-chip{transition:transform .12s ease,background-color .2s ease,box-shadow .2s ease}
+.ht-tabs .btn:active,.ht-presets .btn:active,.ht-chip:active{transform:scale(.93)}
+.ht-tabs .btn-accent{box-shadow:0 0 0 2px var(--bg-card,#fff),0 0 0 4px var(--accent-cyan-solid)}
+.ht-tabs .btn.ht-pop{animation:ht-pop .3s ease-out}
+@keyframes ht-pop{0%{transform:scale(.88)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.ht-tabs .btn.ht-pop{animation:none}.ht-tabs .btn,.ht-presets .btn,.ht-chip{transition:none}}
 .ht-presets{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0 8px}
 .ht-sub{font-size:max(12px,.78rem);font-weight:700;color:var(--text-secondary);margin-right:4px}
 .ht-chips{display:flex;flex-wrap:wrap;gap:6px;max-height:9.5rem;overflow-y:auto}
