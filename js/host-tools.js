@@ -841,6 +841,17 @@ function chartPickPreset(kind) {
   renderChartModal();
 }
 
+// A preset button is highlighted while the chart's team selection is exactly what it would pick.
+function chartPresetActive(kind) {
+  const order = ranked().map((r) => r.index);
+  const want = kind === "all" ? order : kind === "none" ? [] : order.slice(0, { top3: 3, top5: 5, top7: 7, top10: 10 }[kind]);
+  return want.length === chartSelection.size && want.every((i) => chartSelection.has(i));
+}
+function chartPresetBtn(kind, label) {
+  const on = chartPresetActive(kind);
+  return `<button type="button" class="btn${on ? " btn-accent" : ""}" aria-pressed="${on}" onclick="chartPickPreset('${kind}')">${label}</button>`;
+}
+
 function renderChartModal(keepFocus) {
   const o = document.getElementById("chartOverlay");
   if (!o) return;
@@ -880,12 +891,8 @@ function renderChartModal(keepFocus) {
       : `<p class="fr-note">${diff ? "Score a question to see how hard each one was." : "Score a round to see how the teams are doing."}</p>`) +
     (chartKind === "catchup" ? catchupControls() : "") +
     (diff ? "" : `<div class="ht-presets"><span class="ht-sub">Teams</span>` +
-    `<button type="button" class="btn" onclick="chartPickPreset('top3')">Top 3</button>` +
-    `<button type="button" class="btn" onclick="chartPickPreset('top5')">Top 5</button>` +
-    `<button type="button" class="btn" onclick="chartPickPreset('top7')">Top 7</button>` +
-    `<button type="button" class="btn" onclick="chartPickPreset('top10')">Top 10</button>` +
-    `<button type="button" class="btn" onclick="chartPickPreset('all')">All</button>` +
-    `<button type="button" class="btn" onclick="chartPickPreset('none')">None</button></div>` +
+    [["top3","Top 3"],["top5","Top 5"],["top7","Top 7"],["top10","Top 10"],["all","All"]].map(([k,t])=>chartPresetBtn(k,t)).join("") +
+    chartPresetBtn("none","None") + `</div>` +
     `<div class="ht-chips">${chips}</div>`) +
     (hasData
       ? `<div class="ht-actions"><button type="button" class="btn btn-accent" onclick="downloadChartImage()">Download image</button>` +
