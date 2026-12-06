@@ -17,6 +17,10 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.80 - 2026-12-05
+
+- **Smoother expand and collapse with many teams.** Sections and questions with more than 12 rows (about 12 teams and up) now open and close with a fade and wipe instead of sliding their height, which made the page re-layout every frame and stutter at 20+ teams. Smaller ones keep the height slide, and bodies over 100 rows still toggle instantly. When closing, the rows below move up once the wipe ends.
+
 ## v23.79 - 2026-12-05
 
 - **Tools first in Advanced Settings.** The Tools group (Score progression, Keyboard shortcuts, Saved Team Names) now sits at the top of Advanced Settings, above Display.
