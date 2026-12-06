@@ -599,12 +599,98 @@ function catchupOdds(active) {
 //   - "Out": it cannot get there even with a perfect finish while the others add nothing (exact).
 //   - otherwise a percent chance from catchupOdds(), plus how many points it needs to draw level.
 let catchupCache = { key: "", rows: null };
+// "As of" point for the chart: by "now" (live), by "round" (after a whole round) or by "question"
+// (after one question, bonus or closing wager). `key` names one step from catchupSteps().
+let catchupAt = { by: "now", key: "" };
+// Every step of the game in play order, flagged with whether any team has been scored on it.
+function catchupSteps() {
+  const steps = [];
+  for (let ri = 0; ri < roundCount(); ri++) {
+    const rd = gameState.rounds[ri];
+    const live = (get) => gameState.teams.some((t, ti) => !isPaused(ti) && get(ti));
+    for (let qi = 0; qi < 4; qi++)
+      steps.push({ key: ri + ":q" + qi, ri, label: "R" + (ri + 1) + " Q" + (qi + 1), has: live((ti) => isAnswered(rd.questions[qi][ti])) });
+    if (hasBonusQ(ri)) steps.push({ key: ri + ":b", ri, label: "R" + (ri + 1) + " Bonus", has: live((ti) => rd.bonus[ti] != null) });
+    const wt = roundWagerType(ri);
+    if (wt) {
+      const st = wagerStore(wt);
+      const name = wt === "halftime" ? "Halftime" : wt === "final" ? "Final" : "Q5";
+      steps.push({ key: ri + ":w", ri, label: "R" + (ri + 1) + " " + name, has: live((ti) => st[ti] && st[ti].correct != null), last: true });
+    }
+    steps[steps.length - 1].last = true; // the round's closing step
+  }
+  return steps;
+}
+// The steps offered for the current "by": only up to the last one anyone has been scored on.
+function catchupChoices(by) {
+  const steps = catchupSteps();
+  let end = -1;
+  steps.forEach((s, i) => s.has && (end = i));
+  const upTo = steps.slice(0, end + 1);
+  if (by === "round") return upTo.filter((s) => s.last).map((s) => ({ ...s, label: "After round " + (s.ri + 1) }));
+  return upTo.map((s) => ({ ...s, label: "After " + s.label }));
+}
+// The pick that is really in effect: null when live or when the saved pick no longer exists.
+function catchupPick() {
+  if (catchupAt.by === "now") return null;
+  return catchupChoices(catchupAt.by).find((s) => s.key === catchupAt.key) || null;
+}
+function catchupSetBy(by) {
+  catchupAt = { by, key: "" };
+  const list = by === "now" ? [] : catchupChoices(by);
+  if (list.length) catchupAt.key = list[list.length - 1].key;
+  else catchupAt.by = "now";
+  renderChartModal();
+}
+function catchupSetKey(key) {
+  catchupAt.key = key;
+  renderChartModal(true);
+}
+// A copy of the game as it stood right after `pick`: everything scored later is blanked, and the
+// Bonus Item / NJCB / manual adjustments (tied to no round) are left out.
+function gameAsOf(pick) {
+  const copy = JSON.parse(JSON.stringify(gameState));
+  const steps = catchupSteps();
+  const at = steps.findIndex((s) => s.key === pick.key);
+  steps.slice(at + 1).forEach((s) => {
+    const rd = copy.rounds[s.ri];
+    const [, what] = s.key.split(":");
+    if (what[0] === "q") rd.questions[+what[1]] = {};
+    else if (what === "b") rd.bonus = {};
+    else {
+      const wt = roundWagerType(s.ri);
+      const store = wt === "wager1" ? copy.wager1 : wt === "wager3" ? copy.wager3 : wt === "final" ? copy.finalWager : copy.halftime;
+      Object.keys(store).forEach((k) => delete store[k]);
+    }
+  });
+  copy.teams.forEach((t) => {
+    t.bonusItem = false;
+    t.njcb = false;
+    t.adjustment = 0;
+  });
+  return copy;
+}
 function catchupData() {
   // The simulation is the slow part and the chart asks twice per draw (picture and alt text), so
   // the last answer is kept until the game itself changes.
-  const key = JSON.stringify(gameState);
+  const pick = catchupPick();
+  const key = JSON.stringify(gameState) + "|" + (pick ? pick.key : "");
   if (catchupCache.key === key) return catchupCache.rows;
-  const rows = catchupRows();
+  let rows;
+  if (!pick) rows = catchupRows();
+  else {
+    // Score the trimmed copy with the same code, then put the live game back.
+    const live = gameState,
+      memo = scoreMemo;
+    gameState = gameAsOf(pick);
+    scoreMemo = null;
+    try {
+      rows = catchupRows();
+    } finally {
+      gameState = live;
+      scoreMemo = memo;
+    }
+  }
   catchupCache = { key, rows };
   return rows;
 }
@@ -657,6 +743,19 @@ function difficultyData() {
         if (!isPaused(ti)) answers.push(gameState.rounds[ri].questions[qi][ti]);
       });
       add("Q" + (qi + 1), ri + 1, answers);
+    }
+    if (hasBonusQ(ri)) {
+      // A bonus is four parts per team; the bar is the share of all parts answered right.
+      let n = 0,
+        right = 0;
+      gameState.teams.forEach((t, ti) => {
+        const b = gameState.rounds[ri].bonus[ti];
+        if (!isPaused(ti) && b != null) {
+          n += 4;
+          right += b;
+        }
+      });
+      if (n) items.push({ label: "Bonus", round: ri + 1, n, right, pct: Math.round((right / n) * 100) });
     }
     const wt = roundWagerType(ri);
     if (wt) {
@@ -772,6 +871,7 @@ function renderChartModal(keepFocus) {
     (hasData
       ? `<canvas id="chartCanvas" class="ht-canvas" width="1200" height="675" role="img" aria-label="${esc(chartAltText(series, labels))}"></canvas>`
       : `<p class="fr-note">${diff ? "Score a question to see how hard each one was." : "Score a round to see how the teams are doing."}</p>`) +
+    (chartKind === "catchup" ? catchupControls() : "") +
     (diff ? "" : `<div class="ht-presets"><span class="ht-sub">Teams</span>` +
     `<button type="button" class="btn" onclick="chartPickPreset('top3')">Top 3</button>` +
     `<button type="button" class="btn" onclick="chartPickPreset('top5')">Top 5</button>` +
@@ -796,11 +896,27 @@ function renderChartModal(keepFocus) {
   if (prevFocus) document.getElementById(prevFocus)?.focus();
 }
 
+function catchupControls() {
+  const pick = catchupPick();
+  const by = pick ? catchupAt.by : "now";
+  const btn = (k, t) => `<button type="button" class="btn${by === k ? " btn-accent" : ""}" aria-pressed="${by === k}" onclick="catchupSetBy('${k}')">${t}</button>`;
+  const sel = pick
+    ? `<select id="catchupAtSel" aria-label="Point in the game" onchange="catchupSetKey(this.value)">` +
+      catchupChoices(by).map((c) => `<option value="${c.key}"${c.key === pick.key ? " selected" : ""}>${esc(c.label)}</option>`).join("") +
+      `</select>`
+    : "";
+  return `<div class="ht-presets"><span class="ht-sub">As of</span>${btn("now", "Now")}${btn("round", "By round")}${btn("question", "By question")}${sel}</div>`;
+}
+function chartTitle() {
+  const pick = chartKind === "catchup" ? catchupPick() : null;
+  return CHART_KINDS[chartKind].title + (pick ? " · " + pick.label.toLowerCase() : "");
+}
+
 function chartAltText(series, labels) {
   if (chartKind === "difficulty")
     return "Bar chart of the percent of teams that got each question right. " + difficultyData().map((d) => "Round " + d.round + " " + d.label + " " + d.pct + "%").join(", ");
   if (chartKind === "catchup")
-    return "Table of whether each team can still catch first place or the top 3. " + catchupData().filter((r) => chartSelection.has(r.index)).map((r) => r.name + ": first " + r.first.text + ", top 3 " + r.third.text).join("; ");
+    return chartTitle() + ". Table of whether each team can still catch first place or the top 3. " + catchupData().filter((r) => chartSelection.has(r.index)).map((r) => r.name + ": first " + r.first.text + ", top 3 " + r.third.text).join("; ");
   const picked = series.filter((s) => chartSelection.has(s.index));
   if (!picked.length || !labels.length) return "No teams selected";
   return (
@@ -851,7 +967,7 @@ function drawChartCanvas(canvasArg) {
   // Header
   ctx.fillStyle = FG;
   ctx.font = font(34, 700);
-  ctx.fillText(CHART_KINDS[kind].title, 40, 56);
+  ctx.fillText(chartTitle(), 40, 56);
   const quizId = (gameState.meta.quizId || "").trim();
   const sub = [
     gameState.meta.location,
@@ -1123,7 +1239,7 @@ function drawCatchupPlot(g, picked) {
   ctx.fillStyle = MUTED;
   ctx.font = font(17, 700);
   ctx.textAlign = "right";
-  ctx.fillText("Now", cols.total, top);
+  ctx.fillText(catchupPick() ? "Then" : "Now", cols.total, top);
   ctx.fillText("Can still add", cols.left, top);
   ctx.textAlign = "left";
   ctx.fillText("Catch 1st", cols.first, top);
