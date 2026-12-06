@@ -149,6 +149,7 @@ describe("No answer", () => {
 
   it("the menu: opens under the row, one at a time, closes on a second tap and on Esc", async () => {
     // Closing slides the drawer up first and removes it when the slide ends (jsdom has no animationend, so a timer)
+    w.__motion = true;
     const slid = () => new Promise((r) => setTimeout(r, 400));
     const name = (key) => $(`[data-tak="${key}"]`);
     name("q-0-0-1").click();

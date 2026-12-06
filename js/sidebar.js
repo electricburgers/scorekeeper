@@ -158,16 +158,36 @@ function buildScores() {
 function sbMenuHtml(ti) {
   const drawing = !!(craftDrawState && craftDrawState.active);
   const name = esc(gameState.teams[ti].name || "Team " + (ti + 1));
-  return `<div class="sr-menu" role="group" aria-label="Options for ${name}" title="">
+  const anim = sbMenuAnimate ? " ta-menu-in" : "";
+  sbMenuAnimate = false;
+  return `<div class="sr-menu sb-menu${anim}" role="group" aria-label="Options for ${name}" title="">
     <button type="button" class="btn sr-menu-btn" onclick="openAuditFromSbMenu(${ti})">Team Report</button>
     <button type="button" class="btn sr-menu-btn" onclick="chooseCraftWinnerFromSbMenu(${ti})"${drawing ? " disabled" : ""}>${gameState.teams[ti].craftPrize ? "Clear Craft Prize winner" : "Set as Craft Prize winner"}</button>
     ${drawing ? '<p class="sr-menu-note">Wait for the drumroll to finish.</p>' : ""}
   </div>`;
 }
 // Redraws the list, then puts keyboard focus back on the row the redraw replaced.
+// Drawer motion like the question-row menu (see taMenuSet in js/question-render.js): slides down on open,
+// up before it is removed on close. Skipped with reduced motion, and where matchMedia is missing.
+let sbMenuAnimate = false;
 function setSbMenu(ti, open) {
   const t = gameState.teams[ti];
   if (!t) return;
+  const slide = typeof matchMedia === "function" && !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const el = document.querySelector("#sidebarBody .sb-menu");
+  if (!open && el && slide) {
+    if (el.classList.contains("ta-menu-out")) return;
+    el.classList.add("ta-menu-out");
+    let done = false;
+    const finish = () => { if (!done) { done = true; applySbMenu(ti, t, false); } };
+    el.addEventListener("animationend", finish, { once: true });
+    setTimeout(finish, 320);
+    return;
+  }
+  sbMenuAnimate = open && slide && sbMenuTeamId !== t.id;
+  applySbMenu(ti, t, open);
+}
+function applySbMenu(ti, t, open) {
   const body = document.getElementById("sidebarBody");
   const hadFocus = !!body && body.contains(document.activeElement);
   sbMenuTeamId = open ? t.id : null;

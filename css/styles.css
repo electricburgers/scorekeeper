@@ -2502,18 +2502,19 @@ input.at-limit,textarea.at-limit{border-color:var(--accent-orange);box-shadow:0 
 .sr-menu-note{flex-basis:100%;margin:0;font-size:max(12px,.75rem);color:var(--text-muted)}
 /* No answer: the inline menu under a team's name on a question row, and the dashed pill that replaces the wager buttons */
 .team-answer.ta-menu-open,.bonus-row.ta-menu-open,.special-wager-row.ta-menu-open{flex-wrap:wrap}
-.ta-menu{padding-bottom:4px}
+.ta-menu,.sb-menu{padding-bottom:4px}
 /* Raised key (bottom edge, presses down) with an accent outline and tint, so the menu buttons read as tappable */
-.ta-menu .sr-menu-btn{min-height:44px;font-weight:700;color:var(--accent-cyan);border:2px solid var(--accent-cyan);background:color-mix(in srgb,var(--accent-cyan) 10%,transparent);box-shadow:0 3px 0 var(--accent-cyan)}
+.ta-menu .sr-menu-btn,.sb-menu .sr-menu-btn{min-height:44px;font-weight:700;color:var(--accent-cyan);border:2px solid var(--accent-cyan);background:color-mix(in srgb,var(--accent-cyan) 10%,transparent);box-shadow:0 3px 0 var(--accent-cyan)}
 /* Drawer: slides down on open, up on close (js/question-render.js taMenuSet). Clipped only while moving so the
    raised buttons' bottom edge is not cut off the rest of the time. */
-.ta-menu.ta-menu-in,.ta-menu.ta-menu-out{overflow:hidden;will-change:max-height,opacity,transform}
-.ta-menu.ta-menu-in{animation:taDrawerDown .26s cubic-bezier(.2,.8,.2,1) both}
-.ta-menu.ta-menu-out{animation:taDrawerUp .2s cubic-bezier(.4,0,1,1) both}
+.ta-menu.ta-menu-in,.ta-menu.ta-menu-out,.sb-menu.ta-menu-in,.sb-menu.ta-menu-out{overflow:hidden;will-change:max-height,opacity,transform}
+.ta-menu.ta-menu-in,.sb-menu.ta-menu-in{animation:taDrawerDown .26s cubic-bezier(.2,.8,.2,1) both}
+.ta-menu.ta-menu-out,.sb-menu.ta-menu-out{animation:taDrawerUp .2s cubic-bezier(.4,0,1,1) both}
 @keyframes taDrawerDown{from{max-height:0;opacity:0;transform:translateY(-10px);padding-top:0;padding-bottom:0}to{max-height:12rem;opacity:1;transform:none}}
 @keyframes taDrawerUp{from{max-height:12rem;opacity:1;transform:none}to{max-height:0;opacity:0;transform:translateY(-10px);padding-top:0;padding-bottom:0}}
-@media (prefers-reduced-motion:reduce){.ta-menu.ta-menu-in,.ta-menu.ta-menu-out{animation:none}}
-.ta-menu .sr-menu-btn:active{transform:translateY(3px);box-shadow:none;background:color-mix(in srgb,var(--accent-cyan) 24%,transparent)}
+@media (prefers-reduced-motion:reduce){.ta-menu.ta-menu-in,.ta-menu.ta-menu-out,.sb-menu.ta-menu-in,.sb-menu.ta-menu-out{animation:none}}
+.sb-menu .sr-menu-btn:disabled{box-shadow:none;opacity:.5;cursor:not-allowed}
+.ta-menu .sr-menu-btn:active,.sb-menu .sr-menu-btn:active:not(:disabled){transform:translateY(3px);box-shadow:none;background:color-mix(in srgb,var(--accent-cyan) 24%,transparent)}
 .ta-noanswer{display:inline-flex;align-items:center;gap:.35rem;margin-left:auto;padding:.3rem .65rem;border:1px dashed var(--border-control);border-radius:999px;color:var(--text-muted);font-size:max(12px,.85rem);font-weight:600;white-space:nowrap}
 .sr-name-clickable{cursor:pointer}
 .sr-name-clickable:hover{color:var(--badge-gold-fg)}
@@ -2929,7 +2930,7 @@ html:has(.audit-overlay.show),html:has(.audit-overlay.show) body{overflow:hidden
   .logo{font-size:1.1rem;letter-spacing:1px}
   .logo-sub{letter-spacing:1px}
   /* No answer menu buttons: two centered lines instead of one clipped line */
-  .ta-menu .sr-menu-btn{white-space:normal;text-align:center;line-height:1.2;flex-direction:column;gap:0}
+  .ta-menu .sr-menu-btn,.sb-menu .sr-menu-btn{white-space:normal;text-align:center;line-height:1.2;flex-direction:column;gap:0}
   .ta-menu .ta-sub{display:block}
 
   /* ── sort buttons (sidebar) ── */

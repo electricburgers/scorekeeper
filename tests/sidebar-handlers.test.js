@@ -32,6 +32,21 @@ describe("Scores sidebar row handlers", () => {
     assert.equal(E("sbMenuTeamId"), null);
   });
 
+  it("the menu slides down like a drawer and slides up before it is removed", async () => {
+    w.__motion = true;
+    try {
+      E("onScoreRowClick({ target: document.body }, 1)");
+      assert.ok(menu(1).classList.contains("ta-menu-in"), "slides down on open");
+      E("onScoreRowClick({ target: document.body }, 1)");
+      assert.ok(menu(1).classList.contains("ta-menu-out"), "slides up on close");
+      assert.deepEqual(open(), [1], "still in place while sliding");
+      await new Promise((r) => setTimeout(r, 400));
+      assert.deepEqual(open(), []);
+    } finally {
+      w.__motion = false;
+    }
+  });
+
   it("tapping another row moves the menu to it", () => {
     row(0).click();
     row(2).click();

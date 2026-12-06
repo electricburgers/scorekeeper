@@ -17,6 +17,10 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.114 - 2026-12-06
+
+- **Scores sidebar menu.** Tapping a team in the sidebar slides its menu down like a drawer and back up on close, and Team Report / Craft Prize winner use the same raised cyan buttons as the question menu. Reduced-motion settings skip the slide.
+
 ## v23.113 - 2026-12-06
 
 - **AutoScore tagline.** "AutoScore" sits under the Scorekeeper logo in the top left, in the logo's colors swapped.
