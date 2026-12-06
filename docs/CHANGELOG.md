@@ -17,6 +17,10 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.93 - 2026-12-05
+
+- **Unlock Next Question is a drop-down.** Settings > Advanced > Scoring now lists 1 team, 2 teams, All but 1 and All but 3 instead of cycling a button.
+
 ## v23.92 - 2026-12-05
 
 - **Chart team buttons light up.** Top 3, Top 5, Top 7, Top 10, All or None is highlighted whenever it matches the teams shown.

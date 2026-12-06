@@ -50,16 +50,16 @@ describe("v23.36 lock until n-1 teams answered", () => {
     assert.equal(evalIn(window, "questionLocked(0,1)"), false);
     evalIn(window, "TRStore.removeItem(PREFS_KEY)");
   });
-  it("toggle cycles most3 -> one -> two -> most -> most3, and an old lockTwoTeams pref means two", () => {
+  it("setLockMode sets each mode, and an old lockTwoTeams pref means two", () => {
     evalIn(window, `TRStore.removeItem(PREFS_KEY); gameState.teams = ["A","B","C","D"].map(n => freshTeam(n))`);
-    evalIn(window, "toggleLockTeams()");
+    evalIn(window, "setLockMode('one')");
     assert.equal(evalIn(window, "lockMode()"), "one");
     assert.equal(evalIn(window, "lockTeamsNeeded()"), 1);
-    evalIn(window, "toggleLockTeams()");
+    evalIn(window, "setLockMode('two')");
     assert.equal(evalIn(window, "lockTeamsNeeded()"), 2);
-    evalIn(window, "toggleLockTeams()");
+    evalIn(window, "setLockMode('most')");
     assert.equal(evalIn(window, "lockMode()"), "most");
-    evalIn(window, "toggleLockTeams()");
+    evalIn(window, "setLockMode('most3')");
     assert.equal(evalIn(window, "lockMode()"), "most3");
     evalIn(window, `savePrefs({lockTwoTeams:true})`);
     assert.equal(evalIn(window, "lockMode()"), "two");
