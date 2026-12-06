@@ -74,11 +74,25 @@ describe("shared-ui: Color Vision dropdown (main app's #cbSelect, restored v19.6
   });
   after(() => window.close());
 
-  it("the widget and its wrapper functions exist", () => {
+  it("the widget is on the page, and setCbMode applies, saves and clears the colour-vision mode", () => {
+    const root = window.document.documentElement;
     assert.ok(window.document.getElementById("cbSelect"));
-    assert.equal(typeof window.toggleCvMenu, "function");
-    assert.equal(typeof window.selectCvOption, "function");
-    assert.equal(typeof window.setCbMode, "function");
+    window.setCbMode(2);
+    assert.equal(root.getAttribute("data-cb"), "2");
+    assert.equal(evalIn(window, "loadPrefs().cbMode"), 2, "saved to prefs");
+    window.setCbMode("junk");
+    assert.equal(root.hasAttribute("data-cb"), false, "an unparseable value falls back to off");
+    window.setCbMode(0);
+    assert.equal(evalIn(window, "loadPrefs().cbMode"), 0);
+  });
+  it("selectCvOption picks a mode, shows it in the widget and closes the menu", () => {
+    window.toggleCvMenu({ stopPropagation() {} });
+    const opt = window.document.querySelector('.cv-select-menu [role="option"], .cv-select-menu li');
+    assert.ok(opt, "menu has options");
+    window.selectCvOption(opt, 1);
+    assert.equal(window.document.documentElement.getAttribute("data-cb"), "1");
+    assert.equal(window.document.getElementById("cbSelect").classList.contains("open"), false);
+    window.setCbMode(0);
   });
   it("toggleCvMenu(event) opens the menu and re-parents it to <body>", () => {
     window.toggleCvMenu({ stopPropagation() {} });
@@ -735,12 +749,34 @@ describe("Tutorial step table", () => {
   });
   after(() => window.close());
 
-  it("Tutorial exposes start/skip/next/back/finish", () => {
-    assert.equal(typeof Tutorial.start, "function");
-    assert.equal(typeof Tutorial.skip, "function");
-    assert.equal(typeof Tutorial.next, "function");
-    assert.equal(typeof Tutorial.back, "function");
-    assert.equal(typeof Tutorial.finish, "function");
+  it("start, next, back and finish move through the tour and leave it cleanly", async () => {
+    const step = () => window.document.querySelector(".tutorial-callout-step")?.textContent;
+    evalIn(window, "gameState = freshState();");
+    assert.equal(Tutorial.isActive(), false);
+    const done = Tutorial.start();
+    await new Promise((r) => setTimeout(r, 20));
+    assert.equal(Tutorial.isActive(), true);
+    assert.match(step(), /^Step 1 of \d+$/);
+    Tutorial.next();
+    await new Promise((r) => setTimeout(r, 20));
+    assert.match(step(), /^Step 2 of /);
+    Tutorial.back();
+    await new Promise((r) => setTimeout(r, 20));
+    assert.match(step(), /^Step 1 of /);
+    Tutorial.finish();
+    await done;
+    assert.equal(Tutorial.isActive(), false);
+    assert.equal(window.document.querySelector(".tutorial-callout"), null, "the callout is removed");
+  });
+  it("skip also ends the tour and restores the game", async () => {
+    evalIn(window, 'gameState = freshState(); gameState.meta.location = "Kept Bar";');
+    const done = Tutorial.start();
+    await new Promise((r) => setTimeout(r, 20));
+    assert.equal(Tutorial.isActive(), true);
+    Tutorial.skip();
+    await done;
+    assert.equal(Tutorial.isActive(), false);
+    assert.equal(evalIn(window, "gameState.meta.location"), "Kept Bar");
   });
   it("starting the tutorial with no teams skips the confirmation (nothing to lose)", async () => {
     evalIn(window, "gameState = freshState();");

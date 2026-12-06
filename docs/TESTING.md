@@ -32,6 +32,12 @@ node --test tests/property-ranking.test.js                  # random games: rank
 node --test tests/fuzz-import.test.js                       # malformed saves and oversized files
 node --test tests/xss.test.js                               # attack strings in every text field
 node --test tests/perf-budget.test.js                       # scoring and render time budgets
+node --test tests/feature-import-dialogs.test.js              # Import, Saved Team Names, preferences file
+node --test tests/feature-autosave-backup-timer.test.js       # autosave, backups, question timer (fake clock)
+node --test tests/feature-craft-prize.test.js                 # craft prize eligibility, draw, copy/export
+node --test tests/feature-keyboard-scoring.test.js            # shortcuts and keyboard scoring
+node --test tests/feature-charts.test.js                      # chart data, image save/copy/share, score race
+node --test tests/script-load-order.test.js                   # section files only declare and register listeners
 ```
 
 The score-accuracy files check totals in the sidebar, Final Results, Team Report, CSV rows,

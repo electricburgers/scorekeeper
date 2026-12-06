@@ -988,13 +988,13 @@ body.col-resizing *{cursor:col-resize!important;user-select:none!important}
 .icon-flask{--icon-tint:var(--tint-sheet);--icon-tint-2:var(--tint-mic)}
 /* Per-mode accent (set by data-mode on <html>, see syncGameModeSelect in app.js): a bar under the
    header and the left edge of every section header, so the mode is readable at a glance. The same
-   three audited tints as the Game Mode pictograms; tests/v21-1.test.js holds each to 3:1 against the
+   three audited tints as the Game Mode pictograms; tests/per-mode-naming.test.js holds each to 3:1 against the
    header and card backgrounds in every theme x color vision combination. */
 [data-mode="regular"]{--mode-accent:var(--tint-trophy)}
 [data-mode="theme"]{--mode-accent:var(--tint-flask)}
 [data-mode="tune"]{--mode-accent:var(--tint-cap)}
 [data-mode="rivals"]{--mode-accent:var(--tint-heart)}
-/* Light theme: vivid accents. They are borders/bars, not text, so they only need 3:1 (checked in tests/v21-1.test.js), which leaves far more saturation than the text-safe tints above. Color Vision modes get their own palettes: red-green = orange / blue / rose, blue-yellow = magenta / vermilion / green (Okabe-Ito based, each set kept apart for that deficiency). */
+/* Light theme: vivid accents. They are borders/bars, not text, so they only need 3:1 (checked in tests/per-mode-naming.test.js), which leaves far more saturation than the text-safe tints above. Color Vision modes get their own palettes: red-green = orange / blue / rose, blue-yellow = magenta / vermilion / green (Okabe-Ito based, each set kept apart for that deficiency). */
 [data-theme="light"][data-mode="regular"]{--mode-accent:#b57d00}
 [data-theme="light"][data-mode="theme"]{--mode-accent:#8a3ffc}
 [data-theme="light"][data-mode="tune"]{--mode-accent:#0a84cc}
