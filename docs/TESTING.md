@@ -1,13 +1,11 @@
 # Scorekeeper Test Plan
 
-Manual QA checklist for Score Keeper, written against v10.38 and not otherwise updated since —
-some cases below describe UI that has since been renamed or removed (flagged inline where
-found; the list hasn't been re-verified case-by-case against the current build). This is still
-a static HTML/CSS/JS app with no build step, but it's no longer without an automated test
-runner: `npm test` (see [package.json](package.json)) now covers CSS/HTML structural integrity
-and a real jsdom exercise of the shipped JS — run that first for fast, repeatable coverage, and
-treat the cases below as the slower, human-judgment checks a script can't make (visual
-legibility, gesture feel, cross-device behavior) rather than a full duplicate of it. Run the
+Automated tests first, then a manual QA checklist for what a script can't judge. Run
+`npm test` and `npm run test:e2e` before the manual cases; they are fast and repeatable. The
+manual cases below were written against v10.38 and have not been re-verified one by one, so some
+describe UI that has since been renamed or removed (flagged inline where found). Treat them as the
+slower, human-judgment checks (visual legibility, gesture feel, cross-device behavior) rather than a
+duplicate of the automated suites. This is a static HTML/CSS/JS app with no build step. Run the
 **Desktop** cases in a normal browser window (≥1024px wide) and the **Mobile** cases on an
 actual phone or a resized/emulated viewport (≤430px wide). Cases marked **Both** should be run
 once on each.
@@ -41,6 +39,28 @@ node --test tests/feature-no-answer.test.js                  # No answer menu: Q
 node --test tests/final-results-row-menu.test.js          # Final Results team menu: slide, zebra colors, keyboard, stale team
 node --test tests/script-load-order.test.js                   # section files only declare and register listeners
 ```
+
+Every `tests/*.test.js` file runs under `npm test`; the commands above are a sample, not a full
+list. Run any one with `node --test tests/<file>.test.js`, or one test by name with
+`--test-name-pattern`.
+
+### Real-browser specs (`e2e/`)
+
+`npm run test:e2e` runs each spec at a desktop (1280×800) and a phone (390×844, touch) viewport.
+Use it for what jsdom can't check: layout, scroll position, painted colors, the service worker,
+downloads and real storage.
+
+| Spec | Covers |
+| --- | --- |
+| `app.spec.js` | shell loads clean, resume after reload, XSS, save/load, oversize file, offline service worker, PDF |
+| `game-flow.spec.js` | a host's first game through the real controls |
+| `modes.spec.js`, `paused-teams.spec.js` | per-mode rules, pausing teams |
+| `keyboard.spec.js` | scoring and navigation shortcuts |
+| `phone-sheet.spec.js` | phone scores sheet and timer dock |
+| `final-results-menu.spec.js` | Final Results team menu: no page jump, colors, slide |
+| `no-answer-menu.spec.js` | question-row team menu: open/close, No answer and Clear, unlock, Team Report, keyboard |
+| `tutorial.spec.js` | first-run card, start/skip/back, and every step's callout and spotlight on screen |
+| `visual.spec.js` | `@visual` screenshots; run only with `npm run test:visual` (macOS snapshots, not in CI) |
 
 The score-accuracy files check totals in the sidebar, Final Results, Team Report, CSV rows
 and PDF standings against hand-computed numbers, in all four game modes.
