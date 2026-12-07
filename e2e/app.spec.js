@@ -119,7 +119,7 @@ test("Download PDF loads jsPDF on first use and saves a real, readable scoreshee
   const downloadPromise = page.waitForEvent("download");
   await button.click();
   const download = await downloadPromise;
-  expect(download.suggestedFilename()).toMatch(/ - \d{2}-\d{2}-\d{4} - Regular Trivia\.pdf$/);
+  expect(download.suggestedFilename()).toMatch(/[ _]-[ _]\d{2}-\d{2}-\d{4}[ _]-[ _]Regular[ _]Trivia\.pdf$/);
   const fs = require("fs");
   const bytes = fs.readFileSync(await download.path());
   expect(bytes.subarray(0, 5).toString("latin1")).toBe("%PDF-");

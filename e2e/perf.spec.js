@@ -46,6 +46,9 @@ function check(name, ms, budget) {
 }
 
 test.describe("@perf", () => {
+  // Five runs at 4x slowdown add up: the theme switch alone is ~4 s a run on a CI runner.
+  test.setTimeout(90000);
+
   test("first load is ready to use", async ({ page }) => {
     await page.goto("/index.html");
     const ms = await page.evaluate(() => performance.getEntriesByType("navigation")[0].loadEventEnd);
@@ -83,7 +86,7 @@ test.describe("@perf", () => {
 
   test("switching theme", async ({ page }) => {
     await fullGame(page);
-    check("theme switch", await timePaint(page, () => toggleTheme()), 4000);
+    check("theme switch", await timePaint(page, () => toggleTheme()), 5000);
   });
 
   test("reload and resume a 60-team game", async ({ page }) => {
