@@ -180,12 +180,6 @@ function setB(ri, ti, v) {
   autosave();
   renderAll();
 }
-function clearB(ri, ti) {
-  delete gameState.rounds[ri].bonus[ti];
-  if (gameState.rounds[ri].bonusNone) delete gameState.rounds[ri].bonusNone[ti];
-  autosave();
-  renderAll();
-}
 function specialLocked(type) {
   const ri = roundWagerTypeIndex(type);
   return ri >= 0 && bonusLocked(ri, type);

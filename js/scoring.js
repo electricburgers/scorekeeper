@@ -443,10 +443,6 @@ function lockTeamsNeeded() {
   const want = mode === "one" ? 1 : mode === "two" ? 2 : mode === "most" ? active - 1 : active - 3;
   return Math.max(1, Math.min(want, active));
 }
-function lockNeedText() {
-  const n = lockTeamsNeeded();
-  return n + " team" + (n > 1 ? "s" : "");
-}
 function previousQuestion(ri, qi) {
   if (qi > 0) return { ri, qi: qi - 1 };
   if (ri > 0) return { ri: ri - 1, qi: 3 };
