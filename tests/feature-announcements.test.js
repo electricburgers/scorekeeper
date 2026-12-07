@@ -23,12 +23,12 @@ describe("announcements bell", () => {
       evalIn(w, "openAnnouncements()");
       assert.ok(w.document.getElementById("announcementsOverlay").classList.contains("show"));
       const text = w.document.getElementById("announcementsList").textContent;
-      assert.match(text, /No answer and Charts/);
+      assert.match(text, /Prizes, No answer and Charts/);
       assert.match(text, /Dec 7, 2026/);
       assert.ok(!btn.classList.contains("has-unseen"), "dot should clear");
       evalIn(w, "closeAnnouncements()");
       assert.ok(!w.document.getElementById("announcementsOverlay").classList.contains("show"));
-      assert.equal(w.localStorage.getItem("trivRev6_announcements").includes("charts-no-answer-2026-12-07"), true);
+      assert.equal(w.localStorage.getItem("trivRev6_announcements").includes("prizes-charts-no-answer-2026-12-07"), true);
     } finally {
       w.close();
     }

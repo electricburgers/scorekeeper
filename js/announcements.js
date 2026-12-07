@@ -13,10 +13,18 @@
 const ANNOUNCEMENTS_KEY = "trivRev6_announcements";
 const ANNOUNCEMENTS = [
   {
-    id: "charts-no-answer-2026-12-07",
+    id: "prizes-charts-no-answer-2026-12-07",
     date: "Dec 7, 2026",
-    title: "New: No answer and Charts",
+    title: "New: Prizes, No answer and Charts",
     items: [
+      {
+        name: "Prizes",
+        text: "Type each place's prize and it shows up in Final Results. All of them are optional.",
+        steps: [
+          { text: "In Event Details, fill in the 1st, 2nd and 3rd place prizes. Add prize gives you more places.", img: "faq/screenshots/announce-prizes-fields", alt: "The 1st, 2nd and 3rd place prize fields with the Add prize button" },
+          { text: "In Final Results, each prize appears under the team in that place. The Craft Prize winner shows CB Prize.", img: "faq/screenshots/announce-prizes-results", alt: "Final Results with a gift card under each of the top three teams and CB Prize under the 5th place team" },
+        ],
+      },
       {
         name: "No answer",
         text: "Nobody got a question, or you skipped it? It scores 0 and unlocks the next question.",
