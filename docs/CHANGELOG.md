@@ -17,6 +17,10 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.125 - 2026-12-07
+
+- **Tests only, no change to the app.** The Save/Load round-trip test now waits for the file to finish loading instead of a fixed 50 ms, which could fail on a busy machine.
+
 ## v23.124 - 2026-12-07
 
 - **Faster scoring.** Tapping a score now updates only what changed instead of rebuilding the whole round, and question headers are measured only when new. With 60 teams on a slowed CPU, a tap in the phone layout went from about 970 ms to 210 ms.

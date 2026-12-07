@@ -1820,7 +1820,9 @@ describe("Save/Load round-trip", () => {
       evalIn(window, "gameState = freshState(); renderAll();");
       assert.notEqual(evalIn(window, "JSON.stringify(gameState)"), original);
       window.loadFromFile({ target: { files: [file], value: "" } });
-      await new Promise((r) => setTimeout(r, 50));
+      // FileReader finishes in its own time, so wait for the load itself rather than a fixed delay.
+      for (let t = 0; t < 500 && evalIn(window, "gameState.meta.hostName") !== "Round-Trip File Test"; t++)
+        await new Promise((r) => setTimeout(r, 10));
       const restored = evalIn(window, "JSON.stringify(gameState)");
       // Loading autosaves, and a real save refreshes the bookkeeping fields (v22.45: who saved it,
       // when, and when the game started). Everything else — including gameId, createdAt and every
