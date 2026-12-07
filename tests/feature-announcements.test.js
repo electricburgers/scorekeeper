@@ -1,0 +1,62 @@
+// The bell button: dot for returning users with unseen announcements, none for brand-new visitors.
+"use strict";
+const { describe, it } = require("node:test");
+const assert = require("node:assert/strict");
+const { loadAppWindow, evalIn } = require("./helpers/load-app");
+
+describe("announcements bell", () => {
+  it("sits between Load and Settings", async () => {
+    const w = await loadAppWindow();
+    try {
+      const ids = [...w.document.querySelectorAll(".toolbar > button")].map((b) => b.id || b.textContent.trim());
+      assert.deepEqual(ids.slice(-3), ["Load", "announcementsBtn", "settingsToggleBtn"]);
+    } finally {
+      w.close();
+    }
+  });
+
+  it("returning user: dot shows, opening the panel lists the entry and clears the dot", async () => {
+    const w = await loadAppWindow();
+    try {
+      const btn = w.document.getElementById("announcementsBtn");
+      assert.ok(btn.classList.contains("has-unseen"), "dot should show");
+      evalIn(w, "openAnnouncements()");
+      assert.ok(w.document.getElementById("announcementsOverlay").classList.contains("show"));
+      const text = w.document.getElementById("announcementsList").textContent;
+      assert.match(text, /Charts and No answer/);
+      assert.match(text, /Dec 7, 2026/);
+      assert.ok(!btn.classList.contains("has-unseen"), "dot should clear");
+      evalIn(w, "closeAnnouncements()");
+      assert.ok(!w.document.getElementById("announcementsOverlay").classList.contains("show"));
+      assert.equal(w.localStorage.getItem("trivRev6_announcements").includes("charts-no-answer-2026-12-07"), true);
+    } finally {
+      w.close();
+    }
+  });
+
+  it("a new announcement brings the dot back", async () => {
+    const w = await loadAppWindow();
+    try {
+      evalIn(w, "openAnnouncements(); closeAnnouncements()");
+      evalIn(w, "ANNOUNCEMENTS.unshift({id:'x', date:'Jan 1, 2027', title:'t', body:'b'}); refreshAnnouncementsDot()");
+      assert.ok(w.document.getElementById("announcementsBtn").classList.contains("has-unseen"));
+    } finally {
+      w.close();
+    }
+  });
+
+  it("Escape closes the panel", async () => {
+    const w = await loadAppWindow();
+    try {
+      evalIn(w, "openAnnouncements()");
+      w.document.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Escape" }));
+      assert.ok(!w.document.getElementById("announcementsOverlay").classList.contains("show"));
+    } finally {
+      w.close();
+    }
+  });
+
+  it("is precached for offline use", () => {
+    assert.match(require("fs").readFileSync(require("path").join(__dirname, "..", "sw.js"), "utf8"), /js\/announcements\.js/);
+  });
+});

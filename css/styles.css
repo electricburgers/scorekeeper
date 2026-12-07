@@ -3992,3 +3992,20 @@ button:disabled,.cp-preview-btn{cursor:not-allowed}
 [data-cb="1"] .prize-c5{--prize-tint:#ff77c8}
 [data-theme="light"][data-cb="1"] .prize-c3{--prize-tint:#00706a}
 [data-theme="light"][data-cb="1"] .prize-c5{--prize-tint:#b0006a}
+
+/* Bell button + announcements panel */
+.announcements-btn{position:relative;display:inline-flex;align-items:center;justify-content:center}
+.announcements-dot{display:none;position:absolute;top:3px;right:3px;width:9px;height:9px;border-radius:50%;background:var(--accent-orange);border:2px solid var(--bg-card)}
+.announcements-btn.has-unseen .announcements-dot{display:block}
+.announcements-modal{max-width:26rem;max-height:80vh;overflow:auto}
+.announcements-modal h2{margin:0 0 12px;font-size:1.15rem}
+.announcement-item{padding:10px 0;border-top:1px solid var(--border)}
+.announcement-item h3{margin:0 0 4px;font-size:1rem}
+.announcement-item p{margin:0;color:var(--text-secondary);line-height:1.4}
+.announcement-item.is-new h3::after{content:"New";margin-left:8px;padding:1px 7px;border-radius:999px;font-size:.7rem;background:var(--accent-orange);color:#000}
+/* Menu actions: solid fills (option 5) */
+.ta-menu .sr-menu-btn,.sb-menu .sr-menu-btn,.fr-menu .sr-menu-btn{color:var(--on-accent-cyan);background:var(--accent-cyan-solid);border-color:var(--accent-cyan-solid);box-shadow:0 3px 0 color-mix(in srgb,var(--accent-cyan-solid) 55%,#000)}
+.ta-menu .sr-menu-btn.sr-menu-noanswer{border-style:dashed;color:var(--text-primary);background:var(--bg-hover);border-color:var(--border-control);box-shadow:0 3px 0 var(--border-control)}
+.sb-menu .sr-menu-btn.sr-menu-craft,.fr-menu .sr-menu-btn.sr-menu-craft{color:#000;background:#f5c542;border-color:#f5c542;box-shadow:0 3px 0 color-mix(in srgb,#f5c542 55%,#000)}
+:root[data-theme="light"] .ta-menu .sr-menu-btn.sr-menu-noanswer{color:#222}
+.announcement-date{margin:0 0 6px;color:var(--text-muted);font-size:.8rem}

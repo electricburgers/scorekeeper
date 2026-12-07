@@ -38,13 +38,13 @@ describe("v21.42 Theme Night report + Advanced settings", () => {
     evalIn(window, `closeAudit();`);
   });
 
-  it("Keyboard shortcuts and Score progression rows live in Advanced Settings", () => {
+  it("Keyboard shortcuts and Color Vision rows live in Advanced Settings; Charts is in the main list", () => {
     const d = window.document;
     const inAdv = (label) =>
       [...d.querySelectorAll("#advancedGroup .settings-row .size-label")].some((l) => l.textContent.trim() === label);
     const outside = (label) =>
       [...d.querySelectorAll("#settingsPanel .settings-row .size-label")].filter((l) => !l.closest("#advancedGroup")).some((l) => l.textContent.trim() === label);
-    for (const label of ["Keyboard shortcuts", "Score progression"]) {
+    for (const label of ["Keyboard shortcuts", "Color Vision"]) {
       assert.ok(inAdv(label), label + " should be inside #advancedGroup");
       assert.ok(!outside(label), label + " should no longer be in the main settings list");
     }
@@ -60,8 +60,8 @@ describe("v21.42 Theme Night report + Advanced settings", () => {
       else assert.fail("a row appears before the first group heading");
     }
     assert.deepEqual(groups, [
-      ["Tools", ["Score progression", "Keyboard shortcuts", "Saved Team Names"]],
-      ["Display", ["Icon Style", "Row Density", "Row Zebra Stripes", "Game Progress Bar", "Keep screen awake"]],
+      ["Tools", ["Keyboard shortcuts", "Saved Team Names"]],
+      ["Display", ["Color Vision", "Icon Style", "Row Density", "Row Zebra Stripes", "Game Progress Bar", "Keep screen awake"]],
       ["Scoring", ["Point Adjustments", "Crowd-Wisdom Percentage", "Unlock Next Question", "Edit Locked Fields", "Shuffle Team Order", "Teams Without a Guess"]],
       ["Timer", ["Question Timer", "Timer Widget", "Timer Stepper Buttons", "Timer Pulse"]],
       ["Craft Prize", ["Craft Prize Eligible List", "Prize Winners for Photos", "Manual Drumroll Control", "Drumroll Crossfade", "Sound Test Buttons"]]

@@ -17,6 +17,13 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.127 - 2026-12-07
+
+- **Bell button for announcements.** A bell sits between Load and Settings. A dot shows when there is an announcement you haven't opened; opening the panel clears it. First-time visitors get no dot. The first announcement covers Charts and No answer. New entries go at the top of `ANNOUNCEMENTS` in `js/announcements.js`, which is precached for offline use.
+- **Settings.** The score progression row is renamed Charts and moved into the main settings, where Color Vision was. Color Vision moved to the top of Advanced Settings > Display.
+- **Menu button colors.** No answer (dashed gray), Team Report (solid cyan) and Set as Craft Prize winner (solid gold) now use solid fills.
+- **Tests.** New bell and announcement tests; the Advanced Settings order test was updated.
+
 ## v23.126 - 2026-12-07
 
 - **Tests and docs only, no change in how the app works.** Browser tests now also run in WebKit (Safari's engine). CI runs the speed and screenshot tests in their own jobs, which don't block the deploy. The manual test checklist and Rivals notes were brought up to date, and the native iOS plan was dropped.
