@@ -19,6 +19,7 @@
 // only ever ran alert() for its side effect and never touched a return value, so those call
 // sites needed no restructuring beyond the rename.
 let confirmDialogResolve = null;
+let confirmDialogOpener = null; // focus goes back here on close
 function showConfirmDialog(message, opts) {
   const modal = document.getElementById("confirmModal");
   const overlay = document.getElementById("confirmOverlay");
@@ -45,6 +46,7 @@ function showConfirmDialog(message, opts) {
   okBtn.classList.toggle("btn-accent", !danger);
   document.getElementById("confirmCancelBtn").textContent =
     (opts && opts.cancelLabel) || "Cancel";
+  if (!overlay.classList.contains("show")) confirmDialogOpener = document.activeElement;
   overlay.classList.add("show");
   // Alert has no Cancel to reach, so OK is the sensible default focus; confirm defaults to
   // Cancel instead — every current confirm() call site guards a destructive or hard-to-undo
@@ -57,10 +59,24 @@ function showConfirmDialog(message, opts) {
 }
 function confirmDialogRespond(result) {
   document.getElementById("confirmOverlay").classList.remove("show");
+  const opener = confirmDialogOpener;
+  confirmDialogOpener = null;
+  // Before resolving, so a caller that moves focus somewhere else afterwards still wins.
+  if (opener && opener.isConnected && opener !== document.body) opener.focus({ preventScroll: true });
   const resolve = confirmDialogResolve;
   confirmDialogResolve = null;
   if (resolve) resolve(result);
 }
+// Tab and Shift+Tab stay inside the open dialog (an alert has only OK).
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Tab" || !document.getElementById("confirmOverlay").classList.contains("show")) return;
+  const modal = document.getElementById("confirmModal");
+  const buttons = [...modal.querySelectorAll("button")].filter((b) => getComputedStyle(b).display !== "none");
+  const at = buttons.indexOf(document.activeElement);
+  e.preventDefault();
+  const next = at < 0 ? 0 : (at + (e.shiftKey ? -1 : 1) + buttons.length) % buttons.length;
+  buttons[next].focus();
+});
 // opts: {danger, okLabel, cancelLabel} — danger reddens the confirm button (btn-danger) for
 // destructive actions, matching the app's existing red/danger styling elsewhere.
 function appConfirm(message, opts) {

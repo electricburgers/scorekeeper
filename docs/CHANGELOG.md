@@ -17,6 +17,14 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.123 - 2026-12-07
+
+- **Saving.** If the browser's storage is full or blocked, a message now says the game wasn't saved and to tap Save for a backup file. A damaged saved game no longer makes autosave crash.
+- **Keyboard.** Tab stays inside the confirm dialog, and closing it returns focus to where you were. On phones, a focused control is no longer hidden behind the bottom timer and scores bar.
+- **Screen readers and voice control.** The Teams sort buttons are no longer nested inside the section's fold button, and the winner copy and form buttons are named by the text they show.
+- **Colors.** Darker "Wagers" labels in Light mode, and in Light red-green mode Revolution Rivals is now indigo so it can't be mistaken for Name That Tune.
+- **Tests.** 50 new tests: Light palette quality, color vision, axe accessibility scans, WCAG behavior, and storage and offline failures. Adds the `@axe-core/playwright` dev dependency.
+
 ## v23.122 - 2026-12-07
 
 - **Tests and code layout only, no change in the app.** New real-browser tests cover the No answer menu (open and close, stays on screen, scores 0, Clear, unlocks the next question, Team Report, keyboard) and the guided tour (first-run card, start, skip, back, and every step's callout and spotlight on screen at desktop and phone sizes). `docs/TESTING.md` was brought up to date. The tour's step table moved out of `js/tutorial.js` into `js/tutorial-steps.js`; both load together the first time the tour starts and are precached for offline use.

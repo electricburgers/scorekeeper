@@ -37,6 +37,8 @@ node --test tests/feature-keyboard-scoring.test.js            # shortcuts and ke
 node --test tests/feature-charts.test.js                      # chart data, image save/copy/share, score race
 node --test tests/feature-no-answer.test.js                  # No answer menu: Q1-4, Bonus, wager stores, unlock gate, report
 node --test tests/final-results-row-menu.test.js          # Final Results team menu: slide, zebra colors, keyboard, stale team
+node --test tests/light-palette-quality.test.js              # Light mode looks coherent, not only legible
+node --test tests/color-vision-pairs.test.js                 # chips, swatches, mode accents under color blindness
 node --test tests/script-load-order.test.js                   # section files only declare and register listeners
 ```
 
@@ -60,7 +62,13 @@ downloads and real storage.
 | `final-results-menu.spec.js` | Final Results team menu: no page jump, colors, slide |
 | `no-answer-menu.spec.js` | question-row team menu: open/close, No answer and Clear, unlock, Team Report, keyboard |
 | `tutorial.spec.js` | first-run card, start/skip/back, and every step's callout and spotlight on screen |
+| `a11y-axe.spec.js` | axe-core WCAG A/AA scan: both themes, all color-vision modes, Settings, confirm dialog |
+| `a11y-wcag.spec.js` | reflow, text spacing, focus, target size, keyboard, dialogs, status messages, motion, forced colors |
+| `resilience.spec.js` | blocked or full storage, damaged saves, odd names, 60 teams, offline, no outside requests |
 | `visual.spec.js` | `@visual` screenshots; run only with `npm run test:visual` (macOS snapshots, not in CI) |
+
+A test marked `test.fail(..., "KNOWN: ...")` or `{ todo: "KNOWN: ..." }` records a real bug that is
+not fixed yet; remove the mark with the fix.
 
 The score-accuracy files check totals in the sidebar, Final Results, Team Report, CSV rows
 and PDF standings against hand-computed numbers, in all four game modes.

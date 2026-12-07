@@ -34,7 +34,7 @@ describe("v22.104 Enter and Space", () => {
     const name = key === " " ? "Space" : key;
 
     it(`${name} on a section header closes it, and a second press opens it`, () => {
-      const header = $("#sec-teams .section-header");
+      const header = $("#sec-teams .section-toggle");
       const clicks = countClicks(header);
       press(header, key);
       assert.equal(clicks(), 1);
@@ -52,7 +52,7 @@ describe("v22.104 Enter and Space", () => {
     });
 
     it(`${name} on a button inside a header is left to that button`, () => {
-      const header = $("#sec-teams .section-header");
+      const header = $("#sec-teams .section-toggle");
       const clicks = countClicks(header);
       const e = press($("#sec-teams .section-header .q-alpha-btn"), key);
       assert.equal(e.defaultPrevented, false, "the button's own activation must not be cancelled");
