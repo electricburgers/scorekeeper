@@ -4015,7 +4015,6 @@ button:disabled,.cp-preview-btn{cursor:not-allowed}
 .announcement-item.is-new h3::after{content:"New";margin-left:8px;padding:1px 7px;border-radius:999px;font-size:.7rem;background:var(--accent-orange);color:#000}
 /* Menu actions: solid fills (option 5) */
 .ta-menu .sr-menu-btn,.sb-menu .sr-menu-btn,.fr-menu .sr-menu-btn{color:var(--on-accent-cyan);background:var(--accent-cyan-solid);border-color:var(--accent-cyan-solid);box-shadow:0 3px 0 color-mix(in srgb,var(--accent-cyan-solid) 55%,#000)}
-.ta-menu .sr-menu-btn.sr-menu-noanswer{border-style:dashed;color:var(--text-primary);background:var(--bg-hover);border-color:var(--border-control);box-shadow:0 3px 0 var(--border-control)}
+.ta-menu .sr-menu-btn.sr-menu-noanswer{border-style:dashed;color:#fff;background:var(--danger-solid-bg);border-color:#fff;box-shadow:0 3px 0 color-mix(in srgb,var(--danger-solid-bg) 55%,#000)}
 .sb-menu .sr-menu-btn.sr-menu-craft,.fr-menu .sr-menu-btn.sr-menu-craft{color:#000;background:#f5c542;border-color:#f5c542;box-shadow:0 3px 0 color-mix(in srgb,#f5c542 55%,#000)}
-:root[data-theme="light"] .ta-menu .sr-menu-btn.sr-menu-noanswer{color:#222}
 .announcement-date{margin:0 0 6px;color:var(--text-muted);font-size:.8rem}
