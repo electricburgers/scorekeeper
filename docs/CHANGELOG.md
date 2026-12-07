@@ -17,6 +17,10 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.133 - 2026-12-07
+
+- **Announcements panel.** Reworded the No answer description: it is for a team that did not bring up an answer.
+
 ## v23.132 - 2026-12-07
 
 - **Announcements panel.** The existing entry now leads with Prizes: filling them in under Event Details and how they show in Final Results, with screenshots (`faq/screenshots/announce-prizes-*.webp`, dark and light). Its id changed, so the bell dot shows again.
