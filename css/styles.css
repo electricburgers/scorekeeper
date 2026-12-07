@@ -3519,7 +3519,7 @@ html:has(.audit-overlay.show),html:has(.audit-overlay.show) body{overflow:hidden
     border-color:var(--hover-ring);box-shadow:0 0 0 1px var(--hover-ring)}
   /* Stronger fill on the neutral ones. Solid-fill states (active/selected/correct...) and the
      coloured controls keep their own fill and show the ring only. */
-  :is(.toolbar>button,.btn:not(.btn-accent):not(.btn-danger),.settings-btn,.settings-toggle-btn,.settings-advanced-toggle,.sort-btn,.standings-sort-btn,.adj-chip,.qtimer-btn,.cv-select-btn,.theme-select,.banter-refresh,.stepper button,.adj-stepper button,.sw-select,.result-btn,.wager-btn,.bonus-choice-btn,.export-sq,.cp-sq-btn,.cp-wide-btn,.cp-draw-btn,.cp-manual-end-btn,.cp-horn-btn,.cp-clear-btn,.finish-rect,.wc-btn,.aud-edit-btn):hover:not(:disabled):not(.used):not(.active):not(.selected):not(.correct):not(.incorrect):not(.correct-sel):not(.incorrect-sel):not(.qtimer-pause):not(.qtimer-reset-active){
+  :is(.toolbar>button,.btn:not(.btn-accent):not(.btn-danger):not(.sr-menu-btn),.settings-btn,.settings-toggle-btn,.settings-advanced-toggle,.sort-btn,.standings-sort-btn,.adj-chip,.qtimer-btn,.cv-select-btn,.theme-select,.banter-refresh,.stepper button,.adj-stepper button,.sw-select,.result-btn,.wager-btn,.bonus-choice-btn,.export-sq,.cp-sq-btn,.cp-wide-btn,.cp-draw-btn,.cp-manual-end-btn,.cp-horn-btn,.cp-clear-btn,.finish-rect,.wc-btn,.aud-edit-btn):hover:not(:disabled):not(.used):not(.active):not(.selected):not(.correct):not(.incorrect):not(.correct-sel):not(.incorrect-sel):not(.qtimer-pause):not(.qtimer-reset-active){
     background-color:var(--hover-fill)}
   /* Previously hover-less clickables. */
   .check-label:hover{border-color:var(--hover-ring);box-shadow:0 0 0 1px var(--hover-ring)}
@@ -4017,4 +4017,5 @@ button:disabled,.cp-preview-btn{cursor:not-allowed}
 .ta-menu .sr-menu-btn,.sb-menu .sr-menu-btn,.fr-menu .sr-menu-btn{color:var(--on-accent-cyan);background:var(--accent-cyan-solid);border-color:var(--accent-cyan-solid);box-shadow:0 3px 0 color-mix(in srgb,var(--accent-cyan-solid) 55%,#000)}
 .ta-menu .sr-menu-btn.sr-menu-noanswer{border-style:dashed;color:#fff;background:var(--danger-solid-bg);border-color:#fff;box-shadow:0 3px 0 color-mix(in srgb,var(--danger-solid-bg) 55%,#000)}
 .sb-menu .sr-menu-btn.sr-menu-craft,.fr-menu .sr-menu-btn.sr-menu-craft{color:#000;background:#f5c542;border-color:#f5c542;box-shadow:0 3px 0 color-mix(in srgb,#f5c542 55%,#000)}
+@media (hover:hover) and (pointer:fine){.ta-menu .sr-menu-btn:hover,.sb-menu .sr-menu-btn:hover:not(:disabled),.fr-menu .sr-menu-btn:hover:not(:disabled){filter:brightness(.92)}}
 .announcement-date{margin:0 0 6px;color:var(--text-muted);font-size:.8rem}
