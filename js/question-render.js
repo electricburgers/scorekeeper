@@ -302,7 +302,7 @@ function renderBQ(ri) {
 // ============================================================================
 // ============================================================================
 // SECTION: NO ANSWER MENU: tap a team's name on a question row to open an inline menu
-// The menu holds Team Report and No answer. No answer scores 0 with no wager and counts as a response
+// The menu holds Team Report and No Answer. No Answer scores 0 with no wager and counts as a response
 // for the Unlock Next Question gate. It is stored as { noAnswer: true } in a Q1-4 slot or a wager
 // store; a Bonus (a plain 0-4 number) is stored as 0 plus rounds[ri].bonusNone[ti] = true.
 // The setters live in js/score-actions.js. Only one menu is open at a time (taMenuKey).
@@ -314,12 +314,12 @@ function taNameHtml(key, ti) {
   return `<span class="ta-name ta-name-clickable" role="button" tabindex="0" data-tak="${key}" aria-expanded="${open}" title="${esc(t.name || "Team " + (ti + 1))} \u2014 ${tapWord()} for team options" onclick="toggleTaMenu('${key}')">${esc(t.name || "T" + (ti + 1))}</span>`;
 }
 function taNoAnswerHtml() {
-  return `<span class="ta-noanswer" title="No answer: 0 points, no wager"><span aria-hidden="true">\u2014</span> No answer</span>`;
+  return `<span class="ta-noanswer" title="No Answer: 0 points, no wager"><span aria-hidden="true">\u2014</span> No Answer</span>`;
 }
 function taMenuHtml(ti, isNo, hasScore, toggleCall) {
   const name = esc(gameState.teams[ti].name || "Team " + (ti + 1));
   // The tail goes in a span so a phone can break the label onto a second line (see .ta-sub)
-  const label = isNo ? `Clear<span class="ta-sub"> no answer</span>` : hasScore ? `No answer<span class="ta-sub"> (replaces score)</span>` : "No answer";
+  const label = isNo ? `Clear<span class="ta-sub"> No Answer</span>` : hasScore ? `No Answer<span class="ta-sub"> (replaces score)</span>` : "No Answer";
   const anim = taMenuAnimate ? " ta-menu-in" : "";
   taMenuAnimate = false;
   return `<div class="sr-menu ta-menu${anim}" role="group" aria-label="Options for ${name}">

@@ -16,7 +16,7 @@ const ANNOUNCEMENTS = [
   {
     id: "prizes-charts-no-answer-2026-12-07",
     date: "Dec 7, 2026",
-    title: "New: Prizes, No answer, and Charts",
+    title: "New: Prizes, No Answer, and Charts",
     items: [
       {
         name: "Prizes",
@@ -27,12 +27,12 @@ const ANNOUNCEMENTS = [
         ],
       },
       {
-        name: "No answer",
-        text: "A team didn't bring up an answer? Marking their question \"No answer\" scores 0 and counts for unlocking the next question.",
+        name: "No Answer",
+        text: "A team didn't bring up an answer? Marking their question \"No Answer\" scores 0 and counts for unlocking the next question.",
         steps: [
-          { text: "Tap a team's name on a question. A menu opens under it.", img: "faq/screenshots/na-flow-menu", alt: "A team's menu open under its name, with the Team Report and No answer buttons" },
-          { text: "Tap No answer. The team shows No answer with 0 points.", img: "faq/screenshots/na-flow-result", alt: "A team row marked No answer with 0 points" },
-          { text: "To undo it, tap the name again and choose Clear no answer." },
+          { text: "Tap a team's name on a question. A menu opens under it.", img: "faq/screenshots/na-flow-menu", alt: "A team's menu open under its name, with the Team Report and No Answer buttons" },
+          { text: "Tap No Answer. The team shows No Answer with 0 points.", img: "faq/screenshots/na-flow-result", alt: "A team row marked No Answer with 0 points" },
+          { text: "To undo it, tap the name again and choose Clear No Answer." },
         ],
       },
       {

@@ -17,6 +17,11 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.138 - 2026-12-07
+
+- **Bell swing.** When there is an unread announcement, the bell swings twice and then rests; the dot stays. No motion if the device asks for reduced motion.
+- **No Answer** is capitalized in the app and FAQ (FAQ v1.123), with new screenshots.
+
 ## v23.137 - 2026-12-07
 
 - **Team menu hover.** The generic button hover fill no longer replaces the solid color on team menu buttons, which left labels such as Team Report unreadable. They now keep their color and darken slightly.

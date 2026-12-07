@@ -1,6 +1,6 @@
 // Removing teams: every per-team record is keyed by team INDEX, so removing one team must shift
 // every later team's records down by one (and leave earlier teams alone) in every place a score
-// can live: question wagers, Bonus, No answer marks, the Q5 wagers (Round 1 / 3, Halftime, Final),
+// can live: question wagers, Bonus, No Answer marks, the Q5 wagers (Round 1 / 3, Halftime, Final),
 // the craft prize winner, the Exclude Top setting, and the open-adjustment panels. Also covers
 // "delete teams with no score guess" and its two refusal cases.
 "use strict";
@@ -59,7 +59,7 @@ describe("Team removal reindexes every per-team record", () => {
     assert.deepEqual(after, before.slice(1));
   });
 
-  it("No answer marks follow their team", () => {
+  it("No Answer marks follow their team", () => {
     E(`gameState.rounds[0].questions[0][1] = { noAnswer: true }; gameState.rounds[0].questions[0][3] = { noAnswer: true };`);
     E("removeTeamAt(1)");
     assert.deepEqual(Object.keys(J("gameState.rounds[0].questions[0]")), ["2"], "Dee's mark moved from 3 to 2; Ben's went with Ben");

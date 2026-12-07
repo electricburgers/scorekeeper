@@ -20,7 +20,7 @@ function cycleW(ri, qi, ti, w) {
   if (questionLocked(ri, qi)) return showToast(questionLockedMessage(ri, qi));
   const q = gameState.rounds[ri].questions[qi];
   let a = q[ti] || {};
-  if (a.noAnswer) a = {}; // scoring the team normally replaces No answer
+  if (a.noAnswer) a = {}; // scoring the team normally replaces No Answer
   if (a.wager === w) {
     // same wager re-clicked: correct -> incorrect -> fully cleared (remove the slot entirely)
     if (a.correct === true) a.correct = false;
@@ -165,7 +165,7 @@ function setB(ri, ti, v) {
   if (bonusLocked(ri)) return showToast(bonusLockedMessage(ri));
   const none = bonusNoAnswer(ri, ti);
   if (gameState.rounds[ri].bonusNone) delete gameState.rounds[ri].bonusNone[ti];
-  // Tapping 0 on a No answer Bonus scores a real 0 (it is not "the same value again", so it must not clear)
+  // Tapping 0 on a No Answer Bonus scores a real 0 (it is not "the same value again", so it must not clear)
   const cur = none ? undefined : gameState.rounds[ri].bonus[ti];
   if (cur === v) {
     delete gameState.rounds[ri].bonus[ti];
@@ -302,7 +302,7 @@ function setFC(ti, v) {
 // ============================================================================
 function finishNoAnswer(ti, label, now) {
   taMenuKey = null;
-  announce(`${teamLabel(ti)}, ${label} ${now ? "marked no answer, 0 points" : "no answer cleared"}. Total ${grandTotal(ti)}`);
+  announce(`${teamLabel(ti)}, ${label} ${now ? "marked No Answer, 0 points" : "No Answer cleared"}. Total ${grandTotal(ti)}`);
   gameState.gameStarted = true;
   autosave();
   renderAll();
