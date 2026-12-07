@@ -17,6 +17,10 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.129 - 2026-12-07
+
+- **Tests only, no change in how the app works.** Refreshed the phone sample-game and Final Results team-menu screenshots (and the desktop menu ones) so the visual tests match the bell button and solid menu button colors from v23.127.
+
 ## v23.128 - 2026-12-07
 
 - **Tests only, no change in how the app works.** The Download PDF test now accepts the underscores WebKit puts in saved filenames, and the speed tests get a longer timeout and a 5 s theme-switch budget. Both made the v23.126 deploy fail on CI.
