@@ -2,6 +2,12 @@
 
 All notable changes to the Scorekeeper FAQ site are documented here.
 
+## [1.121] - 7 Dec 2026
+
+### Changed
+
+- Retook the No answer, Scores sheet menu and Final Results menu screenshots to show the current button colors.
+
 ## [1.120] - 6 Dec 2026
 
 ### Added
