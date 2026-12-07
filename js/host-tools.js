@@ -858,7 +858,7 @@ let chartSelection = null; // Set of team indices; null = pick the default on fi
 
 function chartDefaultSelection() {
   const top = ranked().map((r) => r.index);
-  return new Set(top.slice(0, 7));
+  return new Set(top.slice(0, 5));
 }
 
 function openProgressChart() {
@@ -868,6 +868,8 @@ function openProgressChart() {
   chartSelection = new Set(
     [...chartSelection].filter((i) => i < gameState.teams.length),
   );
+  // Never open on an empty chart: fall back to the top 5 so there is always something to see.
+  if (!chartSelection.size) chartSelection = chartDefaultSelection();
   o.classList.add("show");
   renderChartModal();
 }

@@ -17,6 +17,13 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.130 - 2026-12-07
+
+- **Announcements panel.** Entries are now a numbered list with the feature name in bold. No answer comes first, with a three-step flow and screenshots (`faq/screenshots/na-flow-*.webp`, dark and light, cropped from `no-answer*.webp`). Charts is second. `ANNOUNCEMENTS` entries take an `items` list (`name`, `text`, optional `steps` with `img` base path) as well as plain `body` text.
+- **Charts announcement** has a sample-game screenshot (`faq/screenshots/announce-charts*.webp`).
+- **Charts default.** Charts opens with the top 5 teams (was top 7), and an empty selection falls back to the top 5 on open.
+- **Bell icon.** The bell is 1.5em instead of 1em so it fills its button.
+
 ## v23.129 - 2026-12-07
 
 - **Tests only, no change in how the app works.** Refreshed the phone sample-game and Final Results team-menu screenshots (and the desktop menu ones) so the visual tests match the bell button and solid menu button colors from v23.127.
