@@ -325,7 +325,7 @@ test("js/app.js: Clear Session's button calls confirmClearSession(), not window.
 // elsewhere: sw.js's SHELL_FILES-on-disk test, and the onclick-function-existence test below,
 // both still cover it) and is still listed in sw.js's SHELL_FILES for offline coverage — just
 // exempted from THIS specific "must have a blocking <script> tag" check.
-const LAZY_LOADED_JS_FILES = new Set(["js/tutorial.js"]);
+const LAZY_LOADED_JS_FILES = new Set(["js/tutorial.js", "js/tutorial-steps.js"]);
 test("every top-level js/*.js file (excluding js/vendor/**, js/data/**, and lazy-loaded files) has a <script src> tag in index.html", () => {
   const jsFiles = fs
     .readdirSync(path.join(ROOT, "js"))
@@ -392,7 +392,7 @@ test("index.html: every onclick=\"fnName(...)\" call references a function defin
   const doc = loadDoc("index.html");
   // Every <script> the page loads (the app was split out of one js/app.js into several files; the
   // handlers an onclick="" calls can live in any of them) plus the lazy-loaded tutorial.
-  const declared = collectDeclaredFunctionNames(...appFiles(), "js/shared-ui.js", "js/tutorial.js");
+  const declared = collectDeclaredFunctionNames(...appFiles(), "js/shared-ui.js", "js/tutorial.js", "js/tutorial-steps.js");
 
   const missing = [];
   doc.querySelectorAll("[onclick]").forEach((el) => {

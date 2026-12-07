@@ -32,7 +32,7 @@ describe("v22.47 What's new", () => {
 
 describe("v22.47 closing tutorial steps and FAQ", () => {
   it("tutorial walks Winner Photos, then PDF, then Game Confirmation, matching the on-screen list", () => {
-    const src = read("js/tutorial.js");
+    const src = read("js/tutorial-steps.js");
     const iPhotos = src.indexOf("Step 2 opens the Winner Photos form");
     const iPdf = src.indexOf("to save a copy of the finished scoresheet");
     const iConfirm = src.indexOf("Step 4 opens the Game Confirmation form");

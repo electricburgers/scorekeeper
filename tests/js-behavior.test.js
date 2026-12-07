@@ -982,7 +982,7 @@ describe("Tutorial narration text", () => {
     const fs = require("fs");
     const path = require("path");
     const src = fs.readFileSync(
-      path.join(__dirname, "..", "js", "tutorial.js"),
+      path.join(__dirname, "..", "js", "tutorial-steps.js"),
       "utf8",
     );
     const textBlocks = [...src.matchAll(/text:\s*`([^`]*)`/g)].map((m) => m[1]);
