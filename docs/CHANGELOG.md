@@ -17,6 +17,10 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.126 - 2026-12-07
+
+- **Tests and docs only, no change in how the app works.** Browser tests now also run in WebKit (Safari's engine). CI runs the speed and screenshot tests in their own jobs, which don't block the deploy. The manual test checklist and Rivals notes were brought up to date, and the native iOS plan was dropped.
+
 ## v23.125 - 2026-12-07
 
 - **Tests only, no change to the app.** The Save/Load round-trip test now waits for the file to finish loading instead of a fixed 50 ms, which could fail on a busy machine.

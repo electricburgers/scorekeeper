@@ -3,6 +3,9 @@
 // e2e/visual.spec.js and run only on request (npm run test:visual).
 const { defineConfig } = require("@playwright/test");
 
+const desktop = { viewport: { width: 1280, height: 800 } };
+const phone = { viewport: { width: 390, height: 844 }, hasTouch: true };
+
 module.exports = defineConfig({
   testDir: "e2e",
   fullyParallel: true,
@@ -16,8 +19,12 @@ module.exports = defineConfig({
     url: "http://localhost:4173/index.html",
     reuseExistingServer: !process.env.CI,
   },
+  // WebKit is the engine behind Safari and every iPhone and iPad browser. It skips @visual (no
+  // WebKit baselines) and @perf (the CPU throttle is Chromium-only).
   projects: [
-    { name: "desktop", use: { viewport: { width: 1280, height: 800 } } },
-    { name: "phone", use: { viewport: { width: 390, height: 844 }, hasTouch: true } },
+    { name: "desktop", use: desktop },
+    { name: "phone", use: phone },
+    { name: "webkit-desktop", use: { ...desktop, browserName: "webkit" }, grepInvert: /@visual|@perf/ },
+    { name: "webkit-phone", use: { ...phone, browserName: "webkit" }, grepInvert: /@visual|@perf/ },
   ],
 });

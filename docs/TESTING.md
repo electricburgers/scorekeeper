@@ -2,13 +2,10 @@
 
 Automated tests first, then a manual QA checklist for what a script can't judge. Run
 `npm test` and `npm run test:e2e` before the manual cases; they are fast and repeatable. The
-manual cases below were written against v10.38 and have not been re-verified one by one, so some
-describe UI that has since been renamed or removed (flagged inline where found). Treat them as the
-slower, human-judgment checks (visual legibility, gesture feel, cross-device behavior) rather than a
-duplicate of the automated suites. This is a static HTML/CSS/JS app with no build step. Run the
-**Desktop** cases in a normal browser window (≥1024px wide) and the **Mobile** cases on an
-actual phone or a resized/emulated viewport (≤430px wide). Cases marked **Both** should be run
-once on each.
+manual cases are the slower, human-judgment checks (visual legibility, gesture feel,
+cross-device behavior). This is a static HTML/CSS/JS app with no build step. Run the
+**Desktop** cases in a window wider than 1024px and the **Mobile** cases on an actual phone or an
+emulated viewport (≤430px wide). Cases marked **Both** should be run once on each.
 
 Legend: **Platform** = Desktop / Mobile / Both.
 
@@ -24,7 +21,7 @@ node --test tests/unit-score-accuracy.test.js tests/integration-score-accuracy.t
 node --test tests/score-calculations.test.js                # random games checked against an independent oracle
 node --test --test-name-pattern="Theme Night" tests/integration-score-accuracy.test.js   # one test by name
 npm run lint                                                # JS, CSS and HTML lint
-npm run test:e2e                                            # real-browser tests (Playwright; first run: npx playwright install chromium)
+npm run test:e2e                                            # real-browser tests (Playwright; first run: npx playwright install chromium webkit)
 npm run test:visual                                         # light/dark screenshot diff (sample game, and Final Results with a menu open); refresh with -- --update-snapshots
 npm run test:perf                                           # timed real-browser budgets (CPU slowed 4x, one worker)
 node --test tests/property-ranking.test.js                  # random games: ranking and place invariants
@@ -49,8 +46,10 @@ list. Run any one with `node --test tests/<file>.test.js`, or one test by name w
 
 ### Real-browser specs (`e2e/`)
 
-`npm run test:e2e` runs each spec at a desktop (1280×800) and a phone (390×844, touch) viewport.
-Use it for what jsdom can't check: layout, scroll position, painted colors, the service worker,
+`npm run test:e2e` runs each spec at a desktop (1280×800) and a phone (390×844, touch) viewport,
+in both Chromium and WebKit (Safari's engine). `@visual` and `@perf` run in Chromium only. In CI
+they have their own jobs, which report a failure without blocking the deploy.
+Use these for what jsdom can't check: layout, scroll position, painted colors, the service worker,
 downloads and real storage.
 
 | Spec | Covers |
@@ -66,19 +65,18 @@ downloads and real storage.
 | `a11y-axe.spec.js` | axe-core WCAG A/AA scan: both themes, all color-vision modes, Settings, confirm dialog |
 | `a11y-wcag.spec.js` | reflow, text spacing, focus, target size, keyboard, dialogs, status messages, motion, forced colors |
 | `resilience.spec.js` | blocked or full storage, damaged saves, odd names, 60 teams, offline, no outside requests |
-| `visual.spec.js` | `@visual` screenshots; run only with `npm run test:visual` (macOS snapshots, not in CI) |
+| `visual.spec.js` | `@visual` screenshots; run only with `npm run test:visual` (macOS snapshots; CI runs them on a macOS runner) |
 | `perf.spec.js` | `@perf` timings for a 60-team game: load, render, tap, save, report, theme, resume, PDF; run only with `npm run test:perf` |
 
 A test marked `test.fail(..., "KNOWN: ...")` or `{ todo: "KNOWN: ..." }` records a real bug that is
 not fixed yet; remove the mark with the fix.
 
-The score-accuracy files check totals in the sidebar, Final Results, Team Report, CSV rows
+The score-accuracy files check totals in the sidebar, Final Results, Team Report, export data rows
 and PDF standings against hand-computed numbers, in all four game modes.
 
 ## Event Details & Location Field
 
-1. **(Both)** Open the app — the section previously called "Session Info" now reads
-   **Event Details**.
+1. **(Both)** Open the app — the first section reads **Event Details**.
 2. **(Both)** Click into the Location field and start typing "cap" — a native dropdown
    appears listing "Capital Craft East Hanover" and "Capital Craft Green brook".
 3. **(Both)** Select "Village Saloon" from the dropdown — the input fills with the exact
@@ -86,12 +84,10 @@ and PDF standings against hand-computed numbers, in all four game modes.
 4. **(Both)** Type a venue not on the list (e.g. "My Backyard BBQ") and tab out — the value
    is accepted, no validation error appears, and it persists after a page reload.
 5. **(Both)** Confirm the value typed/selected in Location is what appears in the exported
-   CSV/PDF `Location` field (Game Submission section).
+   PDF scoresheet (Game Submission section).
 6. **(Both)** Clear the Location field entirely and tab out — field stays empty, no console
    errors.
-7. **(Both)** Switch through every theme (Dark, Light — via Settings → Theme; "High-Contrast
-   Dark/Light" were renamed to plain Dark/Light once that became the only theme pair) and
-   confirm the Location field's dropdown chevron and
+7. **(Both)** Switch through every theme (Dark, Light — via Settings → Theme) and confirm the Location field's dropdown chevron and
    text color remain legible (not black-on-black or white-on-white) in each.
 8. **(Desktop)** Tab to the Location field via keyboard only (no mouse) — the dropdown is
    reachable and navigable with arrow keys + Enter.
@@ -149,29 +145,30 @@ and PDF standings against hand-computed numbers, in all four game modes.
 
 ## Craft Prize Drawing
 
-28. **(Both)** With teams scored, click "🥁 Choose Craft Prize Winner" — the drumroll
-    animation runs and audio plays (where supported) for the configured duration.
+28. **(Both)** With teams scored, tap **Choose Craft Prize Winner**, then **Start Drumroll** —
+    the countdown runs and audio plays.
 29. **(Both)** After the drawing completes, a winner is shown with a "🏆 … won!" banner and a
     **Clear** button next to it.
 30. **(Both)** Click **Clear** — a confirmation prompt appears; confirming resets
-    `craftPrizeWinner` to null, unchecks every team's `craftPrize` flag, and re-shows the
-    "🥁 Choose Craft Prize Winner" button.
+    `craftPrizeWinner` to null, unchecks every team's `craftPrize` flag, and makes the
+    draw button available again.
 31. **(Both)** After clearing, run the drawing again — a new (potentially different) winner
     can be chosen without needing a page reload.
 32. **(Both)** Dismiss the Clear confirmation prompt (Cancel) — the existing winner and
     script remain unchanged.
-33. **(Both)** Change "Exclude Top" to exclude more teams than exist — the draw button
-    disables with no eligible pool instead of crashing.
+33. **(Both)** Raise **Exclude Top** as far as it goes — it stops before covering every team. With
+    every other team paused, the draw button is disabled and a note says why.
 
-## Game Submission (Download Scoresheet / Submit Results)
+## Game Submission
 
-34. **(Both)** Export PDF — the scoresheet PDF downloads, and the printed "** DIFF is minus
-    Bonuses" note is visible near the DIFF column header.
-36. **(Both)** Click "📷 Photos" (left of PDF) — opens `form.jotform.com/263015326852050` in new tab; app tab stays open. After export, the "Export complete" prompt also shows an "Upload photos from tonight first" link.
-36b. **(Both)** Click "🔗 Game Confirmation" — it opens `form.jotform.com/261746701455055` in a
-    new tab; the Scorekeeper app tab remains open and unaffected.
-37. **(Both)** After any export, confirm the "Export complete. Clear session?" prompt appears
-    and both "Yes" and "No" behave correctly.
+34. **(Both)** The section lists four steps: Save a Scoresheet backup (Optional), Submit the
+    winners' names and photos, Save the Scoresheet, Submit your Game Confirmation.
+35. **(Both)** Tap **Download PDF** — the scoresheet downloads and its note about Diff and bonuses
+    is visible.
+36. **(Both)** Tap **Open the Winner Photos Form** and **Open the Game Confirmation Form** — each
+    opens its Jotform page in a new tab and the app tab stays as it was.
+37. **(Both)** After tapping the Game Confirmation step, the prompt to clear the scoresheet
+    appears. Keeping it changes nothing; clearing without a saved backup asks again first.
 
 ## Settings & Themes
 
@@ -187,13 +184,13 @@ and PDF standings against hand-computed numbers, in all four game modes.
 42. **(Mobile)** Install the app to the home screen on an iPhone with a Dynamic Island/notch
     — the header (Score Keeper title, Save/Load/Settings buttons) is not clipped by the
     notch.
-43. **(Mobile)** With the Scores sidebar minimized, confirm the "📊 SCORES ▲" bar is fully
-    visible above the home-indicator area, not partially clipped.
-44. **(Mobile)** Expand the Scores sidebar to its max height (50vh) and scroll — content
-    scrolls internally without the page double-scrolling.
+43. **(Mobile)** With the Scores sheet closed, confirm the scores bar at the bottom is fully
+    visible above the home-indicator area, not clipped.
+44. **(Mobile)** Open the Scores sheet — it reaches up to just under the header, and its list
+    scrolls without the page behind it scrolling.
 45. **(Mobile)** Rotate the device/viewport between portrait and landscape — layout
     reflows without leaving dead space or clipped controls.
-46. **(Desktop)** Resize the browser window down to ~900px width — the layout switches from
+46. **(Desktop)** Resize the browser window down to below 768px width — the layout switches from
     the two-column desktop layout to the stacked mobile layout at the expected breakpoint.
 47. **(Desktop)** Drag the column resize handle between the main content and the Scores
     sidebar — the sidebar resizes smoothly and respects its min/max width.

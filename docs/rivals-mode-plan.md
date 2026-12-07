@@ -1,6 +1,6 @@
 # Revolution Rivals mode: reuse assessment and plan
 
-Status: plan only, no code changed. Written against v21.62.
+Status: **shipped.** Kept as a record of the design decisions. It was written against v21.62, before the work, so it describes some things that have since changed (XLSX export has been removed). The code and [CHANGELOG](CHANGELOG.md) are current.
 
 ## TL;DR
 

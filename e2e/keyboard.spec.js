@@ -4,7 +4,7 @@ const { test, expect } = require("@playwright/test");
 const { startGame, row, answer } = require("./helpers/game");
 
 test.beforeEach(async ({ page }, testInfo) => {
-  test.skip(testInfo.project.name !== "desktop", "keyboard shortcuts are desktop-only");
+  test.skip(!testInfo.project.name.endsWith("desktop"), "keyboard shortcuts are desktop-only");
   page.on("pageerror", (e) => {
     throw e;
   });

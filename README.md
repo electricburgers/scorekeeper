@@ -2,7 +2,7 @@
 
 A live scoring tool for trivia nights. It is a static, no-build-step web app in plain HTML, CSS and JavaScript. It runs in any modern browser, on phones, tablets and desktops, and installs as a PWA.
 
-**Current version:** v23.125 (2026-12-07). See the [CHANGELOG](docs/CHANGELOG.md).
+**Current version:** v23.126 (2026-12-07). See the [CHANGELOG](docs/CHANGELOG.md).
 **Live site:** <https://scorekeeper.revolutionontap.com/> (the host's name for it is "AutoScore Scorekeeper"; the [FAQ & Tips](faq/index.html) site lives under `/faq/`).
 
 ## What it does
@@ -65,8 +65,9 @@ Then open `http://localhost:8000/index.html`. Any other static server works too.
 | `fonts/`, `icons/` | Self-hosted Inter and Space Grotesk (no Google Fonts request) and the app icons. |
 | `sw.js`, `manifest.json`, `version.json` | Service worker (offline), PWA manifest, and the version file the app checks for stale builds. |
 | `faq/` | Standalone FAQ & Tips site with its own `CHANGELOG.md` and version. |
-| `docs/` | [ARCHITECTURE](docs/ARCHITECTURE.md), [CHANGELOG](docs/CHANGELOG.md), [TESTING](docs/TESTING.md) (manual QA checklist), the Quick-Start guide and planning notes (`rivals-mode-plan.md`, `native-ios-plan.md`). |
+| `docs/` | [ARCHITECTURE](docs/ARCHITECTURE.md), [CHANGELOG](docs/CHANGELOG.md), [TESTING](docs/TESTING.md) (manual QA checklist), the Quick-Start guide and the Rivals design notes (`rivals-mode-plan.md`). |
 | `tests/` | Node test suite that runs the real page in jsdom. |
+| `e2e/` | Playwright browser tests (Chromium and WebKit). |
 | `.github/workflows/` | GitHub Pages deploy workflow. |
 
 ## Deployment
