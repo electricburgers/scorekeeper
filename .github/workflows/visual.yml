@@ -1,0 +1,18 @@
+name: Visual
+# Screenshot comparison for pushes to main. Kept apart from pages.yml so a slow or queued macOS
+# runner never holds the deploy run open; it reports a failure without blocking the deploy.
+on: { push: { branches: [main] }, workflow_dispatch: {} }
+permissions: { contents: read }
+jobs:
+  visual:
+    runs-on: macos-latest # the baselines are macOS screenshots
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx playwright install chromium
+      - run: npm run test:visual
+      - if: failure()
+        uses: actions/upload-artifact@v7
+        with: { name: visual-results, path: test-results/ }

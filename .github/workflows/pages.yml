@@ -18,8 +18,9 @@ jobs:
       - if: failure()
         uses: actions/upload-artifact@v7
         with: { name: playwright-results, path: test-results/ }
-  # Timings and screenshots vary between machines, so these report a failure without holding
-  # back the deploy (nothing "needs" them).
+  # Timings vary between machines, so this reports a failure without holding back the deploy
+  # (nothing "needs" it). The macOS screenshot check runs in visual.yml so a queued macOS runner
+  # can't keep this run open (a run's failed jobs can only be re-run once the whole run is done).
   perf:
     runs-on: ubuntu-latest
     steps:
@@ -29,18 +30,6 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npm run test:perf
-  visual:
-    runs-on: macos-latest # the baselines are macOS screenshots
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with: { node-version: 22, cache: npm }
-      - run: npm ci
-      - run: npx playwright install chromium
-      - run: npm run test:visual
-      - if: failure()
-        uses: actions/upload-artifact@v7
-        with: { name: visual-results, path: test-results/ }
   deploy:
     needs: test
     runs-on: ubuntu-latest
@@ -48,7 +37,10 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: actions/configure-pages@v6
+      # Named per attempt: re-running a run keeps the earlier attempt's artifact, and two artifacts
+      # called github-pages make deploy-pages fail. Still prefer "Re-run failed jobs".
       - uses: actions/upload-pages-artifact@v5
-        with: { path: . }
+        with: { path: ., name: "github-pages-${{ github.run_attempt }}" }
       - id: d
         uses: actions/deploy-pages@v5
+        with: { artifact_name: "github-pages-${{ github.run_attempt }}" }

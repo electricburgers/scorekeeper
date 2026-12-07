@@ -1,6 +1,6 @@
 name: CI
-# Pushes to main run the same checks inside pages.yml, where they gate the deploy, so this one
-# only covers pull requests.
+# Pushes to main run the same checks inside pages.yml (they gate the deploy) and visual.yml, so
+# this one only covers pull requests.
 on:
   pull_request: {}
 permissions: { contents: read }
