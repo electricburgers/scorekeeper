@@ -17,6 +17,10 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.122 - 2026-12-07
+
+- **Tests and code layout only, no change in the app.** New real-browser tests cover the No answer menu (open and close, stays on screen, scores 0, Clear, unlocks the next question, Team Report, keyboard) and the guided tour (first-run card, start, skip, back, and every step's callout and spotlight on screen at desktop and phone sizes). `docs/TESTING.md` was brought up to date. The tour's step table moved out of `js/tutorial.js` into `js/tutorial-steps.js`; both load together the first time the tour starts and are precached for offline use.
+
 ## v23.121 - 2026-12-06
 
 - **Tests only, no change to the app.** The Final Results team menu now has tests for its slide animation, row colors and zebra order, keyboard use, focus, the craft drumroll, and removing a team with the menu open. A new real-browser spec checks that the page does not jump and that the menu row matches the tapped row's color. New light and dark screenshots cover an open menu, and the desktop sample-game screenshots were refreshed for the AUTOSCORE subtitle in the header.
