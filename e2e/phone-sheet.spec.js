@@ -3,7 +3,7 @@ const { test, expect } = require("@playwright/test");
 const { startGame } = require("./helpers/game");
 
 test.beforeEach(async ({ page }, testInfo) => {
-  test.skip(testInfo.project.name !== "phone", "bottom sheet is phone-only");
+  test.skip(!testInfo.project.name.endsWith("phone"), "bottom sheet is phone-only");
   page.on("pageerror", (e) => {
     throw e;
   });

@@ -14,8 +14,31 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm test
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chromium webkit
       - run: npm run test:e2e
       - if: failure()
         uses: actions/upload-artifact@v7
         with: { name: playwright-results, path: test-results/ }
+  # Timings and screenshots vary between machines, so these report a failure without holding
+  # back the deploy (nothing "needs" them).
+  perf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:perf
+  visual:
+    runs-on: macos-latest # the baselines are macOS screenshots
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx playwright install chromium
+      - run: npm run test:visual
+      - if: failure()
+        uses: actions/upload-artifact@v7
+        with: { name: visual-results, path: test-results/ }
