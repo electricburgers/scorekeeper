@@ -2959,10 +2959,10 @@ html:has(.audit-overlay.show),html:has(.audit-overlay.show) body{overflow:hidden
    labels next to them) line up consistently instead of drifting with proportional-font kerning. */
 .final-table td.fr-guess,.final-table td.fr-diff{color:var(--text-secondary);font-weight:600;font-family:var(--font-display)}
 .final-table tbody tr:last-child td{border-bottom:none}
-.final-table tr.fr-menu-tr{cursor:default;background:none}
+.final-table tr.fr-menu-tr{cursor:default}
 .final-table tr.fr-menu-tr td{text-align:left;padding-top:0;padding-bottom:0}
 .final-table .fr-menu{padding-bottom:11px}
-.final-table tbody tr:nth-child(even):not(.fr-tie):not(.fr-gold):not(.fr-silver):not(.fr-bronze){background:var(--row-stripe)}
+.final-table tbody tr.fr-alt:not(.fr-tie):not(.fr-gold):not(.fr-silver):not(.fr-bronze){background:var(--row-stripe)}
 .final-table tr.fr-tie{background:color-mix(in srgb,var(--accent-gold) 13%,transparent)}
 .final-table tr.fr-tie td{border-bottom-color:var(--accent-gold)}
 /* Light theme used to match the timer pause button's solid --accent-gold/--on-accent-gold fill

@@ -17,6 +17,10 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.120 - 2026-12-06
+
+- **Final Results menu.** Tapping a team's name no longer makes the page jump: the menu row is added and removed in place instead of redrawing the table. The menu now takes the zebra, tie or medal color of the row you tapped, and the zebra stripes below it keep their order.
+
 ## v23.119 - 2026-12-06
 
 - **Final Results menu.** The team menu now slides open and closed like the ones in the questions and the Scores sidebar, and the table no longer jumps when it closes. It is skipped with reduced motion.
