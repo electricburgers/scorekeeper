@@ -26,6 +26,7 @@ node --test --test-name-pattern="Theme Night" tests/integration-score-accuracy.t
 npm run lint                                                # JS, CSS and HTML lint
 npm run test:e2e                                            # real-browser tests (Playwright; first run: npx playwright install chromium)
 npm run test:visual                                         # light/dark screenshot diff (sample game, and Final Results with a menu open); refresh with -- --update-snapshots
+npm run test:perf                                           # timed real-browser budgets (CPU slowed 4x, one worker)
 node --test tests/property-ranking.test.js                  # random games: ranking and place invariants
 node --test tests/fuzz-import.test.js                       # malformed saves and oversized files
 node --test tests/xss.test.js                               # attack strings in every text field
@@ -66,6 +67,7 @@ downloads and real storage.
 | `a11y-wcag.spec.js` | reflow, text spacing, focus, target size, keyboard, dialogs, status messages, motion, forced colors |
 | `resilience.spec.js` | blocked or full storage, damaged saves, odd names, 60 teams, offline, no outside requests |
 | `visual.spec.js` | `@visual` screenshots; run only with `npm run test:visual` (macOS snapshots, not in CI) |
+| `perf.spec.js` | `@perf` timings for a 60-team game: load, render, tap, save, report, theme, resume, PDF; run only with `npm run test:perf` |
 
 A test marked `test.fail(..., "KNOWN: ...")` or `{ todo: "KNOWN: ..." }` records a real bug that is
 not fixed yet; remove the mark with the fix.
