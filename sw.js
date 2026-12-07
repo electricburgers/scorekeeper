@@ -79,7 +79,7 @@ const SHELL_FILES=['./','./index.html','./manifest.json','./icons/icon-192.png',
   // v19.54 lazy-loads this on first Take the Tour click (loadTutorialLib(), js/app.js) rather
   // than a blocking <script> tag — kept here anyway, same as the export libs already were as of
   // v19.51, so a host that has taken the tour once is still covered offline after that.
-  './js/tutorial.js',
+  './js/tutorial.js','./js/tutorial-steps.js',
   // Lazy-loaded by js/export.js on first PDF export — see the v13 note above — but still
   // precached here so that first export works offline too, not just every one after it.
   './js/vendor/jspdf.min.js',

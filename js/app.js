@@ -754,7 +754,7 @@ function startNewGame() {
 let tutorialLibPromise = null;
 function loadTutorialLib() {
   if (!tutorialLibPromise) {
-    tutorialLibPromise = loadScriptOnce("js/tutorial.js").catch((err) => {
+    tutorialLibPromise = Promise.all(["js/tutorial-steps.js", "js/tutorial.js"].map(loadScriptOnce)).catch((err) => {
       tutorialLibPromise = null;
       throw err;
     });

@@ -58,7 +58,7 @@ Then open `http://localhost:8000/index.html`. Any other static server works too.
 | `js/storage.js` | Autosave, rolling backups, save/load, import, team-name history and sample games. |
 | `js/host-tools.js` | Charts, keyboard shortcuts and the backups dialog. |
 | `js/export.js`, `js/craft-prize.js`, `js/team-audit.js`, `js/question-timer.js` | PDF export, Craft Prize drawing and drumroll, Team Report, and the timer. |
-| `js/tutorial.js`, `js/tutorial-firstrun.js`, `js/content.js` | Guided tour and shared text. |
+| `js/tutorial.js`, `js/tutorial-steps.js`, `js/tutorial-firstrun.js`, `js/content.js` | Guided tour and shared text. |
 | `js/confirm-dialog.js`, `js/dom-utils.js`, `js/icons.js`, `js/shared-ui.js` | Shared UI helpers (also used by the FAQ). |
 | `js/vendor/` | The bundled jsPDF library. |
 | `assets/audio/` | Drumroll start / loop / end and horn WAV clips. |
