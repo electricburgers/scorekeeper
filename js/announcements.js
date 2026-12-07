@@ -27,7 +27,7 @@ const ANNOUNCEMENTS = [
       },
       {
         name: "No answer",
-        text: "Nobody got a question, or you skipped it? It scores 0 and unlocks the next question.",
+        text: "A team didn't bring up an answer? Marking their question \"No answer\" scores 0 and counts for unlocking the next question.",
         steps: [
           { text: "Tap a team's name on a question. A menu opens under it.", img: "faq/screenshots/na-flow-menu", alt: "A team's menu open under its name, with the Team Report and No answer buttons" },
           { text: "Tap No answer. The team shows No answer with 0 points.", img: "faq/screenshots/na-flow-result", alt: "A team row marked No answer with 0 points" },
