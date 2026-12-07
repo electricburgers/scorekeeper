@@ -2,6 +2,12 @@
 
 All notable changes to the Scorekeeper FAQ site are documented here.
 
+## [1.122] - 7 Dec 2026
+
+### Changed
+
+- Retook the app screenshots, including the What's new panel's, in dark and light to match the current app.
+
 ## [1.121] - 7 Dec 2026
 
 ### Changed
