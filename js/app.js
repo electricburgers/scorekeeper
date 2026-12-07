@@ -79,8 +79,8 @@ const FIELD_MAX = {
   locale: 35,
 };
 const LOCK_BADGE_SVG = '<svg class="icon-ui" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="16" height="11" x="4" y="11" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
-const APP_VERSION = "v23.122"; // #Version Number — bump this manually when you release a new build
-const APP_VERSION_DATE = "Dec 7, 2026 1:41 AM"; // #Version Date — bump alongside APP_VERSION so folks can spot a stale build
+const APP_VERSION = "v23.123"; // #Version Number — bump this manually when you release a new build
+const APP_VERSION_DATE = "Dec 7, 2026 6:18 AM"; // #Version Date — bump alongside APP_VERSION so folks can spot a stale build
 // version.json (repo root) mirrors these two — see checkForUpdate() below for why, and bump it
 // in the same commit as these two or the update-available check starts lying: it'd either miss
 // a real new release (version.json still saying the old version) or nag a host running the
@@ -226,6 +226,18 @@ document.addEventListener("keydown", (e) => {
   if (e.target.closest("button,a,input,textarea,select") ) return;
   e.preventDefault();
   el.click();
+});
+
+// On phones the timer and scores dock is fixed over the bottom of the page, and the browser's own
+// focus scrolling doesn't know that. After a Tab, lift the focused control above it (WCAG 2.4.11).
+// Keyboard only: doing this on a tap would move the page under the host's finger.
+document.addEventListener("keyup", (e) => {
+  if (e.key !== "Tab") return;
+  const el = document.activeElement;
+  const dock = document.querySelector(".mobile-bottom-dock");
+  if (!el || !dock || !el.closest("#mainContent") || getComputedStyle(dock).display === "none") return;
+  const covered = el.getBoundingClientRect().bottom - dock.getBoundingClientRect().top;
+  if (covered > 0) window.scrollBy(0, covered + 8);
 });
 
 // Screen-reader announcements for things that change on screen without moving focus — scoring a

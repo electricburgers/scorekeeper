@@ -59,7 +59,10 @@ const TRStore = (function () {
     setItem: (k, v) => {
       try {
         backing.setItem(k, v);
-      } catch (e) {}
+        return true;
+      } catch (e) {
+        return false; // full or revoked; callers that must not fail silently check this
+      }
     },
     removeItem: (k) => {
       try {
@@ -75,6 +78,7 @@ const TRStore = (function () {
 // string itself, not a cached copy, means a cleared/removed key or another tab's write can never
 // leave a stale "already saved" flag behind. The stringify stays: state is a few KB, and it's the
 // only way to know whether anything changed.
+let saveFailureShown = false; // one warning per run of failures, not one per tap
 function persistGameStateNow() {
   let json = JSON.stringify(gameState);
   if (TRStore.getItem(STORAGE_KEY) !== json) {
@@ -82,7 +86,10 @@ function persistGameStateNow() {
     // a no-op autosave still skips the write and the stamp.
     stampSave();
     json = JSON.stringify(gameState);
-    TRStore.setItem(STORAGE_KEY, json);
+    const saved = TRStore.setItem(STORAGE_KEY, json);
+    if (!saved && !saveFailureShown)
+      showToast("Couldn\u2019t save: this browser\u2019s storage is full or blocked. Tap Save to keep a backup file.", 12000);
+    saveFailureShown = !saved;
   }
   return json;
 }
@@ -115,7 +122,7 @@ const BACKUP_KEY = "trivRev6_backups",
 // Questions (Q1-4 of every round) that every non-paused team has a wager AND a result for.
 // Pure on a state object so it works on a stored snapshot as well as the live gameState.
 function completedQuestions(st) {
-  if (!st || !st.teams || !st.rounds) return 0;
+  if (!st || !Array.isArray(st.teams) || !Array.isArray(st.rounds)) return 0;
   const active = st.teams.reduce((n, t) => n + (t && t.paused ? 0 : 1), 0);
   if (!active) return 0;
   let done = 0;
@@ -135,7 +142,7 @@ function completedQuestions(st) {
 }
 // Teams with at least one scored answer (a wager or a result) in any Q1-4 of any round.
 function scoredTeamCount(st) {
-  if (!st || !st.teams || !st.rounds) return 0;
+  if (!st || !Array.isArray(st.teams) || !Array.isArray(st.rounds)) return 0;
   let n = 0;
   for (let ti = 0; ti < st.teams.length; ti++) {
     let any = false;

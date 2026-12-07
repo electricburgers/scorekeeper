@@ -2,7 +2,7 @@
   "name": "scorekeeper",
   "version": "1.0.0",
   "private": true,
-  "description": "Live trivia night scorekeeping \u2014 a static, no-build-step app served as plain HTML/CSS/JS. This file exists for dev-time tooling only (lint/test); nothing here is required to run or deploy the app itself.",
+  "description": "Live trivia night scorekeeping — a static, no-build-step app served as plain HTML/CSS/JS. This file exists for dev-time tooling only (lint/test); nothing here is required to run or deploy the app itself.",
   "scripts": {
     "lint": "npm run lint:js && npm run lint:css && npm run lint:html",
     "lint:js": "eslint .",
@@ -14,6 +14,7 @@
     "test:all": "npm run lint && npm test && npm run test:e2e"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.65.2",
     "eslint": "^9.0.0",
     "html-validate": "^8.0.0",

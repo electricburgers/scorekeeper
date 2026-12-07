@@ -1008,7 +1008,7 @@ body.col-resizing *{cursor:col-resize!important;user-select:none!important}
 [data-theme="light"][data-cb="1"][data-mode="regular"]{--mode-accent:#c76b00}
 [data-theme="light"][data-cb="1"][data-mode="theme"]{--mode-accent:#0a6fe0}
 [data-theme="light"][data-cb="1"][data-mode="tune"]{--mode-accent:#c4177f}
-[data-theme="light"][data-cb="1"][data-mode="rivals"]{--mode-accent:#00806a}
+[data-theme="light"][data-cb="1"][data-mode="rivals"]{--mode-accent:#3d2c8d}
 [data-theme="light"][data-cb="2"][data-mode="regular"]{--mode-accent:#d6007f}
 [data-theme="light"][data-cb="2"][data-mode="theme"]{--mode-accent:#c4510a}
 [data-theme="light"][data-cb="2"][data-mode="tune"]{--mode-accent:#00946a}
@@ -1726,6 +1726,8 @@ body.col-resizing *{cursor:col-resize!important;user-select:none!important}
    constant and only ever swapping the COLOR means completing a round never moves anything. */
 .section-header{display:flex;align-items:center;justify-content:flex-start;gap:8px;padding:12px 14px;cursor:pointer;user-select:none;transition:var(--transition);border-left:6px solid var(--mode-accent,transparent);background:var(--bg-card-alt)}
 .section-header:hover{background:var(--bg-hover)}
+/* Teams only: the fold control is its own element so the sort buttons aren't nested inside a button. */
+.section-toggle{display:flex;flex:1;align-items:center;gap:8px;min-width:0;min-height:24px}
 .section-header h2{font-family:var(--font-display);font-size:1rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;display:flex;align-items:center;flex-wrap:wrap;gap:4px}
 .section-header .chevron{transition:transform .3s;color:var(--text-muted);font-size:1.1rem;flex-shrink:0}
 .section.collapsed .section-body{display:none}
@@ -1975,6 +1977,10 @@ input.at-limit,textarea.at-limit{border-color:var(--accent-orange);box-shadow:0 
    green (much darker, and greens/blues that DO collapse for a tritanope still separate on
    lightness here), from rl-2's pink (long- vs short-wavelength), and from rl-4's lavender (darker
    and bluer, not violet). Text clears >=7:1 on both the wash and the card in both themes. */
+/* Light: the pill's own wash sits on a tinted header, which left these at 4.2-4.4:1. Darken the text. */
+[data-theme="light"] .rl-1{color:color-mix(in srgb,var(--txt-cyan) 82%,#000)}
+[data-theme="light"] .rl-2{color:color-mix(in srgb,var(--txt-magenta) 82%,#000)}
+[data-theme="light"] .rl-3{color:color-mix(in srgb,var(--badge-gold-fg) 82%,#000)}
 [data-theme="dark"][data-cb="2"] .rl-3{background:rgba(60,110,235,.24);color:#8fb2f7}
 [data-theme="light"][data-cb="2"] .rl-3{background:rgba(30,70,180,.15);color:#234690}
 /* line-height:1 keeps the taller 1rem badge from adding extra height to its header row —
