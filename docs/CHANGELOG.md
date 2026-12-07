@@ -17,6 +17,11 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.134 - 2026-12-07
+
+- **Announcements panel** remembers its scroll position (`trivRev6_announcements_scroll`), and opens at the top the first time or when there is a new entry. Title has an Oxford comma.
+- **No answer button** is solid red with a white dashed border. Retook `na-flow-menu*.webp`.
+
 ## v23.133 - 2026-12-07
 
 - **Announcements panel.** Reworded the No answer description: it is for a team that did not bring up an answer.

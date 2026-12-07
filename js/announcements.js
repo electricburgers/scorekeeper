@@ -11,11 +11,12 @@
 "use strict";
 
 const ANNOUNCEMENTS_KEY = "trivRev6_announcements";
+const ANNOUNCEMENTS_SCROLL_KEY = "trivRev6_announcements_scroll";
 const ANNOUNCEMENTS = [
   {
     id: "prizes-charts-no-answer-2026-12-07",
     date: "Dec 7, 2026",
-    title: "New: Prizes, No answer and Charts",
+    title: "New: Prizes, No answer, and Charts",
     items: [
       {
         name: "Prizes",
@@ -45,6 +46,9 @@ const ANNOUNCEMENTS = [
 ];
 
 let announcementsOpener = null;
+// Where the panel should be while its screenshots are still loading (the panel is too short to
+// scroll there until they arrive). null once the user has taken over.
+let announcementsScrollTarget = null;
 // Decided once, here, before js/app.js starts up and saves prefs for the first time: saved prefs
 // already present means a returning visitor.
 const announcementsReturning = TRStore.getItem(PREFS_KEY) !== null;
@@ -88,11 +92,34 @@ function addShots(parent, base, alt) {
     parent.append(img);
   });
 }
+function releaseAnnouncementsScroll() {
+  announcementsScrollTarget = null;
+}
+function announcementsPanel() {
+  return document.querySelector("#announcementsOverlay .announcements-modal");
+}
+function applyAnnouncementsScroll() {
+  const panel = announcementsPanel();
+  if (panel && announcementsScrollTarget !== null) panel.scrollTop = announcementsScrollTarget;
+}
+function saveAnnouncementsScroll() {
+  const overlay = document.getElementById("announcementsOverlay");
+  if (!overlay || !overlay.classList.contains("show")) return;
+  const top = announcementsScrollTarget ?? announcementsPanel().scrollTop;
+  try {
+    TRStore.setItem(ANNOUNCEMENTS_SCROLL_KEY, String(Math.round(top)));
+  } catch (e) {
+    /* storage full or blocked: the panel just opens at the top */
+  }
+}
 function openAnnouncements() {
   const overlay = document.getElementById("announcementsOverlay");
   if (!overlay) return;
   const seen = readSeenAnnouncements() || [];
   const list = document.getElementById("announcementsList");
+  // First time, or something new to read: start at the top. Otherwise go back to where they were.
+  const hasNew = ANNOUNCEMENTS.some((a) => !seen.includes(a.id));
+  announcementsScrollTarget = hasNew ? 0 : Number(TRStore.getItem(ANNOUNCEMENTS_SCROLL_KEY)) || 0;
   list.textContent = "";
   ANNOUNCEMENTS.forEach((a) => {
     const item = document.createElement("div");
@@ -136,19 +163,28 @@ function openAnnouncements() {
   });
   announcementsOpener = document.activeElement;
   overlay.classList.add("show");
-  document.getElementById("announcementsClose").focus();
+  // preventScroll: the button is at the bottom, and focusing it would scroll the panel there.
+  document.getElementById("announcementsClose").focus({ preventScroll: true });
+  list.querySelectorAll("img").forEach((img) => img.addEventListener("load", applyAnnouncementsScroll));
+  const panel = announcementsPanel();
+  ["wheel", "touchstart", "pointerdown", "keydown"].forEach((type) =>
+    panel.addEventListener(type, releaseAnnouncementsScroll, { passive: true }),
+  );
+  applyAnnouncementsScroll();
   writeSeenAnnouncements(ANNOUNCEMENTS.map((a) => a.id));
   refreshAnnouncementsDot();
 }
 function closeAnnouncements() {
   const overlay = document.getElementById("announcementsOverlay");
   if (!overlay || !overlay.classList.contains("show")) return;
+  saveAnnouncementsScroll();
   overlay.classList.remove("show");
   if (announcementsOpener && announcementsOpener.focus) announcementsOpener.focus();
 }
 // A brand-new visitor starts with everything seen, so a later release shows a dot, not this one.
 if (!announcementsReturning && readSeenAnnouncements() === null) writeSeenAnnouncements(ANNOUNCEMENTS.map((a) => a.id));
 document.addEventListener("DOMContentLoaded", refreshAnnouncementsDot);
+window.addEventListener("pagehide", saveAnnouncementsScroll);
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") closeAnnouncements();
 });

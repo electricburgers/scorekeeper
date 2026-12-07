@@ -23,7 +23,7 @@ describe("announcements bell", () => {
       evalIn(w, "openAnnouncements()");
       assert.ok(w.document.getElementById("announcementsOverlay").classList.contains("show"));
       const text = w.document.getElementById("announcementsList").textContent;
-      assert.match(text, /Prizes, No answer and Charts/);
+      assert.match(text, /Prizes, No answer, and Charts/);
       assert.match(text, /Dec 7, 2026/);
       assert.ok(!btn.classList.contains("has-unseen"), "dot should clear");
       evalIn(w, "closeAnnouncements()");
