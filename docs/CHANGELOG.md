@@ -17,6 +17,12 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.118 - 2026-12-06
+
+- **Tutorial.** Rewritten in the same plain wording as the FAQ, for new hosts and hosts new to the app. It now has you try No answer on one question and shows that it works on every question. Opening a Team Report is two taps (the name, then Team Report). Four pairs of steps are merged (Settings, the Craft Prize Drawing, the Question Timer, the PDF and form steps), so the tour is shorter.
+- **Final Results.** Tapping a team's name now opens a menu under that team with Team Report and Set as Craft Prize winner (Clear Craft Prize winner on the winner), the same as the Scores sidebar. Esc, a tap on the name or a tap elsewhere closes it.
+- **FAQ.** v1.120 adds No answer and the Final Results menu, with new screenshots, and updates the Team Report answers.
+
 ## v23.117 - 2026-12-06
 
 - **Menu drawer.** Closing the team menu no longer snaps at the end: it now collapses from its real height. The Team Report text is a little darker in the light blue-yellow color vision mode so it passes WCAG AA, and No answer has a dashed outline so it differs from the others by shape as well as color.

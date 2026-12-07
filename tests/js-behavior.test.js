@@ -896,12 +896,14 @@ describe("Tutorial full walkthrough", () => {
     // isn't trying to model. addTeam() itself is already exercised directly elsewhere (the
     // "starting the tutorial WITH a real team in progress" case above calls it the same way).
     const CLICK_TARGETS = [
-      { sel: "#sec-r1 .section-header", when: /Round 1's header to collapse it/ },
-      {
-        sel: '#sec-final tr[onclick="openAudit(0)"] .ta-name-clickable',
-        when: /to open their Team Report/,
-      },
-      { sel: ".audit-close", when: /to close the report/ },
+      { sel: "#sec-r1 .section-header", when: /Round 1's header to fold the round away/ },
+      // No answer: tap the name (opens the menu inside the row), then the menu's No answer button
+      { sel: '.team-answer[data-ta="0-0-1"] .ta-name', when: /Sometimes a team sits a question out/ },
+      { sel: '.team-answer[data-ta="0-0-1"] .sr-menu-noanswer', when: /Sometimes a team sits a question out/ },
+      // Final Results: tap the name (opens the menu under the row), then Team Report
+      { sel: '#sec-final tr[onclick="toggleFrMenu(0)"] .ta-name-clickable', when: /A menu opens under it with two buttons/ },
+      { sel: "#sec-final .fr-menu .sr-menu-btn", when: /Team Report\. It shows their rank/ },
+      { sel: ".audit-close", when: /to close the report|X at the top to close/ },
     ];
     const alreadyClicked = new Set();
     let i = 0;
@@ -929,8 +931,8 @@ describe("Tutorial full walkthrough", () => {
   it("reaches the end of the step table on its own (the loop's safety cap never fired)", () => {
     assert.equal(stoppedNaturally, true);
   });
-  it("actually fired all three real clicks (Round 1 header, open Team Report, close Team Report) — confirms the text-gated matching above found its moment for each, not that it silently skipped all of them", () => {
-    assert.equal(clickedTargets.size, 3);
+  it("actually fired all six real clicks (Round 1 header, No answer name and button, Final Results name, Team Report button, close Team Report) — confirms the text-gated matching above found its moment for each, not that it silently skipped all of them", () => {
+    assert.equal(clickedTargets.size, 6);
   });
   it("throws no errors anywhere in the walkthrough", () => {
     assert.deepEqual(jsErrors, []);

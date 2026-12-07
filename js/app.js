@@ -79,8 +79,8 @@ const FIELD_MAX = {
   locale: 35,
 };
 const LOCK_BADGE_SVG = '<svg class="icon-ui" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="16" height="11" x="4" y="11" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
-const APP_VERSION = "v23.117"; // #Version Number — bump this manually when you release a new build
-const APP_VERSION_DATE = "Dec 6, 2026 6:48 PM"; // #Version Date — bump alongside APP_VERSION so folks can spot a stale build
+const APP_VERSION = "v23.118"; // #Version Number — bump this manually when you release a new build
+const APP_VERSION_DATE = "Dec 6, 2026 7:12 PM"; // #Version Date — bump alongside APP_VERSION so folks can spot a stale build
 // version.json (repo root) mirrors these two — see checkForUpdate() below for why, and bump it
 // in the same commit as these two or the update-available check starts lying: it'd either miss
 // a real new release (version.json still saying the old version) or nag a host running the
@@ -507,6 +507,8 @@ let finishDone = new Set();
 // The team whose row menu is open in the Scores sidebar (by id, so a removed or re-sorted roster
 // can't move it to another team). Declared this early for the same reason as finishDone.
 let sbMenuTeamId = null;
+// Same for the Final Results row menu.
+let frMenuTeamId = null;
 const FINISH_PHOTOS_URL = "https://form.jotform.com/263015326852050";
 const FINISH_CONFIRM_URL = "https://app.jotform.com/261954293403156";
 const FINISH_STEPS = [
@@ -728,6 +730,7 @@ function resetBoardUi() {
   beerRoundToasted = new Set();
   adjOpenTeams = new Set();
   sbMenuTeamId = null;
+  frMenuTeamId = null;
   clearCraftDrawTimers();
   stopAllDrumAudio();
   craftDrawState = null;
@@ -897,6 +900,7 @@ document.addEventListener("keydown", function (e) {
     if (o && o.classList.contains("show")) return closeAudit();
     if (closeTaMenu()) return;
     if (closeSbMenu()) return;
+    if (closeFrMenu()) return;
     const sb = document.getElementById("sidebar");
     if (sb && sb.classList.contains("open")) toggleSidebar();
   }

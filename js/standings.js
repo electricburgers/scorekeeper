@@ -85,13 +85,14 @@ function renderFinalResults() {
     const diffSigned =
       r.diffSign > 0 ? "+" + r.diff : r.diffSign < 0 ? "-" + r.diff : r.diff;
     h +=
-      `<tr class="${r.tie ? "fr-tie" : ""}${medal}${pausedRowCls(r.index)}" role="button" tabindex="0" title="${esc(r.name)} \u2014 ${tapWord()} to view team report" onclick="openAudit(${r.index})">` +
+      `<tr class="${r.tie ? "fr-tie" : ""}${medal}${pausedRowCls(r.index)}" role="button" tabindex="0" title="${esc(r.name)} \u2014 ${tapWord()} for team options" aria-expanded="${frMenuTeamId === gameState.teams[r.index].id}" onclick="toggleFrMenu(${r.index})">` +
       `<td class="fr-place" data-label="Place">${ordinal(r.place)}</td>` +
       `<td class="fr-name" data-label="Team"><span class="ta-name-clickable">${esc(r.name)}</span>${pausedMark(r.index)}${r.tie ? ` <span class="fr-tiebadge${r.tieWinner ? " fr-win" : ""}">${r.tieWinner ? CHECK_ICON_SVG + " closer" : "tie"}</span>` : ""}${prizeLineHtml(r.place, r.index)}</td>` +
       `<td class="fr-score" data-label="Score">${r.score}</td>` +
       `<td class="fr-guess" data-label="Guess">${r.guess == null ? "\u2014" : r.guess}</td>` +
       `<td class="fr-diff${r.tieWinner ? " fr-diff-win" : ""}" data-label="Diff *">${r.guess == null ? "\u2014" : diffSigned}</td>` +
       `</tr>`;
+    if (frMenuTeamId === gameState.teams[r.index].id) h += frMenuRowHtml(r.index);
   });
   h += "</tbody></table>";
   h +=
@@ -102,6 +103,54 @@ function renderFinalResults() {
     "</details>";
   return h;
 }
+
+// The Final Results row menu: tap a team's name and a menu opens under that row with Team Report and
+// the Craft Prize button (same two buttons, same rules, as the Scores sidebar's row menu). Only one
+// is open at a time (frMenuTeamId, by team id). Esc or a tap anywhere else closes it.
+function frMenuRowHtml(ti) {
+  const t = gameState.teams[ti];
+  const name = esc(t.name || "Team " + (ti + 1));
+  const drawing = !!(craftDrawState && craftDrawState.active);
+  return `<tr class="fr-menu-tr"><td colspan="5"><div class="sr-menu fr-menu" role="group" aria-label="Options for ${name}">
+    <button type="button" class="btn sr-menu-btn" onclick="openAuditFromFrMenu(${ti})">Team Report</button>
+    <button type="button" class="btn sr-menu-btn sr-menu-craft" onclick="chooseCraftWinnerFromFrMenu(${ti})"${drawing ? " disabled" : ""}>${t.craftPrize ? "Clear Craft Prize winner" : "Set as Craft Prize winner"}</button>
+    ${drawing ? '<p class="sr-menu-note">Wait for the drumroll to finish.</p>' : ""}
+  </div></td></tr>`;
+}
+function setFrMenu(ti, open) {
+  const t = gameState.teams[ti];
+  if (!t) return;
+  frMenuTeamId = open ? t.id : null;
+  refreshFinalResults();
+  const idx = ti;
+  document.querySelector("#sec-final .final-table tr[onclick=\"toggleFrMenu(" + idx + ")\"]")?.focus({ preventScroll: true });
+}
+function toggleFrMenu(ti) {
+  setFrMenu(ti, frMenuTeamId !== gameState.teams[ti]?.id);
+}
+function closeFrMenu() {
+  if (frMenuTeamId === null) return false;
+  const ti = gameState.teams.findIndex((t) => t.id === frMenuTeamId);
+  if (ti < 0) {
+    frMenuTeamId = null;
+    refreshFinalResults();
+  } else setFrMenu(ti, false);
+  return true;
+}
+function openAuditFromFrMenu(ti) {
+  frMenuTeamId = null;
+  refreshFinalResults();
+  openAudit(ti);
+}
+function chooseCraftWinnerFromFrMenu(ti) {
+  frMenuTeamId = null;
+  refreshFinalResults();
+  return chooseCraftWinnerFromSbMenu(ti);
+}
+// A press anywhere outside the table closes the menu.
+document.addEventListener("click", (e) => {
+  if (!e.target.closest(".final-table")) closeFrMenu();
+});
 
 // Which round's wager `type` closes in the current mode (-1 when the mode has no such wager).
 function roundWagerTypeIndex(type) {
