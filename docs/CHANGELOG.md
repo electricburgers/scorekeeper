@@ -17,6 +17,10 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.119 - 2026-12-06
+
+- **Final Results menu.** The team menu now slides open and closed like the ones in the questions and the Scores sidebar, and the table no longer jumps when it closes. It is skipped with reduced motion.
+
 ## v23.118 - 2026-12-06
 
 - **Tutorial.** Rewritten in the same plain wording as the FAQ, for new hosts and hosts new to the app. It now has you try No answer on one question and shows that it works on every question. Opening a Team Report is two taps (the name, then Team Report). Four pairs of steps are merged (Settings, the Craft Prize Drawing, the Question Timer, the PDF and form steps), so the tour is shorter.

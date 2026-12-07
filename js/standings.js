@@ -111,19 +111,44 @@ function frMenuRowHtml(ti) {
   const t = gameState.teams[ti];
   const name = esc(t.name || "Team " + (ti + 1));
   const drawing = !!(craftDrawState && craftDrawState.active);
-  return `<tr class="fr-menu-tr"><td colspan="5"><div class="sr-menu fr-menu" role="group" aria-label="Options for ${name}">
+  const anim = frMenuAnimate ? " ta-menu-in" : "";
+  frMenuAnimate = false;
+  return `<tr class="fr-menu-tr"><td colspan="5"><div class="sr-menu fr-menu${anim}" role="group" aria-label="Options for ${name}">
     <button type="button" class="btn sr-menu-btn" onclick="openAuditFromFrMenu(${ti})">Team Report</button>
     <button type="button" class="btn sr-menu-btn sr-menu-craft" onclick="chooseCraftWinnerFromFrMenu(${ti})"${drawing ? " disabled" : ""}>${t.craftPrize ? "Clear Craft Prize winner" : "Set as Craft Prize winner"}</button>
     ${drawing ? '<p class="sr-menu-note">Wait for the drumroll to finish.</p>' : ""}
   </div></td></tr>`;
 }
+// Drawer motion like the other row menus (see setSbMenu in js/sidebar.js): slides down on open, up before
+// it is removed on close. Skipped with reduced motion, and where matchMedia is missing (the jsdom tests).
+let frMenuAnimate = false;
 function setFrMenu(ti, open) {
   const t = gameState.teams[ti];
   if (!t) return;
+  const slide = typeof matchMedia === "function" && !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const el = document.querySelector("#sec-final .fr-menu");
+  if (!open && el && slide) {
+    if (el.classList.contains("ta-menu-out")) return;
+    el.style.setProperty("--ta-h", el.offsetHeight + "px");
+    el.classList.add("ta-menu-out");
+    let done = false;
+    const finish = () => {
+      if (!done) {
+        done = true;
+        applyFrMenu(ti, t, false);
+      }
+    };
+    el.addEventListener("animationend", finish, { once: true });
+    setTimeout(finish, 200);
+    return;
+  }
+  frMenuAnimate = open && slide && frMenuTeamId !== t.id;
+  applyFrMenu(ti, t, open);
+}
+function applyFrMenu(ti, t, open) {
   frMenuTeamId = open ? t.id : null;
   refreshFinalResults();
-  const idx = ti;
-  document.querySelector("#sec-final .final-table tr[onclick=\"toggleFrMenu(" + idx + ")\"]")?.focus({ preventScroll: true });
+  document.querySelector('#sec-final .final-table tr[onclick="toggleFrMenu(' + ti + ')"]')?.focus({ preventScroll: true });
 }
 function toggleFrMenu(ti) {
   setFrMenu(ti, frMenuTeamId !== gameState.teams[ti]?.id);
