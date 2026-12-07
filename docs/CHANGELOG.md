@@ -17,6 +17,10 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.137 - 2026-12-07
+
+- **Team menu hover.** The generic button hover fill no longer replaces the solid color on team menu buttons, which left labels such as Team Report unreadable. They now keep their color and darken slightly.
+
 ## v23.136 - 2026-12-07
 
 - **Fresh screenshots (FAQ v1.122).** The FAQ and What's new panel pictures were retaken in dark and light to match the current app. No change in how the app works.
