@@ -2502,9 +2502,9 @@ input.at-limit,textarea.at-limit{border-color:var(--accent-orange);box-shadow:0 
 .sr-menu-note{flex-basis:100%;margin:0;font-size:max(12px,.75rem);color:var(--text-muted)}
 /* No answer: the inline menu under a team's name on a question row, and the dashed pill that replaces the wager buttons */
 .team-answer.ta-menu-open,.bonus-row.ta-menu-open,.special-wager-row.ta-menu-open{flex-wrap:wrap}
-.ta-menu,.sb-menu{padding-bottom:4px}
+.ta-menu,.sb-menu,.fr-menu{padding-bottom:4px}
 /* Raised key (bottom edge, presses down) with an accent outline and tint, so the menu buttons read as tappable */
-.ta-menu .sr-menu-btn,.sb-menu .sr-menu-btn{min-height:44px;font-weight:700;color:var(--txt-cyan);border:2px solid var(--accent-cyan);background:color-mix(in srgb,var(--accent-cyan) 10%,transparent);box-shadow:0 3px 0 var(--accent-cyan)}
+.ta-menu .sr-menu-btn,.sb-menu .sr-menu-btn,.fr-menu .sr-menu-btn{min-height:44px;font-weight:700;color:var(--txt-cyan);border:2px solid var(--accent-cyan);background:color-mix(in srgb,var(--accent-cyan) 10%,transparent);box-shadow:0 3px 0 var(--accent-cyan)}
 /* Drawer: slides down on open, up on close (js/question-render.js taMenuSet). Clipped only while moving so the
    raised buttons' bottom edge is not cut off the rest of the time. */
 .ta-menu.ta-menu-in,.ta-menu.ta-menu-out,.sb-menu.ta-menu-in,.sb-menu.ta-menu-out{overflow:hidden;will-change:max-height,opacity,transform}
@@ -2513,13 +2513,13 @@ input.at-limit,textarea.at-limit{border-color:var(--accent-orange);box-shadow:0 
 @keyframes taDrawerDown{from{max-height:0;opacity:0;transform:translateY(-10px);padding-top:0;padding-bottom:0}to{max-height:12rem;opacity:1;transform:none}}
 @keyframes taDrawerUp{from{max-height:var(--ta-h,12rem);opacity:1;transform:none}to{max-height:0;opacity:0;transform:translateY(-10px);padding-top:0;padding-bottom:0}}
 @media (prefers-reduced-motion:reduce){.ta-menu.ta-menu-in,.ta-menu.ta-menu-out,.sb-menu.ta-menu-in,.sb-menu.ta-menu-out{animation:none}}
-.sb-menu .sr-menu-btn:disabled{box-shadow:none;opacity:.5;cursor:not-allowed}
+.sb-menu .sr-menu-btn:disabled,.fr-menu .sr-menu-btn:disabled{box-shadow:none;opacity:.5;cursor:not-allowed}
 /* Each menu action gets its own color: Team Report stays cyan, No answer is magenta, Craft Prize winner is gold */
 .ta-menu .sr-menu-btn.sr-menu-noanswer{border-style:dashed;color:var(--txt-magenta);border-color:var(--accent-magenta);background:color-mix(in srgb,var(--accent-magenta) 10%,transparent);box-shadow:0 3px 0 var(--accent-magenta)}
-.sb-menu .sr-menu-btn.sr-menu-craft{color:var(--badge-gold-fg);border-color:var(--badge-gold-fg);background:color-mix(in srgb,var(--accent-gold) 10%,transparent);box-shadow:0 3px 0 var(--badge-gold-fg)}
+.sb-menu .sr-menu-btn.sr-menu-craft,.fr-menu .sr-menu-btn.sr-menu-craft{color:var(--badge-gold-fg);border-color:var(--badge-gold-fg);background:color-mix(in srgb,var(--accent-gold) 10%,transparent);box-shadow:0 3px 0 var(--badge-gold-fg)}
 .ta-menu .sr-menu-btn.sr-menu-noanswer:active{background:color-mix(in srgb,var(--accent-magenta) 24%,transparent)}
-.sb-menu .sr-menu-btn.sr-menu-craft:active:not(:disabled){background:color-mix(in srgb,var(--accent-gold) 24%,transparent)}
-.ta-menu .sr-menu-btn:active,.sb-menu .sr-menu-btn:active:not(:disabled){transform:translateY(3px);box-shadow:none;background:color-mix(in srgb,var(--accent-cyan) 24%,transparent)}
+.sb-menu .sr-menu-btn.sr-menu-craft:active:not(:disabled),.fr-menu .sr-menu-btn.sr-menu-craft:active:not(:disabled){background:color-mix(in srgb,var(--accent-gold) 24%,transparent)}
+.ta-menu .sr-menu-btn:active,.sb-menu .sr-menu-btn:active:not(:disabled),.fr-menu .sr-menu-btn:active:not(:disabled){transform:translateY(3px);box-shadow:none;background:color-mix(in srgb,var(--accent-cyan) 24%,transparent)}
 .ta-noanswer{display:inline-flex;align-items:center;gap:.35rem;margin-left:auto;padding:.3rem .65rem;border:1px dashed var(--border-control);border-radius:999px;color:var(--text-muted);font-size:max(12px,.85rem);font-weight:600;white-space:nowrap}
 .sr-name-clickable{cursor:pointer}
 .sr-name-clickable:hover{color:var(--badge-gold-fg)}
@@ -2959,6 +2959,8 @@ html:has(.audit-overlay.show),html:has(.audit-overlay.show) body{overflow:hidden
    labels next to them) line up consistently instead of drifting with proportional-font kerning. */
 .final-table td.fr-guess,.final-table td.fr-diff{color:var(--text-secondary);font-weight:600;font-family:var(--font-display)}
 .final-table tbody tr:last-child td{border-bottom:none}
+.final-table tr.fr-menu-tr{cursor:default;background:none}
+.final-table tr.fr-menu-tr td{text-align:left}
 .final-table tbody tr:nth-child(even):not(.fr-tie):not(.fr-gold):not(.fr-silver):not(.fr-bronze){background:var(--row-stripe)}
 .final-table tr.fr-tie{background:color-mix(in srgb,var(--accent-gold) 13%,transparent)}
 .final-table tr.fr-tie td{border-bottom-color:var(--accent-gold)}
@@ -3093,6 +3095,7 @@ html:has(.audit-overlay.show),html:has(.audit-overlay.show) body{overflow:hidden
     border-bottom:1px solid var(--border);
   }
   .final-table tbody tr:last-child{border-bottom:none}
+  .final-table tr.fr-menu-tr{display:block;padding:0 11px 9px}
   .final-table td{display:block;border-bottom:none;padding:0;text-align:left}
   /* row 1: place · team · score. Row 2: Guess/Diff as a close-together pair with a divider,
      each one prefixed with its own mini-label (via ::before) so the number reads on its own

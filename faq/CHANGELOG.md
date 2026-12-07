@@ -2,6 +2,18 @@
 
 All notable changes to the Scorekeeper FAQ site are documented here.
 
+## [1.120] - 6 Dec 2026
+
+### Added
+
+- "A team sat a question out — what is No answer?" in Scoring Rounds, with a screenshot.
+- "How do I open a Team Report or pick the Craft Prize winner from Final Results?" with a screenshot.
+
+### Changed
+
+- "How do I open a team's Team Report?" and "How do I double-check how one team's score was actually built?" now say a team's name opens a menu first.
+- The tour answer lists No answer and the Team Report.
+
 ## [1.119] - 5 Dec 2026
 
 ### Changed
