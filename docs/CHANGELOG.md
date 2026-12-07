@@ -17,6 +17,11 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.124 - 2026-12-07
+
+- **Faster scoring.** Tapping a score now updates only what changed instead of rebuilding the whole round, and question headers are measured only when new. With 60 teams on a slowed CPU, a tap in the phone layout went from about 970 ms to 210 ms.
+- **Tests.** New timed performance tests (`npm run test:perf`) for load, render, tap, save, Team Report, theme switch, resume and PDF export, using a 60-team game.
+
 ## v23.123 - 2026-12-07
 
 - **Saving.** If the browser's storage is full or blocked, a message now says the game wasn't saved and to tap Save for a backup file. A damaged saved game no longer makes autosave crash.

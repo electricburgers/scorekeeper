@@ -41,15 +41,20 @@ describe("left pane patches only changed sections", () => {
   });
   after(() => window.close());
 
-  it("an unchanged section keeps its DOM node; a changed one is replaced", () => {
+  it("an unchanged section keeps its DOM node; a changed one is patched in place", () => {
     const d = window.document;
     const meta = d.getElementById("sec-meta");
     const r3 = d.getElementById("sec-r3");
     const before = d.getElementById("sec-r1");
+    const row = (id) => d.querySelector(`#mainContent [data-ta="${id}"]`);
+    const untouched = row("0-1-0");
+    const changed = row("0-0-0").innerHTML;
     evalIn(window, `gameState.rounds[0].questions[0][0] = {wager:1, correct:false}; renderAll();`);
     assert.equal(d.getElementById("sec-meta"), meta, "Event Details untouched");
     assert.equal(d.getElementById("sec-r3"), r3, "Round 3 untouched");
-    assert.notEqual(d.getElementById("sec-r1"), before, "Round 1 re-rendered");
+    assert.equal(d.getElementById("sec-r1"), before, "Round 1 section kept");
+    assert.equal(row("0-1-0"), untouched, "another question's row kept");
+    assert.notEqual(row("0-0-0").innerHTML, changed, "the scored row updated");
     assert.equal(d.getElementById("mainContent").innerHTML.length > 1000, true);
   });
   it("DOM stays in sync with a from-scratch render", () => {

@@ -101,20 +101,25 @@ function fitNameColumn() {
 // A crowded question header narrows its title area to keep the percentages on one row, which moves
 // the Sort button. Each block records its title's real width as --title-w so its rows end there too. The
 // observer also fires when a collapsed section opens or the column is resized.
-// The observer is kept on the function, not in a let: startup draws the page before a let declared
-// down here would be set up.
+// The observer and the headers it already watches are kept on the function, not in a let: startup
+// draws the page before a let declared down here would be set up.
+// Only new headers are observed (a new one reports its size at once), and the width comes from the
+// observer itself: measuring every header again after each tap forced a layout per header.
 function watchHeaderTitles() {
   if (!window.ResizeObserver) return;
-  watchHeaderTitles.observer?.disconnect();
-  const observer = new ResizeObserver((entries) => entries.forEach((e) => setTitleWidth(e.target)));
-  watchHeaderTitles.observer = observer;
-  document
-    .querySelectorAll("#mainContent :is(.q-header-left, .sw-header-left)")
-    .forEach((el) => observer.observe(el));
+  watchHeaderTitles.observer ||= new ResizeObserver((entries) =>
+    entries.forEach((e) => setTitleWidth(e.target, e.borderBoxSize?.[0]?.inlineSize)),
+  );
+  watchHeaderTitles.seen ||= new WeakSet();
+  document.querySelectorAll("#mainContent :is(.q-header-left, .sw-header-left)").forEach((el) => {
+    if (watchHeaderTitles.seen.has(el)) return;
+    watchHeaderTitles.seen.add(el);
+    watchHeaderTitles.observer.observe(el);
+  });
 }
-function setTitleWidth(title) {
+function setTitleWidth(title, width) {
   const block = title.closest(".question-block, .special-section");
-  const w = title.getBoundingClientRect().width;
+  const w = width ?? title.getBoundingClientRect().width;
   // Zero means hidden (a collapsed section), so the last real width is kept.
   if (!block || !w) return;
   block.style.setProperty("--title-w", w + "px");
