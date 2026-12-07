@@ -27,7 +27,7 @@ node --test tests/score-calculations.test.js                # random games check
 node --test --test-name-pattern="Theme Night" tests/integration-score-accuracy.test.js   # one test by name
 npm run lint                                                # JS, CSS and HTML lint
 npm run test:e2e                                            # real-browser tests (Playwright; first run: npx playwright install chromium)
-npm run test:visual                                         # light/dark screenshot diff; refresh with -- --update-snapshots
+npm run test:visual                                         # light/dark screenshot diff (sample game, and Final Results with a menu open); refresh with -- --update-snapshots
 node --test tests/property-ranking.test.js                  # random games: ranking and place invariants
 node --test tests/fuzz-import.test.js                       # malformed saves and oversized files
 node --test tests/xss.test.js                               # attack strings in every text field
@@ -38,6 +38,7 @@ node --test tests/feature-craft-prize.test.js                 # craft prize elig
 node --test tests/feature-keyboard-scoring.test.js            # shortcuts and keyboard scoring
 node --test tests/feature-charts.test.js                      # chart data, image save/copy/share, score race
 node --test tests/feature-no-answer.test.js                  # No answer menu: Q1-4, Bonus, wager stores, unlock gate, report
+node --test tests/final-results-row-menu.test.js          # Final Results team menu: slide, zebra colors, keyboard, stale team
 node --test tests/script-load-order.test.js                   # section files only declare and register listeners
 ```
 

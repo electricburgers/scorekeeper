@@ -17,6 +17,10 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.121 - 2026-12-06
+
+- **Tests only, no change to the app.** The Final Results team menu now has tests for its slide animation, row colors and zebra order, keyboard use, focus, the craft drumroll, and removing a team with the menu open. A new real-browser spec checks that the page does not jump and that the menu row matches the tapped row's color. New light and dark screenshots cover an open menu, and the desktop sample-game screenshots were refreshed for the AUTOSCORE subtitle in the header.
+
 ## v23.120 - 2026-12-06
 
 - **Final Results menu.** Tapping a team's name no longer makes the page jump: the menu row is added and removed in place instead of redrawing the table. The menu now takes the zebra, tie or medal color of the row you tapped, and the zebra stripes below it keep their order.
