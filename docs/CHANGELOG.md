@@ -17,6 +17,10 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.132 - 2026-12-07
+
+- **Announcements panel.** The existing entry now leads with Prizes: filling them in under Event Details and how they show in Final Results, with screenshots (`faq/screenshots/announce-prizes-*.webp`, dark and light). Its id changed, so the bell dot shows again.
+
 ## v23.131 - 2026-12-07
 
 - **Deploy workflow.** The Pages artifact is named per run attempt (`github-pages-<attempt>`) so re-running a run no longer leaves two `github-pages` artifacts and fails `deploy-pages`. The macOS visual job moved to `.github/workflows/visual.yml` so a queued macOS runner can't hold the deploy run open. No app changes.
