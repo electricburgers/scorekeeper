@@ -101,7 +101,7 @@ function auditOverallStats(ti) {
     }
     if (hasBonusQ(ri)) {
       const v = gameState.rounds[ri].bonus[ti];
-      // A Bonus marked No answer is not four wrong parts: the team sat it out.
+      // A Bonus marked No Answer is not four wrong parts: the team sat it out.
       if (v != null && !bonusNoAnswer(ri, ti)) {
         correct += v;
         incorrect += 4 - v;
@@ -139,7 +139,7 @@ function auditQLine(ri, qi, ti) {
     return `<div class="aud-line"><span class="aud-q">Q${qi + 1}</span><span class="aud-wager">${label}</span>${res}<span class="aud-p ${p ? "pos" : "zero"}">${p ? "+" + p : "0"}</span></div>`;
   }
   if (a.noAnswer)
-    return `<div class="aud-line"><span class="aud-q">Q${qi + 1}</span><span class="aud-wager">\u2014</span><span class="aud-res aud-noans">no answer</span><span class="aud-p zero">0</span></div>`;
+    return `<div class="aud-line"><span class="aud-q">Q${qi + 1}</span><span class="aud-wager">\u2014</span><span class="aud-res aud-noans">No Answer</span><span class="aud-p zero">0</span></div>`;
   const hasW = a.wager !== undefined,
     hasR = a.correct !== undefined;
   let res, pts, pcls;
@@ -188,7 +188,7 @@ function buildAudit(ti) {
       const v = gameState.rounds[ri].bonus[ti];
       let res, pts, pcls;
       if (bonusNoAnswer(ri, ti)) {
-        res = '<span class="aud-res aud-noans">no answer</span>';
+        res = '<span class="aud-res aud-noans">No Answer</span>';
         pts = "0";
         pcls = "zero";
       } else if (v == null) {
@@ -216,7 +216,7 @@ function buildAudit(ti) {
       data && data.wager != null && data.wager !== "" ? +data.wager : null;
     let res, pts, pcls;
     if (data && data.noAnswer) {
-      res = '<span class="aud-res aud-noans">no answer</span>';
+      res = '<span class="aud-res aud-noans">No Answer</span>';
       pts = "0";
       pcls = "zero";
     } else if (w == null) {

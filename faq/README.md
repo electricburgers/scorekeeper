@@ -4,7 +4,7 @@ The standalone FAQ &amp; Tips site for [Scorekeeper](https://scorekeeper.revolut
 a live scoring tool for trivia nights. It's a static site — searchable, collapsible questions
 organized by section, plus screenshots for the harder-to-describe parts of the app.
 
-Current version: **v1.122 (7 Dec 2026)** — see [CHANGELOG.md](CHANGELOG.md).
+Current version: **v1.123 (7 Dec 2026)** — see [CHANGELOG.md](CHANGELOG.md).
 
 Built with [Claude AI](https://www.anthropic.com/claude) — the FAQ content and site code were
 developed with AI assistance.

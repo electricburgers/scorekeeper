@@ -2506,7 +2506,7 @@ input.at-limit,textarea.at-limit{border-color:var(--accent-orange);box-shadow:0 
 .sr-menu{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px;padding-top:8px;cursor:default}
 .sr-menu-btn{flex:1 1 9rem;justify-content:center}
 .sr-menu-note{flex-basis:100%;margin:0;font-size:max(12px,.75rem);color:var(--text-muted)}
-/* No answer: the inline menu under a team's name on a question row, and the dashed pill that replaces the wager buttons */
+/* No Answer: the inline menu under a team's name on a question row, and the dashed pill that replaces the wager buttons */
 .team-answer.ta-menu-open,.bonus-row.ta-menu-open,.special-wager-row.ta-menu-open{flex-wrap:wrap}
 .ta-menu,.sb-menu,.fr-menu{padding-bottom:4px}
 /* Raised key (bottom edge, presses down) with an accent outline and tint, so the menu buttons read as tappable */
@@ -2520,7 +2520,7 @@ input.at-limit,textarea.at-limit{border-color:var(--accent-orange);box-shadow:0 
 @keyframes taDrawerUp{from{max-height:var(--ta-h,12rem);opacity:1;transform:none}to{max-height:0;opacity:0;transform:translateY(-10px);padding-top:0;padding-bottom:0}}
 @media (prefers-reduced-motion:reduce){.ta-menu.ta-menu-in,.ta-menu.ta-menu-out,.sb-menu.ta-menu-in,.sb-menu.ta-menu-out,.fr-menu.ta-menu-in,.fr-menu.ta-menu-out{animation:none}}
 .sb-menu .sr-menu-btn:disabled,.fr-menu .sr-menu-btn:disabled{box-shadow:none;opacity:.5;cursor:not-allowed}
-/* Each menu action gets its own color: Team Report stays cyan, No answer is magenta, Craft Prize winner is gold */
+/* Each menu action gets its own color: Team Report stays cyan, No Answer is magenta, Craft Prize winner is gold */
 .ta-menu .sr-menu-btn.sr-menu-noanswer{border-style:dashed;color:var(--txt-magenta);border-color:var(--accent-magenta);background:color-mix(in srgb,var(--accent-magenta) 10%,transparent);box-shadow:0 3px 0 var(--accent-magenta)}
 .sb-menu .sr-menu-btn.sr-menu-craft,.fr-menu .sr-menu-btn.sr-menu-craft{color:var(--badge-gold-fg);border-color:var(--badge-gold-fg);background:color-mix(in srgb,var(--accent-gold) 10%,transparent);box-shadow:0 3px 0 var(--badge-gold-fg)}
 .ta-menu .sr-menu-btn.sr-menu-noanswer:active{background:color-mix(in srgb,var(--accent-magenta) 24%,transparent)}
@@ -2940,7 +2940,7 @@ html:has(.audit-overlay.show),html:has(.audit-overlay.show) body{overflow:hidden
   .toolbar>button,.btn{min-width:0}
   .logo{font-size:1.1rem;letter-spacing:1px}
   .logo-sub{letter-spacing:1px}
-  /* No answer menu buttons: two centered lines instead of one clipped line */
+  /* No Answer menu buttons: two centered lines instead of one clipped line */
   .ta-menu .sr-menu-btn,.sb-menu .sr-menu-btn{white-space:normal;text-align:center;line-height:1.2;flex-direction:column;gap:0}
   .ta-menu .ta-sub{display:block}
 
@@ -3998,6 +3998,10 @@ button:disabled,.cp-preview-btn{cursor:not-allowed}
 .announcements-btn .icon-ui{width:1.5em;height:1.5em;vertical-align:middle}
 .announcements-dot{display:none;position:absolute;top:3px;right:3px;width:9px;height:9px;border-radius:50%;background:var(--accent-orange);border:2px solid var(--bg-card)}
 .announcements-btn.has-unseen .announcements-dot{display:block}
+/* Unread: the bell swings twice, then rests (under 5s in all); the dot stays as the lasting cue */
+.announcements-btn.has-unseen .icon-ui{transform-origin:50% 10%;animation:bell-ring 2s ease-in-out .8s 2}
+@keyframes bell-ring{0%,50%,100%{transform:rotate(0)}5%{transform:rotate(16deg)}12%{transform:rotate(-14deg)}19%{transform:rotate(10deg)}26%{transform:rotate(-8deg)}33%{transform:rotate(4deg)}40%{transform:rotate(-2deg)}}
+@media (prefers-reduced-motion:reduce){.announcements-btn.has-unseen .icon-ui{animation:none}}
 .announcements-modal{max-width:26rem;max-height:80vh;overflow:auto}
 .announcements-modal h2{margin:0 0 12px;font-size:1.15rem}
 .announcement-item{padding:10px 0;border-top:1px solid var(--border)}

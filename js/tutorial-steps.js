@@ -406,16 +406,16 @@ function createTutorialSteps(ctx) {
       },
       {
         // A second team on Q1 (the host already scored their own team above). Tapping the team's name
-        // opens the menu inside the row, so the whole row is the spotlight. No answer scores 0 with no
+        // opens the menu inside the row, so the whole row is the spotlight. No Answer scores 0 with no
         // wager and counts as a response, so it also counts towards unlocking Q2.
         target: '.team-answer[data-ta="0-0-1"]',
         calloutPosition: "above",
-        text: `Sometimes a team sits a question out. ${tapWordCap()} ${gameState.teams[1]?.name || PRACTICE_TEAMS[0]}'s name. A menu opens with Team Report and No answer. ${tapWordCap()} No answer. They get 0 points and no wager. No answer works on every question, including the Bonus and the wagers.`,
+        text: `Sometimes a team sits a question out. ${tapWordCap()} ${gameState.teams[1]?.name || PRACTICE_TEAMS[0]}'s name. A menu opens with Team Report and No Answer. ${tapWordCap()} No Answer. They get 0 points and no wager. No Answer works on every question, including the Bonus and the wagers.`,
         advance: "on-click",
-        waitHint: `${tapWordCap()} the team's name, then ${tapWord()} No answer`,
+        waitHint: `${tapWordCap()} the team's name, then ${tapWord()} No Answer`,
         fill: () => {
           taMenuKey = null;
-          // Opening the menu and choosing No answer both redraw the row: follow it, then check.
+          // Opening the menu and choosing No Answer both redraw the row: follow it, then check.
           hookSectionClicks("sec-r1", "tutNoAns", () => {
             reposition();
             checkOnClickDone();

@@ -75,7 +75,7 @@ describe("question rendering", () => {
         }
       });
 
-      it("renderWQ: skips paused teams, shows No answer, and opens a name menu", () => {
+      it("renderWQ: skips paused teams, shows No Answer, and opens a name menu", () => {
         E(`gameState.teams[2].paused = true; gameState.rounds[0].questions[0][1] = { noAnswer: true };
            taMenuKey = "q-0-0-0";`);
         const el = parse("renderWQ(0, 0)");
@@ -86,7 +86,7 @@ describe("question rendering", () => {
         assert.equal(no.querySelector(".ta-pts").textContent, "0");
         const open = el.querySelector('[data-ta="0-0-0"]');
         assert.ok(open.classList.contains("ta-menu-open"));
-        assert.deepEqual([...open.querySelectorAll(".sr-menu button")].map((b) => b.textContent), ["Team Report", "No answer"]);
+        assert.deepEqual([...open.querySelectorAll(".sr-menu button")].map((b) => b.textContent), ["Team Report", "No Answer"]);
       });
 
       it("renderWQ: a beer round, and a locked question", () => {
@@ -146,7 +146,7 @@ describe("question rendering", () => {
         assert.match(parse("renderBQ(0)").querySelector(".q-beer").textContent, /Beer Round/);
       });
 
-      it("renderBQ: No answer, a locked bonus, and paused teams (Regular)", () => {
+      it("renderBQ: No Answer, a locked bonus, and paused teams (Regular)", () => {
         if (mode !== "regular") return;
         const locked = parse("renderBQ(0)");
         assert.ok(locked.querySelector(".question-block.q-locked"));
@@ -177,7 +177,7 @@ describe("question rendering", () => {
         }
       });
 
-      it("renderSpecialWager: points, No answer, paused teams, collapse, and the menu", () => {
+      it("renderSpecialWager: points, No Answer, paused teams, collapse, and the menu", () => {
         const type = "final";
         E(`gameState.finalWager[0] = { wager: 5, correct: true }; gameState.finalWager[1] = { wager: 7, correct: false };
            gameState.finalWager[2] = { noAnswer: true }; collapsedSpecialWagers.clear(); collapsedSpecialWagers.add("final");`);

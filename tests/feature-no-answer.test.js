@@ -1,12 +1,12 @@
-// No answer: tap a team's name on a question row for a menu with Team Report and No answer.
-// A team marked No answer scores 0 with no wager, counts as a response for Unlock Next Question,
+// No Answer: tap a team's name on a question row for a menu with Team Report and No Answer.
+// A team marked No Answer scores 0 with no wager, counts as a response for Unlock Next Question,
 // and is replaced when the team is scored normally.
 "use strict";
 const { describe, it, before, after, beforeEach } = require("node:test");
 const assert = require("node:assert/strict");
 const { loadAppWindow, evalIn } = require("./helpers/load-app");
 
-describe("No answer", () => {
+describe("No Answer", () => {
   let w;
   const E = (expr) => evalIn(w, expr);
   // jsdom objects come from another realm, so compare them as JSON.
@@ -42,7 +42,7 @@ describe("No answer", () => {
     E("cycleW(0, 0, 1, 3)");
     same(`gameState.rounds[0].questions[0][1]`, { wager: 3, correct: true });
     assert.equal(E("grandTotal(1)"), 3);
-    // No answer replaces the score, and a second toggle clears the slot.
+    // No Answer replaces the score, and a second toggle clears the slot.
     E("toggleNoAnswer(0, 0, 1)");
     same(`gameState.rounds[0].questions[0][1]`, { noAnswer: true });
     assert.equal(E("grandTotal(1)"), 0);
@@ -50,7 +50,7 @@ describe("No answer", () => {
     assert.equal(E("gameState.rounds[0].questions[0][1]"), undefined);
   });
 
-  it("Q1-4: the row swaps the wager buttons for a No answer pill showing 0", () => {
+  it("Q1-4: the row swaps the wager buttons for a No Answer pill showing 0", () => {
     E("toggleNoAnswer(0, 0, 2)");
     const row = $('[data-ta="0-0-2"]');
     assert.ok(row.querySelector(".ta-noanswer"));
@@ -58,7 +58,7 @@ describe("No answer", () => {
     assert.equal(row.querySelector(".ta-pts").textContent, "0");
   });
 
-  it("Rivals: a place replaces No answer", () => {
+  it("Rivals: a place replaces No Answer", () => {
     E('gameState.meta.mode = "rivals"; renderAll(); toggleNoAnswer(0, 0, 0)');
     same(`gameState.rounds[0].questions[0][0]`, { noAnswer: true });
     E("setPlace(0, 0, 0, 2)");
@@ -78,7 +78,7 @@ describe("No answer", () => {
     assert.equal(E("gameState.rounds[0].bonus[2]"), 0);
     assert.equal(E("gameState.rounds[0].bonusNone[2]"), undefined);
     assert.equal(E("bonusBreakdown(gameState.rounds[0].bonus, 4, gameState.rounds[0].bonusNone).done"), 4);
-    // A number replaces No answer.
+    // A number replaces No Answer.
     E("toggleNoAnswerBonus(0, 2); setB(0, 2, 3)");
     assert.equal(E("gameState.rounds[0].bonus[2]"), 3);
     assert.equal(E("gameState.rounds[0].bonusNone[2]"), undefined);
@@ -121,7 +121,7 @@ describe("No answer", () => {
     }
   });
 
-  it("wager stores: round 2's Q1 gate counts a No answer on the halftime wager", () => {
+  it("wager stores: round 2's Q1 gate counts a No Answer on the halftime wager", () => {
     // Regular mode: Round 1's Q5 is a Bonus, Round 2's is the halftime wager.
     assert.equal(E("prevRoundBonusCount(1)"), 0);
     E("toggleNoAnswerBonus(0, 0)");
@@ -153,7 +153,7 @@ describe("No answer", () => {
     const slid = () => new Promise((r) => setTimeout(r, 400));
     const name = (key) => $(`[data-tak="${key}"]`);
     name("q-0-0-1").click();
-    assert.deepEqual(menuButtons(), ["Team Report", "No answer"]);
+    assert.deepEqual(menuButtons(), ["Team Report", "No Answer"]);
     assert.equal(name("q-0-0-1").getAttribute("aria-expanded"), "true");
     assert.ok($('[data-ta="0-0-1"]').classList.contains("ta-menu-open"));
     assert.ok($('[data-ta="0-0-1"] .ta-menu'));
@@ -175,21 +175,21 @@ describe("No answer", () => {
 
   it("the menu labels follow the team's state", () => {
     $('[data-tak="q-0-0-0"]').click();
-    assert.equal(menuButtons()[1], "No answer");
+    assert.equal(menuButtons()[1], "No Answer");
     $('[data-tak="q-0-0-0"]').click();
     E("cycleW(0, 0, 0, 1)");
     $('[data-tak="q-0-0-0"]').click();
-    assert.equal(menuButtons()[1], "No answer (replaces score)");
+    assert.equal(menuButtons()[1], "No Answer (replaces score)");
     w.document.querySelectorAll(".ta-menu button")[1].click();
     same(`gameState.rounds[0].questions[0][0]`, { noAnswer: true });
     assert.equal(w.document.querySelectorAll(".ta-menu").length, 0);
     $('[data-tak="q-0-0-0"]').click();
-    assert.equal(menuButtons()[1], "Clear no answer");
+    assert.equal(menuButtons()[1], "Clear No Answer");
   });
 
   it("the menu works on the Bonus and wager rows, and Team Report opens the report", () => {
     $('[data-tak="bq-0-1"]').click();
-    assert.deepEqual(menuButtons(), ["Team Report", "No answer"]);
+    assert.deepEqual(menuButtons(), ["Team Report", "No Answer"]);
     $('[data-tak="sw-halftime-1"]').click();
     assert.ok($('[data-ta="halftime-1"] .ta-menu'));
     assert.equal(w.document.querySelectorAll(".ta-menu").length, 1);
@@ -206,19 +206,19 @@ describe("No answer", () => {
     assert.equal(w.document.querySelectorAll(".ta-menu").length, 1);
   });
 
-  it("Team Report shows no answer for Q1-4, the Bonus and the wagers, and keeps the totals clean", () => {
+  it("Team Report shows No Answer for Q1-4, the Bonus and the wagers, and keeps the totals clean", () => {
     E("toggleNoAnswer(0, 0, 0); toggleNoAnswerBonus(0, 0); toggleNoAnswerSpecial('halftime', 0); toggleNoAnswerSpecial('final', 0)");
     E("openAudit(0)");
     const noans = w.document.querySelectorAll("#auditModal .aud-noans");
     assert.equal(noans.length, 4);
-    noans.forEach((n) => assert.match(n.textContent, /no answer/));
+    noans.forEach((n) => assert.match(n.textContent, /No Answer/));
     // Nothing was really answered, so there are no overall stats; a real 3 of 4 Bonus is the only thing counted.
     assert.equal(E("auditOverallStats(0)"), "");
     E("setB(2, 0, 3)");
     assert.match(E("auditOverallStats(0)"), /3\/4 correct/);
   });
 
-  it("exports read a No answer as blank wager and result, with 0 points", () => {
+  it("exports read a No Answer as blank wager and result, with 0 points", () => {
     E("toggleNoAnswer(0, 0, 0); toggleNoAnswerBonus(0, 0)");
     const r = JSON.parse(E("JSON.stringify(buildRows()[0])"));
     assert.equal(r.R1Q1Wager, "");

@@ -897,7 +897,7 @@ describe("Tutorial full walkthrough", () => {
     // "starting the tutorial WITH a real team in progress" case above calls it the same way).
     const CLICK_TARGETS = [
       { sel: "#sec-r1 .section-header", when: /Round 1's header to fold the round away/ },
-      // No answer: tap the name (opens the menu inside the row), then the menu's No answer button
+      // No Answer: tap the name (opens the menu inside the row), then the menu's No Answer button
       { sel: '.team-answer[data-ta="0-0-1"] .ta-name', when: /Sometimes a team sits a question out/ },
       { sel: '.team-answer[data-ta="0-0-1"] .sr-menu-noanswer', when: /Sometimes a team sits a question out/ },
       // Final Results: tap the name (opens the menu under the row), then Team Report
@@ -931,7 +931,7 @@ describe("Tutorial full walkthrough", () => {
   it("reaches the end of the step table on its own (the loop's safety cap never fired)", () => {
     assert.equal(stoppedNaturally, true);
   });
-  it("actually fired all six real clicks (Round 1 header, No answer name and button, Final Results name, Team Report button, close Team Report) — confirms the text-gated matching above found its moment for each, not that it silently skipped all of them", () => {
+  it("actually fired all six real clicks (Round 1 header, No Answer name and button, Final Results name, Team Report button, close Team Report) — confirms the text-gated matching above found its moment for each, not that it silently skipped all of them", () => {
     assert.equal(clickedTargets.size, 6);
   });
   it("throws no errors anywhere in the walkthrough", () => {

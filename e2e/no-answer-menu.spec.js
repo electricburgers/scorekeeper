@@ -1,4 +1,4 @@
-// No answer menu in a real browser: tap a team's name on a question row and the menu opens inside the
+// No Answer menu in a real browser: tap a team's name on a question row and the menu opens inside the
 // row. jsdom can't check that it stays on screen, is big enough to tap, or that the row doesn't jump.
 const { test, expect } = require("@playwright/test");
 const { startGame, row, answer } = require("./helpers/game");
@@ -14,10 +14,10 @@ test.beforeEach(async ({ page }) => {
 const name = (page, id) => row(page, id).locator(".ta-name");
 const menu = (page) => page.locator("#mainContent .ta-menu");
 
-test("tapping a team's name opens the menu with Team Report and No answer, and a second tap closes it", async ({ page }) => {
+test("tapping a team's name opens the menu with Team Report and No Answer, and a second tap closes it", async ({ page }) => {
   await name(page, "0-0-1").click();
   await expect(menu(page)).toHaveCount(1);
-  await expect(menu(page).getByRole("button")).toHaveText([/Team Report/, /No answer/]);
+  await expect(menu(page).getByRole("button")).toHaveText([/Team Report/, /No Answer/]);
   await name(page, "0-0-1").click();
   await expect(menu(page)).toHaveCount(0);
 });
@@ -58,9 +58,9 @@ test("opening and closing the menu does not move the page", async ({ page }) => 
   expect(await page.evaluate(() => window.scrollY)).toBe(before);
 });
 
-test("No answer scores the team 0 with no wager, shows the label, and Clear no answer undoes it", async ({ page }) => {
+test("No Answer scores the team 0 with no wager, shows the label, and Clear No Answer undoes it", async ({ page }) => {
   await name(page, "0-0-1").click();
-  await menu(page).getByRole("button", { name: /No answer/ }).click();
+  await menu(page).getByRole("button", { name: /No Answer/ }).click();
   expect(await answer(page, 0, 0, 1)).toEqual({ noAnswer: true });
   await expect(row(page, "0-0-1").locator(".ta-noanswer")).toBeVisible();
   expect(await page.evaluate(() => grandTotal(1))).toBe(0);
@@ -69,12 +69,12 @@ test("No answer scores the team 0 with no wager, shows the label, and Clear no a
   expect(await answer(page, 0, 0, 1)).toBeNull();
 });
 
-test("No answer counts as a response, so it unlocks the next question", async ({ page }) => {
+test("No Answer counts as a response, so it unlocks the next question", async ({ page }) => {
   const locked = () => page.evaluate(() => questionLocked(0, 1));
   expect(await locked()).toBe(true);
   for (const ti of [0, 1, 2]) {
     await name(page, `0-0-${ti}`).click();
-    await menu(page).getByRole("button", { name: /No answer/ }).click();
+    await menu(page).getByRole("button", { name: /No Answer/ }).click();
   }
   expect(await locked()).toBe(false);
 });

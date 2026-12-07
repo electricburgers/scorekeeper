@@ -2,6 +2,12 @@
 
 All notable changes to the Scorekeeper FAQ site are documented here.
 
+## [1.123] - 7 Dec 2026
+
+### Changed
+
+- Capitalized "No Answer" and retook its screenshots.
+
 ## [1.122] - 7 Dec 2026
 
 ### Changed
