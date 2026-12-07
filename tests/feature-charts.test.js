@@ -142,10 +142,10 @@ describe("chart data (hand-checked numbers)", () => {
 describe("team selection and presets", () => {
   beforeEach(game);
 
-  it("the default is the top 7 by rank", () => {
+  it("the default is the top 5 by rank", () => {
     assert.deepEqual(json("[...chartDefaultSelection()]"), [1, 0, 2, 3], "rank order: B, A, C, D");
     evalIn(w, "gameState.rounds = freshState().rounds; gameState.teams = Array.from({ length: 12 }, (_, i) => { const t = freshTeam('T' + i); t.adjustment = 100 - i; return t; }); renderAll()");
-    assert.deepEqual(json("[...chartDefaultSelection()]"), [0, 1, 2, 3, 4, 5, 6]);
+    assert.deepEqual(json("[...chartDefaultSelection()]"), [0, 1, 2, 3, 4]);
   });
 
   it("presets pick the right teams in rank order, and only the matching preset is highlighted", () => {

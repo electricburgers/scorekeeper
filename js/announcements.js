@@ -15,10 +15,23 @@ const ANNOUNCEMENTS = [
   {
     id: "charts-no-answer-2026-12-07",
     date: "Dec 7, 2026",
-    title: "New: Charts and No answer",
-    body: [
-      "Charts: open Settings (the gear), then Charts, or press G. Pick teams to see each team's running score by round, and save the picture to share.",
-      "No answer: nobody got a question, or you skipped it? Tap a team's name, then No answer. It scores 0 and unlocks the next question. Tap the name again and choose Clear to undo it.",
+    title: "New: No answer and Charts",
+    items: [
+      {
+        name: "No answer",
+        text: "Nobody got a question, or you skipped it? It scores 0 and unlocks the next question.",
+        steps: [
+          { text: "Tap a team's name on a question. A menu opens under it.", img: "faq/screenshots/na-flow-menu", alt: "A team's menu open under its name, with the Team Report and No answer buttons" },
+          { text: "Tap No answer. The team shows No answer with 0 points.", img: "faq/screenshots/na-flow-result", alt: "A team row marked No answer with 0 points" },
+          { text: "To undo it, tap the name again and choose Clear no answer." },
+        ],
+      },
+      {
+        name: "Charts",
+        text: "Open Settings (the gear), then Charts, or press G. It opens with the top 5 teams already picked, so you see each team's running score by round right away. Change the teams, then save the picture to share.",
+        img: "faq/screenshots/announce-charts",
+        alt: "The Charts window showing the top 5 teams' running scores by round, from the sample game",
+      },
     ],
   },
 ];
@@ -56,6 +69,17 @@ function refreshAnnouncementsDot() {
   btn.classList.toggle("has-unseen", unseen);
   btn.setAttribute("aria-label", unseen ? "What's new, new announcements" : "What's new");
 }
+// A screenshot comes as a dark and a light file; CSS shows the one that matches the theme.
+function addShots(parent, base, alt) {
+  ["dark", "light"].forEach((theme) => {
+    const img = document.createElement("img");
+    img.className = "announcement-shot announcement-shot-" + theme;
+    img.src = base + (theme === "light" ? "-light" : "") + ".webp";
+    img.alt = theme === "dark" ? alt || "" : "";
+    img.loading = "lazy";
+    parent.append(img);
+  });
+}
 function openAnnouncements() {
   const overlay = document.getElementById("announcementsOverlay");
   if (!overlay) return;
@@ -71,11 +95,35 @@ function openAnnouncements() {
     d.className = "announcement-date";
     d.textContent = a.date;
     item.append(h, d);
-    [].concat(a.body).forEach((t) => {
+    [].concat(a.body || []).forEach((t) => {
       const p = document.createElement("p");
       p.textContent = t;
       item.append(p);
     });
+    if (a.items) {
+      const ol = document.createElement("ol");
+      ol.className = "announcement-features";
+      a.items.forEach((f) => {
+        const li = document.createElement("li");
+        const b = document.createElement("strong");
+        b.textContent = f.name;
+        li.append(b, " \u2014 " + f.text);
+        if (f.img) addShots(li, f.img, f.alt);
+        if (f.steps) {
+          const steps = document.createElement("ol");
+          steps.className = "announcement-steps";
+          f.steps.forEach((st) => {
+            const sl = document.createElement("li");
+            sl.append(st.text);
+            if (st.img) addShots(sl, st.img, st.alt);
+            steps.append(sl);
+          });
+          li.append(steps);
+        }
+        ol.append(li);
+      });
+      item.append(ol);
+    }
     list.append(item);
   });
   announcementsOpener = document.activeElement;
