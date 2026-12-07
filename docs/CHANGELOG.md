@@ -17,6 +17,10 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.128 - 2026-12-07
+
+- **Tests only, no change in how the app works.** The Download PDF test now accepts the underscores WebKit puts in saved filenames, and the speed tests get a longer timeout and a 5 s theme-switch budget. Both made the v23.126 deploy fail on CI.
+
 ## v23.127 - 2026-12-07
 
 - **Bell button for announcements.** A bell sits between Load and Settings. A dot shows when there is an announcement you haven't opened; opening the panel clears it. First-time visitors get no dot. The first announcement covers Charts and No answer. New entries go at the top of `ANNOUNCEMENTS` in `js/announcements.js`, which is precached for offline use.
