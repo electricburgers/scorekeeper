@@ -24,6 +24,7 @@ Scorekeeper is built for a trivia host running a game with many teams. All game 
 - **Charts** (Advanced Settings > Tools > Score progression), picked from one Chart menu:
   - Score progression
   - Points by round
+  - Questions correct per round
   - Gap to leader
   - Catch leaders (clinched / alive / out, percent chance of 1st or top 3, and points needed, as of now, any round or any question)
   - Rank by round

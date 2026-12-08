@@ -406,6 +406,26 @@ function roundPointsData() {
   });
   return { labels, series };
 }
+// Questions each team got right in each round: Q1-Q4 plus the round's wager question. Bonus parts
+// and Revolution Rivals places (no right/wrong there) are not counted.
+function correctData() {
+  const { labels } = progressionData();
+  const series = gameState.teams.map((t, ti) => {
+    const pts = labels.map((_, ri) => {
+      let n = 0;
+      for (let qi = 0; qi < 4; qi++) {
+        const a = gameState.rounds[ri].questions[qi][ti];
+        if (a && a.correct === true && a.place === undefined) n++;
+      }
+      const wt = roundWagerType(ri);
+      const w = wt ? wagerStore(wt)[ti] : null;
+      if (w && w.correct === true && w.place === undefined) n++;
+      return n;
+    });
+    return { index: ti, name: t.name || "Team " + (ti + 1), pts };
+  });
+  return { labels, series };
+}
 // Each team's place after each round (1 = leading). Teams level on points share a place.
 function rankData() {
   const { labels, series } = progressionData();
@@ -830,6 +850,7 @@ const CHART_DASHES = [[], [], [], [], [], [], [], [7, 5], [7, 5], [7, 5]];
 const CHART_KINDS = {
   progress: { tab: "Score progression", title: "Score progression", file: "score-progression" },
   rounds: { tab: "Points by round", title: "Points by round", file: "points-by-round" },
+  correct: { tab: "Questions correct", title: "Questions correct per round", file: "questions-correct-by-round" },
   gap: { tab: "Gap to leader", title: "Gap to leader", file: "gap-to-leader" },
   catchup: { tab: "Catch the leaders", title: "Can they catch the leaders?", file: "catch-the-leaders" },
   rank: { tab: "Rank by round", title: "Rank by round", file: "rank-by-round" },
@@ -848,6 +869,8 @@ function chartSetKind(k) {
 function chartSeriesData() {
   return chartKind === "rounds"
     ? roundPointsData()
+    : chartKind === "correct"
+      ? correctData()
     : chartKind === "rank"
       ? rankData()
       : chartKind === "gap"
@@ -1005,11 +1028,11 @@ function chartAltText(series, labels) {
   const picked = series.filter((s) => chartSelection.has(s.index));
   if (!picked.length || !labels.length) return "No teams selected";
   return (
-    (chartKind === "rounds" ? "Bar chart of points earned in " : chartKind === "rank" ? "Line chart of each team's place after " : chartKind === "gap" ? "Line chart of points behind the leader after " : "Line chart of running score after ") +
+    (chartKind === "correct" ? "Bar chart of questions answered correctly in " : chartKind === "rounds" ? "Bar chart of points earned in " : chartKind === "rank" ? "Line chart of each team's place after " : chartKind === "gap" ? "Line chart of points behind the leader after " : "Line chart of running score after ") +
     labels.join(", ") +
     ". " +
     picked
-      .map((s) => s.name + (chartKind === "rank" ? " ends in place " : chartKind === "gap" ? " ends " : chartKind === "rounds" ? " earned " : " finishes at ") + s.pts[s.pts.length - 1] + (chartKind === "gap" ? " behind" : ""))
+      .map((s) => s.name + (chartKind === "rank" ? " ends in place " : chartKind === "gap" ? " ends " : chartKind === "correct" ? " got " : chartKind === "rounds" ? " earned " : " finishes at ") + s.pts[s.pts.length - 1] + (chartKind === "gap" ? " behind" : ""))
       .join("; ")
   );
 }
@@ -1114,7 +1137,7 @@ function drawChartCanvas(canvasArg) {
   const yMin = ticks[0],
     yMax = ticks[ticks.length - 1];
   const X =
-    kind === "rounds"
+    kind === "rounds" || kind === "correct"
       ? (i) => px0 + ((px1 - px0) * (i + 0.5)) / labels.length
       : (i) =>
           labels.length === 1
@@ -1143,7 +1166,7 @@ function drawChartCanvas(canvasArg) {
   });
   ctx.textAlign = "left";
 
-  if (kind === "rounds") {
+  if (kind === "rounds" || kind === "correct") {
     // Grouped bars: one cluster per round, one bar per picked team in rank order.
     const groupW = ((px1 - px0) / labels.length) * 0.8;
     const bw = groupW / picked.length;
@@ -1196,7 +1219,7 @@ function drawChartCanvas(canvasArg) {
         ? pts[pts.length - 1] === 0
           ? "Lead"
           : "-" + pts[pts.length - 1]
-        : String(kind === "rounds" ? pts.reduce((t, v) => t + v, 0) : pts[pts.length - 1]);
+        : String(kind === "rounds" || kind === "correct" ? pts.reduce((t, v) => t + v, 0) : pts[pts.length - 1]);
   const lx = W - legendW - 10;
   const avail = H - 120 - 40;
   const rowH = Math.min(34, avail / Math.max(1, picked.length));
@@ -1232,7 +1255,9 @@ function drawChartCanvas(canvasArg) {
     );
   }
   footer(
-    kind === "rounds"
+    kind === "correct"
+      ? "Questions answered right in each round, wager question included. Bonus parts and Revolution Rivals places are not counted."
+      : kind === "rounds"
       ? "Points earned in each round, wager included. Bonus Item, NJCB and adjustments are not counted."
       : kind === "gap"
         ? "Points behind whoever led after each round. Lead = in first."

@@ -265,7 +265,7 @@ describe("chart text: title, summary, alt text, file name", () => {
 
   it("the kind selector has every kind and switching it re-renders the title", () => {
     const sel = w.document.getElementById("chartKindSel");
-    assert.deepEqual([...sel.options].map((o) => o.value), ["progress", "rounds", "gap", "catchup", "rank", "difficulty"]);
+    assert.deepEqual([...sel.options].map((o) => o.value), ["progress", "rounds", "correct", "gap", "catchup", "rank", "difficulty"]);
     sel.value = "rank";
     sel.dispatchEvent(new w.Event("change", { bubbles: true }));
     assert.match(w.document.querySelector("#chartOverlay h2").textContent, /Rank by round/);
