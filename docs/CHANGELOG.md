@@ -17,6 +17,10 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.140 - 2026-12-08
+
+- **Settings header (phones).** Larger title, less padding, and the close X is now at the top right.
+
 ## v23.139 - 2026-12-07
 
 - **Tests.** 12 new tests for small controls: date and staff names, adjustment and Q5 wager toggles, the character limit note, drumroll test buttons, closing the resume banner, sidebar resizing, the scores sheet swipe and the FAQ icon style toggle.

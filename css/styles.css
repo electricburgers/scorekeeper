@@ -697,8 +697,8 @@ button,[role="button"]{touch-action:manipulation}
      overflow-x:hidden clips it flush to the panel edge instead. position:relative + z-index lift
      the head (and its shadow) above .settings-panel-body, so the row buttons scrolling under the
      shadow's 9px overlap sit *beneath* it rather than punching through on top. */
-  .settings-panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;grid-column:1/-1;flex-shrink:0;position:relative;z-index:3;margin:-10px -16px 0;padding:10px 16px;background:var(--bg-card);border-bottom:1px solid var(--border-strong);box-shadow:0 7px 11px 0 var(--edge-fade);transform:translateZ(0);-webkit-transform:translateZ(0);backface-visibility:hidden;-webkit-backface-visibility:hidden}
-  .settings-panel-title{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font-family:var(--font-display);font-size:max(12px,.8rem);font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--txt-cyan)}
+  .settings-panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;grid-column:1/-1;flex-shrink:0;position:relative;z-index:3;margin:-10px -16px 0;padding:5px 12px;background:var(--bg-card);border-bottom:1px solid var(--border-strong);box-shadow:0 7px 11px 0 var(--edge-fade);transform:translateZ(0);-webkit-transform:translateZ(0);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+  .settings-panel-title{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font-family:var(--font-display);font-size:max(16px,1.1rem);font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--txt-cyan)}
   /* X close button — same circular affordance as .resume-banner-close, reused here for visual
      consistency. With the panel now capped at max-height and scrolling only in the middle, the
      header is always on screen the instant Settings opens, so this is reachable without
@@ -706,7 +706,7 @@ button,[role="button"]{touch-action:manipulation}
   /* Border/icon red (same --accent-red/--txt-red pair as every other close/dismiss X in the
      app — .remove-team button, .audit-close, .resume-banner-close) for the same reason: it's a
      plain X with no label, and red is what now carries the "this closes something" signal. */
-  .settings-x-btn{width:1.7rem;height:1.7rem;flex-shrink:0;border-radius:50%;border:1px solid var(--accent-red);background:none;color:var(--txt-red);line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:var(--transition);touch-action:manipulation}
+  .settings-x-btn{width:1.7rem;height:1.7rem;flex-shrink:0;margin-left:auto;border-radius:50%;border:1px solid var(--accent-red);background:none;color:var(--txt-red);line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:var(--transition);touch-action:manipulation}
   .settings-x-btn svg{width:.8rem;height:.8rem;display:block}
   .settings-x-btn:hover{background:color-mix(in srgb,var(--accent-red) 15%,transparent)}
   /* Icon Style's Emoji mode swaps the pictograph X above for a bare "✕" character (app.js
