@@ -642,6 +642,21 @@ function mergeSavedHistory(d) {
     if (!have.has(String(e.n).trim().toLowerCase())) mergeTeamNames([e.n], Number(e.t) || Date.now());
   });
 }
+// Settings > Import info from prev. games > "What can I bring in?": a plain-words popover saying which
+// file to pick and which pieces can come over, shown before the file picker so the choice isn't blind.
+function openImportHelp() {
+  document.getElementById("importHelpOverlay").classList.add("show");
+  const b = document.querySelector("#importHelpOverlay .btn-accent");
+  if (b) b.focus();
+}
+function closeImportHelp() {
+  document.getElementById("importHelpOverlay").classList.remove("show");
+  const b = document.getElementById("importHelpBtn");
+  if (b) b.focus();
+}
+document.addEventListener("keydown", function (e) {
+  if (e.key === "Escape" && document.getElementById("importHelpOverlay")?.classList.contains("show")) closeImportHelp();
+});
 function pickImportFile() {
   document.getElementById("importLoadInput").click();
 }

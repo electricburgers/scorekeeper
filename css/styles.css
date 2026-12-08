@@ -2681,6 +2681,16 @@ html:has(.audit-overlay.show),html:has(.audit-overlay.show) body{overflow:hidden
 .import-row input:disabled+.import-text .import-val{font-style:italic}
 .tn-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .tn-name{min-width:0;overflow-wrap:anywhere}
+.import-help-intro{font-size:max(12px,.85rem);line-height:1.45;color:var(--text-secondary);margin:0 0 6px}
+.import-help-h{font-size:max(12px,.75rem);font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--text-secondary);margin:14px 0 6px}
+.import-help-body{font-size:max(12px,.85rem);line-height:1.45;margin:0}
+.import-help-body code{font-size:.92em;padding:1px 5px;border-radius:4px;background:var(--bg-input)}
+.import-help-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;border:1px solid var(--border-light);border-radius:var(--radius);overflow:hidden}
+.import-help-list li{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 12px;padding:8px 12px}
+.import-help-list li+li{border-top:1px solid var(--border-light)}
+.import-help-name{font-weight:700;font-size:max(12px,.85rem)}
+.import-help-note{font-size:max(12px,.8rem);color:var(--text-secondary)}
+.import-help-tip{font-size:max(12px,.8rem);line-height:1.45;margin:14px 0;padding:10px 12px;border-left:3px solid var(--accent-cyan);border-radius:4px;background:rgba(128,128,128,.12)}
 .import-warn{font-size:max(12px,.8rem);line-height:1.4;color:var(--text-primary);margin:0 0 14px}
 #importOkBtn:disabled{opacity:.5;cursor:not-allowed}
 /* alert() has nothing to cancel — appAlert hides Cancel outright rather than leaving a button
