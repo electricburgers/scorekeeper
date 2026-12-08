@@ -287,3 +287,50 @@ describe("App preferences file", () => {
     }
   });
 });
+
+describe("Settings > Import > What can I bring in? popover", () => {
+  const open = () => $("importHelpBtn").click();
+  const shown = () => $("importHelpOverlay").classList.contains("show");
+  beforeEach(() => evalIn(w, "closeImportHelp()"));
+
+  it("opens from the Settings button and closes with Close, Escape and a tap outside", () => {
+    assert.ok(!shown());
+    open();
+    assert.ok(shown());
+    $("importHelpOverlay").querySelector(".btn:not(.btn-accent)").click();
+    assert.ok(!shown(), "Close button");
+    open();
+    w.document.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+    assert.ok(!shown(), "Escape");
+    open();
+    $("importHelpOverlay").dispatchEvent(new w.MouseEvent("click", { bubbles: true }));
+    assert.ok(!shown(), "backdrop");
+  });
+
+  it("names every field the import checklist offers, so the two cannot drift apart", () => {
+    const named = [...w.document.querySelectorAll("#importHelpOverlay .import-help-name")].map((n) => n.textContent);
+    const offered = evalIn(w, "IMPORT_FIELDS.map((f) => f.label)");
+    assert.deepEqual(named, [...offered]);
+  });
+
+  it("says what never comes over and which file to pick", () => {
+    const text = $("importHelpOverlay").textContent;
+    for (const word of ["Scores", "wagers", "guesses", "-save.json"]) assert.ok(text.includes(word), word);
+  });
+
+  it("Choose a file closes the popover and opens the file picker", () => {
+    const orig = w.HTMLInputElement.prototype.click;
+    let clicked = null;
+    w.HTMLInputElement.prototype.click = function () {
+      clicked = this.id;
+    };
+    try {
+      open();
+      $("importHelpOverlay").querySelector(".btn-accent").click();
+    } finally {
+      w.HTMLInputElement.prototype.click = orig;
+    }
+    assert.equal(clicked, "importLoadInput");
+    assert.ok(!shown());
+  });
+});

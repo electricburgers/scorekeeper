@@ -17,6 +17,10 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.142 - 2026-12-08
+
+- **Import info from prev. games, explained.** Settings > Import info from prev. games has a new "What can I bring in?" button. It opens a popover that says which file to pick (the -save.json file from the Save button), lists the five things that can come over (brewery location, host name, restaurant staff, prizes, team names), says that scores, wagers, guesses and bonus answers never do, and warns that importing team names replaces the teams on screen. "Choose a file" goes straight to the file picker. Escape, Close or a tap outside closes it. Tests cover opening, closing, the picker hand-off and that the popover names the same five fields as the import checklist.
+
 ## v23.141 - 2026-12-08
 
 - **Q5 header (Rounds 2 and 4).** The Q5 wager now has the same large Q5 title and badge as Q5 in Rounds 1 and 3, and eases down to the compact size when pinned.
