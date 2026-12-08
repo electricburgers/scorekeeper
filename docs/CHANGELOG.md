@@ -17,6 +17,10 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.147 - 2026-12-08
+
+- **New chart: Questions correct per round.** The Chart menu has a new "Questions correct" option. It draws grouped bars, one per picked team in each round, counting the questions that team got right (Q1-Q4 plus the round's halftime, Q5 or final wager question). Bonus parts and Revolution Rivals places are not counted. Team picks, light mode, and Download, Copy and Share work as on the other charts, and the image is named `..._questions-correct-by-round.png`. Tests and the README chart list cover it.
+
 ## v23.146 - 2026-12-08
 
 - **Clearer Import... and Restore... buttons.** In Settings, the Import... and Restore... buttons now have a soft accent-tinted background and accent border (a new `settings-btn-tinted` class), so they read as clickable in every theme and color-blind palette. The tint follows each palette's accent color.

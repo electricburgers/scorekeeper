@@ -14,7 +14,7 @@ describe("chart types", () => {
   after(() => window.close());
 
   it("every type renders without throwing and has its own tab", () => {
-    for (const k of ["progress", "rounds", "rank", "gap", "difficulty", "catchup"]) {
+    for (const k of ["progress", "rounds", "correct", "rank", "gap", "difficulty", "catchup"]) {
       evalIn(window, `chartSetKind("${k}")`);
       const pressed = window.document.querySelector("#chartKindSel option:checked").textContent;
       assert.equal(pressed, evalIn(window, `CHART_KINDS["${k}"].tab`));
@@ -22,12 +22,26 @@ describe("chart types", () => {
       assert.match(evalIn(window, "chartImageName()"), /^2024-02-29_the-fawkes-and-firkin_XYZ-000_.+\.png$/);
     }
   });
+  it("questions correct counts right answers per round", () => {
+    const ok = evalIn(window, `(function(){
+      const d = correctData();
+      return d.series.every((s, ti) => s.pts.every((v, ri) => {
+        let n = 0;
+        for (let qi = 0; qi < 4; qi++) { const a = gameState.rounds[ri].questions[qi][ti]; if (a && a.correct === true && a.place === undefined) n++; }
+        const wt = roundWagerType(ri); const w = wt ? wagerStore(wt)[ti] : null;
+        if (w && w.correct === true && w.place === undefined) n++;
+        return v === n && v >= 0 && v <= 5;
+      })) && d.series.some((s) => s.pts.some((v) => v > 0));
+    })()`);
+    assert.equal(ok, true);
+  });
+
   it("every type draws on a canvas, with and without teams picked", () => {
     evalIn(window, `gameState = migrateState(JSON.parse(SAMPLE_GAME_JSON)); renderAll(); chartSelection=null; openProgressChart();`);
     const out = evalIn(window, `(function(){
       const texts=[]; const ctx=new Proxy({}, {get:(t,k)=>k==="measureText"?(s)=>({width:String(s).length*8}):k==="fillText"?(s)=>texts.push(String(s)):()=>{},set:()=>true});
       const res={};
-      for (const k of ["progress","rounds","rank","gap","difficulty","catchup"]) {
+      for (const k of ["progress","rounds","correct","rank","gap","difficulty","catchup"]) {
         for (const sel of ["all","none"]) {
           chartKind=k; chartPickPreset(sel);
           texts.length=0; drawChartCanvas({width:1200,height:675,getContext:()=>ctx});
