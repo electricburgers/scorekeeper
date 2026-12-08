@@ -33,7 +33,7 @@ jobs:
   deploy:
     needs: test
     runs-on: ubuntu-latest
-    environment: { name: github-pages, url: "${{ steps.d.outputs.page_url }}" }
+    environment: { name: github-pages, url: "${{ steps.d.outputs.page_url || steps.d1.outputs.page_url }}" }
     steps:
       - uses: actions/checkout@v7
       - uses: actions/configure-pages@v6
@@ -41,6 +41,16 @@ jobs:
       # called github-pages make deploy-pages fail. Still prefer "Re-run failed jobs".
       - uses: actions/upload-pages-artifact@v5
         with: { path: ., name: "github-pages-${{ github.run_attempt }}" }
+      # deploy-pages sometimes looks the artifact up before GitHub lists it ("Found 0 artifact(s)"),
+      # so wait a bit and try once more instead of failing the run.
+      - id: d1
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+        with: { artifact_name: "github-pages-${{ github.run_attempt }}" }
+      - id: d2
+        if: steps.d1.outcome == 'failure'
+        run: sleep 20
       - id: d
+        if: steps.d1.outcome == 'failure'
         uses: actions/deploy-pages@v5
         with: { artifact_name: "github-pages-${{ github.run_attempt }}" }
