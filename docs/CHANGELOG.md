@@ -17,6 +17,10 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.144 - 2026-12-08
+
+- **Deploy retry (no app changes).** The Deploy Pages workflow sometimes failed with "Found 0 artifact(s)": `deploy-pages` looked the artifact up before GitHub listed it, even though the upload had finished (v23.141 and v23.143). The deploy step now runs with `continue-on-error`, and if it fails the job waits 20 seconds and runs `deploy-pages` once more. A second failure still fails the run. `pages.yml` only.
+
 ## v23.143 - 2026-12-08
 
 - **Testing and tooling only; nothing changes in the app.** New `e2e/two-tabs.spec.js` opens the same game in two tabs. It records a known bug: the last tab to save silently overwrites the other tab's edit (nothing listens for the `storage` event), marked with `test.fail`. The browser specs also run on Firefox now (`firefox-desktop`, installed in `ci.yml` and `pages.yml`). `npm run test:coverage` prints Chromium V8 coverage per file in `js/` (`e2e/helpers/fixtures.js`, `scripts/coverage-report.js`). `npm run test:mutation` runs Stryker on `scoring.js` and `storage.js` by hand (`stryker.config.json`; `tests/helpers/load-app.js` hands the active mutant to the jsdom window). `scoring.js` and `storage.js` start with `// @ts-check`, and `npm run lint:types` (part of `npm run lint`) type-checks them against `tsconfig.lint.json`, with cross-file globals declared in `js/globals.d.ts`. `docs/TESTING.md` describes the new commands.
