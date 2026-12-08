@@ -3859,6 +3859,18 @@ button:disabled,.cp-preview-btn{cursor:not-allowed}
   .q-header.is-stuck :is(.question-title:not(.bonus-title),.bonus-title) .q-badge:not(.q-locked-badge){font-size:1rem;padding:2px 9px}
   .q-header.is-stuck .bonus-title .bonus-title-sub{font-size:.8rem}
 }
+/* v23.141 Q5 in R2/R4 (the wager) matches Q5 in R1/R3: big "Q5" and badge at rest, easing down to the compact size when pinned, with the small range line under them. */
+.special-section .sw-title{gap:0}
+.special-section .sw-title-row{gap:10px;flex-wrap:nowrap;font-size:1.9rem;line-height:1;transition:font-size .28s}
+.special-section .sw-title-row .q-badge:not(.q-locked-badge){font-size:1.05rem;line-height:1;padding:3px 10px;border-width:2px;border-radius:6px;transition:font-size .28s,padding .28s,border-radius .28s,border-width .28s}
+.special-section .sw-title-sub{font-size:max(12px,.72rem);line-height:1}
+.special-section .sw-header.is-stuck .sw-title-row{font-size:max(12px,1.05rem)}
+.special-section .sw-header.is-stuck .sw-title-row .q-badge:not(.q-locked-badge){font-size:.9rem;padding:2px 8px;border-width:1px;border-radius:4px}
+@media (max-width:768px){
+  .special-section .sw-header.is-stuck .sw-title-row{font-size:1.2rem}
+  .special-section .sw-header.is-stuck .sw-title-row .q-badge:not(.q-locked-badge){font-size:1rem;padding:2px 9px}
+  .special-section .sw-header.is-stuck .sw-title-sub{font-size:.8rem}
+}
 @media (prefers-reduced-motion:reduce){.q-header,.q-header .q-badge{transition:none}}
 @media (prefers-reduced-motion:reduce){.q-round-tag{transition:none}}
 /* v23.41 ROUND RIBBON IN THE MODE COLOR (replaces the neutral inverse band): the band is filled with
