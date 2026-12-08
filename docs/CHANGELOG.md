@@ -17,6 +17,10 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.146 - 2026-12-08
+
+- **Clearer Import... and Restore... buttons.** In Settings, the Import... and Restore... buttons now have a soft accent-tinted background and accent border (a new `settings-btn-tinted` class), so they read as clickable in every theme and color-blind palette. The tint follows each palette's accent color.
+
 ## v23.145 - 2026-12-08
 
 - **Import button renamed.** The Settings > Import info from prev. games button now reads "Import..." instead of "From Saved Game". The FAQ step that names the button was updated to match.
