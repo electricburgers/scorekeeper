@@ -1,7 +1,7 @@
 // The guided tour in a real browser: the spotlight and callout are positioned from measured layout,
 // which jsdom can't do. Steps that wait on a real tap are moved past with Tutorial.next(), so this
 // checks that every step lands on screen, not that each tap is detected (the jsdom tests do that).
-const { test, expect } = require("@playwright/test");
+const { test, expect } = require("./helpers/fixtures");
 
 test.beforeEach(async ({ page }) => {
   page.on("pageerror", (e) => {

@@ -1,6 +1,6 @@
 // Final Results row menu in a real browser: what jsdom can't check (scroll position, painted colors,
 // layout). The menu is added and removed in place so the page must not jump when it opens or closes.
-const { test, expect } = require("@playwright/test");
+const { test, expect } = require("./helpers/fixtures");
 
 test.beforeEach(async ({ page }) => {
   page.on("pageerror", (e) => {

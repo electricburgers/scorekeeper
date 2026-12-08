@@ -35,3 +35,4 @@ Desktop.ini
 coverage/
 test-results/
 playwright-report/
+.stryker-tmp/

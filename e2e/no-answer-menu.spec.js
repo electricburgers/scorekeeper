@@ -1,6 +1,6 @@
 // No Answer menu in a real browser: tap a team's name on a question row and the menu opens inside the
 // row. jsdom can't check that it stays on screen, is big enough to tap, or that the row doesn't jump.
-const { test, expect } = require("@playwright/test");
+const { test, expect } = require("./helpers/fixtures");
 const { startGame, row, answer } = require("./helpers/game");
 
 test.beforeEach(async ({ page }) => {

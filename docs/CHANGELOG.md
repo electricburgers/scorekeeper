@@ -17,6 +17,10 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.143 - 2026-12-08
+
+- **Testing and tooling only; nothing changes in the app.** New `e2e/two-tabs.spec.js` opens the same game in two tabs. It records a known bug: the last tab to save silently overwrites the other tab's edit (nothing listens for the `storage` event), marked with `test.fail`. The browser specs also run on Firefox now (`firefox-desktop`, installed in `ci.yml` and `pages.yml`). `npm run test:coverage` prints Chromium V8 coverage per file in `js/` (`e2e/helpers/fixtures.js`, `scripts/coverage-report.js`). `npm run test:mutation` runs Stryker on `scoring.js` and `storage.js` by hand (`stryker.config.json`; `tests/helpers/load-app.js` hands the active mutant to the jsdom window). `scoring.js` and `storage.js` start with `// @ts-check`, and `npm run lint:types` (part of `npm run lint`) type-checks them against `tsconfig.lint.json`, with cross-file globals declared in `js/globals.d.ts`. `docs/TESTING.md` describes the new commands.
+
 ## v23.142 - 2026-12-08
 
 - **Import info from prev. games, explained.** Settings > Import info from prev. games has a new "What can I bring in?" button. It opens a popover that says which file to pick (the -save.json file from the Save button), lists the five things that can come over (brewery location, host name, restaurant staff, prizes, team names), says that scores, wagers, guesses and bonus answers never do, and warns that importing team names replaces the teams on screen. "Choose a file" goes straight to the file picker. Escape, Close or a tap outside closes it. Tests cover opening, closing, the picker hand-off and that the popover names the same five fields as the import checklist.

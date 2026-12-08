@@ -1,6 +1,6 @@
 // A host's first game, driven only through the real controls: add teams, name them, score a
 // question, and check the standings, the autosave and the resume after a reload.
-const { test, expect } = require("@playwright/test");
+const { test, expect } = require("./helpers/fixtures");
 
 test.beforeEach(async ({ page }) => {
   page.on("pageerror", (e) => {

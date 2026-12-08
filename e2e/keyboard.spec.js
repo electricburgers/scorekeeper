@@ -1,6 +1,6 @@
 // Keyboard shortcuts in a real browser (desktop only: a phone has no keyboard): selecting a row
 // with N, scoring with digits / X / C, moving with the arrows, and the section and sort keys.
-const { test, expect } = require("@playwright/test");
+const { test, expect } = require("./helpers/fixtures");
 const { startGame, row, answer } = require("./helpers/game");
 
 test.beforeEach(async ({ page }, testInfo) => {

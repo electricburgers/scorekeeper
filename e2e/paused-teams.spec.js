@@ -1,5 +1,5 @@
 // Pausing a team through the Teams list: it keeps its place on the roster but sits out scoring.
-const { test, expect } = require("@playwright/test");
+const { test, expect } = require("./helpers/fixtures");
 const { startGame, row } = require("./helpers/game");
 
 test.beforeEach(async ({ page }) => {

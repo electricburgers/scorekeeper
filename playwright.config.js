@@ -26,5 +26,7 @@ module.exports = defineConfig({
     { name: "phone", use: phone },
     { name: "webkit-desktop", use: { ...desktop, browserName: "webkit" }, grepInvert: /@visual|@perf/ },
     { name: "webkit-phone", use: { ...phone, browserName: "webkit" }, grepInvert: /@visual|@perf/ },
+    // Firefox desktop only (Firefox on phones is the same Gecko engine, and hosts mostly use Chrome or Safari).
+    { name: "firefox-desktop", use: { ...desktop, browserName: "firefox" }, grepInvert: /@visual|@perf/ },
   ],
 });

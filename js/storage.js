@@ -1,3 +1,4 @@
+// @ts-check
 /* ==========================================================================
    js/storage.js — SAVING: localStorage, autosave, backups, save/load files, import  (READ ME FIRST)
 
@@ -396,7 +397,7 @@ function readJsonFile(f, what, onData) {
   r.onload = function (ev) {
     let data;
     try {
-      data = JSON.parse(ev.target.result);
+      data = JSON.parse(/** @type {string} */ (ev.target.result)); // readAsText: always a string
     } catch (err) {
       appAlert("Bad JSON \u2014 this file isn\u2019t a valid " + what + ": " + err.message);
       return;
@@ -540,7 +541,7 @@ function renderTeamNamesDialog() {
     }),
   );
   document.getElementById("teamNamesEmpty").hidden = list.length > 0;
-  document.getElementById("teamNamesClearBtn").disabled = !list.length;
+  /** @type {HTMLButtonElement} */ (document.getElementById("teamNamesClearBtn")).disabled = !list.length;
 }
 function deleteSavedTeamName(n) {
   const list = loadTeamNameHistory().filter((e) => e.n !== n);
@@ -646,7 +647,7 @@ function mergeSavedHistory(d) {
 // file to pick and which pieces can come over, shown before the file picker so the choice isn't blind.
 function openImportHelp() {
   document.getElementById("importHelpOverlay").classList.add("show");
-  const b = document.querySelector("#importHelpOverlay .btn-accent");
+  const b = /** @type {HTMLElement | null} */ (document.querySelector("#importHelpOverlay .btn-accent"));
   if (b) b.focus();
 }
 function closeImportHelp() {
@@ -677,19 +678,19 @@ function openImportDialog(e) {
     }).join("");
     document.getElementById("importOverlay").classList.add("show");
     updateImportDialog();
-    document.querySelector("#importList input:not(:disabled)")?.focus();
+    /** @type {HTMLInputElement | null} */ (document.querySelector("#importList input:not(:disabled)"))?.focus();
   });
 }
 function importChecked() {
-  return [...document.querySelectorAll("#importList input:checked")].map((c) => c.dataset.key);
+  return /** @type {HTMLInputElement[]} */ ([...document.querySelectorAll("#importList input:checked")]).map((c) => c.dataset.key);
 }
 function setImportChecks(on) {
-  document.querySelectorAll("#importList input:not(:disabled)").forEach((c) => (c.checked = on));
+  /** @type {NodeListOf<HTMLInputElement>} */ (document.querySelectorAll("#importList input:not(:disabled)")).forEach((c) => (c.checked = on));
   updateImportDialog();
 }
 function updateImportDialog() {
   const keys = importChecked();
-  document.getElementById("importOkBtn").disabled = !keys.length;
+  /** @type {HTMLButtonElement} */ (document.getElementById("importOkBtn")).disabled = !keys.length;
   document.getElementById("importWarn").hidden = !(keys.includes("teams") && hasBoardData());
 }
 function closeImportDialog() {

@@ -108,10 +108,10 @@ module.exports = [
     },
   },
   {
-    files: ["eslint.config.js", "stylelint.config.js", ".htmlvalidate.js", "playwright.config.js"],
+    files: ["eslint.config.js", "stylelint.config.js", ".htmlvalidate.js", "playwright.config.js", "scripts/**/*.js"],
     languageOptions: {
       sourceType: "commonjs",
-      globals: { require: "readonly", module: "writable", process: "readonly" },
+      globals: { require: "readonly", module: "writable", process: "readonly", __dirname: "readonly", console: "readonly", URL: "readonly" },
     },
   },
   {
