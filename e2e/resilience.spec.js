@@ -1,6 +1,6 @@
 // Things that go wrong on a real trivia night: storage blocked or full, damaged saves, no network,
 // odd team names, big crowds.
-const { test, expect } = require("@playwright/test");
+const { test, expect } = require("./helpers/fixtures");
 const { startGame } = require("./helpers/game");
 
 let errors;

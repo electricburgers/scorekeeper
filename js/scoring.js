@@ -1,3 +1,4 @@
+// @ts-check
 /* ==========================================================================
    js/scoring.js — THE RULES: point values, game modes, and every score calculation  (READ ME FIRST)
 

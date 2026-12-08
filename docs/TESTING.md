@@ -64,9 +64,22 @@ downloads and real storage.
 | `tutorial.spec.js` | first-run card, start/skip/back, and every step's callout and spotlight on screen |
 | `a11y-axe.spec.js` | axe-core WCAG A/AA scan: both themes, all color-vision modes, Settings, confirm dialog |
 | `a11y-wcag.spec.js` | reflow, text spacing, focus, target size, keyboard, dialogs, status messages, motion, forced colors |
+| `two-tabs.spec.js` | the same game open in two tabs (one KNOWN bug: the last tab to save silently wins) |
 | `resilience.spec.js` | blocked or full storage, damaged saves, odd names, 60 teams, offline, no outside requests |
 | `visual.spec.js` | `@visual` screenshots; run only with `npm run test:visual` (macOS snapshots; CI runs them on a macOS runner) |
 | `perf.spec.js` | `@perf` timings for a 60-team game: load, render, tap, save, report, theme, resume, PDF; run only with `npm run test:perf` |
+
+Extra tooling, all run by hand (not in CI):
+
+- `npm run test:coverage` records Chromium V8 coverage while the browser specs run and prints a
+  percentage per file in `js/`. It counts only the browser tests, so a low number can still be
+  covered by the jsdom unit tests.
+- `npm run test:mutation` runs Stryker over `scoring.js` and `storage.js`: it changes the code one
+  small way at a time and checks that a test fails. Narrow it with `--mutate "js/scoring.js:93-150"`;
+  a full run is slow. It only uses `tests/unit-scoring` and `tests/unit-score-accuracy`, so a surviving
+  mutant may be caught by a test outside those two files.
+- `npm run lint:types` type-checks the files that start with `// @ts-check` (`scoring.js`, `storage.js`)
+  against `tsconfig.lint.json`. Globals defined in other files are declared in `js/globals.d.ts`.
 
 A test marked `test.fail(..., "KNOWN: ...")` or `{ todo: "KNOWN: ..." }` records a real bug that is
 not fixed yet; remove the mark with the fix.

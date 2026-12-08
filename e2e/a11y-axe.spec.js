@@ -1,6 +1,6 @@
 // axe-core over the rendered app (WCAG 2.0-2.2 A and AA rules). The token tests under tests/ check
 // colors in the stylesheet; this checks what actually lands on screen, plus names and ARIA.
-const { test, expect } = require("@playwright/test");
+const { test, expect } = require("./helpers/fixtures");
 const { default: AxeBuilder } = require("@axe-core/playwright");
 
 

@@ -1,5 +1,5 @@
 // The phone layout: the scores live in a bottom sheet opened from the "Scores" peek strip.
-const { test, expect } = require("@playwright/test");
+const { test, expect } = require("./helpers/fixtures");
 const { startGame } = require("./helpers/game");
 
 test.beforeEach(async ({ page }, testInfo) => {

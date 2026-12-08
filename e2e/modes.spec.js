@@ -1,6 +1,6 @@
 // Each of the four game modes, driven through the real controls: how many rounds it has, the
 // score-guess limit, and that one scored question lands in the standings and the sidebar.
-const { test, expect } = require("@playwright/test");
+const { test, expect } = require("./helpers/fixtures");
 const { startGame, row, answer } = require("./helpers/game");
 
 test.beforeEach(async ({ page }) => {

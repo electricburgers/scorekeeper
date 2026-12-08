@@ -1,5 +1,5 @@
 // Functional end-to-end checks in a real browser.
-const { test, expect } = require("@playwright/test");
+const { test, expect } = require("./helpers/fixtures");
 
 // Loads the built-in sample game straight into state, skipping the confirm dialog.
 async function loadSample(page) {

@@ -1,5 +1,5 @@
 // WCAG 2.2 AA behaviour that axe cannot judge: reflow, text spacing, keyboard, focus, motion.
-const { test, expect } = require("@playwright/test");
+const { test, expect } = require("./helpers/fixtures");
 const { startGame } = require("./helpers/game");
 
 const sidewaysPx = (page) => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);

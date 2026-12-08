@@ -1,7 +1,7 @@
 // Timed performance tests (npm run test:perf). Chromium with the CPU slowed 4x, to stand in for a
 // mid-range phone, and a full game on the board. One worker, so other tests don't skew the clock.
 // Budgets catch a large regression, not small drift; each run prints its numbers.
-const { test, expect } = require("@playwright/test");
+const { test, expect } = require("./helpers/fixtures");
 const { startGame } = require("./helpers/game");
 
 const TEAMS = Array.from({ length: 60 }, (_, i) => "Team " + i);

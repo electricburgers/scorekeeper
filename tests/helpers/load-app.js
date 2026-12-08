@@ -51,6 +51,9 @@ class LocalFileResourceLoader extends ResourceLoader {
  * parse time — actually runs; a post-construction call raced the async script-fetch queue and
  * missed it intermittently. */
 function beforeParse(window) {
+  // Mutation testing (npm run test:mutation): Stryker turns a mutant on through process.env, which this
+  // jsdom window can't see, so hand it over. Without Stryker the variable is unset and this does nothing.
+  if (process.env.__STRYKER_ACTIVE_MUTANT__) window.__stryker__ = { activeMutant: process.env.__STRYKER_ACTIVE_MUTANT__ };
   // Older tests were written when Unlock Next Question defaulted to 1 team, so they get that
   // pref seeded. A test of the real default (v23-36) clears it again.
   if (window.localStorage) window.localStorage.setItem("trivRev6_prefs", JSON.stringify({ lockMode: "one" }));
