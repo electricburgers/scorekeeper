@@ -17,6 +17,10 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.145 - 2026-12-08
+
+- **Import button renamed.** The Settings > Import info from prev. games button now reads "Import..." instead of "From Saved Game". The FAQ step that names the button was updated to match.
+
 ## v23.144 - 2026-12-08
 
 - **Deploy retry (no app changes).** The Deploy Pages workflow sometimes failed with "Found 0 artifact(s)": `deploy-pages` looked the artifact up before GitHub listed it, even though the upload had finished (v23.141 and v23.143). The deploy step now runs with `continue-on-error`, and if it fails the job waits 20 seconds and runs `deploy-pages` once more. A second failure still fails the run. `pages.yml` only.
