@@ -592,6 +592,9 @@ button,[role="button"]{touch-action:manipulation}
 
 .settings-btn{display:inline-flex;align-items:center;justify-content:center;gap:.4em;font-family:var(--font-body);font-size:max(12px,.8rem);font-weight:600;padding:5px 10px;border:1px solid var(--border-control);border-radius:var(--radius);background:var(--bg-card);color:var(--text-primary);cursor:pointer;transition:var(--transition);white-space:nowrap}
 .settings-btn:hover{background:var(--bg-hover)}
+/* v23.146: Import... and Restore... get a soft accent-tinted fill so they read as buttons in every theme and colour-blind palette (the accent var changes per palette). */
+.settings-btn-tinted{background:color-mix(in srgb,var(--accent-cyan-solid) 18%,var(--bg-card));border-color:var(--accent-cyan-solid)}
+.settings-btn-tinted:hover{background:color-mix(in srgb,var(--accent-cyan-solid) 30%,var(--bg-card))}
 /* Theme toggle's sun/moon (THEME_ICON_SUN/THEME_ICON_MOON, app.js) — see the const comment there
    for why these replaced the old ☀️/🌑 emoji. --badge-gold-fg/--txt-cyan are this app's existing
    "AAA(7:1) text-safe on neutral surfaces" token pair, and --bg-card (this button's own
