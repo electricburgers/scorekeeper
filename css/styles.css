@@ -3455,6 +3455,8 @@ html:has(.audit-overlay.show),html:has(.audit-overlay.show) body{overflow:hidden
 .finish-box{flex:none;display:inline-flex;align-items:center;justify-content:center;width:1.5rem;height:1.5rem;border:2px solid var(--border-control);border-radius:50%;font-weight:700;line-height:1}
 .finish-text{flex:1;min-width:0;font-size:max(12px,.9rem);font-weight:600}
 .finish-hint{display:block;font-size:max(12px,.75rem);font-weight:400;color:var(--text-muted)}
+.finish-body .cohost-hint{margin:0}
+.finish-body .cohost-copy{align-self:flex-start;min-height:44px}
 .finish-body .winner-copy{margin:0;max-width:22rem;width:100%}
 .finish-rect{border:2px solid var(--accent-gold);box-sizing:border-box;overflow:hidden;height:auto;white-space:normal;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:14px;width:100%;max-width:22rem;min-height:4.6rem;padding:8px 16px;text-align:left;text-decoration:none;font-size:3.4rem;line-height:1}
 .finish-rect .icon-ui,.finish-rect .icon-emoji{flex:none;font-size:3.4rem;width:1em;height:1em;line-height:1}
