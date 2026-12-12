@@ -17,6 +17,10 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.148 - 2026-12-12
+
+- **Copy all winners for a co-host.** Under the Game Confirmation step in Game Submission, a new "Copy all winners" button copies every prize place and its team (top places, then the Craft Prize winner) as one text block, the same text as Settings > Prize Winners for Photos. Helper text reads "Scorekeeping with a co-host? Copy all the winners at once to easily text them to your partner." Hidden when there are no teams. A test covers it.
+
 ## v23.147 - 2026-12-08
 
 - **New chart: Questions correct per round.** The Chart menu has a new "Questions correct" option. It draws grouped bars, one per picked team in each round, counting the questions that team got right (Q1-Q4 plus the round's halftime, Q5 or final wager question). Bonus parts and Revolution Rivals places are not counted. Team picks, light mode, and Download, Copy and Share work as on the other charts, and the image is named `..._questions-correct-by-round.png`. Tests and the README chart list cover it.
