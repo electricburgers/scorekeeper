@@ -17,6 +17,10 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.150 - 2026-12-12
+
+- **Copy all winners keeps its width.** After a tap, the co-host button now stays the same width while it shows "Copied", with the text centered.
+
 ## v23.149 - 2026-12-12
 
 - **Copy all winners moved to step 2.** In Game Submission, the co-host helper text and "Copy all winners" button moved from under Game Confirmation to the bottom of the Winner Photos step. A test covers the new position.

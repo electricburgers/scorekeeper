@@ -614,6 +614,8 @@ function flashBtn(btn, label, ms) {
     // Pin the pre-flash height: the short "Copied" label can be shorter than the original
     // (e.g. two-line "Craft Prize" badge), which would pull everything below the button up.
     btn.style.minHeight = btn.offsetHeight + "px";
+    // The co-host button is only as wide as its label, so pin its width too.
+    if (btn.classList.contains("cohost-copy")) btn.style.minWidth = btn.offsetWidth + "px";
   }
   clearTimeout(+btn.dataset.flashTimer || 0);
   clearTimeout(+btn.dataset.flashOutTimer || 0);
@@ -633,6 +635,7 @@ function flashBtn(btn, label, ms) {
       btn.classList.remove("flash-copied", "flash-out");
       btn.classList.add("flash-in");
       btn.style.minHeight = "";
+      btn.style.minWidth = "";
       delete btn.dataset.flashRestore;
       delete btn.dataset.flashTimer;
       delete btn.dataset.flashOutTimer;
