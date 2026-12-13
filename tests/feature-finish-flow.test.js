@@ -38,12 +38,14 @@ describe("Finish flow", () => {
       assert.match(h, /rel="noopener noreferrer"/);
       assert.match(h, /onclick="markFinish\('confirm'\)"/);
     });
-    it("confirm offers a co-host copy button with helper text, hidden on an empty roster", () => {
-      const h = E(`finishActionHtml("confirm")`);
+    it("photos ends with a co-host copy button with helper text, hidden on an empty roster", () => {
+      const h = E(`finishActionHtml("photos")`);
+      assert.match(h, /copyPrizeWinners\(this\)[^>]*>(?:(?!<\/button>)[\s\S])*<\/button>$/);
+      assert.doesNotMatch(E(`finishActionHtml("confirm")`), /copyPrizeWinners/);
       assert.match(h, /onclick="copyPrizeWinners\(this\)"/);
       assert.match(h, /Scorekeeping with a co-host\? Copy all the winners at once to easily text them to your partner\./);
       E(`gameState.teams = []`);
-      assert.doesNotMatch(E(`finishActionHtml("confirm")`), /copyPrizeWinners/);
+      assert.doesNotMatch(E(`finishActionHtml("photos")`), /copyPrizeWinners/);
     });
     it("photos links to the photos form, marks 'photos', and warns until a Craft Prize winner is drawn", () => {
       const h = E(`finishActionHtml("photos")`);

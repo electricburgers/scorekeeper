@@ -269,15 +269,15 @@ function finishActionHtml(k) {
   if (k === "backup") return `<button class="btn finish-rect" onclick="saveToFile()" title="Save backup" aria-label="Save backup">${rect(ICON_SAVE, "Save backup")}</button>`;
   if (k === "pdf") return `<button class="btn finish-rect" onclick="exportPDF()" title="Download PDF" aria-label="Download PDF">${rect(ICON_PDF, "Download PDF")}</button>`;
   if (k === "confirm")
-    return `<a class="btn finish-rect jd-upload-btn" href="${FINISH_CONFIRM_URL}" target="_blank" rel="noopener noreferrer" title="Game Confirmation" onclick="markFinish('confirm')">${rect(ICON_FAWKES, "Open the Game Confirmation Form")}</a>${cohostCopyHtml()}`;
+    return `<a class="btn finish-rect jd-upload-btn" href="${FINISH_CONFIRM_URL}" target="_blank" rel="noopener noreferrer" title="Game Confirmation" onclick="markFinish('confirm')">${rect(ICON_FAWKES, "Open the Game Confirmation Form")}</a>`;
   if (k === "photos") {
     const w = gameState.craftPrizeWinner;
     const note = w && gameState.teams[w.ti] ? "" : `<p class="finish-warn">No Craft Prize winner drawn yet.</p>`;
-    return `<a class="btn finish-rect photo-upload-btn" href="${FINISH_PHOTOS_URL}" target="_blank" rel="noopener noreferrer" title="Upload winner photos" onclick="markFinish('photos')">${rect(ICON_CAMERA, "Open the Winner Photos Form")}</a>${winnerCopyButtonsHtml()}${note}`;
+    return `<a class="btn finish-rect photo-upload-btn" href="${FINISH_PHOTOS_URL}" target="_blank" rel="noopener noreferrer" title="Upload winner photos" onclick="markFinish('photos')">${rect(ICON_CAMERA, "Open the Winner Photos Form")}</a>${winnerCopyButtonsHtml()}${note}${cohostCopyHtml()}`;
   }
   return "";
 }
-// Game Confirmation helper for a host scoring with a co-host: one tap copies every winner (same
+// Winner Photos step helper for a host scoring with a co-host: one tap copies every winner (same
 // text as Settings > Prize Winners for Photos) so it can be texted to the partner. Hidden with no teams.
 function cohostCopyHtml() {
   if (!gameState.teams.length) return "";

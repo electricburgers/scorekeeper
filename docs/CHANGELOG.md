@@ -17,6 +17,10 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.149 - 2026-12-12
+
+- **Copy all winners moved to step 2.** In Game Submission, the co-host helper text and "Copy all winners" button moved from under Game Confirmation to the bottom of the Winner Photos step. A test covers the new position.
+
 ## v23.148 - 2026-12-12
 
 - **Copy all winners for a co-host.** Under the Game Confirmation step in Game Submission, a new "Copy all winners" button copies every prize place and its team (top places, then the Craft Prize winner) as one text block, the same text as Settings > Prize Winners for Photos. Helper text reads "Scorekeeping with a co-host? Copy all the winners at once to easily text them to your partner." Hidden when there are no teams. A test covers it.
