@@ -430,7 +430,11 @@ function renderSpecialWager(type) {
     const menuOpen = taMenuKey === taKey;
     const w = d.wager != null && d.wager !== "" ? +d.wager : null;
     let pts = `<span class="ta-pts pts-zero">\u2014</span>`;
+    // A wager with no right/wrong yet scores nothing — flag it so it isn't forgotten.
+    const pending = !noAns && w != null && d.correct == null;
     if (noAns) pts = `<span class="ta-pts pts-nil">0</span>`;
+    else if (pending)
+      pts = `<span class="ta-pts pts-pending" title="Mark this wager right or wrong" aria-label="Wager entered, not marked right or wrong yet">?</span>`;
     else if (w != null && d.correct != null) {
       const p = d.correct ? w : -w;
       pts = `<span class="ta-pts ${p > 0 ? "pts-pos" : p < 0 ? "pts-neg" : "pts-nil"}">${p > 0 ? "+" : ""}${p}</span>`;
@@ -440,7 +444,7 @@ function renderSpecialWager(type) {
       selOpts += `<option value="${n}"${w === n ? " selected" : ""}>${n}</option>`;
     }
     const selectHtml = `<select class="sw-select" aria-label="Wager amount (1\u2013${max})" onchange="${wSet}(${ti},this.value)">${selOpts}</select>`;
-    h += `<div class="special-wager-row${menuOpen ? " ta-menu-open" : ""}" data-ta="${type}-${ti}">
+    h += `<div class="special-wager-row${menuOpen ? " ta-menu-open" : ""}${pending ? " row-pending" : ""}" data-ta="${type}-${ti}">
       ${taNameHtml(taKey, ti)}
       ${noAns ? taNoAnswerHtml() : selectHtml}
       ${noAns ? "" : `<div class="ta-result">

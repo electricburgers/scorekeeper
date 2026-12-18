@@ -2305,6 +2305,9 @@ input.at-limit,textarea.at-limit{border-color:var(--accent-orange);box-shadow:0 
 .special-wager-row{display:flex;align-items:center;gap:.5rem;padding:var(--row-pad) 12px;border-bottom:1px solid var(--border);margin-left:-12px;margin-right:-12px;min-height:3.2rem}
 .special-wager-row:last-child{border-bottom:none}
 .special-wager-row:nth-child(even){background:var(--row-stripe)}
+/* Wager entered but never marked right or wrong: amber left stripe + dashed "?" in the points cell. */
+.special-wager-row.row-pending{box-shadow:inset 3px 0 0 var(--accent-orange)}
+.ta-pts.pts-pending{color:var(--txt-orange);background:transparent;border:1px dashed var(--accent-orange);font-weight:800}
 
 /* BONUS Q5 ROWS */
 .bonus-row{display:flex;align-items:center;gap:.5rem;padding:var(--row-pad) 10px;border-bottom:1px solid var(--border);margin-left:-10px;margin-right:-10px;min-height:3.2rem}
