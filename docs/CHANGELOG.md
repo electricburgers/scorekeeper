@@ -17,6 +17,10 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.153 - 2026-12-18
+
+- **Missing score guesses are striped in Team Entry.** A team with no final score guess now has an amber left stripe on its row in the Teams list, next to the existing amber Guess? label and warning icon. It clears once a guess is typed, and paused teams are skipped.
+
 ## v23.152 - 2026-12-18
 
 - **Unmarked Q5 wagers are flagged.** When a team has a bonus wager number entered but it was never marked right or wrong, its row now shows an amber left stripe and a dashed amber ? in the points cell, in place of the grey dash. It clears once the wager is marked.

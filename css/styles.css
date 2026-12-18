@@ -1825,6 +1825,8 @@ input[list]::-webkit-calendar-picker-indicator{opacity:0}
 /* Zebra stripe on the even team rows, same --row-stripe (Row Zebra Stripes setting) the score
    rows / round answers / standings already use, so the Teams list scans the same way. */
 .team-entry:nth-child(even){background:var(--row-stripe)}
+/* No final score guess yet: amber left stripe, same as the unmarked Q5 wager rows. */
+.team-entry.guess-missing-row{box-shadow:inset 3px 0 0 var(--accent-orange)}
 /* Bleed the row to the section body's 14px side padding so the stripe runs edge to edge; the extra
    padding keeps the content where it was. */
 .team-entry{margin-inline:-14px;padding-inline:22px}

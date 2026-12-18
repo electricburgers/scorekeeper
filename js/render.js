@@ -256,7 +256,7 @@ function renderLeftBody(keepId) {
     const t = gameState.teams[i];
     const adj = t.adjustment || 0,
       adjOpen = adjOpenTeams.has(i);
-    h += `<div class="team-entry${showAdj ? " has-adj" : ""}${t.paused ? " is-paused" : ""}" data-ti="${i}">
+    h += `<div class="team-entry${showAdj ? " has-adj" : ""}${t.paused ? " is-paused" : ""}${!t.paused && (t.scoreGuess === "" || t.scoreGuess == null) ? " guess-missing-row" : ""}" data-ti="${i}">
       <div class="team-name-cell">
         <span class="team-number">Team ${i + 1}</span>
         <input type="text" maxlength="40" value="${esc(t.name)}" placeholder="Team name" aria-label="Team ${i + 1} name" list="teamNameList" autocomplete="off" onchange="setTeamName(${i},this.value)">
