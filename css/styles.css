@@ -206,7 +206,7 @@
      and light mode's fills are the dark surface of the pair, so white is what clears AA here
      (5.7:1 and 5.7:1). */
   --check-icon-color:#fff;
-  --badge-gold-fg:#845e00;--badge-green-fg:#006a03;
+  --badge-gold-fg:#7a5700;--badge-green-fg:#006a03;
   /* The light sun (see the pair's note in the dark block above for why it is two tokens).
      #ffc400 is +66% chroma and far lighter than the #845e00 this icon used to inherit
      (OKLCh L .850/C .174 against L .508/C .105), which is the whole point — it is a real
@@ -2334,7 +2334,7 @@ input.at-limit,textarea.at-limit{border-color:var(--accent-orange);box-shadow:0 
 /* Points readouts are status text, not buttons: no fill or outline, so they don't look tappable. */
 .ta-pts,.bonus-pts,.ta-pts.pts-pos,.ta-pts.pts-neg,.ta-pts.pts-nil,.bonus-pts.pts-pos,.bonus-pts.pts-neg,.bonus-pts.pts-nil{background:transparent;border-color:transparent;font-size:1rem;font-weight:700}
 /* Light theme's --pts-*-fg is white (it sat on a solid fill), so the flat text uses the solid fill colour instead. */
-[data-theme="light"] :is(.ta-pts,.bonus-pts).pts-pos{color:var(--pts-pos-bg)}
+[data-theme="light"] :is(.ta-pts,.bonus-pts).pts-pos{color:color-mix(in srgb,var(--pts-pos-bg) 78%,#000)}
 [data-theme="light"] :is(.ta-pts,.bonus-pts):is(.pts-neg,.pts-nil){color:var(--pts-neg-bg)}
 
 /* EXPORT */
