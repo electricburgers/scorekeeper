@@ -17,6 +17,10 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.154 - 2026-12-18
+
+- **Light mode gets the Sunshine Paper palette.** The cool blue-grey page is now a buttery cream with ivory cards, ink-brown text, an azure accent and a deeper amber for Regular mode. Pass and fail buttons, point chips, the Beer Round block, the Score race lines and the shareable light chart all moved to match. Every changed pair still meets WCAG AA (4.5:1 text, 3:1 borders and chart marks), and the light palette quality and color vision tests pass.
+
 ## v23.153 - 2026-12-18
 
 - **Missing score guesses are striped in Team Entry.** A team with no final score guess now has an amber left stripe on its row in the Teams list, next to the existing amber Guess? label and warning icon. It clears once a guess is typed, and paused teams are skipped.
