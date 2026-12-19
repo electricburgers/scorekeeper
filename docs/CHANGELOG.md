@@ -17,6 +17,10 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.161 - 2026-12-19
+
+- **`npm run test:quick`.** A faster pre-push check: lint, the jsdom tests and the Chromium desktop e2e project only (about 3 minutes). CI still runs the phone and WebKit projects. Test tooling only, so no What's new entry.
+
 ## v23.160 - 2026-12-19
 
 - **PDF header.** The Host field is labelled HOSTS when it names more than one person, the date always prints with a three-letter month ("Dec 19, 2026"), and the Craft Partner town is back to a readable 12pt bold black line.

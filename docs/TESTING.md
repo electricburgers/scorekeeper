@@ -22,6 +22,7 @@ node --test tests/score-calculations.test.js                # random games check
 node --test --test-name-pattern="Theme Night" tests/integration-score-accuracy.test.js   # one test by name
 npm run lint                                                # JS, CSS and HTML lint
 npm run test:e2e                                            # real-browser tests (Playwright; first run: npx playwright install chromium webkit)
+npm run test:quick                                          # pre-push set: lint + jsdom + Chromium desktop only (about 3 min); CI runs the phone and WebKit projects
 npm run test:visual                                         # light/dark screenshot diff (sample game, and Final Results with a menu open); refresh with -- --update-snapshots
 npm run test:perf                                           # timed real-browser budgets (CPU slowed 4x, one worker)
 node --test tests/property-ranking.test.js                  # random games: ranking and place invariants

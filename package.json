@@ -12,6 +12,7 @@
     "test:e2e": "playwright test --grep-invert \"@visual|@perf\"",
     "test:perf": "playwright test --grep @perf --workers=1",
     "test:visual": "playwright test --grep @visual",
+    "test:quick": "npm run lint && npm test && playwright test --project=desktop --grep-invert \"@visual|@perf\"",
     "test:all": "npm run lint && npm test && npm run test:e2e",
     "lint:types": "tsc -p tsconfig.lint.json",
     "test:coverage": "rm -rf coverage && COVERAGE=1 playwright test --project=desktop --project=phone --grep-invert \"@visual|@perf\" && node scripts/coverage-report.js",
