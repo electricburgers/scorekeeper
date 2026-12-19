@@ -17,6 +17,11 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.157 - 2026-12-19
+
+- **Copy all winners now fades instead of shrinking.** The button's press-down effect was still making it shrink on tap. Tapping now fades in "Copied" and fades back to the original label, with no movement.
+- **The copied winners text labels the form link.** The URL at the end now reads "Winner Photos Form: " followed by the link, so it's clear what the link is.
+
 ## v23.156 - 2026-12-18
 
 - **Light mode is now Daylight, a light version of the dark theme.** Neutral white and grey surfaces with black text, and the same neon hues as dark (cyan, magenta, gold, green, red, orange) in deeper steps so they read on white. Buttons, point chips, mode accents, the Score race lines and the shareable light chart all moved to match. Body text is far above AA; accent text and badges follow the relaxed light-mode floors from v23.155.

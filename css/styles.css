@@ -3484,7 +3484,8 @@ html:has(.audit-overlay.show),html:has(.audit-overlay.show) body{overflow:hidden
 .btn.flash-in{animation:flashIn .22s ease-out}
 @keyframes flashIn{from{opacity:0}to{opacity:1}}
 /* Copy all winners: colour and fade only. The scale pop made the button visibly shrink and grow on every tap. */
-.btn.cohost-copy.flash-copied,.btn.cohost-copy.flash-copied:hover{animation:none}
+.btn.cohost-copy.flash-copied,.btn.cohost-copy.flash-copied:hover{animation:flashIn .22s ease-out}
+.btn.cohost-copy:active:not(:disabled):not(.used){transform:none;filter:none}
 .btn.cohost-copy.flash-copied.flash-out{animation:flashFade .26s ease-in forwards}
 @keyframes flashFade{to{opacity:0}}
 

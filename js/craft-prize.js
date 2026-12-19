@@ -542,7 +542,7 @@ function prizeWinnersText() {
 const WINNERS_FORM_URL = "https://form.jotform.com/263015326852050";
 function copyPrizeWinners(btn) {
   if (!gameState.teams.length) return appAlert("Add some teams first — there are no winners to copy.");
-  copyTextToClipboard(prizeWinnersText() + "\n\n" + WINNERS_FORM_URL, btn, "Couldn't copy the winners.");
+  copyTextToClipboard(prizeWinnersText() + "\n\nWinner Photos Form: " + WINNERS_FORM_URL, btn, "Couldn't copy the winners.");
 }
 // Shared one-tap copy: flashes "Copied" on the pressed button. Uses navigator.clipboard when it
 // exists, else the execCommand fallback.

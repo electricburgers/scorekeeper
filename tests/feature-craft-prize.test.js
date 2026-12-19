@@ -343,7 +343,7 @@ describe("copy helpers", () => {
       w.__b = b;
       evalIn(w, "copyPrizeWinners(window.__b)");
       await new Promise((r) => setTimeout(r, 20));
-      assert.equal(written, "1st Place\nT0\n\n2nd Place\nT1\n\nhttps://form.jotform.com/263015326852050");
+      assert.equal(written, "1st Place\nT0\n\n2nd Place\nT1\n\nWinner Photos Form: https://form.jotform.com/263015326852050");
       assert.match(b.innerHTML, /Copied/);
       assert.ok(b.classList.contains("flash-copied"));
       await clock.advance(2000);
