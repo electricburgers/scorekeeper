@@ -119,7 +119,8 @@ describe("integration: score accuracy during, after and in every export", () => 
     const end = t.findIndex((s, i) => i > at && s.startsWith("* Diff is minus"));
     // Skip the six header labels, then the Craft Partner / Bonus Item side panel when it was drawn.
     let from = at + 1 + 6;
-    if (t[from] === "CRAFT PARTNER") from += 4;
+    // Partner (+ town on its own line) then Bonus Item and its value: the table starts after the Bonus Item value.
+    if (t[from] === "CRAFT PARTNER") from = t.indexOf("BONUS ITEM", from) + 2;
     const cells = t.slice(from, end);
     const rows = [];
     for (let i = 0; i + 5 < cells.length; i += 6)

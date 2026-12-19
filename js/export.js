@@ -782,6 +782,59 @@ async function exportPDF() {
       });
     };
 
+    // Header fields (Host, Craft Partner...) used to shrink one line of text from 15pt toward 3pt until it
+    // fit, so two host names or a long craft partner came out tiny. fieldLayout() keeps the text at a
+    // readable size instead: one line at 15pt, else wrapped onto up to two lines (down to 11pt), else
+    // a 9pt floor with a trailing ellipsis. `names` stacks "Alex & Jordan" one name per line.
+    const FIELD_BASE = 15,
+      FIELD_WRAP_MIN = 11,
+      FIELD_FLOOR = 9;
+    const clipLine = (txt, wpx) => {
+      if (doc.getTextWidth(txt) <= wpx) return txt;
+      let t = txt;
+      while (t.length > 1 && doc.getTextWidth(t + "\u2026") > wpx) t = t.slice(0, -1);
+      return t.trimEnd() + "\u2026";
+    };
+    const fieldLayout = (value, wpx, names) => {
+      doc.setFont("helvetica", "bold");
+      const fits = (arr, fs) => {
+        doc.setFontSize(fs);
+        return arr.every((l) => doc.getTextWidth(l) <= wpx);
+      };
+      const finish = (arr, fs) => {
+        doc.setFontSize(fs);
+        return { fs, lines: arr.map((l) => clipLine(l, wpx)) };
+      };
+      let parts = [value];
+      if (names) {
+        const split = value.split(/\s*(?:&|\+|,|\band\b)\s*/i).filter(Boolean);
+        if (split.length > 1) parts = split.length > 2 ? [split[0], split.slice(1).join(" & ")] : split;
+      }
+      for (let fs = FIELD_BASE; fs >= FIELD_WRAP_MIN; fs -= 0.5) if (fits(parts, fs)) return finish(parts, fs);
+      if (parts.length === 1) {
+        doc.setFontSize(FIELD_WRAP_MIN);
+        const wrapped = doc.splitTextToSize(value, wpx);
+        if (wrapped.length <= 2) return finish(wrapped, FIELD_WRAP_MIN);
+      }
+      for (let fs = FIELD_WRAP_MIN; fs >= FIELD_FLOOR; fs -= 0.5) {
+        if (fits(parts, fs)) return finish(parts, fs);
+        if (parts.length === 1) {
+          doc.setFontSize(fs);
+          const wrapped = doc.splitTextToSize(value, wpx);
+          if (wrapped.length <= 2) return finish(wrapped, fs);
+        }
+      }
+      doc.setFontSize(FIELD_FLOOR);
+      const lines = parts.length === 1 ? doc.splitTextToSize(value, wpx) : parts;
+      return finish(lines.length > 2 ? [lines[0], lines.slice(1).join(" ")] : lines, FIELD_FLOOR);
+    };
+    const drawFieldValue = (layout, x, yFirst) => {
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(layout.fs);
+      setText("000000");
+      layout.lines.forEach((l, i) => doc.text(l, x, yFirst + i * layout.fs * 1.1));
+    };
+
     const rowH = 18,
       fsData = Math.min(rowH * 0.6, 9);
     let y = M;
@@ -799,22 +852,30 @@ async function exportPDF() {
       // the Standings table instead (see drawSideInfo), in the ~360pt of empty page that the
       // 432pt-wide table leaves to its right. A second header row cost 40pt of vertical space on
       // every export for two fields; the space next to Standings was already paid for.
-      const drawRow = (fields, rowY, perRow) => {
-        const fieldW = Math.min(320, usableW / perRow);
+      // Width goes where the text is: each field gets a share proportional to its natural width
+      // (clamped), so a long Host or Location borrows from the short Quiz # and Date.
+      const drawRow = (fields, rowY) => {
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(FIELD_BASE);
+        const nat = fields.map(([label, value]) => Math.min(260, Math.max(70, doc.getTextWidth(value) + 6)));
+        const total = nat.reduce((a, b) => a + b, 0);
+        const widths = nat.map((n) => (total > 0 ? (usableW * n) / total : usableW / fields.length));
+        let fx = M;
+        let extra = 0;
         fields.forEach(([label, value], i) => {
-          const fx = M + i * fieldW;
+          const w = widths[i];
           doc.setFont("helvetica", "normal");
           doc.setFontSize(8);
           setText("595959");
           doc.text(label, fx, rowY + 9);
-          doc.setFont("helvetica", "bold");
-          fitFs(value, fieldW - 6, 15);
-          setText("000000");
-          doc.text(value, fx, rowY + 28, { maxWidth: fieldW - 6 });
+          const layout = fieldLayout(value, w - 8, label === "HOST");
+          drawFieldValue(layout, fx, rowY + 28);
+          extra = Math.max(extra, (layout.lines.length - 1) * layout.fs * 1.1);
+          fx += w;
         });
+        return extra;
       };
-      drawRow(headerFields, y, headerFields.length);
-      y += 44;
+      y += 44 + Math.ceil(drawRow(headerFields, y));
     }
     function drawMainHeaderRows() {
       const groupY = y;
@@ -964,19 +1025,29 @@ async function exportPDF() {
       const x = M + standingsW + 28;
       const w = usableW - standingsW - 28;
       if (w < 90) return; // no room worth using — leave it off rather than crush it
+      // Partner and town get their own lines (town smaller and grey) instead of one long
+      // "Partner \u2014 Town" string that had to shrink to fit.
+      let fy = topY;
       [
-        ["CRAFT PARTNER", partner ? partner + (town ? " \u2014 " + town : "") : "\u2014"],
-        ["BONUS ITEM", (meta.bonusItem || "").trim() || "\u2014"],
-      ].forEach(([label, value], i) => {
-        const fy = topY + i * 40;
+        ["CRAFT PARTNER", partner || "\u2014", town],
+        ["BONUS ITEM", (meta.bonusItem || "").trim() || "\u2014", ""],
+      ].forEach(([label, value, sub]) => {
         doc.setFont("helvetica", "normal");
         doc.setFontSize(8);
         setText("595959");
         doc.text(label, x, fy);
-        doc.setFont("helvetica", "bold");
-        fitFs(value, w - 6, 15);
-        setText("000000");
-        doc.text(value, x, fy + 19, { maxWidth: w - 6 });
+        const layout = fieldLayout(value, w - 6, false);
+        drawFieldValue(layout, x, fy + 19);
+        let bottom = fy + 19 + (layout.lines.length - 1) * layout.fs * 1.1;
+        if (sub) {
+          doc.setFont("helvetica", "normal");
+          const subFs = 9;
+          doc.setFontSize(subFs);
+          setText("595959");
+          doc.text(clipLine(sub, w - 6), x, bottom + subFs + 2);
+          bottom += subFs + 2;
+        }
+        fy = bottom + 21;
       });
     }
     const sideInfoY = y;

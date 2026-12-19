@@ -1224,6 +1224,54 @@ describe("Export smoke test", () => {
   });
 });
 
+describe("PDF header fields stay readable with long values", () => {
+  let window;
+  before(async () => {
+    window = await loadAppWindow();
+    evalIn(window, "gameState = migrateState(JSON.parse(SAMPLE_GAME_JSON)); renderAll();");
+    await evalIn(window, "exportPDF()"); // loads jsPDF
+  });
+  after(() => window.close());
+
+  const drawn = async (meta) => {
+    evalIn(window, `Object.assign(gameState.meta, ${JSON.stringify(meta)}); 0`);
+    const Real = window.jspdf.jsPDF;
+    const calls = [];
+    // text() is bound per document instance, so wrap the constructor and spy on each new document.
+    window.jspdf.jsPDF = function (...args) {
+      const doc = new Real(...args);
+      const orig = doc.text;
+      doc.text = (txt, ...rest) => {
+        calls.push({ txt: String(txt), fs: doc.getFontSize() });
+        return orig.call(doc, txt, ...rest);
+      };
+      return doc;
+    };
+    try {
+      await evalIn(window, "exportPDF()");
+    } finally {
+      window.jspdf.jsPDF = Real;
+    }
+    return calls;
+  };
+
+  it("two host names are stacked one per line at a readable size", async () => {
+    const calls = await drawn({ hostName: "Alexander Montgomery & Bartholomew Featherstone" });
+    const a = calls.find((c) => c.txt === "Alexander Montgomery");
+    const b = calls.find((c) => c.txt === "Bartholomew Featherstone");
+    assert.ok(a && b, "each name drawn on its own line");
+    assert.ok(a.fs >= 9 && b.fs >= 9, "names never shrink below the 9pt floor, got " + [a.fs, b.fs]);
+  });
+
+  it("a long craft partner stays at least 9pt, with the town on its own line", async () => {
+    const calls = await drawn({ craftPartner: "The Extraordinarily Long Brewing Company", craftPartnerTown: "Springfield" });
+    const town = calls.find((c) => c.txt === "Springfield");
+    assert.ok(town, "town drawn separately");
+    const partner = calls.filter((c) => /Extraordinarily|Brewing/.test(c.txt));
+    assert.ok(partner.length >= 1 && partner.every((c) => c.fs >= 9), "partner font floor, got " + JSON.stringify(partner));
+  });
+});
+
 // ============================================================================
 // Desktop "scroll void" bug — .app-layout's height used to be `100vh - 60px`, a flat guess at
 // the sticky header (+ Resume banner, when shown) that undershot in both directions and, when

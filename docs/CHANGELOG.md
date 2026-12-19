@@ -17,6 +17,11 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.159 - 2026-12-19
+
+- **Copy all winners crossfades instead of swapping its label.** It now works like the Copy chip on each team's winner button: "Copy all winners" and "Copied" are both always in the button, stacked in one spot, so a tap only fades between them. The button can't flash, resize or move, in either theme or icon style. A new Playwright spec samples every frame of the tap in dark and light, pictograph and emoji, on Chromium, WebKit and Firefox.
+- **PDF header names stay readable.** Two host names ("Alex & Jordan") are stacked one per line instead of shrinking to fit one. Long values wrap onto two lines before shrinking and never go below 9pt (an ellipsis after that), where they used to shrink toward 3pt. Header fields share the row width by text length. Craft Partner shows the partner at full size with the town on its own smaller line.
+
 ## v23.158 - 2026-12-19
 
 - **Copy all winners no longer collapses to the left when tapped.** The width pin that keeps the button steady was itself being animated up from zero by the shared button transition, so the button shrank and grew back. This button now transitions only colour and opacity, so the pin applies at once, and the 1px press-down on tap is back.

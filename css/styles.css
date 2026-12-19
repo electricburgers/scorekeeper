@@ -3486,9 +3486,18 @@ html:has(.audit-overlay.show),html:has(.audit-overlay.show) body{overflow:hidden
 /* Copy all winners and the Advanced Settings Copy buttons: fade only, no scale. The width pin that flashBtn sets must
    apply instantly (the default "all" transition animated min-width up from 0, so the button shrank then grew), so
    these buttons transition colour and opacity only. The 1px press-down from the shared :active rule stays. */
-.btn.cohost-copy,.settings-btn[data-flash-restore]{transition:background-color .18s ease,color .18s ease,border-color .18s ease,opacity .18s ease}
-.btn.cohost-copy.flash-copied,.btn.cohost-copy.flash-copied:hover,.settings-btn.flash-copied,.settings-btn.flash-in{animation:flashIn .22s ease-out}
-.btn.cohost-copy.flash-copied.flash-out,.settings-btn.flash-copied.flash-out{animation:flashFade .26s ease-in forwards}
+.settings-btn[data-flash-restore]{transition:background-color .18s ease,color .18s ease,border-color .18s ease,opacity .18s ease}
+.settings-btn.flash-copied,.settings-btn.flash-in{animation:flashIn .22s ease-out}
+.settings-btn.flash-copied.flash-out{animation:flashFade .26s ease-in forwards}
+/* Copy all winners: same trick as the per-team Copy chip. "Copy all winners" and "Copied" are both always in the
+   button, stacked in one grid cell, so the button is permanently as wide as the wider label and a tap only crossfades
+   opacity and colour. Nothing is swapped in or out, so there is nothing to flash or resize. */
+.btn.cohost-copy{transition:background-color .35s ease,color .35s ease,border-color .35s ease}
+.cohost-copy .cc-stack{display:inline-grid;justify-items:center}
+.cohost-copy .cc-stack>span{grid-area:1/1;display:inline-flex;align-items:center;gap:.4em;white-space:nowrap;transition:opacity .35s ease}
+.cohost-copy .cc-done,.cohost-copy.wc-copied .cc-idle{opacity:0}
+.cohost-copy.wc-copied .cc-done{opacity:1}
+.btn.cohost-copy.wc-copied,.btn.cohost-copy.wc-copied:hover{background:var(--correct-badge-bg);color:var(--correct-badge-fg);border-color:var(--correct-badge-bg)}
 @keyframes flashFade{to{opacity:0}}
 /* Reserve room for the wider "Copied" label so these right-aligned buttons never change width (and slide left) when tapped. */
 .settings-btn[onclick^="copy"]{min-width:6rem}

@@ -547,9 +547,15 @@ function copyPrizeWinners(btn) {
 // Shared one-tap copy: flashes "Copied" on the pressed button. Uses navigator.clipboard when it
 // exists, else the execCommand fallback.
 function copyTextToClipboard(text, btn, failMsg) {
-  // Winner buttons confirm on their small Copy chip only; every other button flashes whole.
-  const chip = btn && btn.querySelector ? btn.querySelector(".wc-copy") : null;
-  const ok = () => (chip ? flashChip(chip) : flashBtn(btn, ICON_DONE + " Copied"));
+  // Winner buttons confirm on their small Copy chip only, and Copy all winners crossfades its own two
+  // stacked labels the same way; every other button flashes whole.
+  const chip = btn && btn.querySelector ? btn.querySelector(".wc-copy") || (btn.classList.contains("cohost-copy") ? btn : null) : null;
+  const ok = () => {
+    if (chip) {
+      flashChip(chip);
+      if (chip === btn) announce("Copied");
+    } else flashBtn(btn, ICON_DONE + " Copied");
+  };
   const fail = () => {
     // execCommand is deprecated, but navigator.clipboard is undefined on a plain-http origin —
     // which is exactly what a laptop serving this over venue wifi looks like. Keep the fallback.
