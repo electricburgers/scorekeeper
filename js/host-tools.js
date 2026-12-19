@@ -818,7 +818,7 @@ const CHART_COLORS = [
 // Seven distinct colors (Okabe-Ito, checked for color blindness); teams 8-10 repeat the first three as dashed lines.
 // Chart-only light mode (independent of the app theme). Each is picked to be 3:1+ on white (4.5:1+ where drawn as text, e.g. Catch the leaders).
 let chartLight = false;
-const CHART_LIGHT_SWAP = { "#F0E442": "#9A6700", "#F2F4F7": "#3A4690", "#56B4E9": "#2F5BFF", "#FF6B5B": "#FF2D55", "#E69F00": "#E67700", "#CC79A7": "#F5189C" };
+const CHART_LIGHT_SWAP = { "#F0E442": "#9A6700", "#F2F4F7": "#333333", "#56B4E9": "#0A84E0", "#FF6B5B": "#E02929", "#E69F00": "#E07B00", "#CC79A7": "#E0207F" };
 function cc(c) {
   return chartLight && CHART_LIGHT_SWAP[c] ? CHART_LIGHT_SWAP[c] : c;
 }
@@ -1062,10 +1062,10 @@ function drawChartCanvas(canvasArg) {
   const picked = order.filter((ti) => chartSelection.has(ti));
   const W = cv.width,
     H = cv.height;
-  const BG = chartLight ? "#F8FAFF" : "#111418",
-    FG = chartLight ? "#0B1033" : "#F2F4F7",
-    MUTED = chartLight ? "#3A4690" : "#A9B0BB",
-    GRID = chartLight ? "#CBDAFF" : "#2A2F37";
+  const BG = chartLight ? "#FFFFFF" : "#111418",
+    FG = chartLight ? "#000000" : "#F2F4F7",
+    MUTED = chartLight ? "#595959" : "#A9B0BB",
+    GRID = chartLight ? "#E3E3E3" : "#2A2F37";
   ctx.fillStyle = BG;
   ctx.fillRect(0, 0, W, H);
   ctx.textBaseline = "alphabetic";

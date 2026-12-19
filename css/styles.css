@@ -179,25 +179,25 @@
      4.0:1, which the new value fixes as a side effect of being more saturated.
      Dark mode is deliberately not part of this — it has the opposite problem (light ink on black
      has lightness to spare) and its accents are already at full brand saturation. */
-  --bg-primary:#dbe6ff;--bg-card:#f8faff;--bg-card-alt:#e6eeff;--bg-input:#cbdaff;--bg-hover:#b5caff;
-  --border:#8fa5ff;--border-light:#5b7cff;--border-strong:#3f61f0;
+  --bg-primary:#f2f2f2;--bg-card:#ffffff;--bg-card-alt:#f7f7f7;--bg-input:#ececec;--bg-hover:#dedede;
+  --border:#d4d4d4;--border-light:#bdbdbd;--border-strong:#8f8f8f;
   /* Light-theme counterpart — see the note in the dark block. #7b7b7b is the darkest neutral that
      clears 3:1 on every light surface a control sits on, from --bg-card (#fff, 4.23:1) down to
      --bg-hover (#dcdcdc, 3.09:1). */
-  --border-control:#3f61f0;--text-primary:#0b1033;--text-secondary:#1d2766;--text-muted:#3a4690;
+  --border-control:#767676;--text-primary:#000;--text-secondary:#333;--text-muted:#595959;
   /* #10a710 read at only 2.21:1 against --btn-correct-bg, the mint fill of the very button it
      outlines, so the selected state's own boundary was the least visible thing about it (WCAG
      1.4.11 covers component STATES, not just components). #008b02 clears 3:1 there (3.08) and
      improves every neutral surface too (3.93 on --bg-card-alt, 4.47 on white), for 11% less
      chroma at an unchanged hue. --accent-red needs no such move: it already sits at 3.05:1
      against its own --btn-incorrect-bg fill. */
-  --accent-cyan:#0090d0;--accent-magenta:#f5189c;--accent-gold:#ffc400;--accent-green:#00c04b;
-  --accent-red:#ff2d55;--accent-orange:#ff7a00;--shadow:0 4px 24px rgba(40,70,220,.2);--shadow-lg:0 16px 48px rgba(0,0,0,.28),0 2px 10px rgba(0,0,0,.18);
+  --accent-cyan:#00a3bd;--accent-magenta:#e0207f;--accent-gold:#ffd400;--accent-green:#1fae2b;
+  --accent-red:#e02929;--accent-orange:#f08a00;--shadow:0 4px 24px rgba(0,0,0,.14);--shadow-lg:0 16px 48px rgba(0,0,0,.28),0 2px 10px rgba(0,0,0,.18);
   --edge-fade:rgba(0,0,0,.3);
-  --row-stripe:rgba(70,100,255,.12);
-  --btn-idle-bg:#eef3ff;--btn-correct-bg:#77f0a0;--btn-incorrect-bg:#ffa3b4;--btn-used-bg:#e6eeff;
-  --pts-pos-bg:#00b546;--pts-pos-border:#00a33f;--pts-pos-fg:#fff;
-  --pts-neg-bg:#ff2d55;--pts-neg-border:#e8204a;--pts-neg-fg:#fff;
+  --row-stripe:rgba(0,0,0,.045);
+  --btn-idle-bg:#ececec;--btn-correct-bg:#c9f5cd;--btn-incorrect-bg:#f4a6a6;--btn-used-bg:#f7f7f7;
+  --pts-pos-bg:#1a8f26;--pts-pos-border:#157a20;--pts-pos-fg:#fff;
+  --pts-neg-bg:#d42424;--pts-neg-border:#bb1f1f;--pts-neg-fg:#fff;
   --pts-nil-bg:rgba(0,0,0,.07);--pts-nil-border:rgba(0,0,0,.22);
   --on-accent-cyan:#fff;--on-accent-gold:#000;--on-badge:#fff;
   --item-border:#b54000;--item-fill-checked:#b54000;
@@ -234,8 +234,8 @@
   /* Light counterparts — see the dark block's note. Darkened to clear 3:1 against a near-white
      card instead of near-black: 4.4-6.0:1 and 4.0-5.5:1. */
   --tint-flask:#7a3fd6;--tint-cap:#0d6fa8;--tint-theme-2:#8a6100;--tint-shuffle:#a3006b;
-  --txt-cyan:#006da5;--txt-magenta:#d4108a;--txt-red:#c8003a;--txt-orange:#d95f00;--txt-purple:#6d28c9;
-  --accent-cyan-solid:#0090d0;--danger-solid-bg:#ff2d55;
+  --txt-cyan:#00788f;--txt-magenta:#c4136c;--txt-red:#c21f1f;--txt-orange:#a85f00;--txt-purple:#6d28c9;
+  --accent-cyan-solid:#00a3bd;--danger-solid-bg:#d42424;
   /* A true bright gold (like --accent-gold) only clears 3:1 non-text contrast against a
      background this dark — anything as light as --bg-card-alt forces the border down to a
      muddy, muted brown-olive to pass at all. Rather than accept that duller color, give the
@@ -256,7 +256,7 @@
      lesson from the first attempt at this: the ceiling has to come from measuring the composited
      badge surface in the running app, not from computing the wash over the card. The wash sits on
      --beer-bg, not on the card, and guessing put the first value 9% too bright. */
-  --beer-bg:#ffe27a;--beer-border:#f0a000;
+  --beer-bg:#fff6c2;--beer-border:#e6b800;
   /* Same Color Vision dropdown swatches as the dark theme above, duplicated from the
      [data-theme="light"][data-cb="1"]/[data-cb="2"] tokens below. --cv-preview-rg-b uses the
      darker #b35900 (the cb1 pts-neg-bg) rather than the lighter #cc6600 accent-red so the swatch
@@ -1002,9 +1002,9 @@ body.col-resizing *{cursor:col-resize!important;user-select:none!important}
 [data-mode="tune"]{--mode-accent:var(--tint-cap)}
 [data-mode="rivals"]{--mode-accent:var(--tint-heart)}
 /* Light theme: vivid accents. They are borders/bars, not text, so they only need 3:1 (checked in tests/per-mode-naming.test.js), which leaves far more saturation than the text-safe tints above. Color Vision modes get their own palettes: red-green = orange / blue / rose, blue-yellow = magenta / vermilion / green (Okabe-Ito based, each set kept apart for that deficiency). */
-[data-theme="light"][data-mode="regular"]{--mode-accent:#ff7a00}
+[data-theme="light"][data-mode="regular"]{--mode-accent:#f08a00}
 [data-theme="light"][data-mode="theme"]{--mode-accent:#8a3ffc}
-[data-theme="light"][data-mode="tune"]{--mode-accent:#0090d0}
+[data-theme="light"][data-mode="tune"]{--mode-accent:#00a3bd}
 [data-theme="light"][data-mode="rivals"]{--mode-accent:#c62741}
 /* Light theme section headers pick up a faint wash of the mode accent instead of flat grey (9% keeps every header text pair above AA; audited in the browser). */
 [data-theme="light"] .section-header{background:color-mix(in srgb,var(--mode-accent) 9%,var(--bg-card-alt))}
@@ -1246,7 +1246,7 @@ body.col-resizing *{cursor:col-resize!important;user-select:none!important}
 .qtimer-bar.qt-live{opacity:1}
 @media (prefers-reduced-motion:reduce){.qtimer-bar{transition:none}}
 /* Light theme: the "time left" fill is black, so the "time elapsed" track is a pale blue-grey instead of the mid-blue --border-control, which sat too close to it. */
-[data-theme="light"] .qtimer-bar{background:#b5caff}
+[data-theme="light"] .qtimer-bar{background:#d4d4d4}
 .qtimer-bar-fill{position:absolute;inset:0;background:var(--text-primary);transform-origin:left center;transform:scaleX(1)}
 /* On reset the fill used to snap to full, which read as a blink (and, from overtime, a bright flash). While not live, refill it with a quick ease-out sweep instead, running alongside the fade-out. */
 .qtimer-bar:not(.qt-live) .qtimer-bar-fill{transition:transform var(--qt-refill-dur,.3s) ease-out}
@@ -3483,6 +3483,10 @@ html:has(.audit-overlay.show),html:has(.audit-overlay.show) body{overflow:hidden
 @keyframes flashOut{to{opacity:0;transform:scale(.96)}}
 .btn.flash-in{animation:flashIn .22s ease-out}
 @keyframes flashIn{from{opacity:0}to{opacity:1}}
+/* Copy all winners: colour and fade only. The scale pop made the button visibly shrink and grow on every tap. */
+.btn.cohost-copy.flash-copied,.btn.cohost-copy.flash-copied:hover{animation:none}
+.btn.cohost-copy.flash-copied.flash-out{animation:flashFade .26s ease-in forwards}
+@keyframes flashFade{to{opacity:0}}
 
 /* Reduced motion: honor the OS setting for every animation and transition. Short and simple
    beats surgical here; essential state changes still happen, they just don't move. */
@@ -3703,7 +3707,7 @@ button:disabled,.cp-preview-btn{cursor:not-allowed}
    under the chart so the chart gets the panel's whole width. Drawn by renderScoreRace() in
    js/host-tools.js; the five line colours are checked for colour-blind separation. */
 :root{--race-1:#56b4e9;--race-2:#e69f00;--race-3:#cc79a7;--race-4:#f0e442;--race-5:#d55e00;--race-rest:#8a8a8a}
-[data-theme="light"]{--race-1:#2f5bff;--race-2:#ff7a00;--race-3:#00a8a8;--race-4:#a03cf0;--race-5:#f5189c;--race-rest:#7f8ab8}
+[data-theme="light"]{--race-1:#0a84e0;--race-2:#f08a00;--race-3:#00a3a3;--race-4:#8e44ad;--race-5:#e0207f;--race-rest:#8a8a8a}
 .race-panel{display:none}
 @media (min-width:2100px){
   .race-panel{display:flex;flex-direction:column;gap:8px;flex:0 0 clamp(520px,calc(100vw - 1600px),900px);height:100%;overflow-y:auto;padding:14px 18px;border-left:1px solid var(--border-strong);background:var(--bg-card-alt)}

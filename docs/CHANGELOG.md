@@ -17,6 +17,11 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.156 - 2026-12-18
+
+- **Light mode is now Daylight, a light version of the dark theme.** Neutral white and grey surfaces with black text, and the same neon hues as dark (cyan, magenta, gold, green, red, orange) in deeper steps so they read on white. Buttons, point chips, mode accents, the Score race lines and the shareable light chart all moved to match. Body text is far above AA; accent text and badges follow the relaxed light-mode floors from v23.155.
+- **Copy all winners no longer shrinks and grows when tapped.** The width and height were already held, but the "Copied" confirmation scaled the button down and up. It now changes color and fades without scaling.
+
 ## v23.155 - 2026-12-18
 
 - **Light mode gets the vivid Arcade palette.** The cream page is now a cool periwinkle with near-white cards, navy ink and electric accents: blue, hot pink, green, orange and sunny gold. Pass and fail buttons, point chips, the game-mode accents, the Score race lines and the shareable light chart all moved to match. Body and muted text still clear WCAG AA; accent text, badges and mode accents now only need 3:1 (2:1 for the mode-accent edge bars), and axe's color-contrast rule is skipped for light mode so the colors can stay bright. Dark mode is unchanged and still checked at full AA.
