@@ -615,8 +615,9 @@ function flashBtn(btn, label, ms) {
     // Pin the pre-flash height: the short "Copied" label can be shorter than the original
     // (e.g. two-line "Craft Prize" badge), which would pull everything below the button up.
     btn.style.minHeight = btn.offsetHeight + "px";
-    // The co-host button is only as wide as its label, so pin its width too.
-    if (btn.classList.contains("cohost-copy")) btn.style.minWidth = btn.offsetWidth + "px";
+    // Pin the width too: "Copied" is wider or narrower than the original label, which made the button
+    // jump (right-aligned Settings buttons slid left, the co-host button collapsed).
+    btn.style.minWidth = btn.offsetWidth + "px";
   }
   clearTimeout(+btn.dataset.flashTimer || 0);
   clearTimeout(+btn.dataset.flashOutTimer || 0);

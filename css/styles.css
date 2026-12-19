@@ -3483,11 +3483,15 @@ html:has(.audit-overlay.show),html:has(.audit-overlay.show) body{overflow:hidden
 @keyframes flashOut{to{opacity:0;transform:scale(.96)}}
 .btn.flash-in{animation:flashIn .22s ease-out}
 @keyframes flashIn{from{opacity:0}to{opacity:1}}
-/* Copy all winners: colour and fade only. The scale pop made the button visibly shrink and grow on every tap. */
-.btn.cohost-copy.flash-copied,.btn.cohost-copy.flash-copied:hover{animation:flashIn .22s ease-out}
-.btn.cohost-copy:active:not(:disabled):not(.used){transform:none;filter:none}
-.btn.cohost-copy.flash-copied.flash-out{animation:flashFade .26s ease-in forwards}
+/* Copy all winners and the Advanced Settings Copy buttons: fade only, no scale. The width pin that flashBtn sets must
+   apply instantly (the default "all" transition animated min-width up from 0, so the button shrank then grew), so
+   these buttons transition colour and opacity only. The 1px press-down from the shared :active rule stays. */
+.btn.cohost-copy,.settings-btn[data-flash-restore]{transition:background-color .18s ease,color .18s ease,border-color .18s ease,opacity .18s ease}
+.btn.cohost-copy.flash-copied,.btn.cohost-copy.flash-copied:hover,.settings-btn.flash-copied,.settings-btn.flash-in{animation:flashIn .22s ease-out}
+.btn.cohost-copy.flash-copied.flash-out,.settings-btn.flash-copied.flash-out{animation:flashFade .26s ease-in forwards}
 @keyframes flashFade{to{opacity:0}}
+/* Reserve room for the wider "Copied" label so these right-aligned buttons never change width (and slide left) when tapped. */
+.settings-btn[onclick^="copy"]{min-width:6rem}
 
 /* Reduced motion: honor the OS setting for every animation and transition. Short and simple
    beats surgical here; essential state changes still happen, they just don't move. */

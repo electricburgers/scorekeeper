@@ -17,6 +17,11 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.158 - 2026-12-19
+
+- **Copy all winners no longer collapses to the left when tapped.** The width pin that keeps the button steady was itself being animated up from zero by the shared button transition, so the button shrank and grew back. This button now transitions only colour and opacity, so the pin applies at once, and the 1px press-down on tap is back.
+- **The Copy buttons in Advanced Settings (Prize Winners for Photos and Craft Prize Eligible List) no longer change width.** They now reserve room for the wider "Copied" label, hold their width while it shows, and fade it in and back out instead of jumping 11px to the left.
+
 ## v23.157 - 2026-12-19
 
 - **Copy all winners now fades instead of shrinking.** The button's press-down effect was still making it shrink on tap. Tapping now fades in "Copied" and fades back to the original label, with no movement.
