@@ -844,7 +844,9 @@ function chartSetLight(on) {
   renderChartModal();
 }
 function chartLightControl() {
-  return chartToggle("chartLightSw", "Light mode", chartLight, "chartSetLight");
+  const opt = (v, label) =>
+    `<label class="ht-radio"><input type="radio" name="chartTheme" value="${v}" ${chartLight === (v === "light") ? "checked" : ""} onchange="chartSetLight(${v === "light"})"><span>${label}</span></label>`;
+  return `<div class="ht-theme" role="radiogroup" aria-label="Chart theme"><span class="ht-sub">Theme</span>${opt("light", "Light")}${opt("dark", "Dark")}</div>`;
 }
 const CHART_DASHES = [[], [], [], [], [], [], [], [7, 5], [7, 5], [7, 5]];
 const CHART_KINDS = {
@@ -893,6 +895,8 @@ function openProgressChart() {
   );
   // Never open on an empty chart: fall back to the top 5 so there is always something to see.
   if (!chartSelection.size) chartSelection = chartDefaultSelection();
+  // The chart starts in whatever theme the app is in; the Options radio can override it for this view.
+  chartLight = document.documentElement.getAttribute("data-theme") === "light";
   o.classList.add("show");
   renderChartModal();
 }

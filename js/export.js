@@ -839,13 +839,15 @@ async function exportPDF() {
       fsData = Math.min(rowH * 0.6, 9);
     let y = M;
 
+    // "HOSTS" when the Host field names more than one person ("Alex & Jordan", "Sam, Lee").
+    const hostLabel = (v) => (String(v || "").split(/\s*(?:&|\+|,|\band\b)\s*/i).filter(Boolean).length > 1 ? "HOSTS" : "HOST");
     function drawInfoHeader() {
       const meta = gameState.meta || {};
       const headerFields = [
         ["LOCATION", meta.location || "—"],
-        ["DATE", isoToMDY(meta.date) || "—"],
+        ["DATE", isoToPretty(meta.date) || "—"], // "Dec 19, 2026": month is always three letters
         ["QUIZ #", meta.quizId || "—"],
-        ["HOST", meta.hostName || "—"],
+        [hostLabel(meta.hostName), meta.hostName || "—"],
       ];
       headerFields.push(["GAME", pdfGameLabel()]);
       // One row of four, as before. Craft Partner and Bonus Item are NOT here — they sit beside
@@ -868,7 +870,7 @@ async function exportPDF() {
           doc.setFontSize(8);
           setText("595959");
           doc.text(label, fx, rowY + 9);
-          const layout = fieldLayout(value, w - 8, label === "HOST");
+          const layout = fieldLayout(value, w - 8, label === "HOST" || label === "HOSTS");
           drawFieldValue(layout, fx, rowY + 28);
           extra = Math.max(extra, (layout.lines.length - 1) * layout.fs * 1.1);
           fx += w;
@@ -1041,9 +1043,10 @@ async function exportPDF() {
         let bottom = fy + 19 + (layout.lines.length - 1) * layout.fs * 1.1;
         if (sub) {
           doc.setFont("helvetica", "normal");
-          const subFs = 9;
+          const subFs = 12;
+          doc.setFont("helvetica", "bold");
           doc.setFontSize(subFs);
-          setText("595959");
+          setText("000000");
           doc.text(clipLine(sub, w - 6), x, bottom + subFs + 2);
           bottom += subFs + 2;
         }

@@ -17,6 +17,12 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.160 - 2026-12-19
+
+- **PDF header.** The Host field is labelled HOSTS when it names more than one person, the date always prints with a three-letter month ("Dec 19, 2026"), and the Craft Partner town is back to a readable 12pt bold black line.
+- **Charts follow the app theme.** A chart opens in light or dark to match the app, and its Options theme control is now a two-option Light / Dark radio instead of a "Light mode" switch.
+- **Faster test runs.** The Firefox Playwright project is gone (config and both CI workflows no longer install it), cutting one of five browser passes.
+
 ## v23.159 - 2026-12-19
 
 - **Copy all winners crossfades instead of swapping its label.** It now works like the Copy chip on each team's winner button: "Copy all winners" and "Copied" are both always in the button, stacked in one spot, so a tap only fades between them. The button can't flash, resize or move, in either theme or icon style. A new Playwright spec samples every frame of the tap in dark and light, pictograph and emoji, on Chromium, WebKit and Firefox.

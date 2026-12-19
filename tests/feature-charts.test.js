@@ -255,6 +255,17 @@ describe("chart text: title, summary, alt text, file name", () => {
     assert.match(evalIn(w, "chartSummaryRow(true)"), /R4 Q4: Craft/);
   });
 
+  it("the Options sheet has a Light/Dark radio, and the chart opens in the app's theme", () => {
+    evalIn(w, "chartLightControl()");
+    evalIn(w, "document.documentElement.setAttribute('data-theme','light'); openProgressChart()");
+    assert.equal(evalIn(w, "chartLight"), true);
+    assert.equal(w.document.querySelectorAll('input[name="chartTheme"]').length, 2);
+    assert.equal(w.document.querySelector('input[name="chartTheme"]:checked').value, "light");
+    evalIn(w, "document.documentElement.setAttribute('data-theme','dark'); openProgressChart()");
+    assert.equal(evalIn(w, "chartLight"), false);
+    assert.equal(w.document.querySelector('input[name="chartTheme"]:checked').value, "dark");
+  });
+
   it("the image file name is date_venue_quiz_kind.png, accents folded, & spelled out", () => {
     assert.equal(evalIn(w, "chartImageName()"), "2025-02-03_the-bar_ABC-1_score-progression.png");
     evalIn(w, "gameState.meta.location = 'Café Zoë & Co.'; chartSetKind('gap')");

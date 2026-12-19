@@ -3349,6 +3349,9 @@ html:has(.audit-overlay.show),html:has(.audit-overlay.show) body{overflow:hidden
 .ht-summary{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 0}
 .ht-sumtext{flex:1;min-width:0;font-size:max(13px,.85rem);color:var(--text-secondary)}
 .ht-summary .btn{flex:none;min-height:44px}
+.ht-theme{display:flex;align-items:center;gap:16px;min-height:44px;flex-wrap:wrap}
+.ht-radio{display:flex;align-items:center;gap:8px;min-height:44px;font-size:max(14px,.9rem);font-weight:700;cursor:pointer}
+.ht-radio input{accent-color:var(--accent-cyan-solid);width:20px;height:20px;margin:0;cursor:pointer}
 .ht-toggle{display:flex;align-items:center;gap:10px;min-height:44px;font-size:max(14px,.9rem);font-weight:700;cursor:pointer}
 .ht-toggle input{appearance:none;-webkit-appearance:none;flex:none;width:42px;height:24px;border-radius:999px;background:var(--border-control);position:relative;cursor:pointer;transition:background-color .2s ease;margin:0}
 .ht-toggle input::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--bg-card,#fff);transition:transform .2s ease}
