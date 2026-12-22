@@ -145,7 +145,7 @@ function canScore() {
     return block("Scoring is locked: enter a Location in Event Details first.", "sec-meta", true);
   const missing = gameState.teams.reduce((acc, t, i) => {
     if (!t.paused && (t.scoreGuess === "" || t.scoreGuess == null))
-      acc.push(t.name || "Team " + (i + 1));
+      acc.push(teamLabel(i));
     return acc;
   }, []);
   if (missing.length === 0) return true;
@@ -184,110 +184,38 @@ function specialLocked(type) {
   const ri = roundWagerTypeIndex(type);
   return ri >= 0 && bonusLocked(ri, type);
 }
-function setHW(ti, v) {
+// One setter for every closing wager (halftime, final, the Q5 wagers) and one for its verdict.
+function setSpecialWager(type, ti, v) {
   if (!canScore()) return;
-  if (specialLocked("halftime")) return showToast(bonusLockedMessage(roundWagerTypeIndex("halftime")));
-  if (!gameState.halftime[ti]) gameState.halftime[ti] = {};
-  delete gameState.halftime[ti].noAnswer;
-  if (("" + v).trim() === "") {
-    delete gameState.halftime[ti].wager;
-  } else {
-    gameState.halftime[ti].wager = Math.max(1, Math.min(10, +v || 1));
-  }
+  if (specialLocked(type)) return showToast(bonusLockedMessage(roundWagerTypeIndex(type)));
+  const store = wagerStore(type);
+  if (!store[ti]) store[ti] = {};
+  delete store[ti].noAnswer;
+  if (("" + v).trim() === "") delete store[ti].wager;
+  else store[ti].wager = Math.max(1, Math.min(wagerMax(type), +v || 1));
   gameState.gameStarted = true;
   autosave();
   renderAll();
 }
-function setHC(ti, v) {
+function setSpecialCorrect(type, ti, v) {
   if (!canScore()) return;
-  if (specialLocked("halftime")) return showToast(bonusLockedMessage(roundWagerTypeIndex("halftime")));
-  const d = gameState.halftime[ti];
-  if (!d || d.wager == null || d.wager === "") return;
-  /* need a wager first */ const c = d.correct;
-  if (c === v) delete d.correct;
-  else d.correct = v;
-  gameState.gameStarted = true;
-  autosave();
-  renderAll();
-}
-// Theme Night's Round 1 Q5 wager (cap 5) — same shape as setHW/setHC, own store.
-function setW1(ti, v) {
-  if (!canScore()) return;
-  if (specialLocked("wager1")) return showToast(bonusLockedMessage(roundWagerTypeIndex("wager1")));
-  if (!gameState.wager1[ti]) gameState.wager1[ti] = {};
-  delete gameState.wager1[ti].noAnswer;
-  if (("" + v).trim() === "") {
-    delete gameState.wager1[ti].wager;
-  } else {
-    gameState.wager1[ti].wager = Math.max(1, Math.min(5, +v || 1));
-  }
-  gameState.gameStarted = true;
-  autosave();
-  renderAll();
-}
-function setC1(ti, v) {
-  if (!canScore()) return;
-  if (specialLocked("wager1")) return showToast(bonusLockedMessage(roundWagerTypeIndex("wager1")));
-  const d = gameState.wager1[ti];
-  if (!d || d.wager == null || d.wager === "") return;
+  if (specialLocked(type)) return showToast(bonusLockedMessage(roundWagerTypeIndex(type)));
+  const d = wagerStore(type)[ti];
+  if (!d || d.wager == null || d.wager === "") return; // needs a wager first
   if (d.correct === v) delete d.correct;
   else d.correct = v;
   gameState.gameStarted = true;
   autosave();
   renderAll();
 }
-// Name That Tune's Round 3 Q5 wager (cap 15) - same shape again, own store.
-function setW3(ti, v) {
-  if (!canScore()) return;
-  if (specialLocked("wager3")) return showToast(bonusLockedMessage(roundWagerTypeIndex("wager3")));
-  if (!gameState.wager3[ti]) gameState.wager3[ti] = {};
-  delete gameState.wager3[ti].noAnswer;
-  if (("" + v).trim() === "") {
-    delete gameState.wager3[ti].wager;
-  } else {
-    gameState.wager3[ti].wager = Math.max(1, Math.min(15, +v || 1));
-  }
-  gameState.gameStarted = true;
-  autosave();
-  renderAll();
-}
-function setC3(ti, v) {
-  if (!canScore()) return;
-  if (specialLocked("wager3")) return showToast(bonusLockedMessage(roundWagerTypeIndex("wager3")));
-  const d = gameState.wager3[ti];
-  if (!d || d.wager == null || d.wager === "") return;
-  if (d.correct === v) delete d.correct;
-  else d.correct = v;
-  gameState.gameStarted = true;
-  autosave();
-  renderAll();
-}
-function setFW(ti, v) {
-  if (!canScore()) return;
-  if (specialLocked("final")) return showToast(bonusLockedMessage(roundWagerTypeIndex("final")));
-  if (!gameState.finalWager[ti]) gameState.finalWager[ti] = {};
-  delete gameState.finalWager[ti].noAnswer;
-  if (("" + v).trim() === "") {
-    delete gameState.finalWager[ti].wager;
-  } else {
-    gameState.finalWager[ti].wager = Math.max(1, Math.min(20, +v || 1));
-  }
-  gameState.gameStarted = true;
-  autosave();
-  renderAll();
-}
-function setFC(ti, v) {
-  if (!canScore()) return;
-  if (specialLocked("final")) return showToast(bonusLockedMessage(roundWagerTypeIndex("final")));
-  const d = gameState.finalWager[ti];
-  if (!d || d.wager == null || d.wager === "") return;
-  /* need a wager first */ const c = d.correct;
-  if (c === v) delete d.correct;
-  else d.correct = v;
-  gameState.gameStarted = true;
-  autosave();
-  renderAll();
-}
+function setHW(ti, v) { setSpecialWager("halftime", ti, v); }
+function setHC(ti, v) { setSpecialCorrect("halftime", ti, v); }
+function setW1(ti, v) { setSpecialWager("wager1", ti, v); }
+function setC1(ti, v) { setSpecialCorrect("wager1", ti, v); }
+function setW3(ti, v) { setSpecialWager("wager3", ti, v); }
+function setC3(ti, v) { setSpecialCorrect("wager3", ti, v); }
+function setFW(ti, v) { setSpecialWager("final", ti, v); }
+function setFC(ti, v) { setSpecialCorrect("final", ti, v); }
 
 // ============================================================================
 // SECTION: NO ANSWER: a team that sat a question out scores 0 with no wager

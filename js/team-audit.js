@@ -170,7 +170,7 @@ function auditQLine(ri, qi, ti) {
 function buildAudit(ti) {
   const t = gameState.teams[ti];
   if (!t) return "";
-  const name = esc(t.name || "Team " + (ti + 1));
+  const name = esc(teamLabel(ti));
   const rm = rankMap();
   const rank = rm[ti];
   // Header order: what this is (eyebrow) -> who (name, rename, Paused pill) -> where they stand (rank)

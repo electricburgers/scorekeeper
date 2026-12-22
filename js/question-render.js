@@ -311,13 +311,13 @@ let taMenuKey = null;
 function taNameHtml(key, ti) {
   const t = gameState.teams[ti];
   const open = taMenuKey === key;
-  return `<span class="ta-name ta-name-clickable" role="button" tabindex="0" data-tak="${key}" aria-expanded="${open}" title="${esc(t.name || "Team " + (ti + 1))} \u2014 ${tapWord()} for team options" onclick="toggleTaMenu('${key}')">${esc(t.name || "T" + (ti + 1))}</span>`;
+  return `<span class="ta-name ta-name-clickable" role="button" tabindex="0" data-tak="${key}" aria-expanded="${open}" title="${esc(teamLabel(ti))} \u2014 ${tapWord()} for team options" onclick="toggleTaMenu('${key}')">${esc(t.name || "T" + (ti + 1))}</span>`;
 }
 function taNoAnswerHtml() {
   return `<span class="ta-noanswer" title="No Answer: 0 points, no wager"><span aria-hidden="true">\u2014</span> No Answer</span>`;
 }
 function taMenuHtml(ti, isNo, hasScore, toggleCall) {
-  const name = esc(gameState.teams[ti].name || "Team " + (ti + 1));
+  const name = esc(teamLabel(ti));
   // The tail goes in a span so a phone can break the label onto a second line (see .ta-sub)
   const label = isNo ? `Clear<span class="ta-sub"> No Answer</span>` : hasScore ? `No Answer<span class="ta-sub"> (replaces score)</span>` : "No Answer";
   const anim = taMenuAnimate ? " ta-menu-in" : "";

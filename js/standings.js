@@ -110,7 +110,7 @@ function renderFinalResults() {
 // `rowCls` is the tapped row's own classes, so the menu row wears the same zebra, tie or medal color.
 function frMenuRowHtml(ti, rowCls) {
   const t = gameState.teams[ti];
-  const name = esc(t.name || "Team " + (ti + 1));
+  const name = esc(teamLabel(ti));
   const drawing = !!(craftDrawState && craftDrawState.active);
   const anim = frMenuAnimate ? " ta-menu-in" : "";
   frMenuAnimate = false;
@@ -221,7 +221,7 @@ function renderStandings(type) {
   const mode = standingsSortMode[type] || "entry";
   const base = gameState.teams.map((t, ti) => ({
     ti,
-    name: t.name || "Team " + (ti + 1),
+    name: teamLabel(ti),
     pts: preWagerTotal(ti, type),
   }));
   let list;

@@ -388,7 +388,7 @@ function progressionData() {
       pts[pts.length - 1] +=
         (t.bonusItem ? 5 : 0) + (t.njcb ? 3 : 0) + (t.adjustment || 0);
     }
-    return { index: ti, name: t.name || "Team " + (ti + 1), pts };
+    return { index: ti, name: teamLabel(ti), pts };
   });
   return { labels, series };
 }
@@ -402,7 +402,7 @@ function roundPointsData() {
       const wt = roundWagerType(ri);
       return roundSub(ti, ri) + (wt ? wagerPts(wt, ti) : 0);
     });
-    return { index: ti, name: t.name || "Team " + (ti + 1), pts };
+    return { index: ti, name: teamLabel(ti), pts };
   });
   return { labels, series };
 }
@@ -422,7 +422,7 @@ function correctData() {
       if (w && w.correct === true && w.place === undefined) n++;
       return n;
     });
-    return { index: ti, name: t.name || "Team " + (ti + 1), pts };
+    return { index: ti, name: teamLabel(ti), pts };
   });
   return { labels, series };
 }
@@ -452,22 +452,26 @@ function gapData() {
 }
 // The most points a team could still add: every unscored Q1-4 at the biggest wager it has left in
 // that round, an unscored bonus question at its best, and every wager that is not scored yet at its cap.
+// Team ti's open questions in round ri, and the wagers it has not yet spent there.
+function roundOpen(ri, ti) {
+  const unused = roundWagers(ri).slice();
+  let open = 0;
+  for (let qi = 0; qi < 4; qi++) {
+    const a = gameState.rounds[ri].questions[qi][ti];
+    if (!isAnswered(a)) {
+      open++;
+      continue;
+    }
+    const at = unused.indexOf(a.wager);
+    if (at >= 0) unused.splice(at, 1);
+  }
+  return { open, unused };
+}
 function remainingMax(ti) {
   let left = 0;
   for (let ri = 0; ri < roundCount(); ri++) {
     const rd = gameState.rounds[ri];
-    const unused = roundWagers(ri).slice();
-    let open = 0;
-    for (let qi = 0; qi < 4; qi++) {
-      const a = rd.questions[qi][ti];
-      if (!isAnswered(a)) {
-        open++;
-        continue;
-      }
-      if (isRivals()) continue;
-      const at = unused.indexOf(a.wager);
-      if (at >= 0) unused.splice(at, 1);
-    }
+    const { open, unused } = roundOpen(ri, ti);
     if (isRivals()) left += open * RIVALS_PLACE_POINTS[1];
     else left += unused.sort((x, y) => y - x).slice(0, open).reduce((t, v) => t + v, 0);
     if (hasBonusQ(ri) && rd.bonus[ti] == null) left += 20;
@@ -527,17 +531,7 @@ function teamFuture(ti) {
   const f = { qWagers: [], qOpen: 0, bonus: 0, wagers: [] };
   for (let ri = 0; ri < roundCount(); ri++) {
     const rd = gameState.rounds[ri];
-    const unused = roundWagers(ri).slice();
-    let open = 0;
-    for (let qi = 0; qi < 4; qi++) {
-      const a = rd.questions[qi][ti];
-      if (!isAnswered(a)) {
-        open++;
-        continue;
-      }
-      const at = unused.indexOf(a.wager);
-      if (at >= 0) unused.splice(at, 1);
-    }
+    const { open, unused } = roundOpen(ri, ti);
     f.qOpen += open;
     if (open) f.qWagers.push({ open, unused });
     if (hasBonusQ(ri) && rd.bonus[ti] == null) f.bonus++;
@@ -744,7 +738,7 @@ function catchupRows() {
   };
   return active.map((ti) => ({
     index: ti,
-    name: gameState.teams[ti].name || "Team " + (ti + 1),
+    name: teamLabel(ti),
     total: total(ti),
     left: left.get(ti),
     first: target(ti, "first", 1, "Leading"),

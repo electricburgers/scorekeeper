@@ -265,6 +265,7 @@ function migrateState(s) {
   migrateTeams(s);
   migrateRounds(s);
   migrateStores(s);
+  migrateNumbers(s);
   migrateIds(s);
   return s;
 }
@@ -345,6 +346,32 @@ function migrateStores(s) {
       s.craftPrizeDraws && s.craftPrizeDraws.length
         ? s.craftPrizeDraws[s.craftPrizeDraws.length - 1]
         : null;
+}
+// Every score field is a number (or blank) once loaded. Some are written into the page as they are,
+// so text from an edited or hostile file must never survive here.
+function migrateNumbers(s) {
+  const num = (v) => (v !== "" && v !== null && Number.isFinite(Number(v)) ? Number(v) : undefined);
+  const fix = (o, k) => {
+    if (!o || o[k] === undefined) return;
+    const n = num(o[k]);
+    if (n === undefined) delete o[k];
+    else o[k] = n;
+  };
+  s.teams.forEach((t) => {
+    t.scoreGuess = num(t.scoreGuess) ?? "";
+    t.adjustment = num(t.adjustment) ?? 0;
+  });
+  const entries = (store) => Object.values(store && typeof store === "object" ? store : {});
+  s.rounds.forEach((r) => {
+    r.questions.forEach((q) =>
+      entries(q).forEach((a) => {
+        fix(a, "wager");
+        fix(a, "place");
+      }),
+    );
+    Object.keys(r.bonus).forEach((k) => fix(r.bonus, k));
+  });
+  [s.halftime, s.finalWager, s.wager1, s.wager3].forEach((store) => entries(store).forEach((a) => fix(a, "wager")));
 }
 // Forward-compat fields and the per-team ids everything else points at.
 function migrateIds(s) {
@@ -634,7 +661,7 @@ function teamScoreRows() {
     const guess = hasGuess ? parseInt(t.scoreGuess, 10) : null;
     return {
       index: i,
-      name: t.name || "Team " + (i + 1),
+      name: teamLabel(i),
       total,
       bonuses,
       guess,

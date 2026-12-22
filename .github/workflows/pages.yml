@@ -37,10 +37,12 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: actions/configure-pages@v6
+      # Publishes only the site itself, with CSS comments stripped (scripts/build-site.js).
+      - run: node scripts/build-site.js _site
       # Named per attempt: re-running a run keeps the earlier attempt's artifact, and two artifacts
       # called github-pages make deploy-pages fail. Still prefer "Re-run failed jobs".
       - uses: actions/upload-pages-artifact@v5
-        with: { path: ., name: "github-pages-${{ github.run_attempt }}" }
+        with: { path: _site, name: "github-pages-${{ github.run_attempt }}" }
       # deploy-pages sometimes looks the artifact up before GitHub lists it ("Found 0 artifact(s)"),
       # so wait a bit and try once more instead of failing the run.
       - id: d1

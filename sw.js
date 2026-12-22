@@ -62,7 +62,9 @@
 // FAQ's hosted-app link changed; bump so any installed client refetches the shell.
 // v23: js/app.js was split into eight files (the shell list below gained seven js/ files), so an
 // installed client has to refetch it.
-const CACHE_NAME='trivia-scorekeeper-shell-v23';
+// v24: a cached static asset is re-fetched once per worker lifetime, not on every use, and cache
+// writes are now held open with waitUntil.
+const CACHE_NAME='trivia-scorekeeper-shell-v24';
 const STATIC_RE=/\.(?:woff2|wav|png|webp|ico)$|\/js\/vendor\/|\/js\/data\//;
 const SHELL_FILES=['./','./index.html','./manifest.json','./icons/icon-192.png','./icons/icon-512.png',
   './css/styles.css','./css/tutorial.css','./js/shared-ui.js',
@@ -100,6 +102,9 @@ const NET_TIMEOUT_MS=1500;
 // to outlast a single load; the next launch decides again from scratch.
 const DECISION_TTL_MS=5000;
 
+// Static assets already refreshed since this worker started.
+const refreshed=new Set();
+
 let decision=null,decidedAt=0;
 function currentDecision(){
   return Date.now()-decidedAt<DECISION_TTL_MS?decision:null;
@@ -134,15 +139,22 @@ self.addEventListener('fetch',(e)=>{
   e.respondWith((async()=>{
     const cache=await caches.open(CACHE_NAME);
     const cached=await cache.match(e.request);
+    const isStatic=STATIC_RE.test(url.pathname);
+    // Immutable static assets already checked by this worker: the cache alone is enough.
+    if(cached&&isStatic&&refreshed.has(url.href))return cached;
+    let stored=null;
     const network=fetch(e.request).then((res)=>{
-      if(res&&res.ok)cache.put(e.request,res.clone());
+      if(res&&res.ok){
+        if(isStatic)refreshed.add(url.href);
+        stored=cache.put(e.request,res.clone());
+      }
       return res;
     });
-    // Keep the request alive past whatever we answer with, so a slow connection still refreshes
-    // the cache for next time — the one genuinely good property of the old strategy.
-    e.waitUntil(network.catch(()=>{}));
+    // Keep the worker alive until the fetch AND the cache write finish, whatever we answer with,
+    // so a slow connection still refreshes the cache for next time.
+    e.waitUntil(network.then(()=>stored).catch(()=>{}));
     // Immutable static assets: cache wins outright, the refresh happens behind it.
-    if(cached&&STATIC_RE.test(url.pathname))return cached;
+    if(cached&&isStatic)return cached;
     // Nothing cached: the network is the only answer available, however long it takes.
     if(!cached)return network.catch(()=>cache.match('./index.html'));
     if(currentDecision()==='cache')return cached;

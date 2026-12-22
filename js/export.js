@@ -52,52 +52,37 @@ function buildRows() {
     r.ScoreGuess = team.scoreGuess;
     r.BonusItem = team.bonusItem ? 1 : 0;
     r.NJCB = team.njcb ? 1 : 0;
-    for (let qi = 0; qi < 4; qi++) {
-      const a = gameState.rounds[0].questions[qi][ti] || {};
-      r["R1Q" + (qi + 1) + "Wager"] = a.wager != null ? a.wager : "";
-      if (isRivals()) r["R1Q" + (qi + 1) + "Place"] = a.place != null ? a.place : "";
-      r["R1Q" + (qi + 1) + "Correct"] =
-        a.correct != null ? (a.correct ? 1 : 0) : "";
+    // Column order: each round's questions, its bonus (Rounds 1 and 3) and subtotal, with the
+    // halftime wager before Round 2 and the final wager before Round 4.
+    const wagerCols = (store, wagerKey, correctKey) => {
+      const d = store[ti] || {};
+      r[wagerKey] = d.wager != null && d.wager !== "" ? d.wager : "";
+      r[correctKey] = d.correct != null ? (d.correct ? 1 : 0) : "";
+    };
+    for (let ri = 0; ri < 4; ri++) {
+      const rn = "R" + (ri + 1);
+      if (ri === 1) {
+        wagerCols(gameState.halftime, "HalftimeWager", "HalftimeCorrect");
+        r.HalfTimePts = htPts(ti);
+      }
+      if (ri === 3) {
+        wagerCols(gameState.finalWager, "FinalWager", "FinalWagerCorrect");
+        r.FinalWagerPts = fwPts(ti);
+      }
+      for (let qi = 0; qi < 4; qi++) {
+        const a = gameState.rounds[ri].questions[qi][ti] || {};
+        const q = rn + "Q" + (qi + 1);
+        r[q + "Wager"] = a.wager != null ? a.wager : "";
+        if (isRivals()) r[q + "Place"] = a.place != null ? a.place : "";
+        r[q + "Correct"] = a.correct != null ? (a.correct ? 1 : 0) : "";
+      }
+      if (ri === 0 || ri === 2) {
+        const b = gameState.rounds[ri].bonus[ti];
+        r[rn + "BonusCount"] = b != null ? b : "";
+        r[rn + "BonusPts"] = b != null ? b * 5 : "";
+      }
+      r[rn + "Subtotal"] = roundSub(ti, ri);
     }
-    const b1 = gameState.rounds[0].bonus[ti];
-    r.R1BonusCount = b1 != null ? b1 : "";
-    r.R1BonusPts = b1 != null ? b1 * 5 : "";
-    r.R1Subtotal = roundSub(ti, 0);
-    const ht = gameState.halftime[ti] || {};
-    r.HalftimeWager = ht.wager != null && ht.wager !== "" ? ht.wager : "";
-    r.HalftimeCorrect = ht.correct != null ? (ht.correct ? 1 : 0) : "";
-    r.HalfTimePts = htPts(ti);
-    for (let qi = 0; qi < 4; qi++) {
-      const a = gameState.rounds[1].questions[qi][ti] || {};
-      r["R2Q" + (qi + 1) + "Wager"] = a.wager != null ? a.wager : "";
-      if (isRivals()) r["R2Q" + (qi + 1) + "Place"] = a.place != null ? a.place : "";
-      r["R2Q" + (qi + 1) + "Correct"] =
-        a.correct != null ? (a.correct ? 1 : 0) : "";
-    }
-    r.R2Subtotal = roundSub(ti, 1);
-    for (let qi = 0; qi < 4; qi++) {
-      const a = gameState.rounds[2].questions[qi][ti] || {};
-      r["R3Q" + (qi + 1) + "Wager"] = a.wager != null ? a.wager : "";
-      if (isRivals()) r["R3Q" + (qi + 1) + "Place"] = a.place != null ? a.place : "";
-      r["R3Q" + (qi + 1) + "Correct"] =
-        a.correct != null ? (a.correct ? 1 : 0) : "";
-    }
-    const b3 = gameState.rounds[2].bonus[ti];
-    r.R3BonusCount = b3 != null ? b3 : "";
-    r.R3BonusPts = b3 != null ? b3 * 5 : "";
-    r.R3Subtotal = roundSub(ti, 2);
-    const fw = gameState.finalWager[ti] || {};
-    r.FinalWager = fw.wager != null && fw.wager !== "" ? fw.wager : "";
-    r.FinalWagerCorrect = fw.correct != null ? (fw.correct ? 1 : 0) : "";
-    r.FinalWagerPts = fwPts(ti);
-    for (let qi = 0; qi < 4; qi++) {
-      const a = gameState.rounds[3].questions[qi][ti] || {};
-      r["R4Q" + (qi + 1) + "Wager"] = a.wager != null ? a.wager : "";
-      if (isRivals()) r["R4Q" + (qi + 1) + "Place"] = a.place != null ? a.place : "";
-      r["R4Q" + (qi + 1) + "Correct"] =
-        a.correct != null ? (a.correct ? 1 : 0) : "";
-    }
-    r.R4Subtotal = roundSub(ti, 3);
     r.Adjustment = team.adjustment || 0;
     r.GrandTotal = grandTotal(ti);
     r.Rank = rm[ti];
@@ -235,7 +220,7 @@ function pdfScoreRecords() {
         : parseInt(tm.scoreGuess, 10);
     rec.push({
       num: t + 1,
-      name: tm.name || "Team " + (t + 1),
+      name: teamLabel(t),
       craft: !!tm.craftPrize,
       njcb3,
       adj,
@@ -572,6 +557,20 @@ async function exportPDF() {
       [17, 22, "Round 3", "E3B5CF", "000000"],
       [23, 29, "Round 4", "E8A673", "000000"],
     ];
+    const colIndex = (k) => SPEC.findIndex((c) => c.k === k);
+    const setL4 = (k, label) => (SPEC.find((c) => c.k === k).l4 = label);
+    const setBand = (i, from, to) => {
+      GROUPS[i][0] = colIndex(from);
+      GROUPS[i][1] = colIndex(to);
+    };
+    // Gives Rounds 1 and 3 a Sub (running total before the Q5 wager) like Round 2 already has.
+    const addSubColumns = () => {
+      const subCol = (k) => ({ w: 28, k, df: "EFEFEF", dc: "8B0000", b: true, l4: "Sub", a: "C" });
+      SPEC.splice(colIndex("r1bonus"), 0, subCol("tS1"));
+      SPEC.splice(colIndex("r3bonus"), 0, subCol("tS3"));
+      setBand(0, "r1q0", "tK");
+      setBand(1, "r2q0", "tR");
+    };
     // Theme Night has three rounds and no Round 4 / Final columns: each round's Q5 wager takes
     // the slot Regular uses for that round's bonus / halftime net points (r1bonus, htpts,
     // r3bonus), and the Round 4 columns drop out, so the same table serves both modes.
@@ -580,51 +579,32 @@ async function exportPDF() {
       // final total (tAF, "Final") are always the same number, so only the latter stays.
       SPEC.splice(22, 7);
       GROUPS.splice(3, 1);
-      // Every round gets a Sub (running total after Q1-4, before the Q5 wager) like Round 2
-      // already has: Round 1 and Round 3 gain one just before their wager column.
-      const subCol = (k) => ({ w: 28, k, df: "EFEFEF", dc: "8B0000", b: true, l4: "Sub", a: "C" });
-      SPEC.splice(SPEC.findIndex((c) => c.k === "r1bonus"), 0, subCol("tS1"));
-      SPEC.splice(SPEC.findIndex((c) => c.k === "r3bonus"), 0, subCol("tS3"));
-      const ix = (k) => SPEC.findIndex((c) => c.k === k);
-      GROUPS[0][0] = ix("r1q0");
-      GROUPS[0][1] = ix("tK");
-      GROUPS[1][0] = ix("r2q0");
-      GROUPS[1][1] = ix("tR");
-      GROUPS[2][0] = ix("r3q0");
-      GROUPS[2][1] = ix("tAF"); // Round 3 band spans through Final
-      THEME_ROUND_WAGERS[1].forEach((w, i) => (SPEC.find((c) => c.k === "r2q" + i).l4 = String(w)));
-      THEME_ROUND_WAGERS[2].forEach((w, i) => (SPEC.find((c) => c.k === "r3q" + i).l4 = String(w)));
-      SPEC.find((c) => c.k === "r1bonus").l4 = "W 1-5";
-      SPEC.find((c) => c.k === "htpts").l4 = "W 1-10";
-      SPEC.find((c) => c.k === "r3bonus").l4 = "W 1-20";
+      addSubColumns();
+      setBand(2, "r3q0", "tAF"); // Round 3 band spans through Final
+      THEME_ROUND_WAGERS[1].forEach((w, i) => (setL4("r2q" + i, String(w))));
+      THEME_ROUND_WAGERS[2].forEach((w, i) => (setL4("r3q" + i, String(w))));
+      setL4("r1bonus", "W 1-5");
+      setL4("htpts", "W 1-10");
+      setL4("r3bonus", "W 1-20");
     }
     // Name That Tune keeps Regular's four rounds and point budgets, but every round ends in a Q5
     // wager: Round 1 / Round 3's 4-part bonus slots (r1bonus, r3bonus) carry those wagers, the
     // halftime / final slots carry Rounds 2 and 4, and Rounds 1 and 3 gain a Sub just before their
     // wager like Round 2 and 4 already have. Bands are headed with what the round asks for.
     if (isTune() || isRivals()) {
-      const subCol = (k) => ({ w: 28, k, df: "EFEFEF", dc: "8B0000", b: true, l4: "Sub", a: "C" });
-      SPEC.splice(SPEC.findIndex((c) => c.k === "r1bonus"), 0, subCol("tS1"));
-      SPEC.splice(SPEC.findIndex((c) => c.k === "r3bonus"), 0, subCol("tS3"));
-      const ix = (k) => SPEC.findIndex((c) => c.k === k);
-      GROUPS[0][0] = ix("r1q0");
-      GROUPS[0][1] = ix("tK");
-      GROUPS[1][0] = ix("r2q0");
-      GROUPS[1][1] = ix("tR");
-      GROUPS[2][0] = ix("r3q0");
-      GROUPS[2][1] = ix("tY");
-      GROUPS[3][0] = ix("r4q0");
-      GROUPS[3][1] = ix("tAF");
+      addSubColumns();
+      setBand(2, "r3q0", "tY");
+      setBand(3, "r4q0", "tAF");
       GROUPS.forEach((g, ri) => (g[2] = roundTitle(ri)));
       // Revolution Rivals: the Q1-4 columns hold place points, so head them Q1-Q4 (the cells
       // below show 10 / 7 / 4 / 0), not wager values.
       if (isRivals())
         for (let ri = 0; ri < 4; ri++)
-          for (let k = 0; k < 4; k++) SPEC.find((c) => c.k === "r" + (ri + 1) + "q" + k).l4 = "Q" + (k + 1);
-      SPEC.find((c) => c.k === "r1bonus").l4 = "W 1-5";
-      SPEC.find((c) => c.k === "htpts").l4 = "W 1-10";
-      SPEC.find((c) => c.k === "r3bonus").l4 = "W 1-15";
-      SPEC.find((c) => c.k === "fwpts").l4 = "W 1-20";
+          for (let k = 0; k < 4; k++) setL4("r" + (ri + 1) + "q" + k, "Q" + (k + 1));
+      setL4("r1bonus", "W 1-5");
+      setL4("htpts", "W 1-10");
+      setL4("r3bonus", "W 1-15");
+      setL4("fwpts", "W 1-20");
     }
 
     function hx(h) {

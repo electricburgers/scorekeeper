@@ -149,7 +149,7 @@ function buildScores() {
       ? ` <span class="cb-tag">${ICON_BEER} CB Prize</span>`
       : "";
     const menuOpen = sbMenuTeamId === t.id;
-    h += `<div class="score-row${cb}${rc ? " " + rc : ""}${menuOpen ? " sr-menu-open" : ""}" data-ti="${ti}" title="${tip.join(" | ")}" onclick="onScoreRowClick(event,${ti})" oncontextmenu="onScoreRowContextMenu(event,${ti})"><span class="sr-rank ${rc}">${rank}</span><span class="sr-name sr-name-clickable" role="button" tabindex="0" aria-expanded="${menuOpen}" title="${tip.join(" | ")}&#10;${tapWordCap()} for team options">${esc(t.name || "Team " + (ti + 1))}${cbTag}</span><span class="sr-score">${tot}</span>${menuOpen ? sbMenuHtml(ti) : ""}</div>`;
+    h += `<div class="score-row${cb}${rc ? " " + rc : ""}${menuOpen ? " sr-menu-open" : ""}" data-ti="${ti}" title="${tip.join(" | ")}" onclick="onScoreRowClick(event,${ti})" oncontextmenu="onScoreRowContextMenu(event,${ti})"><span class="sr-rank ${rc}">${rank}</span><span class="sr-name sr-name-clickable" role="button" tabindex="0" aria-expanded="${menuOpen}" title="${tip.join(" | ")}&#10;${tapWordCap()} for team options">${esc(teamLabel(ti))}${cbTag}</span><span class="sr-score">${tot}</span>${menuOpen ? sbMenuHtml(ti) : ""}</div>`;
   });
   return h + "</div>";
 }
@@ -157,7 +157,7 @@ function buildScores() {
 // The row menu: opens under a team's row on a tap, click or right-click.
 function sbMenuHtml(ti) {
   const drawing = !!(craftDrawState && craftDrawState.active);
-  const name = esc(gameState.teams[ti].name || "Team " + (ti + 1));
+  const name = esc(teamLabel(ti));
   const anim = sbMenuAnimate ? " ta-menu-in" : "";
   sbMenuAnimate = false;
   return `<div class="sr-menu sb-menu${anim}" role="group" aria-label="Options for ${name}" title="">
@@ -230,14 +230,14 @@ async function chooseCraftWinnerFromSbMenu(ti) {
   if (!t || craftDrawState?.active) return;
   closeSbMenu();
   if (!t.craftPrize) {
-    const name = t.name || "Team " + (ti + 1);
+    const name = teamLabel(ti);
     const current = gameState.teams.find((x) => x.craftPrize);
     const notes = [];
     if (t.paused) notes.push(`${name} is paused.`);
     else if (!craftEligiblePool().includes(ti))
       notes.push(`${name} is in a top place that the drawing leaves out.`);
     if (current)
-      notes.push(`Replace ${current.name || "Team " + (gameState.teams.indexOf(current) + 1)} with ${name} as the Craft Prize winner?`);
+      notes.push(`Replace ${teamLabel(gameState.teams.indexOf(current))} with ${name} as the Craft Prize winner?`);
     else if (notes.length) notes.push("Set them as the Craft Prize winner anyway?");
     if (notes.length && !(await appConfirm(notes.join("\n\n"), { okLabel: current ? "Replace" : "Set winner" }))) return;
   }

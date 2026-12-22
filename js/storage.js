@@ -294,6 +294,13 @@ function isPlaceholderTeamName(n) {
 }
 // Merges names (strings) into the saved list; a repeat (any capitalisation) just refreshes its
 // date and takes the newest spelling. Returns the saved list.
+function saveTeamNames(list) {
+  list.sort((a, b) => b.t - a.t);
+  list.length = Math.min(list.length, MAX_SAVED_TEAM_NAMES);
+  TRStore.setItem(TEAM_NAMES_KEY, JSON.stringify(list));
+  refreshTeamNameList();
+  return list;
+}
 function mergeTeamNames(names, when) {
   const now = when || Date.now();
   const list = loadTeamNameHistory();
@@ -304,11 +311,7 @@ function mergeTeamNames(names, when) {
     if (i >= 0) list.splice(i, 1);
     list.push({ n, t: now });
   }
-  list.sort((a, b) => b.t - a.t);
-  list.length = Math.min(list.length, MAX_SAVED_TEAM_NAMES);
-  TRStore.setItem(TEAM_NAMES_KEY, JSON.stringify(list));
-  refreshTeamNameList();
-  return list;
+  return saveTeamNames(list);
 }
 function rememberTeamNames() {
   mergeTeamNames(gameState.teams.map((t) => t.name));
@@ -376,10 +379,7 @@ function importTeamEntries(entries) {
       added++;
     }
   }
-  list.sort((a, b) => b.t - a.t);
-  list.length = Math.min(list.length, MAX_SAVED_TEAM_NAMES);
-  TRStore.setItem(TEAM_NAMES_KEY, JSON.stringify(list));
-  refreshTeamNameList();
+  saveTeamNames(list);
   return added;
 }
 // Largest file any loader will read. A real save is a few tens of KB; the cap only stops a wrong
@@ -467,10 +467,7 @@ function exportTeamNames() {
     appAlert("No team names to export yet.");
     return;
   }
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([list.map((e) => e.n).join("\n") + "\n"], { type: "text/plain" }));
-  a.download = "Scorekeeper Team Names.txt";
-  a.click();
+  dl(new Blob([list.map((e) => e.n).join("\n") + "\n"], { type: "text/plain" }), "Scorekeeper Team Names.txt");
 }
 function pickTeamNamesTxt() {
   document.getElementById("teamNamesTxtInput").click();
@@ -545,8 +542,7 @@ function renderTeamNamesDialog() {
 }
 function deleteSavedTeamName(n) {
   const list = loadTeamNameHistory().filter((e) => e.n !== n);
-  TRStore.setItem(TEAM_NAMES_KEY, JSON.stringify(list));
-  refreshTeamNameList();
+  saveTeamNames(list);
   renderTeamNamesDialog();
 }
 async function clearSavedTeamNames() {
@@ -563,14 +559,8 @@ else refreshTeamNameList();
 
 function saveToFile() {
   rememberTeamNames();
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(
-    new Blob([JSON.stringify({ ...gameState, teamNameHistory: loadTeamNameHistory() }, null, 2)], {
-      type: "application/json",
-    }),
-  );
-  a.download = exportFn("json").replace(".json", "-save.json");
-  a.click();
+  const json = JSON.stringify({ ...gameState, teamNameHistory: loadTeamNameHistory() }, null, 2);
+  dl(new Blob([json], { type: "application/json" }), exportFn("json").replace(".json", "-save.json"));
   markFinish("backup");
 }
 async function triggerLoadFile() {
@@ -636,12 +626,17 @@ function importTeamNames(d) {
 function mergeSavedHistory(d) {
   const h = Array.isArray(d && d.teamNameHistory) ? d.teamNameHistory : [];
   const names = h.filter((e) => e && typeof e.n === "string").sort((a, b) => (a.t || 0) - (b.t || 0));
-  if (!names.length) return;
-  const have = new Map(loadTeamNameHistory().map((e) => [e.n.toLowerCase(), e.t]));
+  const list = loadTeamNameHistory();
   // a name already on this device keeps its own spelling and date
-  names.forEach((e) => {
-    if (!have.has(String(e.n).trim().toLowerCase())) mergeTeamNames([e.n], Number(e.t) || Date.now());
-  });
+  const have = new Set(list.map((e) => e.n.toLowerCase()));
+  const fresh = new Map();
+  const now = Date.now();
+  for (const e of names) {
+    const n = e.n.trim().slice(0, FIELD_MAX.teamName);
+    if (isPlaceholderTeamName(n) || have.has(n.toLowerCase())) continue;
+    fresh.set(n.toLowerCase(), { n, t: Number(e.t) || now });
+  }
+  if (fresh.size) saveTeamNames([...list, ...fresh.values()]);
 }
 // Settings > Import info from prev. games > "What can I bring in?": a plain-words popover saying which
 // file to pick and which pieces can come over, shown before the file picker so the choice isn't blind.
@@ -728,12 +723,6 @@ document.addEventListener("keydown", function (e) {
 // team/score data, so a host can carry their preferred setup between events without dragging an
 // old game's teams and scores along with it.
 function savePrefsToFile() {
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(
-    new Blob([JSON.stringify(loadPrefs(), null, 2)], {
-      type: "application/json",
-    }),
-  );
   // Prefs aren't tied to any one game (that's what saveToFile/exportFn's Location-based name is
   // for) — Host Name is the one Event Details field that identifies a PERSON rather than a game,
   // which is what makes it useful here: a host who saves their own preferences file once and
@@ -741,8 +730,8 @@ function savePrefsToFile() {
   // when they saved it. Falls back to the plain name whenever it's blank, same as exportFn falls
   // back to "Trivia" for an empty Location.
   const host = sanitizeFile(gameState.meta.hostName);
-  a.download = (host ? host + " - " : "") + "Scorekeeper Preferences.json";
-  a.click();
+  const blob = new Blob([JSON.stringify(loadPrefs(), null, 2)], { type: "application/json" });
+  dl(blob, (host ? host + " - " : "") + "Scorekeeper Preferences.json");
 }
 async function triggerLoadPrefsFile() {
   if (

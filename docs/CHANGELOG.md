@@ -17,6 +17,15 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.162 - 2026-12-22
+
+- **A tampered save file can no longer run script in the app.** Score guesses, adjustments, wagers, places and bonus counts are forced to numbers when a game is loaded.
+- **Save, preferences and team-name downloads use `dl()`,** so a browser that ignores `download` opens the file in a new tab instead of over the running game.
+- **Smaller, tidier deploy.** `scripts/build-site.js` publishes only the site's files and strips CSS comments (`styles.css` goes from about 109 KB to 32 KB compressed).
+- **Offline cache.** Cached fonts and audio are re-checked once per service worker start instead of on every use, and cache writes are no longer cut off.
+- **Less repeated code** in the wager setters, team labels, saved team names, export rows and layouts, craft winner re-indexing and unused-wager math.
+- **Dev dependencies** patched where no major upgrade was needed (`npm audit`: 16 issues down to 6).
+
 ## v23.161 - 2026-12-19
 
 - **`npm run test:quick`.** A faster pre-push check: lint, the jsdom tests and the Chromium desktop e2e project only (about 3 minutes). CI still runs the phone and WebKit projects. Test tooling only, so no What's new entry.

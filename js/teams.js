@@ -136,7 +136,7 @@ function togglePause(ti) {
   renderAll();
 }
 async function removeTeam(ti) {
-  const name = gameState.teams[ti]?.name || "Team " + (ti + 1);
+  const name = teamLabel(ti);
   const msg = checkGameStarted()
     ? 'Remove "' +
       name +
@@ -147,17 +147,20 @@ async function removeTeam(ti) {
   autosave();
   renderAll();
 }
-// Deletes team ti and reindexes everything that points at teams. No confirm, save, or render — callers do those.
-function removeTeamAt(ti) {
-  gameState.teams.splice(ti, 1);
-  // The craft prize winner stores a team INDEX; follow the team by its id, and drop the winner if
-  // that team is the one removed (otherwise the index would now name the next team along).
+// The craft prize winner stores a team INDEX. After the roster moves, follow the team by its id, and
+// drop the winner if that team is gone (otherwise the index would now name a different team).
+function syncCraftWinnerIndex() {
   const cw = gameState.craftPrizeWinner;
   if (cw && cw.teamId) {
     const at = gameState.teams.findIndex((t) => t.id === cw.teamId);
     if (at < 0) gameState.craftPrizeWinner = null;
     else cw.ti = at;
   }
+}
+// Deletes team ti and reindexes everything that points at teams. No confirm, save, or render — callers do those.
+function removeTeamAt(ti) {
+  gameState.teams.splice(ti, 1);
+  syncCraftWinnerIndex();
   const reindex = (list) => list.filter((i) => i !== ti).map((i) => (i > ti ? i - 1 : i));
   taMenuKey = null; // a question-row menu is keyed by team index, which just shifted
   if (teamSortSnapshot) teamSortSnapshot = reindex(teamSortSnapshot);
@@ -209,12 +212,7 @@ function shuffleTeams() {
   }
   const newIdx = new Map(order.map((old, ni) => [old, ni]));
   gameState.teams = order.map((old) => gameState.teams[old]);
-  const cw = gameState.craftPrizeWinner;
-  if (cw && cw.teamId) {
-    const at = gameState.teams.findIndex((t) => t.id === cw.teamId);
-    if (at < 0) gameState.craftPrizeWinner = null;
-    else cw.ti = at;
-  }
+  syncCraftWinnerIndex();
   adjOpenTeams = new Set([...adjOpenTeams].map((i) => newIdx.get(i)).filter((i) => i != null));
   for (const key in questionSortPending)
     questionSortPending[key] = new Set([...questionSortPending[key]].map((i) => newIdx.get(i)).filter((i) => i != null));
@@ -237,7 +235,7 @@ async function removeTeamsWithoutGuess() {
     await appConfirm("No team has a score guess, so deleting them all would empty the roster. Nothing was deleted.", { okLabel: "OK" });
     return;
   }
-  const names = missing.map((i) => gameState.teams[i].name || "Team " + (i + 1)).join(", ");
+  const names = missing.map((i) => teamLabel(i)).join(", ");
   const extra = checkGameStarted() ? " This also deletes every score already entered for them." : "";
   const msg = `Delete ${missing.length} team${missing.length === 1 ? "" : "s"} with no score guess (${names})?${extra} It can’t be undone.`;
   if (!(await appConfirm(msg, { danger: true, okLabel: "Delete" }))) return;

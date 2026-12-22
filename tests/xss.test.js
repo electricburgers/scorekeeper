@@ -56,6 +56,27 @@ describe("xss: host-entered text never becomes markup", () => {
     });
   }
 
+  it("number fields from a loaded file never become markup", () => {
+    const leaked = evalIn(
+      w,
+      `(() => {
+        const p = '"><img src=x data-pwn>';
+        const s = JSON.parse(SAMPLE_GAME_JSON);
+        s.teams[0].scoreGuess = s.teams[0].adjustment = p;
+        s.rounds.forEach((r) => {
+          r.questions.forEach((q) => Object.values(q).forEach((a) => (a.wager = a.place = p)));
+          Object.keys(r.bonus).forEach((k) => (r.bonus[k] = p));
+        });
+        [s.halftime, s.finalWager].forEach((o) => Object.values(o).forEach((a) => (a.wager = p)));
+        savePrefs({ ...loadPrefs(), showAdjustments: true });
+        gameState = migrateState(s);
+        renderAll();
+        return document.querySelectorAll("[data-pwn]").length;
+      })()`,
+    );
+    assert.equal(leaked, 0);
+  });
+
   it("esc() output is inert in double- and single-quoted attributes", () => {
     for (const payload of PAYLOADS) {
       const html = evalIn(w, `'<i a="' + esc(${JSON.stringify(payload)}) + '" b=\\'' + esc(${JSON.stringify(payload)}) + '\\'></i>'`);

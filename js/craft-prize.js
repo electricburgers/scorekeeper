@@ -440,8 +440,7 @@ function craftCountdownState() {
   };
 }
 function craftPrizeScript(ti) {
-  const t = gameState.teams[ti];
-  const name = t?.name || "Team " + (ti + 1);
+  const name = teamLabel(ti);
   const brewery = gameState.meta.craftPartner || "our craft partner";
   const town = (gameState.meta.craftPartnerTown || "").trim();
   return `Congratulations to ${name}! You've won a craft beer gift card to ${brewery}${town ? " in " + town : ""}. Cheers!`;
@@ -488,7 +487,7 @@ function craftEligiblePool() {
    shows up as junk on the wheel. */
 function craftEligibleTeamNames() {
   return craftEligiblePool().map(
-    (ti) => gameState.teams[ti].name || "Team " + (ti + 1),
+    (ti) => teamLabel(ti),
   );
 }
 // The craft partner and its town lead the list — the outside app is showing this to a room, and
@@ -531,7 +530,7 @@ function copyCraftEligible(btn) {
 // winner buttons) plus the craft prize winner when one has been drawn.
 function prizeWinnersText() {
   const ord = (n) => n + (["th", "st", "nd", "rd"][(n % 100 >> 3) ^ 1 && n % 10 < 4 ? n % 10 : 0] || "th");
-  const nm = (ti) => gameState.teams[ti].name || "Team " + (ti + 1);
+  const nm = (ti) => teamLabel(ti);
   const blocks = ranked()
     .slice(0, gameState.meta.excludeTopN || 2)
     .map((r, i) => ord(i + 1) + " Place\n" + nm(r.index));
@@ -539,10 +538,9 @@ function prizeWinnersText() {
   if (w && gameState.teams[w.ti]) blocks.push("Craft Prize\n" + nm(w.ti));
   return blocks.join("\n\n");
 }
-const WINNERS_FORM_URL = "https://form.jotform.com/263015326852050";
 function copyPrizeWinners(btn) {
   if (!gameState.teams.length) return appAlert("Add some teams first — there are no winners to copy.");
-  copyTextToClipboard(prizeWinnersText() + "\n\nWinner Photos Form: " + WINNERS_FORM_URL, btn, "Couldn't copy the winners.");
+  copyTextToClipboard(prizeWinnersText() + "\n\nWinner Photos Form: " + FINISH_PHOTOS_URL, btn, "Couldn't copy the winners.");
 }
 // Shared one-tap copy: flashes "Copied" on the pressed button. Uses navigator.clipboard when it
 // exists, else the execCommand fallback.
@@ -582,11 +580,11 @@ function copyTextToClipboard(text, btn, failMsg) {
 function copyTeamName(btn, ti) {
   const t = gameState.teams[ti];
   if (!t) return;
-  copyTextToClipboard(t.name || "Team " + (ti + 1), btn);
+  copyTextToClipboard(teamLabel(ti), btn);
 }
 function winnerCopyButtonsHtml() {
   if (!gameState.teams.length) return "";
-  const nm = (ti) => esc(gameState.teams[ti].name || "Team " + (ti + 1));
+  const nm = (ti) => esc(teamLabel(ti));
   const btn = (ti, label) =>
     `<button class="btn wc-btn" onclick="copyTeamName(this,${ti})" title="Copy team name"><span class="wc-label${label[0] === "#" ? " wc-num" : ""}">${label.replace(" ", "<br>")}</span><span class="wc-name">${nm(ti)}</span><span class="wc-copy"><span class="wc-copy-idle">Copy</span><span class="wc-copy-done" aria-hidden="true">${ICON_DONE} Copied</span></span></button>`;
   const rows = ranked()
@@ -685,7 +683,7 @@ function startCraftPrizeDraw() {
   craftDrawState = {
     active: true,
     pool,
-    displayName: gameState.teams[pool[0]].name || "Team " + (pool[0] + 1),
+    displayName: teamLabel(pool[0]),
     startedAt: performance.now(),
     totalMs,
   };
@@ -698,7 +696,7 @@ function startCraftPrizeDraw() {
   startDrumrollAudio();
   craftDrawState.flashTimer = setInterval(() => {
     const ti = pool[secureRandomIndex(pool.length)];
-    const name = gameState.teams[ti]?.name || "Team " + (ti + 1);
+    const name = teamLabel(ti);
     if (craftDrawState) craftDrawState.displayName = name;
     // Update the flash text node directly — a full renderLeft() 9x/sec would rebuild the
     // entire left column for no reason, since only this one line of text is changing.
@@ -858,7 +856,7 @@ function renderCraftPrizeBlock() {
     }
     <div class="cp-excluded"><div class="cp-excluded-title">Excluded from the draw (top ${excludeN})</div><ol class="cp-excluded-list">${ranked()
       .slice(0, excludeN)
-      .map((r, i) => `<li><span class="cp-excluded-rank">#${i + 1}</span><span class="cp-excluded-name">${esc(r.name || "Team " + (r.index + 1))}</span>${(gameState.meta.prizes || [])[i] ? `<span class="cp-excluded-prize prize-c${(i % 5) + 1}">${ICON_GIFT}<span>${esc(gameState.meta.prizes[i])}</span></span>` : ""}</li>`)
+      .map((r, i) => `<li><span class="cp-excluded-rank">#${i + 1}</span><span class="cp-excluded-name">${esc(r.name)}</span>${(gameState.meta.prizes || [])[i] ? `<span class="cp-excluded-prize prize-c${(i % 5) + 1}">${ICON_GIFT}<span>${esc(gameState.meta.prizes[i])}</span></span>` : ""}</li>`)
       .join("")}</ol></div>
     <p class="fr-note">Note: Not hearing sound? Make sure your device isn't on Silent Mode.</p>`;
   if (drawing) {
@@ -895,7 +893,7 @@ function renderCraftPrizeBlock() {
       h += `<p class="fr-note">No teams left in the eligible pool — lower Exclude Top above, or add another team.</p>`;
   }
   if (winner && !drawing) {
-    const wname = gameState.teams[winner.ti]?.name || "Team " + (winner.ti + 1);
+    const wname = teamLabel(winner.ti);
     h += `<div class="cp-winner"><span class="cp-winner-text">${ICON_BEER} <strong>${esc(wname)}</strong> won!</span><button class="btn btn-danger cp-clear-btn" onclick="clearCraftPrizeWinner()" title="Clear the winner and run the drawing again" aria-label="Clear the winner">${X_ICON_SVG}<span class="cp-clear-label"> Clear</span></button></div>
       ${
         prefs.craftManualEnd
