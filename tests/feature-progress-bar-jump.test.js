@@ -40,14 +40,48 @@ describe("progress bar jump", () => {
     E("gameState.rounds[2].questions[2] = {}; gameState.rounds[2].questions[3] = {}; gameState.rounds[2].bonus = {}");
     E("gameState.rounds[3] = JSON.parse(JSON.stringify({ questions: [{}, {}, {}, {}], bonus: {} })); for (const k in wagerStore(roundWagerType(3))) delete wagerStore(roundWagerType(3))[k]");
     tap();
-    assert.equal(w.document.querySelector(".mp-round").textContent, "Round 3 · Q2");
+    assert.equal(w.document.querySelector(".mp-round").textContent.replace(" ▾", ""), "Round 3 · Q2");
     assert.deepEqual(openRounds(), ["sec-r3"]);
   });
 
   it("names the round it will jump to", () => {
     E("delete gameState.rounds[0].questions[0][0]; gameState.rounds[2].questions[1] = {}");
     tap();
-    assert.equal(w.document.querySelector(".mp-round").textContent, "Round 3 · Q2");
+    assert.equal(w.document.querySelector(".mp-round").textContent.replace(" ▾", ""), "Round 3 · Q2");
+  });
+
+  const items = () => [...w.document.querySelectorAll(".mp-item")].map((b) => b.textContent.replace(/\s+/g, " ").trim());
+
+  it("drops down the other places to go, and jumps to the one picked", () => {
+    E("delete gameState.rounds[0].questions[0][0]; gameState.rounds[2].questions[1] = {}");
+    E("savePrefs({ ...loadPrefs(), showProgressBar: true }); renderAll()");
+    w.document.querySelector(".mp-pick").click();
+    assert.equal(w.document.querySelector(".mp-pick").getAttribute("aria-expanded"), "true");
+    assert.equal(items().length, 2);
+    assert.match(items()[0], /^Round 3 · Q2Nobody scored yet ?Next$/);
+    assert.match(items()[1], /^Round 1 · Q11 team missing: /);
+    w.document.querySelectorAll(".mp-item")[1].click();
+    assert.ok(w.document.querySelector(".mp-menu").hidden);
+    assert.deepEqual(openRounds(), ["sec-r1"]);
+  });
+
+  it("closes on a second tap, a tap elsewhere and Escape", () => {
+    E("delete gameState.rounds[0].questions[0][0]; gameState.rounds[2].questions[1] = {}");
+    E("savePrefs({ ...loadPrefs(), showProgressBar: true }); renderAll()");
+    const pick = () => w.document.querySelector(".mp-pick").click();
+    const hidden = () => w.document.querySelector(".mp-menu").hidden;
+    for (const close of [pick, () => w.document.body.click(), () => w.document.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Escape" }))]) {
+      pick();
+      assert.equal(hidden(), false);
+      close();
+      assert.equal(hidden(), true);
+    }
+    assert.deepEqual(openRounds(), []);
+  });
+
+  it("has no drop-down when there is only one place to go", () => {
+    E("gameState.rounds[3].questions[3] = {}; savePrefs({ ...loadPrefs(), showProgressBar: true }); renderAll()");
+    assert.equal(w.document.querySelector(".mp-pick"), null);
   });
 
   it("counts wagers and bonus questions as questions", () => {

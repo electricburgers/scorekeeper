@@ -17,6 +17,10 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.165 - 2026-12-22
+
+- **Progress bar drop-down.** When there is more than one place to go, the round name shows ▾ and tapping it lists them: where the bar would jump, the first question nobody is scored on, and each one only some teams are scored on, naming the missing teams when there are one or two. Tapping the rest of the bar still jumps straight there.
+
 ## v23.164 - 2026-12-22
 
 - **Copy all winners is now a winner row.** In Game Confirmation and in Settings > Prize Winners for Photos it reads "All" with the same Copy chip as each team, and only fades to Copied.

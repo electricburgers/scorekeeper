@@ -896,6 +896,18 @@ body.col-resizing *{cursor:col-resize!important;user-select:none!important}
 .mp-fill{height:100%;background:var(--accent-cyan-solid);border-radius:3px;transition:width .25s ease}
 .mp-pct{font-family:var(--font-display);font-size:max(12px,.8rem);font-weight:700;color:var(--text-secondary);flex-shrink:0;min-width:2.4em;text-align:right}
 .mini-progress.mp-complete{justify-content:center}
+/* The round name (when there is a choice) and the rest of the bar are two buttons as tall as the bar. */
+.mp-pick,.mp-go{align-self:stretch;margin:-8px 0;padding:8px 0;border:0;background:none;line-height:inherit;cursor:pointer}
+.mp-pick{padding-inline:6px}
+.mp-go{flex:1;display:flex;align-items:center;gap:8px;min-width:0;color:inherit;font:inherit}
+.mp-bar,.mp-fill{display:block}
+.mp-menu{position:absolute;top:100%;left:0;right:0;max-height:min(50vh,320px);overflow-y:auto;background:var(--bg-card-alt);border-bottom:1px solid var(--border-strong);box-shadow:0 10px 18px rgba(0,0,0,.4);cursor:default;animation:mpRoll .2s ease-out}
+@keyframes mpRoll{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 -24px 0)}}
+.mp-item{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;min-height:52px;padding:6px 12px;border:0;border-top:1px solid var(--border);background:none;color:var(--text-primary);font-family:var(--font-body);text-align:left;cursor:pointer}
+.mp-item:hover{background:var(--bg-hover)}
+.mp-where{display:block;font-family:var(--font-display);font-size:max(12px,.95rem);font-weight:700}
+.mp-why{display:block;font-size:max(12px,.75rem);color:var(--text-muted);overflow-wrap:anywhere}
+.mp-tag{flex:none;font-size:max(12px,.7rem);font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--badge-green-fg)}
 /* Rendered with real content before the first score lands (see renderLeft() in app.js), just
    invisible — reserves its actual height so Event Details and everything below it don't jump
    down the moment scoring starts and the bar switches to visible. visibility (not display:none)

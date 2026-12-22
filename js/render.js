@@ -472,14 +472,18 @@ function jumpToSection(id) {
 // round 2/4 or the Bonus Question on round 1/3), each with how many active teams are scored.
 function roundItems(ri) {
   const teams = gameState.teams.map((_, ti) => ti).filter((ti) => !isPaused(ti));
-  const item = (name, target, folds, key, scored) => ({ ri, name, target, folds, key, done: teams.filter(scored).length });
+  const item = (name, target, folds, key, scored, long = name) => {
+    const missing = teams.filter((ti) => !scored(ti));
+    return { ri, name, long, target, folds, key, missing, done: teams.length - missing.length };
+  };
   const items = [0, 1, 2, 3].map((qi) =>
     item("Q" + (qi + 1), "#qblock-" + ri + "-" + qi, collapsedQuestions, ri + "-" + qi, (ti) => isAnswered(gameState.rounds[ri].questions[qi][ti]))
   );
   const type = roundWagerType(ri);
   if (type) {
     const store = wagerStore(type);
-    items.push(item("Wager", "#swblock-" + type, collapsedSpecialWagers, type, (ti) => wagerDone(store[ti])));
+    const long = (type === "final" ? "Final" : "Halftime") + " Wager";
+    items.push(item("Wager", "#swblock-" + type, collapsedSpecialWagers, type, (ti) => wagerDone(store[ti]), long));
   }
   if (hasBonusQ(ri))
     items.push(item("Bonus", "#bqblock-" + ri, collapsedBonusQuestions, "b" + ri, (ti) => gameState.rounds[ri].bonus[ti] != null));
@@ -515,10 +519,70 @@ function progressBarTarget() {
   return open.find((i) => !i.done) || open[open.length - 1];
 }
 function jumpFromProgressBar() {
+  closeProgressMenu();
   const item = progressBarTarget();
   if (item) jumpToItem(item);
   else jumpToSection("sec-final");
 }
+// What the bar's drop-down offers: where a tap on the bar goes, then the first item nobody is
+// scored on, then every item only some teams are scored on. Fewer than two means no drop-down.
+function progressOptions() {
+  const target = progressBarTarget();
+  if (!target) return [];
+  const all = Array.from({ length: roundCount() }, (_, ri) => roundItems(ri)).flat();
+  const open = all.filter((i) => i.missing.length);
+  const key = (i) => i.target;
+  const blank = open.find((i) => !i.done);
+  const list = [target, ...(blank ? [blank] : []), ...open.filter((i) => i.done)];
+  const current = all.findLast((i) => i.done);
+  return [...new Map(list.map((i) => [key(i), i])).values()].map((i) => ({
+    ...i,
+    tag: !i.done && blank && key(i) === key(blank) ? "Next" : current && key(i) === key(current) ? "In progress" : "",
+  }));
+}
+function progressWhy(item) {
+  if (!item.done) return "Nobody scored yet";
+  const n = item.missing.length;
+  if (n > 2) return `${item.done} of ${item.done + n} teams scored`;
+  return `${n} team${n === 1 ? "" : "s"} missing: ${item.missing.map((ti) => esc(teamLabel(ti))).join(", ")}`;
+}
+// Filled when opened, so team names are only gathered when the host asks for them.
+function toggleProgressMenu(btn) {
+  const menu = btn.parentElement.querySelector(".mp-menu");
+  if (!menu.hidden) return closeProgressMenu();
+  menu.innerHTML = progressOptions()
+    .map(
+      (o, i) => `<button type="button" class="mp-item" onclick="jumpToProgressOption(${i})">
+      <span><span class="mp-where">Round ${o.ri + 1} · ${o.long}</span><span class="mp-why">${progressWhy(o)}</span></span>
+      <span class="mp-tag">${o.tag}</span></button>`,
+    )
+    .join("");
+  menu.hidden = false;
+  btn.setAttribute("aria-expanded", "true");
+}
+// Returns true if a drop-down was open. Also empties it: a redraw that leaves the bar's markup
+// unchanged keeps the same elements, open drop-down included.
+function closeProgressMenu() {
+  const menu = document.querySelector(".mp-menu:not([hidden])");
+  if (!menu) return false;
+  menu.hidden = true;
+  menu.innerHTML = "";
+  menu.parentElement.querySelector(".mp-pick").setAttribute("aria-expanded", "false");
+  return true;
+}
+function jumpToProgressOption(i) {
+  const item = progressOptions()[i];
+  closeProgressMenu();
+  if (item) jumpToItem(item);
+}
+document.addEventListener("click", (e) => {
+  if (!e.target.closest(".mini-progress")) closeProgressMenu();
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Escape") return;
+  const pick = document.querySelector(".mp-pick[aria-expanded='true']");
+  if (closeProgressMenu()) pick.focus();
+});
 // visible: false renders the exact same markup the real, scored-at-least-once state uses (never
 // a guessed/simplified placeholder) but with the .mp-pending class, which visibility:hidden's
 // the whole thing while still letting it claim its real layout height — see the call site in
@@ -540,11 +604,20 @@ function renderMiniProgress(visible) {
     ri = next ? next.ri : s.ri,
     rp = roundProgress(ri);
   const pct = rp.total ? Math.round((rp.done / rp.total) * 100) : 0;
-  return `<div class="mini-progress${pendingCls}" role="button" tabindex="0" onclick="jumpFromProgressBar()">
-    <span class="mp-round ${ROUND_COLORS[ri]}">Round ${ri + 1}${next ? " · " + next.name : ""}</span>
-    <span class="mp-count">${rp.done}/${rp.total} scored</span>
-    <div class="mp-bar"><div class="mp-fill" style="width:${pct}%"></div></div>
-    <span class="mp-pct">${pct}%</span>
+  const label = `Round ${ri + 1}${next ? " · " + next.name : ""}`;
+  const round =
+    progressOptions().length > 1
+      ? `<button type="button" class="mp-round mp-pick ${ROUND_COLORS[ri]}" aria-expanded="false" aria-label="${label}, choose where to jump" onclick="event.stopPropagation(); toggleProgressMenu(this)">${label} <span aria-hidden="true">▾</span></button>`
+      : `<span class="mp-round ${ROUND_COLORS[ri]}">${label}</span>`;
+  // A click anywhere on the bar jumps; .mp-go is the same thing for the keyboard.
+  return `<div class="mini-progress${pendingCls}" onclick="jumpFromProgressBar()">
+    ${round}
+    <button type="button" class="mp-go" aria-label="Jump to ${label}, ${rp.done} of ${rp.total} scored">
+      <span class="mp-count">${rp.done}/${rp.total} scored</span>
+      <span class="mp-bar"><span class="mp-fill" style="width:${pct}%"></span></span>
+      <span class="mp-pct">${pct}%</span>
+    </button>
+    <div class="mp-menu" hidden onclick="event.stopPropagation()"></div>
   </div>`;
 }
 // Per-question sort buttons (A-Z / Sort / Reset) sit in a sticky row at the top of the question
