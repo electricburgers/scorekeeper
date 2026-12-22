@@ -545,13 +545,12 @@ function copyPrizeWinners(btn) {
 // Shared one-tap copy: flashes "Copied" on the pressed button. Uses navigator.clipboard when it
 // exists, else the execCommand fallback.
 function copyTextToClipboard(text, btn, failMsg) {
-  // Winner buttons confirm on their small Copy chip only, and Copy all winners crossfades its own two
-  // stacked labels the same way; every other button flashes whole.
-  const chip = btn && btn.querySelector ? btn.querySelector(".wc-copy") || (btn.classList.contains("cohost-copy") ? btn : null) : null;
+  // Winner rows (and Copy all winners) confirm on their small Copy chip only; every other button flashes whole.
+  const chip = btn && btn.querySelector ? btn.querySelector(".wc-copy") : null;
   const ok = () => {
     if (chip) {
       flashChip(chip);
-      if (chip === btn) announce("Copied");
+      if (btn.classList.contains("cohost-copy")) announce("Copied");
     } else flashBtn(btn, ICON_DONE + " Copied");
   };
   const fail = () => {
@@ -582,11 +581,19 @@ function copyTeamName(btn, ti) {
   if (!t) return;
   copyTextToClipboard(teamLabel(ti), btn);
 }
+// The "Copy" chip every winner row carries; flashChip() crossfades it to "Copied".
+function copyChipHtml() {
+  return `<span class="wc-copy"><span class="wc-copy-idle">Copy</span><span class="wc-copy-done" aria-hidden="true">${ICON_DONE} Copied</span></span>`;
+}
+// The "All" row, drawn like a winner row: Game Confirmation step 2 and Settings both use it.
+function copyAllWinnersHtml() {
+  return `<button class="btn wc-btn cohost-copy" onclick="copyPrizeWinners(this)" title="Copy every winner (top places, then the craft prize winner) as one text block"><span class="wc-label">All</span><span class="wc-name">Copy all winners</span>${copyChipHtml()}</button>`;
+}
 function winnerCopyButtonsHtml() {
   if (!gameState.teams.length) return "";
   const nm = (ti) => esc(teamLabel(ti));
   const btn = (ti, label) =>
-    `<button class="btn wc-btn" onclick="copyTeamName(this,${ti})" title="Copy team name"><span class="wc-label${label[0] === "#" ? " wc-num" : ""}">${label.replace(" ", "<br>")}</span><span class="wc-name">${nm(ti)}</span><span class="wc-copy"><span class="wc-copy-idle">Copy</span><span class="wc-copy-done" aria-hidden="true">${ICON_DONE} Copied</span></span></button>`;
+    `<button class="btn wc-btn" onclick="copyTeamName(this,${ti})" title="Copy team name"><span class="wc-label${label[0] === "#" ? " wc-num" : ""}">${label.replace(" ", "<br>")}</span><span class="wc-name">${nm(ti)}</span>${copyChipHtml()}</button>`;
   const rows = ranked()
     .slice(0, gameState.meta.excludeTopN || 2)
     .map((r, i) => btn(r.index, "#" + (i + 1)));

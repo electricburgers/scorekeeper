@@ -472,17 +472,17 @@ function jumpToSection(id) {
 // round 2/4 or the Bonus Question on round 1/3), each with how many active teams are scored.
 function roundItems(ri) {
   const teams = gameState.teams.map((_, ti) => ti).filter((ti) => !isPaused(ti));
-  const item = (target, folds, key, scored) => ({ ri, target, folds, key, done: teams.filter(scored).length });
+  const item = (name, target, folds, key, scored) => ({ ri, name, target, folds, key, done: teams.filter(scored).length });
   const items = [0, 1, 2, 3].map((qi) =>
-    item("#qblock-" + ri + "-" + qi, collapsedQuestions, ri + "-" + qi, (ti) => isAnswered(gameState.rounds[ri].questions[qi][ti]))
+    item("Q" + (qi + 1), "#qblock-" + ri + "-" + qi, collapsedQuestions, ri + "-" + qi, (ti) => isAnswered(gameState.rounds[ri].questions[qi][ti]))
   );
   const type = roundWagerType(ri);
   if (type) {
     const store = wagerStore(type);
-    items.push(item("#swblock-" + type, collapsedSpecialWagers, type, (ti) => wagerDone(store[ti])));
+    items.push(item("Wager", "#swblock-" + type, collapsedSpecialWagers, type, (ti) => wagerDone(store[ti])));
   }
   if (hasBonusQ(ri))
-    items.push(item("#bqblock-" + ri, collapsedBonusQuestions, "b" + ri, (ti) => gameState.rounds[ri].bonus[ti] != null));
+    items.push(item("Bonus", "#bqblock-" + ri, collapsedBonusQuestions, "b" + ri, (ti) => gameState.rounds[ri].bonus[ti] != null));
   return items;
 }
 // Expands the round and the item's own block, then lands on the TOP of that block (its "X left"
@@ -502,15 +502,20 @@ function jumpToFirstUnanswered() {
   if (item) jumpToItem(item);
   else jumpToSection("sec-r" + (s.ri + 1));
 }
-// Tapping the mini progress bar: the first item NO team is scored on yet. A team that joins late
-// leaves earlier questions partly unscored, and those must not pull the host back to Round 1. With
-// nothing wholly unscored left, it goes to the latest item still missing a score.
-function jumpFromProgressBar() {
+// Where the mini progress bar goes, and so what it names. In order: the furthest item with any
+// score, if teams are still missing from it (the one in progress); else the first item no team is
+// scored on; else the latest item still missing a score. A team that joins late leaves earlier
+// questions partly scored, and those must not pull the host back to Round 1.
+function progressBarTarget() {
   const n = activeTeamCount();
-  const open = Array.from({ length: roundCount() }, (_, ri) => roundItems(ri))
-    .flat()
-    .filter((i) => i.done < n);
-  const item = open.find((i) => !i.done) || open[open.length - 1];
+  const all = Array.from({ length: roundCount() }, (_, ri) => roundItems(ri)).flat();
+  const current = all.findLast((i) => i.done);
+  if (current && current.done < n) return current;
+  const open = all.filter((i) => i.done < n);
+  return open.find((i) => !i.done) || open[open.length - 1];
+}
+function jumpFromProgressBar() {
+  const item = progressBarTarget();
   if (item) jumpToItem(item);
   else jumpToSection("sec-final");
 }
@@ -531,10 +536,13 @@ function renderMiniProgress(visible) {
       <span class="mp-label">${ICON_DONE} ${s.done}/${s.total} 100% - Jump to Final Results</span>
     </div>`;
   }
-  const pct = s.total ? Math.round((s.done / s.total) * 100) : 0;
+  const next = progressBarTarget(),
+    ri = next ? next.ri : s.ri,
+    rp = roundProgress(ri);
+  const pct = rp.total ? Math.round((rp.done / rp.total) * 100) : 0;
   return `<div class="mini-progress${pendingCls}" role="button" tabindex="0" onclick="jumpFromProgressBar()">
-    <span class="mp-round ${ROUND_COLORS[s.ri]}">Round ${s.ri + 1}</span>
-    <span class="mp-count">${s.done}/${s.total} scored</span>
+    <span class="mp-round ${ROUND_COLORS[ri]}">Round ${ri + 1}${next ? " · " + next.name : ""}</span>
+    <span class="mp-count">${rp.done}/${rp.total} scored</span>
     <div class="mp-bar"><div class="mp-fill" style="width:${pct}%"></div></div>
     <span class="mp-pct">${pct}%</span>
   </div>`;

@@ -17,6 +17,11 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.164 - 2026-12-22
+
+- **Copy all winners is now a winner row.** In Game Confirmation and in Settings > Prize Winners for Photos it reads "All" with the same Copy chip as each team, and only fades to Copied.
+- **The progress bar names where it goes,** for example "Round 3 · Q2": the furthest question with any score if teams are still missing from it, else the first one nobody is scored on, else the latest one still missing a score.
+
 ## v23.163 - 2026-12-22
 
 - **Faster scoring with big rosters.** A folded round's rows are no longer built until it is opened. With 40 teams in the performance test (CPU slowed 4x), a wager tap went from about 170 ms to 74 ms; opening a round went from about 100 ms to 240 ms.

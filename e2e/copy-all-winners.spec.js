@@ -29,7 +29,7 @@ for (const theme of THEMES) {
         },
         [theme, iconStyle],
       );
-      const btn = page.locator(".cohost-copy");
+      const btn = page.locator(".finish-body .cohost-copy");
       await btn.scrollIntoViewIfNeeded();
       await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
 
@@ -42,12 +42,12 @@ for (const theme of THEMES) {
             y: r.y,
             w: r.width,
             h: r.height,
-            idle: op(".cc-idle"),
-            done: op(".cc-done"),
+            idle: op(".wc-copy-idle"),
+            done: op(".wc-copy-done"),
             btnOpacity: +getComputedStyle(b).opacity,
             transform: getComputedStyle(b).transform,
             animations: b.getAnimations({ subtree: true }).filter((a) => a.animationName !== undefined).length,
-            nodes: b.querySelectorAll(".cc-idle,.cc-done").length,
+            nodes: b.querySelectorAll(".wc-copy-idle,.wc-copy-done").length,
           };
         });
 

@@ -408,7 +408,6 @@ const STATIC_ICON_TARGETS = [
   { sel: 'button[onclick="savePrefsToFile()"]', emoji: '<span class="icon-emoji">💾</span>', label: " Save" },
   { sel: 'button[onclick="triggerLoadPrefsFile()"]', emoji: '<span class="icon-emoji">📂</span>', label: " Load" },
   { sel: 'button[onclick="copyCraftEligible(this)"]', emoji: '<span class="icon-emoji">📋</span>', label: " Copy" },
-  { sel: 'button[onclick="copyPrizeWinners(this)"]', emoji: '<span class="icon-emoji">📋</span>', label: " Copy" },
   { sel: 'button[onclick="exportCraftEligible()"]', emoji: '<span class="icon-emoji">📄</span>', label: " TXT" },
   { sel: ".settings-x-btn", emoji: '<span class="icon-emoji">✕</span>' },
 ];
@@ -465,6 +464,10 @@ function applyIconStyle(style) {
   CORRECT_BADGE_SVG = emoji ? CORRECT_BADGE_EMOJI : CORRECT_BADGE_SVG_PICT;
   // The hover magnifier on team names is drawn by CSS, so it reads the style from here.
   document.documentElement.dataset.icons = emoji ? "emoji" : "pictograph";
+
+  // Settings' copy of the Game Confirmation row; redrawn here so its Copied tick follows the style.
+  const copyAll = document.getElementById("copyAllSettings");
+  if (copyAll) copyAll.innerHTML = copyAllWinnersHtml();
 
   if (!staticIconPictCache) {
     staticIconPictCache = STATIC_ICON_TARGETS.map((t) => {

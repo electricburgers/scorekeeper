@@ -279,7 +279,7 @@ function finishActionHtml(k) {
 // text as Settings > Prize Winners for Photos) so it can be texted to the partner. Hidden with no teams.
 function cohostCopyHtml() {
   if (!gameState.teams.length) return "";
-  return `<p class="finish-hint cohost-hint">Scorekeeping with a co-host? Copy all the winners at once to easily text them to your partner.</p><button class="btn cohost-copy" onclick="copyPrizeWinners(this)" title="Copy every winner (top places, then the craft prize winner) as one text block"><span class="cc-stack"><span class="cc-idle">${ICON_CLIPBOARD} Copy all winners</span><span class="cc-done" aria-hidden="true">${ICON_DONE} Copied</span></span></button>`;
+  return `<p class="finish-hint cohost-hint">Scorekeeping with a co-host? Copy all the winners at once to easily text them to your partner.</p>${copyAllWinnersHtml()}`;
 }
 function finishChecklistHtml() {
   let h = `<ol class="finish-list">`;

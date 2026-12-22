@@ -3464,7 +3464,7 @@ html:has(.audit-overlay.show),html:has(.audit-overlay.show) body{overflow:hidden
 .finish-text{flex:1;min-width:0;font-size:max(12px,.9rem);font-weight:600}
 .finish-hint{display:block;font-size:max(12px,.75rem);font-weight:400;color:var(--text-muted)}
 .finish-body .cohost-hint{margin:0}
-.finish-body .cohost-copy{align-self:flex-start;min-height:44px}
+.finish-body .cohost-copy{max-width:22rem}
 .finish-body .winner-copy{margin:0;max-width:22rem;width:100%}
 .finish-rect{border:2px solid var(--accent-gold);box-sizing:border-box;overflow:hidden;height:auto;white-space:normal;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:14px;width:100%;max-width:22rem;min-height:4.6rem;padding:8px 16px;text-align:left;text-decoration:none;font-size:3.4rem;line-height:1}
 .finish-rect .icon-ui,.finish-rect .icon-emoji{flex:none;font-size:3.4rem;width:1em;height:1em;line-height:1}
@@ -3472,7 +3472,7 @@ html:has(.audit-overlay.show),html:has(.audit-overlay.show) body{overflow:hidden
 .finish-rect .icon-save{--icon-tint:var(--tint-flask)}
 .finish-rect-label .lb-line{display:block}
 .finish-body .wc-label.wc-num{font-size:max(12px,.95rem)}
-[data-theme="light"] .finish-body .wc-label{color:var(--tint-theme-2)}
+[data-theme="light"] .finish-body .wc-label,[data-theme="light"] .settings-row .wc-label{color:var(--tint-theme-2)}
 .finish-rect-text{flex:1 1 0;display:flex;flex-direction:column;gap:2px;min-width:0;font-family:var(--font-body)}
 .finish-rect-label{font-size:1rem;font-weight:800;line-height:1.15;white-space:normal;overflow-wrap:anywhere}
 .finish-rect-sub{font-size:max(12px,.78rem);font-weight:600;line-height:1.2;white-space:normal}
@@ -3492,15 +3492,6 @@ html:has(.audit-overlay.show),html:has(.audit-overlay.show) body{overflow:hidden
 .settings-btn[data-flash-restore]{transition:background-color .18s ease,color .18s ease,border-color .18s ease,opacity .18s ease}
 .settings-btn.flash-copied,.settings-btn.flash-in{animation:flashIn .22s ease-out}
 .settings-btn.flash-copied.flash-out{animation:flashFade .26s ease-in forwards}
-/* Copy all winners: same trick as the per-team Copy chip. "Copy all winners" and "Copied" are both always in the
-   button, stacked in one grid cell, so the button is permanently as wide as the wider label and a tap only crossfades
-   opacity and colour. Nothing is swapped in or out, so there is nothing to flash or resize. */
-.btn.cohost-copy{transition:background-color .35s ease,color .35s ease,border-color .35s ease}
-.cohost-copy .cc-stack{display:inline-grid;justify-items:center}
-.cohost-copy .cc-stack>span{grid-area:1/1;display:inline-flex;align-items:center;gap:.4em;white-space:nowrap;transition:opacity .35s ease}
-.cohost-copy .cc-done,.cohost-copy.wc-copied .cc-idle{opacity:0}
-.cohost-copy.wc-copied .cc-done{opacity:1}
-.btn.cohost-copy.wc-copied,.btn.cohost-copy.wc-copied:hover{background:var(--correct-badge-bg);color:var(--correct-badge-fg);border-color:var(--correct-badge-bg)}
 @keyframes flashFade{to{opacity:0}}
 /* Reserve room for the wider "Copied" label so these right-aligned buttons never change width (and slide left) when tapped. */
 .settings-btn[onclick^="copy"]{min-width:6rem}
@@ -3597,6 +3588,8 @@ html:has(.audit-overlay.show),html:has(.audit-overlay.show) body{overflow:hidden
 /* Pressing a lifted tile sinks it past rest. */
 :is(.export-sq,.cp-sq-btn,.cp-wide-btn,.finish-rect,.wc-btn):active:not(:disabled){transform:translateY(1px)}
 /* Disabled / unavailable controls never look hoverable, whatever the earlier rules say. */
+/* Copy all winners only fades: unlike the team rows it looks like, it never lifts or sinks. */
+.btn.wc-btn.cohost-copy:is(:hover,:active):not(:disabled){transform:none}
 button:disabled,.cp-preview-btn{cursor:not-allowed}
 :is(.btn,.settings-btn,.qtimer-btn,.cp-draw-btn,.cp-manual-end-btn,.cp-preview-btn):is(:disabled,.cp-preview-btn):hover{
   background:var(--bg-card);border-color:var(--border-control);box-shadow:none;transform:none;filter:none}
@@ -4033,6 +4026,9 @@ button:disabled,.cp-preview-btn{cursor:not-allowed}
   .q-alpha-btn:not(.team-guess-btn) .icon-ui{width:2.2em;height:2.2em}
 }
 .settings-row[hidden]{display:none}
+.settings-row.settings-row-stack{flex-direction:column;align-items:stretch}
+.settings-row-stack .settings-row-text{flex:none}
+.settings-row-stack .wc-name{text-align:left}
 
 /* Red-green Color Vision mode (data-cb="1") for the few red/green values that are written as plain
    colors in a rule instead of a token. Guarded by tests/color-vision-red-green.test.js. */

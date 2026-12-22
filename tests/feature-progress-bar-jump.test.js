@@ -35,6 +35,21 @@ describe("progress bar jump", () => {
     assert.ok(w.document.querySelector("#qblock-2-1 [data-ta]"));
   });
 
+  it("stays on the question in progress, even with a late team's earlier gaps", () => {
+    E("delete gameState.rounds[0].questions[0][0]; delete gameState.rounds[2].questions[1][0]");
+    E("gameState.rounds[2].questions[2] = {}; gameState.rounds[2].questions[3] = {}; gameState.rounds[2].bonus = {}");
+    E("gameState.rounds[3] = JSON.parse(JSON.stringify({ questions: [{}, {}, {}, {}], bonus: {} })); for (const k in wagerStore(roundWagerType(3))) delete wagerStore(roundWagerType(3))[k]");
+    tap();
+    assert.equal(w.document.querySelector(".mp-round").textContent, "Round 3 · Q2");
+    assert.deepEqual(openRounds(), ["sec-r3"]);
+  });
+
+  it("names the round it will jump to", () => {
+    E("delete gameState.rounds[0].questions[0][0]; gameState.rounds[2].questions[1] = {}");
+    tap();
+    assert.equal(w.document.querySelector(".mp-round").textContent, "Round 3 · Q2");
+  });
+
   it("counts wagers and bonus questions as questions", () => {
     E("delete gameState.rounds[0].questions[0][0]; gameState.rounds[2].bonus = {}");
     tap();
