@@ -2,11 +2,11 @@
 "use strict";
 const { describe, it, before, after } = require("node:test");
 const assert = require("node:assert/strict");
-const { loadAppWindow, evalIn } = require("./helpers/load-app");
+const { loadAppWindow, evalIn, openRounds } = require("./helpers/load-app");
 
 describe("v21.42 Sort button can-re-sort hint", () => {
   let window;
-  before(async () => { window = await loadAppWindow(); });
+  before(async () => { window = await loadAppWindow(); openRounds(window); });
   after(() => window.close());
   const btn = () => window.document.querySelector("#qblock-0-0 .q-sort-btn");
 

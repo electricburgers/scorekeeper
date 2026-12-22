@@ -272,4 +272,9 @@ function evalIn(window, expr) {
   return window.eval(expr);
 }
 
-module.exports = { createFakeClock, loadAppWindow, loadFaqWindow, evalIn, ROOT };
+// Rounds start folded and a folded round has no rows. Tests that read or click rows open them first.
+function openRounds(window) {
+  window.eval('["sec-r1", "sec-r2", "sec-r3", "sec-r4"].forEach((id) => collapsedSections.delete(id))');
+}
+
+module.exports = { createFakeClock, loadAppWindow, loadFaqWindow, evalIn, openRounds, ROOT };

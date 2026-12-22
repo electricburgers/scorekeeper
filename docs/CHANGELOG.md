@@ -17,6 +17,12 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.163 - 2026-12-22
+
+- **Faster scoring with big rosters.** A folded round's rows are no longer built until it is opened. With 40 teams in the performance test (CPU slowed 4x), a wager tap went from about 170 ms to 74 ms; opening a round went from about 100 ms to 240 ms.
+- **The progress bar skips a late team's gaps.** Tapping it goes to the first question or wager that no team is scored on. If every one has at least one score, it goes to the latest one still missing a score. The N key works as before.
+- **Keyboard test** no longer presses a key while the row is still scrolling into view.
+
 ## v23.162 - 2026-12-22
 
 - **A tampered save file can no longer run script in the app.** Score guesses, adjustments, wagers, places and bonus counts are forced to numbers when a game is loaded.

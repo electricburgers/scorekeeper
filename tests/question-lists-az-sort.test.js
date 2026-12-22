@@ -3,7 +3,7 @@
 "use strict";
 const { describe, it, before, after } = require("node:test");
 const assert = require("node:assert/strict");
-const { loadAppWindow, evalIn } = require("./helpers/load-app");
+const { loadAppWindow, evalIn, openRounds } = require("./helpers/load-app");
 
 const CARDS = [
   ["question", "#qblock-0-0", "gameState.rounds[0].questions[0][0] = {wager:1, correct:true}", "sortQuestion(0, 0)"],
@@ -16,6 +16,7 @@ describe("question lists are A-Z with one Sort button", () => {
   let window;
   before(async () => {
     window = await loadAppWindow();
+    openRounds(window);
   });
   after(() => window.close());
 

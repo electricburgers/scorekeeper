@@ -4,7 +4,7 @@
 "use strict";
 const { describe, it, before, after, beforeEach } = require("node:test");
 const assert = require("node:assert/strict");
-const { loadAppWindow, evalIn } = require("./helpers/load-app");
+const { loadAppWindow, evalIn, openRounds } = require("./helpers/load-app");
 
 describe("No Answer", () => {
   let w;
@@ -16,6 +16,7 @@ describe("No Answer", () => {
   const escape = () => w.document.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
   before(async () => {
     w = await loadAppWindow();
+    openRounds(w);
   });
   after(() => w.close());
   // Four teams, so Unlock Next Question needs a single response. Team D (index 3) has Q4 scored in

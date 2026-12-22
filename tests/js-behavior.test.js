@@ -8,7 +8,7 @@ const { describe, it, before, after } = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("fs");
 const path = require("path");
-const { createFakeClock, loadAppWindow, loadFaqWindow, evalIn, ROOT } = require("./helpers/load-app");
+const { createFakeClock, loadAppWindow, loadFaqWindow, evalIn, ROOT, openRounds } = require("./helpers/load-app");
 
 // ============================================================================
 // Shared UI (js/shared-ui.js) — the module this session's refactor extracted specifically
@@ -916,6 +916,8 @@ describe("Tutorial full walkthrough", () => {
         const el = window.document.querySelector(sel);
         if (el) {
           el.click();
+          // A folded round has no rows, so reopen it as the step asks a host to.
+          if (sel.endsWith(".section-header")) el.click();
           alreadyClicked.add(sel);
         }
       }
@@ -1448,6 +1450,7 @@ describe("Main column re-render: question answering, halftime/final standings, a
   let window;
   before(async () => {
     window = await loadAppWindow();
+    openRounds(window);
   });
   after(() => window.close());
 

@@ -3,7 +3,7 @@
 "use strict";
 const { describe, it, before, after } = require("node:test");
 const assert = require("node:assert/strict");
-const { loadAppWindow, evalIn } = require("./helpers/load-app");
+const { loadAppWindow, evalIn, openRounds } = require("./helpers/load-app");
 
 const setup = (n = 2) =>
   `gameState = freshState(); gameState.meta.mode = "rivals"; gameState.meta.location = "Bob's Pub";
@@ -13,6 +13,7 @@ describe("Revolution Rivals", () => {
   let window;
   before(async () => {
     window = await loadAppWindow();
+    openRounds(window);
   });
   after(() => window.close());
 

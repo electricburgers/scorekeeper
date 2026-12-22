@@ -5,7 +5,7 @@ const { describe, it, before, after } = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("fs");
 const path = require("path");
-const { loadAppWindow, evalIn } = require("./helpers/load-app");
+const { loadAppWindow, evalIn, openRounds } = require("./helpers/load-app");
 
 const CSS = fs.readFileSync(path.join(__dirname, "..", "css/styles.css"), "utf8");
 const j = (w, code) => JSON.parse(evalIn(w, `JSON.stringify(${code})`));
@@ -14,6 +14,7 @@ describe("v22.48 scoring-order guard", () => {
   let window;
   before(async () => {
     window = await loadAppWindow();
+    openRounds(window);
     // A started game with every question empty.
     evalIn(
       window,

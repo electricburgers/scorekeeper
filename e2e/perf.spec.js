@@ -70,6 +70,16 @@ test.describe("@perf", () => {
     check("wager tap", ms, 600);
   });
 
+  test("a tap and opening a round with 40 teams and the other rounds folded", async ({ page }) => {
+    await startGame(page, { teams: TEAMS.slice(0, 40) });
+    await page.evaluate(() => {
+      collapsedSections = new Set(["sec-r2", "sec-r3", "sec-r4"]);
+      renderAll();
+    });
+    check("wager tap, rounds folded", await timePaint(page, () => document.querySelector("#sec-r1 button.wager-btn").click()), 400);
+    check("open a round", await timePaint(page, (_, run) => toggleSection("sec-r" + (2 + (run % 3)))), 1000);
+  });
+
   test("saving a changed 60-team game", async ({ page }) => {
     await fullGame(page);
     const ms = await timePaint(page, (_, run) => {
@@ -95,7 +105,7 @@ test.describe("@perf", () => {
     const start = Date.now();
     await page.reload();
     await page.evaluate(() => resumeSession());
-    await expect(page.locator("#mainContent button.wager-btn").first()).toBeAttached();
+    await expect(page.locator("#sec-r1 .section-header")).toBeAttached(); // rounds resume folded
     check("reload and resume", Date.now() - start, 5000);
     expect(await page.evaluate(() => gameState.teams.length)).toBe(60);
   });

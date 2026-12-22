@@ -142,8 +142,10 @@ function toggleCollapse(el, cls, bodySelector) {
   };
 }
 function toggleSection(id) {
-  if (collapsedSections.has(id)) collapsedSections.delete(id);
-  else collapsedSections.add(id);
+  if (collapsedSections.has(id)) {
+    buildSectionBody(id);
+    collapsedSections.delete(id);
+  } else collapsedSections.add(id);
   toggleCollapse(document.getElementById(id), "collapsed", ".section-body");
 }
 function dl(blob, name) {

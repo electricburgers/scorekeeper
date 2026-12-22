@@ -3,7 +3,7 @@
 "use strict";
 const { describe, it, before, after } = require("node:test");
 const assert = require("node:assert/strict");
-const { loadAppWindow, evalIn } = require("./helpers/load-app");
+const { loadAppWindow, evalIn, openRounds } = require("./helpers/load-app");
 
 // Q5 wagers are locked until the round's Q4 has a response (v22.50); seed a stray Q4 entry.
 const SEED = '[0,1,2,3].forEach(ri => { gameState.rounds[ri].questions[3][99] = { wager: 1 }; }); ';
@@ -11,6 +11,7 @@ describe("Theme Night mode", () => {
   let window;
   before(async () => {
     window = await loadAppWindow();
+    openRounds(window);
   });
   after(() => window.close());
 

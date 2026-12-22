@@ -2,12 +2,13 @@
 "use strict";
 const { describe, it, before, after } = require("node:test");
 const assert = require("node:assert/strict");
-const { loadAppWindow, evalIn } = require("./helpers/load-app");
+const { loadAppWindow, evalIn, openRounds } = require("./helpers/load-app");
 
 describe("v23.32", () => {
   let window;
   before(async () => {
     window = await loadAppWindow();
+    openRounds(window);
     evalIn(window, `gameState = migrateState(JSON.parse(SAMPLE_GAME_JSON));
       gameState.rounds.forEach(r => { r.questions.forEach((q,i) => { for (const k in q) delete q[k]; }); r.bonus = {}; });
       gameState.halftime = {}; gameState.finalWager = {}; gameState.wager1 = {}; gameState.wager3 = {};

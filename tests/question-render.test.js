@@ -3,7 +3,7 @@
 "use strict";
 const { describe, it, before, after, beforeEach } = require("node:test");
 const assert = require("node:assert/strict");
-const { loadAppWindow, evalIn } = require("./helpers/load-app");
+const { loadAppWindow, evalIn, openRounds } = require("./helpers/load-app");
 
 const MODES = ["regular", "theme", "tune", "rivals"];
 // Teams are entered Charlie (0), alpha (1), Bravo (2), so the A-Z order is alpha, Bravo, Charlie.
@@ -24,6 +24,7 @@ describe("question rendering", () => {
   const names = (el) => [...el.querySelectorAll(".ta-name")].map((n) => n.textContent.trim());
   before(async () => {
     w = await loadAppWindow();
+    openRounds(w);
   });
   after(() => w.close());
 

@@ -2,7 +2,7 @@
 "use strict";
 const { describe, it, before, after } = require("node:test");
 const assert = require("node:assert/strict");
-const { loadAppWindow, evalIn } = require("./helpers/load-app");
+const { loadAppWindow, evalIn, openRounds } = require("./helpers/load-app");
 
 describe("Paused teams (scoring)", () => {
   let window;
@@ -76,6 +76,7 @@ describe("Paused teams (UI)", () => {
   let window;
   before(async () => {
     window = await loadAppWindow();
+    openRounds(window);
   });
   after(() => window.close());
 

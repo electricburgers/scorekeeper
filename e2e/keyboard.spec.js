@@ -14,7 +14,7 @@ test("N selects the first unscored row; a digit scores it correct, X flips it wr
   await startGame(page);
   await page.keyboard.press("n");
   await expect(row(page, "0-0-0")).toHaveClass(/kb-row/);
-  await expect(row(page, "0-0-0")).toBeInViewport(); // a key waits for the smooth scroll to land
+  await expect(row(page, "0-0-0")).toBeInViewport({ ratio: 1 }); // a key waits for the whole row, so for the smooth scroll to land
   await page.keyboard.press("3");
   expect(await answer(page, 0, 0, 0)).toMatchObject({ wager: 3, correct: true });
   await page.keyboard.press("x");
@@ -40,7 +40,7 @@ test("arrow keys move the selection and Escape drops it", async ({ page }) => {
 test("a wager already used in the round is refused from the keyboard too", async ({ page }) => {
   await startGame(page);
   await page.keyboard.press("n");
-  await expect(row(page, "0-0-0")).toBeInViewport();
+  await expect(row(page, "0-0-0")).toBeInViewport({ ratio: 1 });
   await page.keyboard.press("4");
   expect(await answer(page, 0, 0, 0)).toMatchObject({ wager: 4 });
   // Alpha already spent the 4 on Q1, so the same digit on Alpha's Q2 changes nothing.

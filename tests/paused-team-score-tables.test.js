@@ -2,12 +2,13 @@
 "use strict";
 const { describe, it, before, after } = require("node:test");
 const assert = require("node:assert/strict");
-const { loadAppWindow, evalIn } = require("./helpers/load-app");
+const { loadAppWindow, evalIn, openRounds } = require("./helpers/load-app");
 
 describe("paused teams in score tables", () => {
   let w;
   before(async () => {
     w = await loadAppWindow();
+    openRounds(w);
     evalIn(w, `gameState = freshState(); gameState.teams = ["A","B"].map(freshTeam); gameState.teams[1].paused = true; gameState.gameStarted = true; renderAll();`);
   });
   after(() => w.close());

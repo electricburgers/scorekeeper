@@ -153,7 +153,7 @@ module.exports = [
         renderAll: "readonly",
         ranked: "readonly",
         openAudit: "readonly",
-        toggleTheme: "readonly",
+        toggleTheme: "readonly", toggleSection: "readonly",
         exportPDF: "readonly",
         collapsedSections: "writable",
         kbHintShown: "writable",

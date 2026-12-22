@@ -4,7 +4,7 @@
 "use strict";
 const { describe, it, before, after, beforeEach } = require("node:test");
 const assert = require("node:assert/strict");
-const { loadAppWindow, evalIn } = require("./helpers/load-app");
+const { loadAppWindow, evalIn, openRounds } = require("./helpers/load-app");
 
 // v22.48: Q1-4 must be scored in order, and most of these tests score Round 2 Q1 directly.
 // Seeding one (zero-point) response on Round 1 Q4 puts the game "at" Round 2 Q1, so those tests
@@ -29,6 +29,7 @@ describe("integration: scoring flows", () => {
   };
   before(async () => {
     w = await loadAppWindow();
+    openRounds(w);
   });
   after(() => w.close());
   beforeEach(() => start());

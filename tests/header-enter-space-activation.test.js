@@ -3,7 +3,7 @@
 "use strict";
 const { describe, it, before, after, beforeEach } = require("node:test");
 const assert = require("node:assert/strict");
-const { loadAppWindow, evalIn } = require("./helpers/load-app");
+const { loadAppWindow, evalIn, openRounds } = require("./helpers/load-app");
 
 describe("v22.104 Enter and Space", () => {
   let window;
@@ -98,6 +98,7 @@ describe("v22.104 narrower score boxes", () => {
   let window;
   before(async () => {
     window = await loadAppWindow();
+    openRounds(window);
   });
   after(() => window.close());
   const run = (js) => evalIn(window, js);

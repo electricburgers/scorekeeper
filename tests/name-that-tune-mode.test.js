@@ -4,7 +4,7 @@
 "use strict";
 const { describe, it, before, after } = require("node:test");
 const assert = require("node:assert/strict");
-const { createFakeClock, loadAppWindow, evalIn } = require("./helpers/load-app");
+const { createFakeClock, loadAppWindow, evalIn, openRounds } = require("./helpers/load-app");
 
 const TEAMS = `gameState.teams = ["Alpha", "Bravo"].map(freshTeam); gameState.teams.forEach(t => t.scoreGuess = 50);`;
 const EVENT = `gameState.meta.location = "Test Tap"; gameState.meta.quizId = "AB-123"; gameState.meta.hostName = "Host";`;
@@ -104,6 +104,7 @@ describe("Name That Tune: rendering", () => {
   let window;
   before(async () => {
     window = await loadAppWindow();
+    openRounds(window);
     evalIn(window, tune);
   });
   after(() => window.close());

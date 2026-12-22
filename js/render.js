@@ -304,6 +304,13 @@ function renderLeftBody(keepId) {
           " left</span>";
     }
     h += `<div class="section ${collapsedSections.has("sec-r" + rn) ? "collapsed" : ""} ${rComplete ? "round-complete" : ""}" id="sec-r${rn}"><div class="section-header" role="button" tabindex="0" onclick="toggleSection('sec-r${rn}')"><span class="chevron">▼</span><h2><span>${roundTitle(ri)}</span>${rpBadge}<span class="round-break"></span>${isRivals() ? "" : `<span class="round-label ${ROUND_COLORS[ri]} round-wager-label">Wagers: ${roundWagers(ri).join(", ")}</span>`}</h2></div><div class="section-body">`;
+    // A folded round's rows are not built: with a big roster they are most of the page, and every
+    // tap would redraw them unseen. toggleSection() builds them just before opening one.
+    if (collapsedSections.has("sec-r" + rn) && buildFolded !== "sec-r" + rn) {
+      h += `</div></div>`;
+      cut();
+      continue;
+    }
     for (let qi = 0; qi < 4; qi++) h += renderWQ(ri, qi);
     const wt = roundWagerType(ri);
     if (wt === "wager1" || wt === "wager3")
@@ -446,67 +453,66 @@ function scrollToJumpTarget(selector) {
     el.scrollIntoView({ behavior: smoothBehavior(), block: "start" });
   });
 }
+// The one folded section renderLeft() should build anyway (see buildSectionBody).
+var buildFolded = null;
+// Draws a folded round's rows while it is still closed, so there is something to slide open.
+function buildSectionBody(id) {
+  const body = document.getElementById(id)?.querySelector(":scope > .section-body");
+  if (!body || body.childElementCount) return;
+  buildFolded = id;
+  renderLeft();
+  buildFolded = null;
+}
 function jumpToSection(id) {
   collapsedSections.delete(id);
   renderAll();
   scrollToJumpTarget("#" + id);
 }
-// Tapping the mini-progress bar used to just jump to the current round's section header,
-// leaving the host to scroll and expand their way to whatever's actually unscored inside it.
-// This finds the first unanswered item within that round instead — in the same order it's
-// rendered (Q1-4, then Halftime/Final Wager on round 2/4, then the Bonus Question on round 1/3)
-// — and expands both the round section AND that item's own block if either is collapsed, same
-// as jumpToSection does for a single section. Lands on the TOP of that item's own block (its
-// "X left" badge included) rather than a specific team's row inside it — .question-block/
-// .special-section's own scroll-margin-top (styles.css) keeps that badge clear of the sticky
-// header instead of landing right underneath it.
+// One round's scorable items in the order they're drawn (Q1-4, then the Halftime/Final Wager on
+// round 2/4 or the Bonus Question on round 1/3), each with how many active teams are scored.
+function roundItems(ri) {
+  const teams = gameState.teams.map((_, ti) => ti).filter((ti) => !isPaused(ti));
+  const item = (target, folds, key, scored) => ({ ri, target, folds, key, done: teams.filter(scored).length });
+  const items = [0, 1, 2, 3].map((qi) =>
+    item("#qblock-" + ri + "-" + qi, collapsedQuestions, ri + "-" + qi, (ti) => isAnswered(gameState.rounds[ri].questions[qi][ti]))
+  );
+  const type = roundWagerType(ri);
+  if (type) {
+    const store = wagerStore(type);
+    items.push(item("#swblock-" + type, collapsedSpecialWagers, type, (ti) => wagerDone(store[ti])));
+  }
+  if (hasBonusQ(ri))
+    items.push(item("#bqblock-" + ri, collapsedBonusQuestions, "b" + ri, (ti) => gameState.rounds[ri].bonus[ti] != null));
+  return items;
+}
+// Expands the round and the item's own block, then lands on the TOP of that block (its "X left"
+// badge included) rather than a team's row inside it — .question-block/.special-section's
+// scroll-margin-top (styles.css) keeps the badge clear of the sticky header.
+function jumpToItem(item) {
+  item.folds.delete(item.key);
+  collapsedSections.delete("sec-r" + (item.ri + 1));
+  renderAll();
+  scrollToJumpTarget(item.target);
+}
+// The N key: the first item in the current round that any team still needs a score on.
 function jumpToFirstUnanswered() {
   const s = currentProgressSummary();
   if (!s || s.ri == null) return jumpToSection("sec-final");
-  const ri = s.ri,
-    n = activeTeamCount();
-  let targetSel = null;
-  for (let qi = 0; qi < 4 && !targetSel; qi++) {
-    let done = 0;
-    for (let ti = 0; ti < gameState.teams.length; ti++) {
-      if (isPaused(ti)) continue;
-      const a = gameState.rounds[ri].questions[qi][ti];
-      if (isAnswered(a)) done++;
-    }
-    if (done < n) {
-      targetSel = "#qblock-" + ri + "-" + qi;
-      collapsedQuestions.delete(ri + "-" + qi);
-    }
-  }
-  if (!targetSel && roundWagerType(ri)) {
-    const type = roundWagerType(ri);
-    const store = wagerStore(type);
-    let done = 0;
-    for (let ti = 0; ti < gameState.teams.length; ti++) {
-      if (isPaused(ti)) continue;
-      const d = store[ti];
-      if (wagerDone(d)) done++;
-    }
-    if (done < n) {
-      targetSel = "#swblock-" + type;
-      collapsedSpecialWagers.delete(type);
-    }
-  }
-  if (!targetSel && hasBonusQ(ri)) {
-    let done = 0;
-    for (let ti = 0; ti < gameState.teams.length; ti++) {
-      if (isPaused(ti)) continue;
-      if (gameState.rounds[ri].bonus[ti] != null) done++;
-    }
-    if (done < n) {
-      targetSel = "#bqblock-" + ri;
-      collapsedBonusQuestions.delete("b" + ri);
-    }
-  }
-  const sectionId = "sec-r" + (ri + 1);
-  collapsedSections.delete(sectionId);
-  renderAll();
-  scrollToJumpTarget(targetSel || "#" + sectionId);
+  const item = roundItems(s.ri).find((i) => i.done < activeTeamCount());
+  if (item) jumpToItem(item);
+  else jumpToSection("sec-r" + (s.ri + 1));
+}
+// Tapping the mini progress bar: the first item NO team is scored on yet. A team that joins late
+// leaves earlier questions partly unscored, and those must not pull the host back to Round 1. With
+// nothing wholly unscored left, it goes to the latest item still missing a score.
+function jumpFromProgressBar() {
+  const n = activeTeamCount();
+  const open = Array.from({ length: roundCount() }, (_, ri) => roundItems(ri))
+    .flat()
+    .filter((i) => i.done < n);
+  const item = open.find((i) => !i.done) || open[open.length - 1];
+  if (item) jumpToItem(item);
+  else jumpToSection("sec-final");
 }
 // visible: false renders the exact same markup the real, scored-at-least-once state uses (never
 // a guessed/simplified placeholder) but with the .mp-pending class, which visibility:hidden's
@@ -526,7 +532,7 @@ function renderMiniProgress(visible) {
     </div>`;
   }
   const pct = s.total ? Math.round((s.done / s.total) * 100) : 0;
-  return `<div class="mini-progress${pendingCls}" role="button" tabindex="0" onclick="jumpToFirstUnanswered()">
+  return `<div class="mini-progress${pendingCls}" role="button" tabindex="0" onclick="jumpFromProgressBar()">
     <span class="mp-round ${ROUND_COLORS[s.ri]}">Round ${s.ri + 1}</span>
     <span class="mp-count">${s.done}/${s.total} scored</span>
     <div class="mp-bar"><div class="mp-fill" style="width:${pct}%"></div></div>

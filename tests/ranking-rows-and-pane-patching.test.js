@@ -3,7 +3,7 @@
 "use strict";
 const { describe, it, before, after } = require("node:test");
 const assert = require("node:assert/strict");
-const { loadAppWindow, evalIn } = require("./helpers/load-app");
+const { loadAppWindow, evalIn, openRounds } = require("./helpers/load-app");
 
 const SETUP = `gameState = migrateState(JSON.parse(SAMPLE_GAME_JSON)); renderAll();`;
 
@@ -37,6 +37,7 @@ describe("left pane patches only changed sections", () => {
   let window;
   before(async () => {
     window = await loadAppWindow();
+    openRounds(window);
     evalIn(window, SETUP);
   });
   after(() => window.close());

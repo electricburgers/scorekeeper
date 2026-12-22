@@ -27,7 +27,7 @@ describe("Standings controls", () => {
     // The bundled sample game: a finished night with every team scored and guessed.
     E(`TRStore.removeItem(STORAGE_KEY);
        gameState = migrateState(JSON.parse(SAMPLE_GAME_JSON));
-       resetBoardUi(); renderAll(); 0`);
+       resetBoardUi(); ["sec-r1","sec-r2","sec-r3","sec-r4"].forEach((id) => collapsedSections.delete(id)); renderAll(); 0`);
   });
 
   describe("roundWagerTypeIndex", () => {
