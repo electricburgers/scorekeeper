@@ -77,6 +77,23 @@ describe("xss: host-entered text never becomes markup", () => {
     assert.equal(leaked, 0);
   });
 
+  it("the date and Exclude Top from a loaded file never become markup", () => {
+    const leaked = evalIn(
+      w,
+      `(() => {
+        const p = '"><img src=x data-pwn>';
+        const s = JSON.parse(SAMPLE_GAME_JSON);
+        s.meta.date = s.meta.excludeTopN = p;
+        s.craftPrizeWinner = { ti: 0 };
+        gameState = migrateState(s);
+        renderAll();
+        openAudit(0);
+        return document.querySelectorAll("[data-pwn]").length;
+      })()`,
+    );
+    assert.equal(leaked, 0);
+  });
+
   it("esc() output is inert in double- and single-quoted attributes", () => {
     for (const payload of PAYLOADS) {
       const html = evalIn(w, `'<i a="' + esc(${JSON.stringify(payload)}) + '" b=\\'' + esc(${JSON.stringify(payload)}) + '\\'></i>'`);

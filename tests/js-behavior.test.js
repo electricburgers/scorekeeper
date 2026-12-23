@@ -417,7 +417,7 @@ describe("confirm-gated app actions", () => {
 // Drumroll audio pipeline — Web Audio API only. v19.40 removed the earlier HTML5 <audio>-element
 // engine (and its base64 fade-clip synthesis, DRUM_CLIPS, drumClipUrl/fadeClipUrl, b64Bytes) that
 // v19.39 had shipped alongside it for side-by-side testing — these are the safety net for the
-// four real WAV clips the surviving engine plays and for AudioContext staying inert until the
+// four FLAC clips the surviving engine plays and for AudioContext staying inert until the
 // host actually asks for it.
 // ============================================================================
 describe("Drumroll audio pipeline", () => {
@@ -427,15 +427,15 @@ describe("Drumroll audio pipeline", () => {
   });
   after(() => window.close());
 
-  it("WEB_AUDIO_CLIPS points start/loop/end/horn at real WAV files under assets/audio/", () => {
+  it("WEB_AUDIO_CLIPS points start/loop/end/horn at real FLAC files under assets/audio/", () => {
     const clips = evalIn(window, "WEB_AUDIO_CLIPS");
-    assert.equal(clips.start, "assets/audio/drumroll-start.wav");
-    assert.equal(clips.loop, "assets/audio/drumroll-loop.wav");
-    assert.equal(clips.end, "assets/audio/drumroll-end.wav");
-    assert.equal(clips.horn, "assets/audio/horn.wav");
+    assert.equal(clips.start, "assets/audio/drumroll-start.flac");
+    assert.equal(clips.loop, "assets/audio/drumroll-loop.flac");
+    assert.equal(clips.end, "assets/audio/drumroll-end.flac");
+    assert.equal(clips.horn, "assets/audio/horn.flac");
   });
 
-  it("every WEB_AUDIO_CLIPS file exists on disk as a valid WAV", () => {
+  it("every WEB_AUDIO_CLIPS file exists on disk as a valid FLAC", () => {
     const clips = evalIn(window, "WEB_AUDIO_CLIPS");
     for (const [name, rel] of Object.entries(clips)) {
       const full = path.join(ROOT, rel);
@@ -444,7 +444,7 @@ describe("Drumroll audio pipeline", () => {
       const fd = fs.openSync(full, "r");
       fs.readSync(fd, head, 0, 4, 0);
       fs.closeSync(fd);
-      assert.equal(head.toString("ascii"), "RIFF", `${name}: expected a RIFF/WAV header`);
+      assert.equal(head.toString("ascii"), "fLaC", `${name}: expected a FLAC header`);
     }
   });
 

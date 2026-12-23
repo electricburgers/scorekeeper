@@ -152,6 +152,7 @@ module.exports = [
         autosave: "readonly",
         renderAll: "readonly",
         ranked: "readonly",
+        loadWebAudioBuffers: "readonly",
         openAudit: "readonly",
         toggleTheme: "readonly", toggleSection: "readonly",
         exportPDF: "readonly",

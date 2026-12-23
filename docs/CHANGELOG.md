@@ -17,6 +17,14 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.166 - 2026-12-22
+
+- **Security: a crafted save file can no longer run script.** The game date (shown in Team Report) and
+  the Exclude Top number (Craft Prize Drawing) were written into the page as loaded.
+- **The drumroll and horn clips are FLAC instead of WAV**, under half the download (2.18 MB to 0.97 MB).
+  A new browser test checks that every clip decodes.
+- Merged repeated code for clip playback, team shuffling and the sections folded by default.
+
 ## v23.165 - 2026-12-22
 
 - **Progress bar drop-down.** When there is more than one place to go, the round name shows ▾ and tapping it lists them: where the bar would jump, the first question nobody is scored on, and each one only some teams are scored on, naming the missing teams when there are one or two. Tapping the rest of the bar still jumps straight there.

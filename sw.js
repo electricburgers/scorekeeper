@@ -64,8 +64,9 @@
 // installed client has to refetch it.
 // v24: a cached static asset is re-fetched once per worker lifetime, not on every use, and cache
 // writes are now held open with waitUntil.
-const CACHE_NAME='trivia-scorekeeper-shell-v24';
-const STATIC_RE=/\.(?:woff2|wav|png|webp|ico)$|\/js\/vendor\/|\/js\/data\//;
+// v25: the drumroll and horn clips are FLAC instead of WAV (same samples, under half the size).
+const CACHE_NAME='trivia-scorekeeper-shell-v25';
+const STATIC_RE=/\.(?:woff2|flac|png|webp|ico)$|\/js\/vendor\/|\/js\/data\//;
 const SHELL_FILES=['./','./index.html','./manifest.json','./icons/icon-192.png','./icons/icon-512.png',
   './css/styles.css','./css/tutorial.css','./js/shared-ui.js',
   './fonts/inter-var.woff2','./fonts/space-grotesk-var.woff2',
@@ -87,8 +88,8 @@ const SHELL_FILES=['./','./index.html','./manifest.json','./icons/icon-192.png',
   './js/vendor/jspdf.min.js',
   // v19.40 dropped the legacy HTML5-audio drumroll engine (silent/roll/finale/horn.mp3 plus
   // js/data/drum-clips.js, its fade-source base64 file) in favor of the Web Audio engine alone —
-  // these four real WAV files are all it precaches now.
-  './assets/audio/drumroll-start.wav','./assets/audio/drumroll-loop.wav','./assets/audio/drumroll-end.wav','./assets/audio/horn.wav',
+  // these four FLAC files are all it precaches now.
+  './assets/audio/drumroll-start.flac','./assets/audio/drumroll-loop.flac','./assets/audio/drumroll-end.flac','./assets/audio/horn.flac',
   './faq/index.html','./faq/css/faq.css','./faq/css/fonts.css',
   './faq/js/faq.js','./faq/js/faq-bootstrap.js',
   './faq/fonts/inter-var.woff2','./faq/fonts/space-grotesk-var.woff2'];

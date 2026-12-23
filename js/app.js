@@ -79,8 +79,8 @@ const FIELD_MAX = {
   locale: 35,
 };
 const LOCK_BADGE_SVG = '<svg class="icon-ui" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="16" height="11" x="4" y="11" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
-const APP_VERSION = "v23.165"; // #Version Number — bump this manually when you release a new build
-const APP_VERSION_DATE = "Dec 22, 2026 6:19 PM"; // #Version Date — bump alongside APP_VERSION so folks can spot a stale build
+const APP_VERSION = "v23.166"; // #Version Number — bump this manually when you release a new build
+const APP_VERSION_DATE = "Dec 22, 2026 7:05 PM"; // #Version Date — bump alongside APP_VERSION so folks can spot a stale build
 // version.json (repo root) mirrors these two — see checkForUpdate() below for why, and bump it
 // in the same commit as these two or the update-available check starts lying: it'd either miss
 // a real new release (version.json still saying the old version) or nag a host running the
@@ -161,7 +161,7 @@ let gameState = freshState(),
 let standingsSortMode = { halftime: "entry", final: "entry" };
 let standingsRandomOrder = { halftime: null, final: null };
 let collapsedStandings = new Set();
-let collapsedSections = new Set([
+const defaultCollapsedSections = () => new Set([
   "sec-r1",
   "sec-r2",
   "sec-r3",
@@ -169,6 +169,7 @@ let collapsedSections = new Set([
   "sec-craftprize",
   "sec-export",
 ]);
+let collapsedSections = defaultCollapsedSections();
 let adjOpenTeams = new Set(),
   lastAction = null;
 // Tracks the nearest identifiable ancestor (a team's own row, or failing that the whole
@@ -753,14 +754,7 @@ function resetBoardUi() {
   standingsSortMode = { halftime: "entry", final: "entry" };
   standingsRandomOrder = { halftime: null, final: null };
   collapsedStandings = new Set();
-  collapsedSections = new Set([
-    "sec-r1",
-    "sec-r2",
-    "sec-r3",
-    "sec-r4",
-    "sec-craftprize",
-    "sec-export",
-  ]);
+  collapsedSections = defaultCollapsedSections();
   collapsedQuestions = new Set();
   collapsedBonusQuestions = new Set();
   collapsedSpecialWagers = new Set();

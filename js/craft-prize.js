@@ -2,7 +2,7 @@
    js/craft-prize.js — CRAFT PRIZE DRAWING and the drumroll sound engine  (READ ME FIRST)
 
    Two jobs in one file:
-     1. AUDIO (top half): Web Audio API code that loads the .wav files from assets/audio/ and plays
+     1. AUDIO (top half): Web Audio API code that loads the .flac files from assets/audio/ and plays
         drumroll start -> loop -> end/finale -> horn, with fades. Web Audio is used instead of
         <audio> tags because it starts instantly with no lag.
      2. THE DRAWING (bottom half): picks a random winner from craftEligiblePool() (teams not in the
@@ -60,10 +60,10 @@ function toggleCraftPrize(ti) {
 // on demand (see playCraftVictoryHorn). The two used to play together on an automatic finish —
 // that was a bug (see playWebAudioFinale below), not a design choice.
 const WEB_AUDIO_CLIPS = {
-  start: "assets/audio/drumroll-start.wav",
-  loop: "assets/audio/drumroll-loop.wav",
-  end: "assets/audio/drumroll-end.wav",
-  horn: "assets/audio/horn.wav",
+  start: "assets/audio/drumroll-start.flac",
+  loop: "assets/audio/drumroll-loop.flac",
+  end: "assets/audio/drumroll-end.flac",
+  horn: "assets/audio/horn.flac",
 };
 
 let webAudioCtx = null;
@@ -197,6 +197,17 @@ function stopWebAudioDrumroll(stopEndAndHorn) {
   }
 }
 
+// A decoded clip wired to the speakers at half volume, ready to start.
+function connectClip(ctx, buffer, now) {
+  const source = ctx.createBufferSource();
+  source.buffer = buffer;
+  const gain = ctx.createGain();
+  gain.gain.setValueAtTime(0.5, now);
+  source.connect(gain);
+  gain.connect(ctx.destination);
+  return { source, gain };
+}
+
 function startWebAudioDrumroll() {
   const ctx = getWebAudioContext();
   if (!ctx) {
@@ -216,20 +227,9 @@ function startWebAudioDrumroll() {
     if (!activeWebAudio.active || !bufs || !bufs.start || !bufs.loop) return;
     const now = ctx.currentTime;
 
-    const startSource = ctx.createBufferSource();
-    startSource.buffer = bufs.start;
-    const startGain = ctx.createGain();
-    startGain.gain.setValueAtTime(0.5, now);
-    startSource.connect(startGain);
-    startGain.connect(ctx.destination);
-
-    const loopSource = ctx.createBufferSource();
-    loopSource.buffer = bufs.loop;
+    const { source: startSource, gain: startGain } = connectClip(ctx, bufs.start, now);
+    const { source: loopSource, gain: loopGain } = connectClip(ctx, bufs.loop, now);
     loopSource.loop = true;
-    const loopGain = ctx.createGain();
-    loopGain.gain.setValueAtTime(0.5, now);
-    loopSource.connect(loopGain);
-    loopGain.connect(ctx.destination);
 
     activeWebAudio.startSource = startSource;
     activeWebAudio.loopSource = loopSource;
@@ -285,13 +285,8 @@ function playWebAudioFinale(after) {
     try {
       if (bufs.end) {
         const now = ctx.currentTime;
-        const endSource = ctx.createBufferSource();
-        endSource.buffer = bufs.end;
-        const endGain = ctx.createGain();
-        endGain.gain.setValueAtTime(0.5, now);
+        const { source: endSource, gain: endGain } = connectClip(ctx, bufs.end, now);
         endGain.gain.linearRampToValueAtTime(1.0, now + 0.25);
-        endSource.connect(endGain);
-        endGain.connect(ctx.destination);
         endSource.start(now);
         activeWebAudio.endSource = endSource;
       }
@@ -345,12 +340,7 @@ function playWebAudioHorn() {
   const play = (bufs) => {
     if (!bufs || !bufs.horn) return;
     const now = ctx.currentTime;
-    const hornSource = ctx.createBufferSource();
-    hornSource.buffer = bufs.horn;
-    const hornGain = ctx.createGain();
-    hornGain.gain.setValueAtTime(0.5, now);
-    hornSource.connect(hornGain);
-    hornGain.connect(ctx.destination);
+    const { source: hornSource } = connectClip(ctx, bufs.horn, now);
     try {
       hornSource.start(now);
       activeWebAudio.hornSource = hornSource;
@@ -366,29 +356,7 @@ function testAudioClip(action) {
   } else if (action === "fade") {
     fadeOutDrumAudio();
   } else if (action === "end") {
-    const ctx = getWebAudioContext();
-    if (ctx) {
-      useAmbientAudioSession();
-      if (ctx.state === "suspended") ctx.resume().catch(() => {});
-      stopWebAudioDrumroll(false);
-      const play = (bufs) => {
-        if (!bufs || !bufs.end) return;
-        const now = ctx.currentTime;
-        const source = ctx.createBufferSource();
-        source.buffer = bufs.end;
-        const gain = ctx.createGain();
-        gain.gain.setValueAtTime(0.5, now);
-        gain.gain.linearRampToValueAtTime(1.0, now + 0.25);
-        source.connect(gain);
-        gain.connect(ctx.destination);
-        try {
-          source.start(now);
-          activeWebAudio.endSource = source;
-        } catch (e) {}
-      };
-      if (webAudioBuffers) play(webAudioBuffers);
-      else loadWebAudioBuffers().then(play);
-    }
+    playDrumrollFinale();
   } else if (action === "horn") {
     playVictoryHornSound();
   }

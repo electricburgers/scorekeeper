@@ -18,7 +18,7 @@ const TYPES = {
   ".webp": "image/webp",
   ".svg": "image/svg+xml",
   ".woff2": "font/woff2",
-  ".wav": "audio/wav",
+  ".flac": "audio/flac",
   ".md": "text/plain; charset=utf-8",
 };
 

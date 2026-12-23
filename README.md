@@ -2,7 +2,7 @@
 
 A live scoring tool for trivia nights. It is a static, no-build-step web app in plain HTML, CSS and JavaScript. It runs in any modern browser, on phones, tablets and desktops, and installs as a PWA.
 
-**Current version:** v23.144 (2026-12-08). See the [CHANGELOG](docs/CHANGELOG.md).
+**Current version:** v23.166 (2026-12-22). See the [CHANGELOG](docs/CHANGELOG.md).
 **Live site:** <https://scorekeeper.revolutionontap.com/> (the host's name for it is "AutoScore Scorekeeper"; the [FAQ & Tips](faq/index.html) site lives under `/faq/`).
 
 ## What it does
@@ -62,7 +62,7 @@ Then open `http://localhost:8000/index.html`. Any other static server works too.
 | `js/tutorial.js`, `js/tutorial-steps.js`, `js/tutorial-firstrun.js`, `js/content.js` | Guided tour and shared text. |
 | `js/confirm-dialog.js`, `js/dom-utils.js`, `js/icons.js`, `js/shared-ui.js` | Shared UI helpers (also used by the FAQ). |
 | `js/vendor/` | The bundled jsPDF library. |
-| `assets/audio/` | Drumroll start / loop / end and horn WAV clips. |
+| `assets/audio/` | Drumroll start / loop / end and horn FLAC clips. |
 | `fonts/`, `icons/` | Self-hosted Inter and Space Grotesk (no Google Fonts request) and the app icons. |
 | `sw.js`, `manifest.json`, `version.json` | Service worker (offline), PWA manifest, and the version file the app checks for stale builds. |
 | `faq/` | Standalone FAQ & Tips site with its own `CHANGELOG.md` and version. |

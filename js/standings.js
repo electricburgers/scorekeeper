@@ -266,13 +266,18 @@ function toggleStandingsCollapse(type) {
   }
 }
 
+// Every team index, in random order (Fisher-Yates).
+function shuffledTeamOrder() {
+  const order = gameState.teams.map((_, i) => i);
+  for (let i = order.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [order[i], order[j]] = [order[j], order[i]];
+  }
+  return order;
+}
 function setSortMode(mode) {
   if (mode === "random") {
-    randomOrder = gameState.teams.map((_, i) => i);
-    for (let i = randomOrder.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [randomOrder[i], randomOrder[j]] = [randomOrder[j], randomOrder[i]];
-    }
+    randomOrder = shuffledTeamOrder();
   }
   scoreSortMode = mode;
   renderSB();
@@ -308,12 +313,7 @@ function sortModeLabel() {
 
 function setStandingsSort(type, mode) {
   if (mode === "random") {
-    const order = gameState.teams.map((_, i) => i);
-    for (let i = order.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [order[i], order[j]] = [order[j], order[i]];
-    }
-    standingsRandomOrder[type] = order;
+    standingsRandomOrder[type] = shuffledTeamOrder();
   }
   standingsSortMode[type] = mode;
   renderLeft();

@@ -305,7 +305,8 @@ function migrateMeta(s) {
     if (typeof s.meta[k] === "string" && s.meta[k].length > max)
       s.meta[k] = s.meta[k].slice(0, max);
   });
-  if (!s.meta.excludeTopN) s.meta.excludeTopN = s.meta.giftCardCount || 2;
+  // A whole number of places, never text: the Craft Prize block writes it into the page.
+  s.meta.excludeTopN = Math.max(1, Math.floor(Number(s.meta.excludeTopN || s.meta.giftCardCount)) || 2);
 }
 // Teams: names clamped, flags and adjustment defaulted.
 function migrateTeams(s) {
