@@ -15,7 +15,7 @@ const ANNOUNCEMENTS_SCROLL_KEY = "trivRev6_announcements_scroll";
 const ANNOUNCEMENTS = [
   {
     id: "sort-tips-2026-12-25",
-    date: "Dec 25, 2026",
+    date: "Dec 26, 2026",
     title: "Tip: Find who's missing with Sort",
     items: [
       {
