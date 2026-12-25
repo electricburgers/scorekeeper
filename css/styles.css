@@ -3812,15 +3812,13 @@ button:disabled,.cp-preview-btn{cursor:not-allowed}
 
 /* ROUND TAG — a "ROUND N" ribbon across the top edge of a question's header. It fades in while the
    header is stuck to the top of the scroll pane, and fades out again once the header scrolls away
-   with its block. The ribbon is absolutely placed over the header's own top padding, which is
-   always reserved (14px, below), so it showing or hiding never changes the header's height — a
-   header that grew on sticking would shove everything under it down mid-scroll. Neutral inverse
+   with its block. The ribbon is absolutely placed over the header's own top padding, which
+   grows to make room for it only while the header is pinned (see the .is-stuck rules below). Neutral inverse
    colors (--text-primary on --bg-primary, swapped) rather than a mode accent: every theme and
    color-vision palette already keeps those two at full contrast, whereas the accents vary by
    mode x theme x palette and would each need their own text color. The tag sits in the title's
    markup but is positioned against the header itself (the sticky header is the nearest
    positioned ancestor). */
-.q-header,.special-section .sw-header,.special-section.beer-round .sw-header{padding-top:22px}
 .q-round-tag{position:absolute;left:0;right:0;top:0;height:14px;display:flex;align-items:center;padding:0 10px;font-family:var(--font-body);font-size:11px;line-height:1;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;white-space:nowrap;overflow:hidden;background:var(--text-primary);color:var(--bg-primary);opacity:0;transition:opacity .25s ease;pointer-events:none}
 .special-section .q-round-tag{padding:0 12px;border-radius:0} /* v23.97 square corners on the pinned Q5 ribbon (R2/R4) */
 .special-section.sw-collapsed .q-round-tag{border-radius:0}
@@ -3855,6 +3853,9 @@ button:disabled,.cp-preview-btn{cursor:not-allowed}
 }
 /* v23.141 Q5 in R2/R4 (the wager) matches Q5 in R1/R3: big "Q5" and badge at rest, easing down to the compact size when pinned, with the small range line under them. */
 .special-section .sw-title{gap:0}
+/* Same resting and pinned padding as .q-header, so the title is centered at rest and the ribbon band is only added once pinned. */
+.special-section .sw-header{padding-top:10px;padding-bottom:10px;transition:padding .28s}
+.special-section .sw-header.is-stuck{padding-top:20px;padding-bottom:6px}
 .special-section .sw-title-row{gap:10px;flex-wrap:nowrap;font-size:1.9rem;line-height:1;transition:font-size .28s}
 .special-section .sw-title-row .q-badge:not(.q-locked-badge){font-size:1.05rem;line-height:1;padding:3px 10px;border-width:2px;border-radius:6px;transition:font-size .28s,padding .28s,border-radius .28s,border-width .28s}
 .special-section .sw-title-sub{font-size:max(12px,.72rem);line-height:1}
@@ -3865,7 +3866,7 @@ button:disabled,.cp-preview-btn{cursor:not-allowed}
   .special-section .sw-header.is-stuck .sw-title-row .q-badge:not(.q-locked-badge){font-size:1rem;padding:2px 9px}
   .special-section .sw-header.is-stuck .sw-title-sub{font-size:.8rem}
 }
-@media (prefers-reduced-motion:reduce){.q-header,.q-header .q-badge{transition:none}}
+@media (prefers-reduced-motion:reduce){.q-header,.q-header .q-badge,.special-section .sw-header{transition:none}}
 @media (prefers-reduced-motion:reduce){.q-round-tag{transition:none}}
 /* v23.41 ROUND RIBBON IN THE MODE COLOR (replaces the neutral inverse band): the band is filled with
    the game mode's accent (--mode-accent, already tuned per theme x color-vision palette) with a
