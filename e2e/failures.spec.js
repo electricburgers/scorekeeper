@@ -2,6 +2,9 @@
 const { test, expect } = require("./helpers/fixtures");
 const { startGame } = require("./helpers/game");
 
+// The offline cache holds its own copy of the PDF library, so once it is ready the download below can no longer fail.
+test.use({ serviceWorkers: "block" });
+
 const dialog = (page) => page.locator(".confirm-overlay.show");
 
 test("PDF: a failed library download says so, and a second try works", async ({ page }) => {
