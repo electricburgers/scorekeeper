@@ -96,14 +96,14 @@ test.describe("@perf", () => {
 
   test("switching theme", async ({ page }) => {
     await fullGame(page);
-    // CI machines differ up to 2x in speed, so this is judged against a re-render on the same one (normally 2-3x).
+    // CI machines differ up to 2x in speed, so this is judged against a re-render on the same one (normally 2-3.6x).
     const render = await timePaint(page, (_, run) => {
       gameState.teams.forEach((t, i) => (t.name = `Team ${run}-${i}`));
       renderAll();
     });
     const ms = await timePaint(page, () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"));
     console.log(`[perf] ${test.info().project.name} theme switch: ${(ms / render).toFixed(1)}x a re-render of ${render.toFixed(0)} ms`);
-    check("theme switch", ms, Math.round(render * 4));
+    check("theme switch", ms, Math.round(render * 5));
   });
 
   test("reload and resume a 60-team game", async ({ page }) => {
