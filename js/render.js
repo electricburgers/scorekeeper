@@ -262,10 +262,10 @@ function renderLeftBody(keepId) {
         <input type="text" maxlength="40" value="${esc(t.name)}" placeholder="Team name" aria-label="Team ${i + 1} name" list="teamNameList" autocomplete="off" onchange="setTeamName(${i},this.value)">
         <div class="team-checks">
           <label class="check-label njcb-check${t.njcb ? " is-checked" : ""}">
-            <input type="checkbox" class="check-input" id="nj${i}" ${t.njcb ? "checked" : ""} onchange="gameState.teams[${i}].njcb=this.checked;this.closest('.check-label').classList.toggle('is-checked',this.checked);autosave();renderSB();"><span class="check-box" aria-hidden="true"></span><span class="chk-name">CB</span> <span class="chk-pts">+3</span>
+            <input type="checkbox" class="check-input" id="nj${i}" aria-label="CB +3" ${t.njcb ? "checked" : ""} onchange="gameState.teams[${i}].njcb=this.checked;this.closest('.check-label').classList.toggle('is-checked',this.checked);autosave();renderSB();"><span class="check-box" aria-hidden="true"></span><span class="chk-name">CB</span> <span class="chk-pts">+3</span>
           </label>
           <label class="check-label item-check${t.bonusItem ? " is-checked" : ""}">
-            <input type="checkbox" class="check-input" id="bi${i}" ${t.bonusItem ? "checked" : ""} onchange="gameState.teams[${i}].bonusItem=this.checked;this.closest('.check-label').classList.toggle('is-checked',this.checked);autosave();renderSB();"><span class="check-box" aria-hidden="true"></span><span class="chk-name"><span class="lbl-full">Bonus</span><span class="lbl-short" aria-hidden="true">BON</span></span> <span class="chk-pts">+5</span>
+            <input type="checkbox" class="check-input" id="bi${i}" aria-label="Bonus +5" ${t.bonusItem ? "checked" : ""} onchange="gameState.teams[${i}].bonusItem=this.checked;this.closest('.check-label').classList.toggle('is-checked',this.checked);autosave();renderSB();"><span class="check-box" aria-hidden="true"></span><span class="chk-name"><span class="lbl-full">Bonus</span><span class="lbl-short" aria-hidden="true">BON</span><span class="lbl-min" aria-hidden="true">B</span></span> <span class="chk-pts">+5</span>
           </label>
         </div>
       </div>
@@ -273,7 +273,7 @@ function renderLeftBody(keepId) {
       ${
         showAdj
           ? `<div class="adj-wrap">
-        <button class="adj-chip${adj !== 0 ? " adj-active" : ""}" onclick="toggleAdj(${i})" title="${adj !== 0 ? "Adj: " + (adj > 0 ? "+" : "") + adj + " \u2014 ${tapWord()} to edit" : "Manual point adjustment"}">${adj !== 0 ? (adj > 0 ? "+" + adj : adj) : "\u00B1"}</button>
+        <button class="adj-chip${adj !== 0 ? " adj-active" : ""}" onclick="toggleAdj(${i})" title="${adj !== 0 ? "Adj: " + (adj > 0 ? "+" : "") + adj + ` \u2014 ${tapWord()} to edit` : "Manual point adjustment"}">${adj !== 0 ? (adj > 0 ? "+" + adj : adj) : "\u00B1"}</button>
         ${adjOpen ? `<div class="adj-stepper"><button onclick="adjPts(${i},-1)" aria-label="Decrease point adjustment">\u2212</button><span class="adj-val${adj > 0 ? " pos" : adj < 0 ? " neg" : ""}">${adj > 0 ? "+" + adj : adj}</span><button onclick="adjPts(${i},1)" aria-label="Increase point adjustment">+</button></div>` : ""}
       </div>`
           : ""

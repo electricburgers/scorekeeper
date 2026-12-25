@@ -1843,7 +1843,7 @@ input[list]::-webkit-calendar-picker-indicator{opacity:0}
 .team-checks .is-checked .chk-pts{background:var(--check-icon-color);border-color:var(--check-icon-color)}
 .team-checks .njcb-check.is-checked .chk-pts{color:var(--njcb-fill-checked)}
 .team-checks .item-check.is-checked .chk-pts{color:var(--item-fill-checked)}
-.lbl-short{display:none}
+.lbl-short,.lbl-min{display:none}
 /* BON is the same size as CB, whatever the touch-screen small-label floor says. */
 .team-checks .lbl-short{font-size:inherit}
 /* Quiet chips: while unticked the chip is neutral (outline + text) and the colour lives only in the
@@ -3227,19 +3227,30 @@ html:has(.audit-overlay.show),html:has(.audit-overlay.show) body{overflow:hidden
   .team-entry .remove-team .pause-team::after{inset:-11px -5px}
 }
 
-/* The phone chips' text stops shrinking at 12px, so their last two fallbacks are in px: "BON" where
-   "Bonus" no longer fits beside CB, then tighter chips with smaller boxes. They never stack. */
+/* The phone chips' text stops shrinking at 12px, so their fallbacks are in px: "BON" where
+   "Bonus" no longer clears its +5, then tighter chips with smaller boxes, then just "B". Small phones with the
+   Adjustments column on also lose the pill around the points, then the points. The chips stay equal width and never stack. */
 @media(max-width:768px){
-  @container (max-width:170px){
+  @container (max-width:219px){
     .team-checks .lbl-full{display:none}
     .team-checks .lbl-short{display:inline}
   }
-  @container (max-width:150px){
+  @container (max-width:182px){
     .team-checks{column-gap:4px}
     .team-checks .check-label{gap:2px;padding:0 1px}
     .team-checks .chk-pts{padding:1.5px 4px 2.5px}
     .team-checks .check-box{width:13px;height:13px}
     .team-checks .check-input:checked+.check-box::after{left:3px;top:0}
+  }
+  @container (max-width:154px){
+    .team-checks .lbl-short{display:none}
+    .team-checks .lbl-min{display:inline}
+  }
+  @container (max-width:130px){
+    .team-checks .chk-pts{border-color:transparent;padding-inline:0}
+  }
+  @container (max-width:108px){
+    .team-checks .chk-pts{display:none}
   }
 }
 

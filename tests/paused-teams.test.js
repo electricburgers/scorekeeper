@@ -102,7 +102,7 @@ describe("Paused teams (UI)", () => {
     assert.equal(rows.length, 1);
   });
 
-  it("CB comes before Bonus, labelled CB / Bonus (never NJCB), with a BON short form", () => {
+  it("CB comes before Bonus, labelled CB / Bonus (never NJCB), with BON and B short forms", () => {
     evalIn(window, "gameState = freshState(); renderAll();");
     window.addTeam();
     const labels = [...window.document.querySelectorAll(".team-checks .check-label")];
@@ -111,8 +111,12 @@ describe("Paused teams (UI)", () => {
     assert.ok(labels[1].classList.contains("item-check"));
     assert.match(labels[0].textContent, /CB\s*\+3/);
     assert.doesNotMatch(labels[0].textContent, /NJCB/);
-    assert.match(labels[1].textContent, /Bonus(BON)?\s*\+5/);
-    assert.ok(labels[1].querySelector(".lbl-short").textContent.includes("BON"));
+    assert.match(labels[1].textContent, /Bonus(BONB)?\s*\+5/);
+    assert.equal(labels[1].querySelector(".lbl-short").textContent, "BON");
+    assert.equal(labels[1].querySelector(".lbl-min").textContent, "B");
+    // The short forms are hidden from screen readers, so the box carries the full name.
+    assert.equal(labels[0].querySelector("input").getAttribute("aria-label"), "CB +3");
+    assert.equal(labels[1].querySelector("input").getAttribute("aria-label"), "Bonus +5");
   });
 });
 
