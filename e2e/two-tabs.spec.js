@@ -73,6 +73,8 @@ test("carrying on without answering backs up the other tab's scores before writi
   await b.evaluate(() => {
     for (const t of [0, 1]) cycleW(0, 0, t, 3);
   });
+  // Storage reaches the other tab a few ms late; until then A would back up B's copy from before the scores.
+  await a.waitForFunction(() => window.scoredTeamCount(JSON.parse(localStorage.getItem(STORAGE_KEY))) === 2);
   await addTeam(a, "FromA");
   const kept = await a.evaluate(() => loadBackups().filter((x) => x.why === "tab").map((x) => JSON.parse(x.state).teams.map((t) => t.name)));
   expect(kept[0]).toContain("FromB");
