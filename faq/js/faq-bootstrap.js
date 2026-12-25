@@ -9,23 +9,17 @@
   var PREFS_KEY = "trivRev6_prefs";
   var FONT_SIZES = SHARED_FONT_SIZES,
     DEFAULT_SI = SHARED_DEFAULT_SIZE_INDEX;
-  var theme = "dark",
+  var theme,
     sizeIndex = DEFAULT_SI;
   try {
     var raw = window.localStorage.getItem(PREFS_KEY);
     if (raw) {
       var p = JSON.parse(raw);
-      if (["dark", "light"].includes(p.theme)) theme = p.theme;
-      // "hc-light"/"hc-dark" ("hc" for high contrast, dropped once that stopped being a
-      // separate, optional theme) are what a real returning visitor's stored prefs actually
-      // hold as of that rename — recognized here too so their real Light/Dark choice survives
-      // it instead of silently defaulting dark (this var's own initial value above) the first
-      // time the renamed build loads. "light"/"bw" predate that, same reason, one rename back.
-      else if (["light", "bw", "hc-light"].includes(p.theme)) theme = "light";
+      theme = p.theme;
       if (p.sizeIndex != null) sizeIndex = p.sizeIndex;
     }
   } catch (e) {}
-  document.documentElement.setAttribute("data-theme", theme);
+  sharedApplyTheme(theme); // js/shared-ui.js: Auto, Light or Dark, as saved by the app
   var si = Math.max(0, Math.min(FONT_SIZES.length - 1, sizeIndex));
   document.documentElement.style.fontSize = FONT_SIZES[si] + "px";
 })();

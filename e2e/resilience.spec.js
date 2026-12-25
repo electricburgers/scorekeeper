@@ -61,7 +61,7 @@ test("damaged preferences fall back to defaults", async ({ page }) => {
   await page.goto("/index.html");
   await page.evaluate(() => localStorage.setItem(PREFS_KEY, "{oops"));
   await page.reload();
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light"); // Auto, on a device set to light
 });
 test("emoji, right-to-left and CJK team names survive a reload unchanged", async ({ page }) => {
   const odd = ["🍺🧠 Team", "فريق الأذكياء", "クイズ王", "O'Brien \"Q\" & <Co>"];

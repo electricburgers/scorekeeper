@@ -35,19 +35,56 @@ test("the save never ends up corrupt when both tabs write", async ({ context }) 
   expect(names).toEqual(expect.arrayContaining(["Alpha", "FromA"]));
 });
 
-// KNOWN: nothing listens for the `storage` event, so tab A's next save overwrites what tab B saved
-// and neither tab is told. Remove the mark when a tab warns or merges.
-test("an edit saved in one tab is not silently overwritten by the other tab", async ({ context }) => {
-  test.fail(true, "KNOWN: no storage-event handling, so the last tab to save wins silently");
+// Tab A has "Seed", then tab B saves over it. B resumed A's game, as a host's second window would.
+async function conflict(context) {
   const a = await context.newPage();
   await startGame(a);
   await addTeam(a, "Seed");
   const b = await context.newPage();
   await b.goto("/index.html");
+  await b.getByRole("button", { name: "Resume" }).click();
   await addTeam(b, "FromB");
+  await expect(a.locator("#otherTabBanner")).toBeVisible();
+  return { a, b };
+}
+const names = (page) => page.evaluate(() => gameState.teams.map((t) => t.name));
+
+test("a change in one tab warns the other; Use the other one takes that copy and settles both tabs", async ({ context }) => {
+  const { a, b } = await conflict(context);
+  await expect(a.locator("#otherTabText")).toContainText("another tab");
+  await expect(b.locator("#otherTabBanner")).toBeHidden();
+  await a.getByRole("button", { name: "Use the other one" }).click();
+  await expect(a.locator("#otherTabBanner")).toBeHidden();
+  expect(await names(a)).toContain("FromB");
+  await addTeam(a, "Later");
+  await expect(b.locator("#otherTabBanner")).toBeVisible();
+});
+
+test("Keep this one saves this tab's copy and warns the other tab", async ({ context }) => {
+  const { a, b } = await conflict(context);
+  await a.getByRole("button", { name: "Keep this one" }).click();
+  await expect(a.locator("#otherTabBanner")).toBeHidden();
+  expect(await storedNames(a)).not.toContain("FromB");
+  await expect(b.locator("#otherTabBanner")).toBeVisible();
+});
+
+test("carrying on without answering backs up the other tab's scores before writing over them", async ({ context }) => {
+  const { a, b } = await conflict(context);
+  await b.evaluate(() => {
+    for (const t of [0, 1]) cycleW(0, 0, t, 3);
+  });
   await addTeam(a, "FromA");
-  const kept = (await storedNames(a)).includes("FromB");
-  const toast = await a.evaluate(() => (document.getElementById("appToast") || {}).textContent || "");
-  const warned = /another (tab|window)/i.test(toast);
-  expect(kept || warned).toBe(true);
+  const kept = await a.evaluate(() => loadBackups().filter((x) => x.why === "tab").map((x) => JSON.parse(x.state).teams.map((t) => t.name)));
+  expect(kept[0]).toContain("FromB");
+  expect(await storedNames(a)).toContain("FromA");
+});
+
+test("a second tab with no game of its own is never warned", async ({ context }) => {
+  const a = await context.newPage();
+  await startGame(a);
+  const b = await context.newPage();
+  await b.goto("/index.html");
+  await addTeam(a, "FromA");
+  await b.waitForTimeout(300);
+  await expect(b.locator("#otherTabBanner")).toBeHidden();
 });

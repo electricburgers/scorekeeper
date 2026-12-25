@@ -269,7 +269,7 @@ function createTutorialSteps(ctx) {
         // notice the panel opened and move the spotlight — the listener in fill() below does.
         target: () =>
           loadPrefs().settingsOpen ? "#themeToggle" : "#settingsToggleBtn",
-        text: `${tapWordCap()} the gear icon in the top right to open Settings. Pick Light or Dark mode, whichever is easier on your eyes. ${tapWordCap()} Next when you're ready.`,
+        text: `${tapWordCap()} the gear icon in the top right to open Settings. Pick Light or Dark, whichever is easier on your eyes, or Auto to match your device. ${tapWordCap()} Next when you're ready.`,
         advance: "manual",
         fill: (ready) => {
           const gear = document.getElementById("settingsToggleBtn");
@@ -401,7 +401,7 @@ function createTutorialSteps(ctx) {
         // a team that left or never answers has to be paused (paused teams stop counting).
         target: "#qblock-0-1 .q-header",
         calloutPosition: "above",
-        text: `See the padlock on Q2? Questions open in order. Q2 stays locked until enough teams are scored on Q1. By default that means every team but three. You can change this in Settings > Advanced > Unlock Next Question. ${tapWordCap()} Next.`,
+        text: `See the padlock on Q2? Questions open in order. Q2 stays locked until enough teams are scored on Q1. By default that means every team but three. You can change this in Settings > Advanced Settings > Scoring > Unlock Next Question. ${tapWordCap()} Next.`,
         advance: "manual",
       },
       {

@@ -17,7 +17,8 @@ module.exports = defineConfig({
   webServer: {
     command: "node e2e/server.js",
     url: "http://localhost:4173/index.html",
-    reuseExistingServer: !process.env.CI,
+    // A server already running may be serving the source folder, so a built run starts its own.
+    reuseExistingServer: !process.env.CI && !process.env.E2E_BUILT,
   },
   // WebKit is the engine behind Safari and every iPhone and iPad browser. It skips @visual (no
   // WebKit baselines) and @perf (the CPU throttle is Chromium-only).

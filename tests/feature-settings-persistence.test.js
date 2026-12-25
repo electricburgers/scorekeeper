@@ -12,26 +12,28 @@ const root = (w) => w.document.documentElement;
 const text = (w, id) => w.document.getElementById(id).textContent;
 const hasClass = (w, id, c) => w.document.getElementById(id).classList.contains(c);
 
-// One row per toggle: its button, the pref it writes, the default, the labels it shows, and the
+// One row per toggle: its switch, the pref it writes, the default, and the
 // page-level effect (returns whether the feature currently looks ON; null when there is none).
 const TOGGLES = [
-  { name: "Timer Widget", id: "timerVisibleToggle", pref: "showTimer", def: true, labels: ["Shown", "Hidden"],
+  { name: "Timer Widget", id: "timerVisibleToggle", pref: "showTimer", def: true,
     effect: (w) => root(w).getAttribute("data-timer-hidden") !== "1" },
-  { name: "Timer Stepper Buttons", id: "timerSteppersToggle", pref: "showTimerSteppers", def: false, labels: ["Shown", "Hidden"],
+  { name: "Timer Stepper Buttons", id: "timerSteppersToggle", pref: "showTimerSteppers", def: false,
     effect: (w) => root(w).getAttribute("data-timer-steppers") === "1" },
-  { name: "Timer Pulse", id: "timerPulseToggle", pref: "timerPulse", def: true, labels: ["Shown", "Hidden"],
+  { name: "Timer Pulse", id: "timerPulseToggle", pref: "timerPulse", def: true,
     effect: (w) => root(w).getAttribute("data-timer-no-pulse") !== "1" },
-  { name: "Question result buttons", id: "qResultToggleBtn", pref: "qResultToggle", def: false, labels: ["On", "Off"],
+  { name: "Question result buttons", id: "qResultToggleBtn", pref: "qResultToggle", def: false,
     effect: null },
-  { name: "Keep screen awake", id: "keepAwakeBtn", pref: "keepAwake", def: true, labels: ["On", "Off"],
+  { name: "Keep screen awake", id: "keepAwakeBtn", pref: "keepAwake", def: true,
     effect: null },
-  { name: "Progress bar", id: "progressBarToggle", pref: "showProgressBar", def: undefined, labels: ["Shown", "Hidden"],
+  { name: "Progress bar", id: "progressBarToggle", pref: "showProgressBar", def: undefined,
     effect: null },
-  { name: "Adjustments", id: "adjToggle", pref: "showAdjustments", def: false, labels: ["Shown", "Hidden"],
+  { name: "Adjustments", id: "adjToggle", pref: "showAdjustments", def: false,
     effect: null },
-  { name: "Edit Locked Fields", id: "unlockEventDetailsToggle", pref: "unlockEventDetails", def: false, labels: ["Unlocked", "Locked"],
+  { name: "Edit Locked Fields", id: "unlockEventDetailsToggle", pref: "unlockEventDetails", def: false,
     effect: null },
-  { name: "Manual Drumroll Control", id: "craftManualEndToggle", pref: "craftManualEnd", def: false, labels: ["On", "Off"],
+  { name: "Sound Test Buttons", id: "craftSoundTestToggle", pref: "craftSoundTest", def: false,
+    effect: null },
+  { name: "Manual Drumroll Control", id: "craftManualEndToggle", pref: "craftManualEnd", def: false,
     effect: (w) => w.document.getElementById("drumCrossfadeRow").style.display === "" },
 ];
 
@@ -56,13 +58,17 @@ describe("Settings toggles persist", () => {
       const w = await win();
       const startOn = !!evalIn(w, `loadPrefs().${t.pref}`);
       if (t.def !== undefined) assert.equal(startOn, t.def, "default");
-      const [onLabel, offLabel] = t.labels;
+      const [onLabel, offLabel] = ["On", "Off"];
+      const checked = (x) => x.document.getElementById(t.id).getAttribute("aria-checked");
+      assert.equal(w.document.getElementById(t.id).getAttribute("role"), "switch");
+      assert.equal(checked(w), String(startOn));
       assert.equal(text(w, t.id), startOn ? onLabel : offLabel, "label matches the default");
       assert.equal(hasClass(w, t.id, "active"), startOn);
 
       tap(w, t.id);
       assert.equal(text(w, t.id), startOn ? offLabel : onLabel, "label flipped");
       assert.equal(hasClass(w, t.id, "active"), !startOn);
+      assert.equal(checked(w), String(!startOn), "screen readers hear the new state");
       assert.equal(prefOf(w, t.pref), !startOn, "pref written to storage");
       if (t.effect) assert.equal(t.effect(w), !startOn, "page effect follows the new setting");
 

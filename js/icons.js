@@ -405,8 +405,8 @@ const STATIC_ICON_TARGETS = [
   // App Preferences (Advanced Settings) and Craft Prize Eligible List's Copy/TXT — four buttons
   // that never made it into this table at all, so Icon Style's Emoji mode silently skipped them
   // while every other icon-bearing static button in Settings swapped correctly.
-  { sel: 'button[onclick="savePrefsToFile()"]', emoji: '<span class="icon-emoji">💾</span>', label: " Save" },
-  { sel: 'button[onclick="triggerLoadPrefsFile()"]', emoji: '<span class="icon-emoji">📂</span>', label: " Load" },
+  { sel: 'button[onclick="savePrefsToFile()"]', emoji: '<span class="icon-emoji">💾</span>', label: " Export settings" },
+  { sel: 'button[onclick="triggerLoadPrefsFile()"]', emoji: '<span class="icon-emoji">📂</span>', label: " Import settings" },
   { sel: 'button[onclick="copyCraftEligible(this)"]', emoji: '<span class="icon-emoji">📋</span>', label: " Copy" },
   { sel: 'button[onclick="exportCraftEligible()"]', emoji: '<span class="icon-emoji">📄</span>', label: " TXT" },
   { sel: ".settings-x-btn", emoji: '<span class="icon-emoji">✕</span>' },

@@ -6,6 +6,7 @@
     <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'none'; form-action 'self'" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Scorekeeper: AutoScore FAQ &amp; Tips</title>
+    <meta name="theme-color" content="#000000" />
     <meta name="description" content="Answers and tips for Scorekeeper: AutoScore, the live trivia night scorekeeping app." />
     <meta property="og:title" content="Scorekeeper: AutoScore FAQ &amp; Tips" />
     <meta property="og:description" content="Answers and tips for Scorekeeper: AutoScore, the live trivia night scorekeeping app." />
@@ -90,14 +91,11 @@
           <div class="settings-row">
             <span class="size-label">Theme</span>
             <div class="settings-controls">
-              <button
-                type="button"
-                class="settings-btn"
-                id="faqThemeToggle"
-                onclick="faqToggleTheme()"
-              >
-                <svg class="icon-ui icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" data-emoji="🌙"><use href="#ic-moon"></use></svg> Dark
-              </button>
+              <span class="settings-controls" id="faqThemeToggle" role="group" aria-label="Theme">
+                <button type="button" class="settings-btn" data-theme-choice="auto" aria-pressed="false" onclick="faqSetTheme('auto')" title="Match this device's light or dark setting">Auto</button>
+                <button type="button" class="settings-btn" data-theme-choice="light" aria-pressed="false" onclick="faqSetTheme('light')">Light</button>
+                <button type="button" class="settings-btn" data-theme-choice="dark" aria-pressed="false" onclick="faqSetTheme('dark')">Dark</button>
+              </span>
             </div>
           </div>
           <div class="settings-row">
@@ -270,7 +268,7 @@
             <div class="faq-shot">
               <img
             loading="lazy"
-                width="880" height="1122" decoding="async"
+                width="880" height="1454" decoding="async"
             src="screenshots/settings-panel.webp"
                 data-shot-base="settings-panel"
                 alt="Settings panel open, showing the Try Example button, Take the Tour button, and the FAQ link"
@@ -1818,16 +1816,35 @@
           </div>
         </details>
 
+        <details class="faq-item" id="q-game-changed-in-another-tab">
+          <summary>
+            <span class="faq-q-text">What does "This game was changed in another tab" mean?</span><span
+              class="faq-q-arrow"
+              >▼</span
+            >
+          </summary>
+          <div class="faq-a">
+            <p>
+              The app is open twice in this browser, and the other tab saved a
+              change. Pick <strong>Keep this one</strong> or
+              <strong>Use the other one</strong>, then close the tab you don't
+              need. Once two teams have scores, the copy you don't pick is kept
+              in Settings → <strong>Backups</strong>.
+            </p>
+          </div>
+        </details>
+
         <details class="faq-item" id="q-whats-the-difference-between-this-and-app-preferences">
           <summary>
-            <span class="faq-q-text">What's the difference between this and "App Preferences" Save/Load
+            <span class="faq-q-text">What's the difference between this and "App Preferences"
             in Settings?</span><span class="faq-q-arrow">▼</span>
           </summary>
           <div class="faq-a">
             <p>
               The toolbar's Save/Load holds your <strong>game</strong> (teams and
               scores). <strong>App Preferences</strong> in Settings holds only
-              your display settings, like theme and text size.
+              your display settings, like theme and text size: Export settings makes
+              the file, Import settings reads it back.
             </p>
           </div>
         </details>
@@ -2074,7 +2091,7 @@
         <div class="faq-shot">
           <img
             loading="lazy"
-            width="880" height="1122" decoding="async"
+            width="880" height="1454" decoding="async"
             src="screenshots/settings-panel.webp"
             data-shot-base="settings-panel"
             alt="Settings panel open, showing Game Mode, Theme, Font size, Color Vision, Import info from prev. games, Sample Data, Backups, Help, App Preferences, and the Advanced Settings toggle"
@@ -2088,15 +2105,14 @@
           </summary>
           <div class="faq-a">
             <ul>
-              <li><strong>Theme</strong> — Dark or Light. See
+              <li><strong>Theme</strong> — Auto, Light or Dark. See
                 <a href="#appearance">Light Mode &amp; Dark Mode</a>.</li>
+              <li><strong>Color Vision</strong> — colors for red-green or blue-yellow color blindness.</li>
               <li><strong>Font size</strong> — A−/A/A+ text size.</li>
-              <li><strong>Icon Style</strong> — Pictograph or Emoji icons.</li>
               <li><strong>Game Mode</strong> — Regular Trivia, Theme Night, Name That Tune or Revolution Rivals. Changing it clears the board after a warning.</li>
-              <li><strong>Question Timer</strong> — the starting time for the countdown.</li>
               <li><strong>Sample Data</strong> — <svg class="icon-ui icon-tinted icon-flask" viewBox="0 0 24 24" aria-hidden="true" focusable="false" data-emoji="🧪"><use href="#ic-flask"></use></svg> Try Example and <svg class="icon-ui icon-tinted icon-hand" viewBox="0 0 24 24" aria-hidden="true" focusable="false" data-emoji="👋"><use href="#ic-hand"></use></svg> Take the Tour.</li>
               <li><strong>Help</strong> — the <svg class="icon-ui" viewBox="0 0 24 24" aria-hidden="true" focusable="false" data-emoji="❓"><use href="#ic-help"></use></svg> link to this FAQ.</li>
-              <li><strong>App Preferences</strong> — <svg class="icon-ui icon-tinted icon-save" viewBox="0 0 24 24" aria-hidden="true" focusable="false" data-emoji="💾"><use href="#ic-save"></use></svg> Save / <svg class="icon-ui icon-tinted icon-load" viewBox="0 0 24 24" aria-hidden="true" focusable="false" data-emoji="📂"><use href="#ic-load"></use></svg> Load your display settings.</li>
+              <li><strong>App Preferences</strong> — <svg class="icon-ui icon-tinted icon-save" viewBox="0 0 24 24" aria-hidden="true" focusable="false" data-emoji="💾"><use href="#ic-save"></use></svg> Export settings / <svg class="icon-ui icon-tinted icon-load" viewBox="0 0 24 24" aria-hidden="true" focusable="false" data-emoji="📂"><use href="#ic-load"></use></svg> Import settings: a file of your display settings.</li>
               <li><strong>Advanced Settings</strong> — optional extras. See <a href="#tips">Tips &amp; Tricks</a>.</li>
             </ul>
           </div>
@@ -2110,7 +2126,7 @@
           <div class="faq-a">
             <p>
               Main Settings are the ones most hosts use. Advanced Settings
-              (collapsed at the bottom) are optional extras. See
+              (folded at the bottom) are optional extras in groups: tap a group to open it. See
               <a href="#tips">Tips &amp; Tricks</a>.
             </p>
           </div>
@@ -2121,7 +2137,7 @@
       <section class="faq-section" id="appearance">
         <h2 class="faq-section-title">Light Mode &amp; Dark Mode</h2>
         <p class="faq-section-sub">
-          Settings → <strong>Theme</strong> toggles between the two themes.
+          Settings → <strong>Theme</strong>: Auto, Light or Dark.
         </p>
 
         <div class="faq-shot-pair">
@@ -2133,7 +2149,7 @@
               alt="Scorekeeper: AutoScore in Dark theme"
               onerror="faqShotFallback(this,'Dark theme — Dark in Settings')"
             />
-            <div class="faq-shot-caption">Dark (default)</div>
+            <div class="faq-shot-caption">Dark</div>
           </div>
           <div class="faq-shot">
             <img
@@ -2153,9 +2169,9 @@
           </summary>
           <div class="faq-a">
             <p>
-              Open <strong>Settings</strong> (<svg class="icon-ui" viewBox="0 0 24 24" aria-hidden="true" focusable="false" data-emoji="⚙️"><use href="#ic-gear"></use></svg> top right) and tap the
-              <strong>Theme</strong> button to flip between
-              <strong><svg class="icon-ui" viewBox="0 0 24 24" aria-hidden="true" focusable="false" data-emoji="🌙"><use href="#ic-moon"></use></svg> Dark</strong> and <strong><svg class="icon-ui" viewBox="0 0 24 24" aria-hidden="true" focusable="false" data-emoji="☀️"><use href="#ic-sun"></use></svg> Light</strong>. The app remembers your choice.
+              Open <strong>Settings</strong> (<svg class="icon-ui" viewBox="0 0 24 24" aria-hidden="true" focusable="false" data-emoji="⚙️"><use href="#ic-gear"></use></svg> top right) and pick a
+              <strong>Theme</strong>. <strong>Auto</strong> matches your phone or computer, and changes when it does.
+              <strong><svg class="icon-ui" viewBox="0 0 24 24" aria-hidden="true" focusable="false" data-emoji="☀️"><use href="#ic-sun"></use></svg> Light</strong> and <strong><svg class="icon-ui" viewBox="0 0 24 24" aria-hidden="true" focusable="false" data-emoji="🌙"><use href="#ic-moon"></use></svg> Dark</strong> stay put. The app remembers your choice.
             </p>
           </div>
         </details>
@@ -2172,10 +2188,10 @@
         <div class="faq-shot">
           <img
             loading="lazy"
-            width="816" height="4635" decoding="async"
+            width="812" height="2850" decoding="async"
             src="screenshots/advanced-settings.webp"
             data-shot-base="advanced-settings"
-            alt="Advanced Settings expanded, with Display, Scoring, Timer, Craft Prize and Tools groups"
+            alt="Advanced Settings with its Tools, Display, Scoring, Timer and Craft Prize groups open"
             onerror="faqShotFallback(this,'Advanced Settings expanded — the full list of power-user controls')"
           />
         </div>
@@ -2189,7 +2205,7 @@
           </summary>
           <div class="faq-a">
             <p>
-              Saves or loads only your display settings (theme, text size and
+              Exports or imports only your display settings (theme, text size and
               so on), not the game. It's handy for setting up a new
               phone or tablet. See
               <a href="#manual-save-load">Manual Save &amp; Load</a>.
@@ -2380,7 +2396,7 @@
             <div class="faq-shot">
               <img
             loading="lazy"
-                width="812" height="398" decoding="async"
+                width="812" height="334" decoding="async"
             src="screenshots/unlock-next-question.webp"
                 data-shot-base="unlock-next-question"
                 alt="Advanced Settings, Scoring group, with Unlock Next Question set to All but 3 between Crowd-Wisdom Percentage and Edit Locked Fields"

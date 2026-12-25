@@ -17,7 +17,6 @@ developed with AI assistance.
 | `css/styles.css` | The shared Scorekeeper design system (colors, fonts, buttons, the settings panel, etc.), copied over from the main app so this page always matches its live theme/text-size settings instead of drifting into its own look. |
 | `css/faq.css` | Page-specific layout: header, search/TOC toolbar, accordion items, screenshot cards, lightbox, footer. |
 | `css/fonts.css` | `@font-face` declarations for the self-hosted fonts below — no Google Fonts CDN request at runtime. |
-| `fonts/` | The two font files themselves (`inter-var.woff2`, `space-grotesk-var.woff2`) — variable fonts, one file per family covers every weight this page uses. |
 | `js/faq-bootstrap.js` | A tiny blocking script that applies the saved theme/text-size *before* first paint, so the page never flashes the wrong look. |
 | `js/faq.js` | Page behavior: search/filter, expand/collapse, the screenshot lightbox, the version label, the optional light-mode screenshot swap, and the Settings panel (Theme + Text Size + Icon Style). |
 | `screenshots/` | Screenshots referenced by the FAQ. See [screenshots/README.md](screenshots/README.md) for the full shot list, capture instructions, and the optional light/dark naming convention. |
@@ -50,7 +49,7 @@ saturated "text-safe" token (`--txt-*`) so text sitting on a card independently 
 WCAG AA/AAA contrast in both themes.
 
 Fonts (Inter for body text, Space Grotesk for headings/logo/numbers) are self-hosted from
-`fonts/` via `css/fonts.css` — no request to Google Fonts or any other third party at
+the app's own `../fonts/` via `css/fonts.css` — no request to Google Fonts or any other third party at
 runtime. Each family ships as a single variable-weight `.woff2` file covering every
 weight this page uses, so it's still just two font downloads total despite five
 `@font-face` declarations.

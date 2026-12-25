@@ -33,6 +33,34 @@ const SHARED_FONT_SIZES = [
 ];
 const SHARED_DEFAULT_SIZE_INDEX = 3;
 
+// ---- Theme: Auto / Light / Dark, the same saved choice on both pages ----
+// A saved value to one of the three choices. Nothing saved means Auto. "hc-light", "bw" and
+// "hc-dark" are names older builds saved; anything else unknown is Dark.
+function sharedThemeChoice(saved) {
+  if (saved == null || saved === "auto") return "auto";
+  return ["light", "bw", "hc-light"].includes(saved) ? "light" : "dark";
+}
+// The browser's bar matches the page header: --bg-primary of each theme (css/styles.css).
+const SHARED_THEME_BAR = { dark: "#000000", light: "#f2f2f2" };
+const sharedLightQuery = window.matchMedia?.("(prefers-color-scheme: light)");
+// Puts a choice on the page and returns the theme it came out as ("dark" or "light").
+function sharedApplyTheme(saved) {
+  const choice = sharedThemeChoice(saved);
+  const theme = choice === "auto" ? (sharedLightQuery?.matches ? "light" : "dark") : choice;
+  document.documentElement.setAttribute("data-theme", theme);
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", SHARED_THEME_BAR[theme]);
+  return theme;
+}
+// Marks the chosen button in an Auto / Light / Dark row.
+function sharedSyncThemeButtons(rowId, saved) {
+  const choice = sharedThemeChoice(saved);
+  document.querySelectorAll("#" + rowId + " [data-theme-choice]").forEach((b) => {
+    const on = b.dataset.themeChoice === choice;
+    b.classList.toggle("active", on);
+    b.setAttribute("aria-pressed", String(on));
+  });
+}
+
 // There's only ever one .cv-select-menu on either page, and it re-parents to <body> while open
 // (see sharedToggleCvMenu below) — so a lookup scoped to the widget's own root id would find
 // nothing once it's open. Everything here goes through this instead, same as each page's own

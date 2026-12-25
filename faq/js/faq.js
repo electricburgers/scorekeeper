@@ -4,19 +4,9 @@
 // #versionLabel element. Here the same string feeds two spots — the page footer and the
 // Settings panel's settings-meta row — so bumping a release only means editing these two
 // constants instead of hunting down every place the version text is written out by hand.
-const FAQ_VERSION = "v1.123";
-const FAQ_VERSION_DATE = "7 Dec 2026";
+const FAQ_VERSION = "v1.124";
+const FAQ_VERSION_DATE = "24 Dec 2026";
 
-// Same Lucide sun/moon geometry as the main app's THEME_ICON_SUN/MOON (js/app.js), tagged
-// data-emoji so Icon Style (see faqApplyIconStyle further down) can swap this page's Theme
-// button between the two the same way it swaps everything else. The icon-sun/icon-moon classes
-// (not just icon-ui) are load-bearing, not decorative: css/styles.css's #faqThemeToggle rules
-// are what paint these in the app's own gold-ray/cyan-disc colors instead of a flat
-// currentColor — without the class, this rendered as a plain uncoloured icon-ui.
-const FAQ_THEME_SUN_SVG =
-  '<svg class="icon-ui icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false" data-emoji="☀️"><circle cx="12" cy="12" r="5"></circle><g stroke-width="2" stroke-linecap="round"><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></g></svg>';
-const FAQ_THEME_MOON_SVG =
-  '<svg class="icon-ui icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" data-emoji="🌙"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
 (function () {
   var text = "FAQ " + FAQ_VERSION + " (" + FAQ_VERSION_DATE + ")";
   ["faqVersionLabel", "faqSettingsVersionLabel"].forEach(function (id) {
@@ -327,27 +317,8 @@ function faqToggleIconStyle() {
 
 function faqApplyDisplayPrefs() {
   const p = faqLoadPrefs();
-  // Same "hc-light"/"hc-dark" legacy recognition as faq-bootstrap.js's own copy of this check
-  // (see its comment) — this one runs again after that pre-paint pass, off the same raw,
-  // still-unmigrated stored value, so it needs the same fallback or a real returning visitor's
-  // Light preference would flip to Dark right back on this second read.
-  const theme = ["dark", "light"].includes(p.theme)
-    ? p.theme
-    : ["light", "bw", "hc-light"].includes(p.theme)
-      ? "light"
-      : "dark";
-  document.documentElement.setAttribute("data-theme", theme);
-  const tb = document.getElementById("faqThemeToggle");
-  // Same drawn-pictograph/emoji pair Icon Style swaps everywhere else on this page (data-emoji
-  // tag + faqApplyIconStyle below, which runs right after this and converts it if the saved
-  // style is "emoji") — this button used to be hardcoded plain-text emoji, the one pictograph on
-  // the page Icon Style couldn't reach. 🌙 (crescent), not 🌑 (new moon, a plain dark circle with
-  // no crescent shape at all) — matches the main app's own THEME_ICON_MOON_EMOJI.
-  if (tb)
-    tb.innerHTML =
-      theme === "light"
-        ? FAQ_THEME_SUN_SVG + " Light"
-        : FAQ_THEME_MOON_SVG + " Dark";
+  sharedApplyTheme(p.theme);
+  sharedSyncThemeButtons("faqThemeToggle", p.theme);
   faqApplyIconStyle(p.iconStyle === "emoji" ? "emoji" : "pictograph");
   const si = Math.max(
     0,
@@ -369,22 +340,18 @@ function faqAdjustFontSize(d) {
   faqSavePrefs(p);
   faqApplyDisplayPrefs();
 }
-// Manual override for the Theme row: same "read current data-theme, flip it" toggle as the
-// main app's toggleTheme() (js/app.js), not a re-derive from stored prefs — the bootstrap
-// script (js/faq-bootstrap.js) already resolved a missing/invalid stored theme down to
-// "dark" before first paint, so the live attribute is always the correct starting point.
 function faqSetTheme(t) {
-  if (!["dark", "light"].includes(t)) t = "dark";
   const p = faqLoadPrefs();
-  p.theme = t;
+  p.theme = sharedThemeChoice(t);
   faqSavePrefs(p);
   faqApplyDisplayPrefs();
   faqApplyThemedShots();
 }
-function faqToggleTheme() {
-  const current = document.documentElement.getAttribute("data-theme");
-  faqSetTheme(current === "light" ? "dark" : "light");
-}
+// Auto follows the device while the page is open.
+sharedLightQuery?.addEventListener?.("change", () => {
+  faqApplyDisplayPrefs();
+  faqApplyThemedShots();
+});
 function faqToggleSettings() {
   const panel = document.getElementById("faqSettingsPanel");
   const btn = document.getElementById("faqSettingsToggleBtn");

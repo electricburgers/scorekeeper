@@ -14,7 +14,8 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npx playwright install --with-deps chromium webkit
-      - run: npm run test:e2e
+      # Runs on the built site, so what is tested is what gets published.
+      - run: npm run test:e2e:built
       - if: failure()
         uses: actions/upload-artifact@v7
         with: { name: playwright-results, path: test-results/ }
@@ -36,8 +37,11 @@ jobs:
     environment: { name: github-pages, url: "${{ steps.d.outputs.page_url || steps.d1.outputs.page_url }}" }
     steps:
       - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
       - uses: actions/configure-pages@v6
-      # Publishes only the site itself, with CSS comments stripped (scripts/build-site.js).
+      # Publishes only the site itself, with CSS and JS comments stripped (scripts/build-site.js).
       - run: node scripts/build-site.js _site
       # Named per attempt: re-running a run keeps the earlier attempt's artifact, and two artifacts
       # called github-pages make deploy-pages fail. Still prefer "Re-run failed jobs".

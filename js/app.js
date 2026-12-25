@@ -79,8 +79,8 @@ const FIELD_MAX = {
   locale: 35,
 };
 const LOCK_BADGE_SVG = '<svg class="icon-ui" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="16" height="11" x="4" y="11" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
-const APP_VERSION = "v23.166"; // #Version Number — bump this manually when you release a new build
-const APP_VERSION_DATE = "Dec 22, 2026 7:05 PM"; // #Version Date — bump alongside APP_VERSION so folks can spot a stale build
+const APP_VERSION = "v23.167"; // #Version Number — bump this manually when you release a new build
+const APP_VERSION_DATE = "Dec 24, 2026 7:41 PM"; // #Version Date — bump alongside APP_VERSION so folks can spot a stale build
 // version.json (repo root) mirrors these two — see checkForUpdate() below for why, and bump it
 // in the same commit as these two or the update-available check starts lying: it'd either miss
 // a real new release (version.json still saying the old version) or nag a host running the
@@ -137,7 +137,7 @@ let prefsCache = null,
 
 (function () {
   const p = loadPrefs();
-  document.documentElement.setAttribute("data-theme", p.theme);
+  sharedApplyTheme(p.theme);
   if (p.cbMode)
     document.documentElement.setAttribute("data-cb", String(p.cbMode));
   if (p.density && p.density !== "normal")
@@ -683,6 +683,7 @@ function syncLayoutTop() {
     document.querySelector(".header"),
     document.getElementById("resumeBanner"),
     document.getElementById("updateBanner"),
+    document.getElementById("otherTabBanner"),
   ]) {
     if (el) ro.observe(el);
   }
@@ -740,7 +741,10 @@ function dismissResumeBanner() {
 }
 function resumeSession() {
   const s = loadSaved();
-  if (s) gameState = migrateState(s);
+  if (s) {
+    gameState = migrateState(s);
+    lastOwnSave = TRStore.getItem(STORAGE_KEY);
+  }
   document.getElementById("resumeBanner").classList.remove("show");
   renderAll();
 }

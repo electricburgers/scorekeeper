@@ -432,7 +432,7 @@ button,[role="button"]{touch-action:manipulation}
 .logo-sub span{color:var(--accent-cyan)}
 .toolbar{display:flex;gap:6px;align-items:center;flex-wrap:nowrap}
 .toolbar>button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4em;font-family:var(--font-body);font-size:max(12px,.78rem);font-weight:600;padding:5px 10px;border:1px solid var(--border-control);border-radius:var(--radius);background:var(--bg-card);color:var(--text-primary);cursor:pointer;transition:var(--transition);white-space:nowrap}
-@media (hover:hover) and (pointer:fine){.toolbar>button:hover,.btn:hover{background:var(--bg-hover);border-color:var(--border-light)}}
+@media (hover:hover) and (pointer:fine){.toolbar>button:not(.active):hover,.btn:hover{background:var(--bg-hover);border-color:var(--border-light)}}
 .btn-accent{background:var(--accent-cyan-solid)!important;color:var(--on-accent-cyan)!important;border-color:var(--accent-cyan-solid)!important;font-weight:700!important}
 .btn-accent:hover{filter:brightness(.92)}
 .btn-danger{border-color:var(--accent-red)!important;color:var(--txt-red)!important}
@@ -595,36 +595,17 @@ button,[role="button"]{touch-action:manipulation}
 /* v23.146: Import... and Restore... get a soft accent-tinted fill so they read as buttons in every theme and colour-blind palette (the accent var changes per palette). */
 .settings-btn-tinted{background:color-mix(in srgb,var(--accent-cyan-solid) 18%,var(--bg-card));border-color:var(--accent-cyan-solid)}
 .settings-btn-tinted:hover{background:color-mix(in srgb,var(--accent-cyan-solid) 30%,var(--bg-card))}
-/* Theme toggle's sun/moon (THEME_ICON_SUN/THEME_ICON_MOON, app.js) — see the const comment there
-   for why these replaced the old ☀️/🌑 emoji. --badge-gold-fg/--txt-cyan are this app's existing
-   "AAA(7:1) text-safe on neutral surfaces" token pair, and --bg-card (this button's own
-   background) is exactly that surface, so reusing them needs no new contrast check — and both
-   already carry their own [data-cb] swap, so the icon follows Settings > Color Vision for free.
-   #faqThemeToggle (FAQ_THEME_SUN_SVG/FAQ_THEME_MOON_SVG, faq/js/faq.js) is the FAQ page's own
-   copy of this exact button — same geometry (the ic-sun/ic-moon <symbol> defs in faq/index.html
-   are byte-identical to these paths), so it gets the identical styling here rather than
-   rendering as a plain uncoloured icon-ui the way it did before this rule covered it too. */
-#themeToggle,#faqThemeToggle{display:inline-flex;align-items:center;gap:4px}
-/* .8em, not 1em+: unlike a Unicode glyph, this SVG has no built-in internal padding baked into
-   its own bounding box, so it needs to render visibly SMALLER than the em square to end up the
-   same on-page size the old 🌑/☀️ emoji was. */
-#themeToggle svg,#faqThemeToggle svg{width:.8em;height:.8em;flex-shrink:0}
-#themeToggle svg circle,#themeToggle svg path,#faqThemeToggle svg circle,#faqThemeToggle svg path{fill:currentColor}
-#themeToggle svg line,#faqThemeToggle svg line{stroke:currentColor}
-/* The sun is the one icon here painted from two tokens rather than one inherited colour:
-   --sun-ray drives currentColor, so the eight rays (stroked <line>s) and the ring around
-   the disc both take it, and --sun-disc fills the disc inside that ring. The ring is what
-   makes the vivid fill usable — a #ffc400 circle alone on a white card is a 1.6:1 smudge,
-   and at the .8em this renders it would read as a blank gap between the rays.
-   stroke-width is set here rather than on the <circle> in app.js because the ring is a
-   presentational choice this rule is making; 2 matches the <g stroke-width="2"> the rays
-   are drawn with, so the ring and the rays are one continuous weight. The circle's own r=5
-   is unchanged — the stroke straddles it, so the disc reads slightly larger against the
-   rays than it did as a flat fill, which is the right direction for a sun. */
-#themeToggle .icon-sun,#faqThemeToggle .icon-sun{color:var(--sun-ray)}
-#themeToggle .icon-sun circle,#faqThemeToggle .icon-sun circle{fill:var(--sun-disc);stroke:var(--sun-ray);stroke-width:2}
-#themeToggle .icon-moon,#faqThemeToggle .icon-moon{color:var(--txt-cyan)}
-/* Settings > Theme: the sun/moon beside the button, the same 2rem square as the Game Mode pictograph. */
+/* On/Off switch: the word, then a track with a knob, all drawn on the one button. */
+.settings-switch{display:inline-flex;align-items:center;gap:8px;position:relative;padding:4px 2px;border:0;border-radius:var(--radius);background:none;color:var(--text-primary);font-family:var(--font-body);font-size:max(12px,.8rem);font-weight:700;cursor:pointer}
+.settings-switch::before{content:"";order:1;box-sizing:border-box;width:2.8rem;height:1.6rem;border:2px solid var(--border-control);border-radius:1rem;background:var(--bg-input);transition:var(--transition)}
+.settings-switch::after{content:"";position:absolute;right:calc(2px + 1.5rem);top:50%;box-sizing:border-box;width:1rem;height:1rem;margin-top:-.5rem;border:.5rem solid var(--text-secondary);border-radius:50%;background:var(--text-secondary);transition:var(--transition)}
+.settings-switch.active::before{background:var(--accent-cyan-solid);border-color:var(--accent-cyan-solid)}
+.settings-switch.active::after{right:calc(2px + .3rem);border-color:var(--on-accent-cyan);background:var(--on-accent-cyan)}
+.settings-switch:focus-visible{outline:2px solid var(--accent-cyan-solid);outline-offset:2px}
+@media (hover:hover) and (pointer:fine){.settings-switch:hover::before{box-shadow:0 0 0 2px var(--hover-ring)}}
+@media (pointer:coarse),(max-width:1024px){.settings-switch{min-height:44px}}
+/* Settings > Theme: the sun/moon beside the buttons, the same 2rem square as the Game Mode pictograph.
+   The sun has two colours: --sun-ray for the rays and ring, --sun-disc inside the ring. */
 #themeIcon{display:flex;flex-shrink:0;margin-right:4px}
 #themeIcon:empty{display:none}
 #themeIcon .icon-sun,#themeIcon .icon-moon{width:2rem;height:2rem;flex-shrink:0}
@@ -2096,12 +2077,7 @@ input.at-limit,textarea.at-limit{border-color:var(--accent-orange);box-shadow:0 
 .q-badge.q-beer{background:color-mix(in srgb,var(--accent-gold) 13%,transparent);color:var(--badge-gold-fg)}
 
 /* BEER ROUND banner */
-.beer-banner{display:flex;align-items:center;gap:8px;padding:6px 10px 8px;background:color-mix(in srgb,var(--accent-gold) 7%,transparent);border-bottom:1px solid color-mix(in srgb,var(--accent-gold) 20%,transparent)}
 @keyframes beerPop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
-.beer-banner-icon{font-size:1.3rem;animation:beerWobble 1.2s ease-in-out infinite alternate}
-@keyframes beerWobble{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
-.beer-banner-text{font-family:var(--font-display);font-size:max(12px,.78rem);font-weight:700;color:var(--badge-gold-fg);text-transform:uppercase;letter-spacing:1.5px}
-.beer-banner-sub{font-size:max(12px,.68rem);color:var(--text-muted);font-weight:400;text-transform:none;letter-spacing:0;display:block;margin-top:1px}
 
 .q-body{padding:0 10px 8px}
 
@@ -2333,9 +2309,6 @@ input.at-limit,textarea.at-limit{border-color:var(--accent-orange);box-shadow:0 
 .stepper button:first-child{border-radius:6px 0 0 6px}
 .stepper button:last-child{border-radius:0 6px 6px 0}
 .stepper button:hover{background:var(--bg-hover);color:var(--text-primary)}
-.stepper-val{width:2.2rem;height:1.9rem;display:flex;align-items:center;justify-content:center;background:var(--bg-card);border-top:1px solid var(--border-light);border-bottom:1px solid var(--border-light);font-family:var(--font-display);font-weight:700;font-size:1rem}
-.sw-val{width:2.8rem;height:1.9rem;display:flex;align-items:center;justify-content:center;background:var(--bg-card);border-top:1px solid var(--border-light);border-bottom:1px solid var(--border-light);font-family:var(--font-display);font-weight:700;font-size:1rem;color:var(--text-primary)}
-.sw-val.unset{color:var(--text-muted);font-size:max(12px,.85rem)}
 /* Same fixed-width reasoning as .ta-pts above — see that comment. */
 .ta-pts,.bonus-pts{font-family:var(--font-display);font-size:1.18rem;font-weight:800;width:3.7rem;text-align:center;flex-shrink:0;padding:6px 10px;border-radius:8px;line-height:1.05;letter-spacing:.3px}
 .q-stat-correct,.pts-pos,.bonus-pts.pts-pos{color:var(--pts-pos-fg);background:var(--pts-pos-bg);border:1px solid var(--pts-pos-border)}
@@ -2354,8 +2327,6 @@ input.at-limit,textarea.at-limit{border-color:var(--accent-orange);box-shadow:0 
    text-align:center all along — left-aligned, the section read as two rows that had
    nothing to do with each other. Applies at every width: the same reasoning holds once
    the three wrap onto separate lines on a phone. */
-.export-group-title{margin:12px 0 0;text-align:center;font-family:var(--font-display);font-size:max(12px,.8rem);font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--text-muted)}
-.export-group-title+.export-bar{padding-top:6px}
 .winner-copy{display:flex;flex-direction:column;gap:6px;max-width:22rem;margin:0 auto 8px}
 .wc-btn{display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:8px 10px}
 .wc-label{font-family:var(--font-display);font-weight:800;font-size:max(12px,.75rem);text-transform:uppercase;letter-spacing:.3px;color:var(--accent-gold);min-width:4.6rem}
@@ -2368,7 +2339,6 @@ input.at-limit,textarea.at-limit{border-color:var(--accent-orange);box-shadow:0 
 .wc-copy-done,.wc-copied .wc-copy-idle{opacity:0}
 .wc-copied .wc-copy-done{opacity:1}
 .wc-copy.wc-copied{background:var(--correct-badge-bg);color:var(--correct-badge-fg);border-color:var(--correct-badge-bg)}
-.export-bar{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;padding:10px 0}
 /* XLSX / PDF export as square, icon-forward buttons — a big glyph stacked over a small label is
    a far bigger tap target on a phone (and click target on desktop) than a .78rem icon beside a
    short word. Reused verbatim by the Craft Prize sound-test bar (.cp-test-bar). font-size here
@@ -2379,26 +2349,13 @@ input.at-limit,textarea.at-limit{border-color:var(--accent-orange);box-shadow:0 
 /* JD Form is a square icon-forward button like XLSX/PDF now — the big Guy Fawkes mask
    stacked over a "JD Upload / Form" label. Wider than the 4.6rem XLSX/PDF squares because its
    label is longer, and its label line-height opens up for the wrap. */
-.export-bar .export-sq{font-size:3.2rem;gap:0;padding:2px 4px 3px;line-height:1;width:auto;height:auto;min-width:4.6rem}
-.export-bar .export-sq:not(.jd-upload-btn){font-size:2.5rem}
 .export-sq.jd-upload-btn .export-sq-label{letter-spacing:.3px}
 /* Phones and iPad portrait: each group (Download Scoresheet, Submit Results) is a row of two squares under its own heading. */
-@media(max-width:600px),(pointer:coarse) and (orientation:portrait) and (max-width:1100px){
-.export-bar{display:grid;grid-template-columns:repeat(2,clamp(5.5rem,28vw,6rem));justify-content:center;gap:12px 16px}
-.export-bar .export-sq{width:100%;min-width:0;height:auto;aspect-ratio:1/1;justify-content:center;font-size:clamp(2.6rem,11vw,3rem)}
-.export-bar .export-sq:not(.jd-upload-btn){font-size:clamp(2.6rem,11vw,3rem)}
-.export-bar .export-sq .export-sq-label{font-size:max(12px,.9rem);font-weight:800}
-.export-bar .jd-upload-btn .icon-fawkes{width:1.2em;height:1.2em}
-.export-bar .photo-upload-btn .export-sq-label,.export-bar .jd-upload-btn .export-sq-label{white-space:normal;text-align:center;line-height:1.05}
-.export-bar .jd-upload-btn .export-sq-label{font-size:max(12px,.78rem);letter-spacing:0;margin-top:-.1rem}
-}
 .export-prompt{display:none;background:var(--bg-card-alt);border:1px solid var(--accent-gold);border-radius:var(--radius);padding:10px;margin-top:8px}
 .export-prompt.show{display:block}
 .export-prompt-btns{display:flex;gap:16px;margin-top:10px}
 .export-prompt-btns .btn{flex:1;min-height:44px;font-size:1rem}
 .export-prompt-btns .btn.export-prompt-no{background:transparent;border:2px solid var(--accent-red);color:var(--txt-red);font-weight:700}
-.export-photo-hint{font-size:max(12px,.78rem);margin:0 0 8px}
-.export-photo-hint a{color:var(--accent-gold);text-decoration:underline}
 .export-prompt p{margin-bottom:6px;color:var(--badge-gold-fg);font-weight:600;font-size:max(12px,.85rem)}
 #fileLoadInput,#prefsLoadInput,#importLoadInput{display:none}
 
@@ -2464,12 +2421,7 @@ input.at-limit,textarea.at-limit{border-color:var(--accent-orange);box-shadow:0 
 .sw-select:focus{background:var(--bg-hover);outline:2px solid var(--accent-cyan-solid);outline-offset:1px}
 
 /* BONUS submitted / zero-correct state (R1 & R3) */
-.stepper-val.unset{color:var(--text-muted);font-size:max(12px,.85rem)}
 .bonus-pts.submitted-zero{color:var(--pts-neg-fg);background:var(--pts-neg-bg);border:1px solid var(--pts-neg-border);font-size:1.05rem;font-weight:800}
-.bonus-zero{font-family:var(--font-display);font-size:max(12px,.72rem);font-weight:700;padding:0 8px;height:1.9rem;border:1px solid var(--accent-green);border-radius:6px;background:color-mix(in srgb,var(--accent-green) 8%,transparent);color:var(--badge-green-fg);cursor:pointer;transition:var(--transition);white-space:nowrap;flex-shrink:0;touch-action:manipulation}
-.bonus-zero:hover{background:color-mix(in srgb,var(--accent-green) 18%,transparent)}
-.bonus-clear{width:1.9rem;height:1.9rem;border:1px solid var(--border-control);border-radius:6px;background:var(--bg-input);color:var(--text-muted);cursor:pointer;font-size:max(12px,.95rem);display:flex;align-items:center;justify-content:center;transition:var(--transition);flex-shrink:0;touch-action:manipulation}
-@media (hover:hover) and (pointer:fine){.bonus-clear:hover{background:color-mix(in srgb,var(--accent-red) 12%,transparent);color:var(--txt-red);border-color:var(--accent-red)}}
 
 /* BONUS ONE-CLICK CHOICE (R1 & R3) — one tap sets 0-4 correct, tap again to unselect */
 .bonus-choice{display:flex;gap:.18rem;flex-shrink:0}
@@ -2575,7 +2527,6 @@ input.at-limit,textarea.at-limit{border-color:var(--accent-orange);box-shadow:0 
 .cp-field .stepper button{width:2.6rem;height:2.6rem;font-size:1.3rem}
 .cp-field .stepper input.sw-input{height:2.6rem;min-height:0;box-sizing:border-box;padding-top:0;padding-bottom:0}
 .cp-field .stepper button{min-height:0;box-sizing:border-box}
-.cp-status{font-size:max(12px,.72rem);color:var(--text-muted);margin-bottom:2px}
 .cp-excluded{margin:8px 0;padding:8px 10px;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg-input)}
 .cp-excluded-title{font-size:max(12px,.8rem);font-weight:700;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.3px;margin-bottom:4px}
 .cp-excluded-list{list-style:none;margin:0;padding:0}
@@ -2583,7 +2534,6 @@ input.at-limit,textarea.at-limit{border-color:var(--accent-orange);box-shadow:0 
 .cp-excluded-rank{font-family:var(--font-display);font-weight:800;min-width:2.2rem;color:var(--accent-gold)}
 .cp-excluded-name{font-weight:600;word-break:break-word}
 [data-theme="light"] .cp-excluded-rank{color:var(--tint-theme-2)}
-.cp-note{font-size:max(12px,.66rem);color:var(--text-muted);margin-bottom:8px;font-style:italic}
 .cp-draw-btn{width:100%}
 .cp-draw-btn:disabled{opacity:.5;cursor:not-allowed}
 .cp-intro{font-size:max(12px,.78rem);color:var(--text-secondary);margin-bottom:6px;font-style:italic}
@@ -2823,7 +2773,6 @@ html:has(.audit-overlay.show),html:has(.audit-overlay.show) body{overflow:hidden
 /* Overall correct/incorrect breakdown across the 16 regular round questions, shown right under
    Grand Total — two side-by-side stat tiles rather than one line so each count and its
    percentage stay legible at the same sizes .aud-total already uses. */
-.aud-stats{display:flex;margin-top:8px}
 .aud-stat{flex:1;min-width:70px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 8px;border-radius:var(--radius);background:var(--bg-card-alt);border:1px solid var(--border)}
 .aud-stat-correct .aud-stat-n{color:var(--badge-green-fg)}
 .aud-stat-wrong .aud-stat-n{color:var(--txt-red)}
@@ -2833,7 +2782,6 @@ html:has(.audit-overlay.show),html:has(.audit-overlay.show) body{overflow:hidden
    so the numbers read as one connected breakdown rather than a scattered row of boxes. */
 .aud-grid{display:grid;margin-top:8px;background:var(--bg-card-alt);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
 .aud-grid-2{grid-template-columns:repeat(2,1fr)}
-.aud-grid-3{grid-template-columns:repeat(3,1fr)}
 /* Mobile/narrow default: four equal columns filling the card, so the four figures sit at even
    intervals across it and each divider lands exactly on a quarter line. There's no dead space to
    worry about at this width — a phone-width audit panel is ~355px, so four equal columns come out
@@ -2902,10 +2850,8 @@ html:has(.audit-overlay.show),html:has(.audit-overlay.show) body{overflow:hidden
   .ta-pts,.bonus-pts{width:clamp(2.9rem,14cqw,3.7rem);font-size:1rem;padding:4px 6px}
 
   /* bonus steppers (sw-val / sw-input) */
-  .sw-val{width:clamp(2rem,9cqw,2.6rem);min-width:0}
   .stepper input.sw-input{width:clamp(2rem,9cqw,2.6rem);min-width:0}
   .stepper button{width:clamp(1.6rem,7cqw,1.9rem);height:clamp(1.6rem,7cqw,1.9rem)}
-  .stepper-val{width:clamp(1.8rem,8cqw,2.2rem);min-width:0}
 
   /* R2/R4 wager dropdown */
   .sw-select{width:clamp(3.4rem,15cqw,4.4rem);min-width:0;font-size:clamp(max(12px,.82rem),3.6cqw,1rem)}
@@ -2944,6 +2890,8 @@ html:has(.audit-overlay.show),html:has(.audit-overlay.show) body{overflow:hidden
   /* The Sort button drops its text label and shrinks to an icon-only square here, leaving the width
      to the badge. Its aria-label and title keep it accessible with the label hidden. */
   .btn-label{display:none}
+  .team-guess-btn .btn-label{display:inline;font-size:max(12px,.75rem)}
+  .team-guess-btn .icon-ui:not(:has(path:nth-of-type(3))){display:none}
   /* Icon is the button's whole visible content now that its label is hidden, so it gets its
      own larger font-size (not the .78rem sized for the old icon+text pairing) to actually
      read at a glance instead of looking lost in the middle of a same-sized tap target. */
@@ -3168,8 +3116,6 @@ html:has(.audit-overlay.show),html:has(.audit-overlay.show) body{overflow:hidden
 .banter-refresh:active{transform:scale(.94)}
 .banter-refresh .icon-ui{width:1.15em;height:1.15em}
 .banter-refresh .icon-emoji{transform:scale(1.15)}
-.banter-group{margin-bottom:6px}
-.banter-group:last-child{margin-bottom:0}
 
 /* thank-the-staff prompt, sits under the halftime wager — orange rule instead of the banter
    magenta so it reads as a to-do rather than another line to riff on */
@@ -3200,8 +3146,6 @@ html:has(.audit-overlay.show),html:has(.audit-overlay.show) body{overflow:hidden
 
 .settings-about{font-size:max(12px,.66rem);color:var(--text-muted)}
 .settings-about summary{cursor:pointer;font-weight:600;letter-spacing:.5px}
-.settings-about .about-older{margin-top:2px}
-.settings-about .about-older summary{font-weight:500;letter-spacing:0}
 .settings-about summary{list-style:none;gap:5px}
 .settings-about summary::-webkit-details-marker{display:none}
 .settings-about summary::before{content:"\25B8";font-size:1.1em;line-height:1;display:inline-block;transition:transform .2s}
@@ -3240,7 +3184,7 @@ html:has(.audit-overlay.show),html:has(.audit-overlay.show) body{overflow:hidden
   .cv-select-btn{font-size:max(12px,.85rem)}
   .cv-select-menu li{min-height:44px;align-items:flex-start;justify-content:center}
   .mobile-scores-peek,.mini-progress,.settings-about summary,.sidebar-header,.section-header,.q-header{min-height:44px}
-  .settings-about summary,.settings-footer a,a.footer-link{display:inline-flex;align-items:center;min-height:44px}
+  .settings-about summary{display:inline-flex;align-items:center;min-height:44px}
   .ta-name-clickable,.sr-name-clickable{padding-block:14px;margin-block:-14px}
   /* The scoring-row name sits right above (or beside) the wager buttons, so its invisible tap padding
      must not reach into them: a tap that lands a little high on a wager button was opening the Team
@@ -3380,9 +3324,7 @@ html:has(.audit-overlay.show),html:has(.audit-overlay.show) body{overflow:hidden
 .ht-tabs .btn,.ht-presets .btn,.ht-chip{transition:transform .12s ease,background-color .2s ease,box-shadow .2s ease}
 .ht-tabs .btn:active,.ht-presets .btn:active,.ht-chip:active{transform:scale(.93)}
 .ht-tabs .btn-accent{box-shadow:0 0 0 2px var(--bg-card,#fff),0 0 0 4px var(--accent-cyan-solid)}
-.ht-tabs .btn.ht-pop{animation:ht-pop .3s ease-out}
-@keyframes ht-pop{0%{transform:scale(.88)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
-@media (prefers-reduced-motion:reduce){.ht-tabs .btn.ht-pop{animation:none}.ht-tabs .btn,.ht-presets .btn,.ht-chip{transition:none}}
+@media (prefers-reduced-motion:reduce){.ht-tabs .btn,.ht-presets .btn,.ht-chip{transition:none}}
 .ht-actions .btn.ht-copied{animation:ht-copied .45s ease-out;background:var(--accent-green);color:var(--on-badge);border-color:var(--accent-green);text-align:center}
 @keyframes ht-copied{0%{transform:scale(.9)}55%{transform:scale(1.1)}100%{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.ht-actions .btn.ht-copied{animation:none}}
@@ -3433,8 +3375,17 @@ html:has(.audit-overlay.show),html:has(.audit-overlay.show) body{overflow:hidden
 }
 
 /* v21.42: group headings inside Advanced Settings. */
-.settings-group-label{margin:14px 0 2px;padding-top:12px;border-top:1px solid var(--border-light);font-family:var(--font-display);font-size:max(12px,.7rem);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted)}
-.settings-group-label:first-child{margin-top:4px;padding-top:0;border-top:0}
+.settings-group-label{margin:0;font-family:var(--font-display);font-size:max(12px,.7rem);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted)}
+/* Each group folds. Same arrow as the sections: right when closed, down when open. */
+.settings-group{border-bottom:1px solid var(--border-light)}
+.settings-group>summary{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 4px;cursor:pointer;list-style:none}
+.settings-group>summary::-webkit-details-marker{display:none}
+.settings-group>summary::before{content:"\25BC";font-size:12px;color:var(--text-muted);transform:rotate(-90deg);transition:transform .2s}
+.settings-group[open]>summary::before{transform:none}
+.settings-group>summary:focus-visible{outline:2px solid var(--accent-cyan-solid);outline-offset:-2px;border-radius:var(--radius)}
+@media (hover:hover) and (pointer:fine){.settings-group>summary:hover .settings-group-label{color:var(--txt-cyan);text-decoration:underline}}
+/* What's new scrolls inside itself, so opening it never covers the settings above. */
+.settings-about[open]{max-height:min(30vh,14rem);overflow-y:auto;overscroll-behavior:contain}
 
 /* Light theme icon legibility (v22.7). Pause, Reset and the close X were all drawn as thin or faded
    outlines that washed out on the pale-blue/white surfaces. Pause: deep-amber 2px outline instead
@@ -3465,8 +3416,6 @@ html:has(.audit-overlay.show),html:has(.audit-overlay.show) body{overflow:hidden
 
 /* Finish game checklist (Game Submission) */
 .finish-card{margin-top:10px;padding:10px 12px;background:var(--bg-card-alt);border:1px solid var(--border-strong);border-radius:var(--radius)}
-.finish-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;font-size:max(12px,.9rem)}
-.finish-count{color:var(--text-muted);font-size:max(12px,.8rem)}
 .finish-list{list-style:none;margin:0;padding:0}
 .finish-item{display:flex;align-items:flex-start;gap:10px;padding:8px 0}
 .finish-item+.finish-item{border-top:1px solid var(--border)}
@@ -3482,7 +3431,6 @@ html:has(.audit-overlay.show),html:has(.audit-overlay.show) body{overflow:hidden
 .finish-rect .icon-ui,.finish-rect .icon-emoji{flex:none;font-size:3.4rem;width:1em;height:1em;line-height:1}
 .finish-rect .icon-fawkes{width:1.35em;height:1.35em}
 .finish-rect .icon-save{--icon-tint:var(--tint-flask)}
-.finish-rect-label .lb-line{display:block}
 .finish-body .wc-label.wc-num{font-size:max(12px,.95rem)}
 [data-theme="light"] .finish-body .wc-label,[data-theme="light"] .settings-row .wc-label{color:var(--tint-theme-2)}
 .finish-rect-text{flex:1 1 0;display:flex;flex-direction:column;gap:2px;min-width:0;font-family:var(--font-body)}
@@ -3519,7 +3467,7 @@ html:has(.audit-overlay.show),html:has(.audit-overlay.show) body{overflow:hidden
 @media(prefers-contrast:more){
   :root{--border-control:currentcolor}
   .wager-btn,.btn,.settings-btn,.finish-box,.q-badge{border-width:2px;border-style:solid}
-  .finish-hint,.finish-count,.q-badge.q-locked-badge{color:var(--text-primary)}
+  .finish-hint,.q-badge.q-locked-badge{color:var(--text-primary)}
   .question-block.q-locked .team-answer,.question-block.q-locked .bonus-choice,.special-section.q-locked .special-wager-row>:not(.ta-name){opacity:.75}
 }
 
@@ -3559,11 +3507,11 @@ html:has(.audit-overlay.show),html:has(.audit-overlay.show) body{overflow:hidden
 [data-theme="light"]{--hover-fill:#c2d6f1;--hover-ring:var(--accent-cyan-solid)}
 @media (hover:hover) and (pointer:fine){
   /* Ring + accent border on every button-like control (not disabled or already-used wagers). */
-  :is(.toolbar>button,.btn,.settings-btn,.settings-toggle-btn,.settings-advanced-toggle,.sort-btn,.standings-sort-btn,.adj-chip,.qtimer-btn,.cv-select-btn,.theme-select,.banter-refresh,.stepper button,.adj-stepper button,.sw-select,.result-btn,.wager-btn,.bonus-choice-btn,.bonus-zero,.bonus-clear,.q-sort-btn,.q-alpha-btn,.export-sq,.cp-sq-btn,.cp-wide-btn,.cp-draw-btn,.cp-manual-end-btn,.cp-horn-btn,.cp-clear-btn,.finish-rect,.wc-btn,.aud-edit-btn,.tutorial-callout-next,.tutorial-callout-back):hover:not(:disabled):not(.used){
+  :is(.toolbar>button,.btn,.settings-btn,.settings-toggle-btn,.settings-advanced-toggle,.sort-btn,.standings-sort-btn,.adj-chip,.qtimer-btn,.cv-select-btn,.theme-select,.banter-refresh,.stepper button,.adj-stepper button,.sw-select,.result-btn,.wager-btn,.bonus-choice-btn,.q-sort-btn,.q-alpha-btn,.export-sq,.cp-sq-btn,.cp-wide-btn,.cp-draw-btn,.cp-manual-end-btn,.cp-horn-btn,.cp-clear-btn,.finish-rect,.wc-btn,.aud-edit-btn,.tutorial-callout-next,.tutorial-callout-back):hover:not(:disabled):not(.used){
     border-color:var(--hover-ring);box-shadow:0 0 0 1px var(--hover-ring)}
   /* Stronger fill on the neutral ones. Solid-fill states (active/selected/correct...) and the
      coloured controls keep their own fill and show the ring only. */
-  :is(.toolbar>button,.btn:not(.btn-accent):not(.btn-danger):not(.sr-menu-btn),.settings-btn,.settings-toggle-btn,.settings-advanced-toggle,.sort-btn,.standings-sort-btn,.adj-chip,.qtimer-btn,.cv-select-btn,.theme-select,.banter-refresh,.stepper button,.adj-stepper button,.sw-select,.result-btn,.wager-btn,.bonus-choice-btn,.export-sq,.cp-sq-btn,.cp-wide-btn,.cp-draw-btn,.cp-manual-end-btn,.cp-horn-btn,.cp-clear-btn,.finish-rect,.wc-btn,.aud-edit-btn):hover:not(:disabled):not(.used):not(.active):not(.selected):not(.correct):not(.incorrect):not(.correct-sel):not(.incorrect-sel):not(.qtimer-pause):not(.qtimer-reset-active){
+  :is(.toolbar>button,.btn:not(.btn-accent):not(.btn-danger):not(.sr-menu-btn),.settings-btn,.settings-toggle-btn,.settings-advanced-toggle,.sort-btn,.standings-sort-btn,.adj-chip,.qtimer-btn,.cv-select-btn,.theme-select,.banter-refresh,.stepper button,.adj-stepper button,.sw-select,.result-btn,.wager-btn,.bonus-choice-btn,.export-sq,.cp-sq-btn,.cp-wide-btn,.cp-draw-btn,.cp-manual-end-btn,.cp-horn-btn,.cp-clear-btn,.finish-rect,.wc-btn,.aud-edit-btn):hover:not(:disabled):not(.used):not(.active):not(.open):not(.selected):not(.correct):not(.incorrect):not(.correct-sel):not(.incorrect-sel):not(.qtimer-pause):not(.qtimer-reset-active){
     background-color:var(--hover-fill)}
   /* Previously hover-less clickables. */
   .check-label:hover{border-color:var(--hover-ring);box-shadow:0 0 0 1px var(--hover-ring)}
@@ -3578,7 +3526,7 @@ html:has(.audit-overlay.show),html:has(.audit-overlay.show) body{overflow:hidden
   .q-header:has(.q-header-left:hover),.q-header:has(.sw-header-left:hover){background:var(--hover-fill)}
 }
 /* Pressed: sink 1px and darken, on every button-like control. */
-:is(.toolbar>button,.btn,.settings-btn,.settings-toggle-btn,.settings-advanced-toggle,.sort-btn,.standings-sort-btn,.adj-chip,.qtimer-btn,.cv-select-btn,.banter-refresh,.stepper button,.adj-stepper button,.result-btn,.wager-btn,.bonus-choice-btn,.bonus-zero,.bonus-clear,.q-sort-btn,.q-alpha-btn,.export-sq,.cp-sq-btn,.cp-wide-btn,.cp-draw-btn,.cp-manual-end-btn,.cp-horn-btn,.cp-clear-btn,.finish-rect,.wc-btn,.aud-edit-btn,.settings-x-btn,.audit-close,.resume-banner-close,.remove-team button,.tutorial-callout-next,.tutorial-callout-back):active:not(:disabled):not(.used){
+:is(.toolbar>button,.btn,.settings-btn,.settings-toggle-btn,.settings-advanced-toggle,.sort-btn,.standings-sort-btn,.adj-chip,.qtimer-btn,.cv-select-btn,.banter-refresh,.stepper button,.adj-stepper button,.result-btn,.wager-btn,.bonus-choice-btn,.q-sort-btn,.q-alpha-btn,.export-sq,.cp-sq-btn,.cp-wide-btn,.cp-draw-btn,.cp-manual-end-btn,.cp-horn-btn,.cp-clear-btn,.finish-rect,.wc-btn,.aud-edit-btn,.settings-x-btn,.audit-close,.resume-banner-close,.remove-team button,.tutorial-callout-next,.tutorial-callout-back):active:not(:disabled):not(.used){
   transform:translateY(1px);filter:brightness(.88);box-shadow:none}
 
 /* v22.94: follow-up to the hover block above. */
@@ -4040,6 +3988,7 @@ button:disabled,.cp-preview-btn{cursor:not-allowed}
 .settings-row[hidden]{display:none}
 .settings-row.settings-row-stack{flex-direction:column;align-items:stretch}
 .settings-row-stack .settings-row-text{flex:none}
+.settings-row.settings-row-stack>.settings-controls{flex-wrap:wrap;justify-content:flex-start;margin-left:0}
 .settings-row-stack .wc-name{text-align:left}
 
 /* Red-green Color Vision mode (data-cb="1") for the few red/green values that are written as plain
@@ -4084,3 +4033,5 @@ button:disabled,.cp-preview-btn{cursor:not-allowed}
 .sb-menu .sr-menu-btn.sr-menu-craft,.fr-menu .sr-menu-btn.sr-menu-craft{color:#000;background:#f5c542;border-color:#f5c542;box-shadow:0 3px 0 color-mix(in srgb,#f5c542 55%,#000)}
 @media (hover:hover) and (pointer:fine){.ta-menu .sr-menu-btn:hover,.sb-menu .sr-menu-btn:hover:not(:disabled),.fr-menu .sr-menu-btn:hover:not(:disabled){filter:brightness(.92)}}
 .announcement-date{margin:0 0 6px;color:var(--text-muted);font-size:.8rem}
+/* Light: these scores were 4.05-4.39:1 on shaded rows. */
+[data-theme="light"] :is(.sr-score,.final-table .fr-score){color:color-mix(in srgb,var(--txt-cyan) 82%,#000)}

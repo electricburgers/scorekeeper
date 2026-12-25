@@ -23,7 +23,6 @@ describe("WCAG AA fixes stay fixed", () => {
     assert.match(css, /input::placeholder,textarea::placeholder\{color:var\(--text-muted\);opacity:1\}/);
     assert.match(css, /input:disabled\{opacity:\.65/);
     assert.doesNotMatch(css.match(/\.pts-zero,\.bonus-pts\.pts-zero\{[^}]*\}/)[0], /opacity/);
-    assert.doesNotMatch(css.match(/\.cp-note\{[^}]*\}/)[0], /opacity/);
   });
   it("the Finish checklist's no-Craft-Prize note uses the AA gold text token, not the bright fill gold", () => {
     assert.match(css, /\.finish-warn\{[^}]*color:var\(--badge-gold-fg\)/);

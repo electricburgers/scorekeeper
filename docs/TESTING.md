@@ -22,6 +22,7 @@ node --test tests/score-calculations.test.js                # random games check
 node --test --test-name-pattern="Theme Night" tests/integration-score-accuracy.test.js   # one test by name
 npm run lint                                                # JS, CSS and HTML lint
 npm run test:e2e                                            # real-browser tests (Playwright; first run: npx playwright install chromium webkit)
+npm run test:e2e:built                                      # the same tests on the published build (comments stripped); CI runs this one
 npm run test:quick                                          # pre-push set: lint + jsdom + Chromium desktop only (about 3 min); CI runs the phone and WebKit projects
 npm run test:visual                                         # light/dark screenshot diff (sample game, and Final Results with a menu open); refresh with -- --update-snapshots
 npm run test:perf                                           # timed real-browser budgets (CPU slowed 4x, one worker)
@@ -65,8 +66,10 @@ downloads and real storage.
 | `tutorial.spec.js` | first-run card, start/skip/back, and every step's callout and spotlight on screen |
 | `a11y-axe.spec.js` | axe-core WCAG A/AA scan: both themes, all color-vision modes, Settings, confirm dialog |
 | `a11y-wcag.spec.js` | reflow, text spacing, focus, target size, keyboard, dialogs, status messages, motion, forced colors |
-| `two-tabs.spec.js` | the same game open in two tabs (one KNOWN bug: the last tab to save silently wins) |
+| `two-tabs.spec.js` | the same game open in two tabs (the banner that offers either copy, and the backup of the copy that loses) |
 | `resilience.spec.js` | blocked or full storage, damaged saves, odd names, 60 teams, offline, no outside requests |
+| `theme.spec.js` | Auto / Light / Dark, the browser bar color, hover contrast, Light text contrast |
+| `failures.spec.js` | a failed PDF library download, an unreadable save file |
 | `visual.spec.js` | `@visual` screenshots; run only with `npm run test:visual` (macOS snapshots; CI runs them on a macOS runner) |
 | `perf.spec.js` | `@perf` timings for a 60-team game: load, render, tap, save, report, theme, resume, PDF; run only with `npm run test:perf` |
 
@@ -101,7 +104,7 @@ and PDF standings against hand-computed numbers, in all four game modes.
    PDF scoresheet (Game Submission section).
 6. **(Both)** Clear the Location field entirely and tab out — field stays empty, no console
    errors.
-7. **(Both)** Switch through every theme (Dark, Light — via Settings → Theme) and confirm the Location field's dropdown chevron and
+7. **(Both)** Switch through every theme (Dark, Light, Auto — via Settings → Theme) and confirm the Location field's dropdown chevron and
    text color remain legible (not black-on-black or white-on-white) in each.
 8. **(Desktop)** Tab to the Location field via keyboard only (no mouse) — the dropdown is
    reachable and navigable with arrow keys + Enter.

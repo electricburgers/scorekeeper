@@ -40,3 +40,47 @@ for (const theme of ["dark", "light"]) {
     await expect(page.locator("#sec-final .final-table")).toHaveScreenshot(`final-menu-${theme}-${info.project.name}.png`);
   });
 }
+
+// Settings with every Advanced group open, a chart, and a round in progress.
+async function open(page, theme, prefs = {}) {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/index.html");
+  await page.evaluate(
+    ([theme, prefs]) => {
+      gameState = migrateState(JSON.parse(SAMPLE_GAME_JSON));
+      savePrefs({ ...loadPrefs(), theme, ...prefs });
+      applyPrefs();
+      renderAll();
+    },
+    [theme, prefs],
+  );
+}
+for (const theme of ["dark", "light"]) {
+  test(`@visual Settings, ${theme} theme`, async ({ page }, info) => {
+    await page.setViewportSize({ width: info.project.use.viewport.width, height: 2600 });
+    await open(page, theme, { settingsOpen: true, advancedOpen: true });
+    await page.evaluate(() => {
+      document.querySelectorAll(".settings-group:not([hidden])").forEach((d) => (d.open = true));
+      document.querySelector(".settings-meta").style.display = "none"; // the version changes every release
+    });
+    await page.waitForTimeout(300);
+    await expect(page.locator("#settingsPanel")).toHaveScreenshot(`settings-${theme}-${info.project.name}.png`);
+  });
+}
+test("@visual score chart", async ({ page }, info) => {
+  await open(page, "dark");
+  await page.evaluate(() => openProgressChart());
+  await page.waitForTimeout(500);
+  await expect(page).toHaveScreenshot(`chart-${info.project.name}.png`);
+});
+test("@visual a round in progress", async ({ page }, info) => {
+  await open(page, "dark");
+  await page.evaluate(() => {
+    gameState = devBuildFixture("regular", "r1-mid");
+    collapsedSections.delete("sec-r1");
+    renderAll();
+    document.getElementById("sec-r1").scrollIntoView();
+  });
+  await page.waitForTimeout(300);
+  await expect(page).toHaveScreenshot(`mid-round-${info.project.name}.png`);
+});

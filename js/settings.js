@@ -23,18 +23,7 @@ function loadPrefs() {
   try {
     if (raw) {
       const p = JSON.parse(raw);
-      // "hc-dark"/"hc-light" ("hc" for high contrast, from back when that was a separate,
-      // optional theme rather than the only one) were the stored values every real returning
-      // visitor's browser has under this key as of the rename that dropped the prefix — without
-      // them listed here too, a real saved "hc-light" preference would fail the now-current
-      // ["dark","light"] check above and fall through to the wrong branch below (anything not
-      // recognized as light-ish defaults dark), flipping actual visitors from Light to Dark the
-      // first time they load the renamed build. "light"/"bw" predate that and are kept for the
-      // same reason, one rename further back.
-      if (!["dark", "light"].includes(p.theme))
-        p.theme = ["light", "bw", "hc-light"].includes(p.theme)
-          ? "light"
-          : "dark";
+      p.theme = sharedThemeChoice(p.theme); // also maps the names older builds saved
       if (p.sizeIndex == null) p.sizeIndex = DEFAULT_SI;
       if (!p.density) p.density = "normal";
       if (p.settingsOpen == null) p.settingsOpen = false;
@@ -63,7 +52,7 @@ function loadPrefs() {
     }
   } catch (e) {}
   prefsCache = {
-    theme: "dark",
+    theme: "auto",
     sizeIndex: DEFAULT_SI,
     density: "normal",
     settingsOpen: false,
@@ -109,6 +98,14 @@ function savePrefs(p) {
 // expecting a full resync). A "skip when prefs match last time" cache was tried here and
 // reverted for exactly that reason — it left a directly-mutated element unfixed whenever prefs
 // genuinely hadn't changed, which is the one case this function most needs to still cover.
+// An On/Off switch in Settings: its look, its word and what a screen reader hears.
+function syncSwitch(id, on) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.classList.toggle("active", !!on);
+  el.setAttribute("aria-checked", String(!!on));
+  el.textContent = on ? "On" : "Off";
+}
 function applyPrefs() {
   const p = loadPrefs();
   // data-theme set BEFORE applyIconStyle below: ICON_DONE's own emoji picks between ✔️/☑️ by
@@ -116,7 +113,7 @@ function applyPrefs() {
   // live on <html> the moment that read happens — otherwise a theme change made in the same tick
   // this runs (setTheme calls applyPrefs synchronously) would apply icons for the THEME BEING
   // LEFT rather than the one being switched to.
-  document.documentElement.setAttribute("data-theme", p.theme);
+  const theme = sharedApplyTheme(p.theme);
   // Before the theme toggle's innerHTML write below reads THEME_ICON_SUN/MOON (and every other
   // ICON_* use further down this function and in renderAll()), so a saved "emoji" preference is
   // already in effect for the very first paint instead of flashing the pictograph first.
@@ -124,16 +121,9 @@ function applyPrefs() {
   const dn = p.density || "normal";
   if (dn === "normal") document.documentElement.removeAttribute("data-density");
   else document.documentElement.setAttribute("data-density", dn);
-  const tb = document.getElementById("themeToggle");
-  if (tb) {
-    // Pictograph style: the sun/moon sits beside the button (Game Mode row's layout); Emoji style keeps
-    // the emoji inside the button, since an emoji that size would look out of place.
-    const emoji = p.iconStyle === "emoji";
-    const ti = document.getElementById("themeIcon");
-    const themeIcon = p.theme === "light" ? THEME_ICON_SUN : THEME_ICON_MOON;
-    if (ti) ti.innerHTML = emoji ? "" : themeIcon;
-    tb.innerHTML = (emoji || !ti ? themeIcon + " " : "") + (p.theme === "light" ? "Light" : "Dark");
-  }
+  sharedSyncThemeButtons("themeToggle", p.theme);
+  const ti = document.getElementById("themeIcon");
+  if (ti) ti.innerHTML = theme === "light" ? THEME_ICON_SUN : THEME_ICON_MOON;
   const cbm = p.cbMode || 0;
   if (cbm) document.documentElement.setAttribute("data-cb", String(cbm));
   else document.documentElement.removeAttribute("data-cb");
@@ -162,18 +152,10 @@ function applyPrefs() {
   else document.documentElement.setAttribute("data-stripe", String(sl));
   const slt = document.getElementById("stripeToggle");
   if (slt) slt.textContent = STRIPE_LABELS[sl] || "Subtle";
-  const pbt = document.getElementById("progressBarToggle");
-  if (pbt) {
-    pbt.classList.toggle("active", !!p.showProgressBar);
-    pbt.textContent = p.showProgressBar ? "Shown" : "Hidden";
-  }
+  syncSwitch("progressBarToggle", p.showProgressBar);
   const lts = document.getElementById("lockTeamsSelect");
   if (lts) lts.value = lockMode();
-  const adt = document.getElementById("adjToggle");
-  if (adt) {
-    adt.classList.toggle("active", !!p.showAdjustments);
-    adt.textContent = p.showAdjustments ? "Shown" : "Hidden";
-  }
+  syncSwitch("adjToggle", p.showAdjustments);
   const advBtn = document.getElementById("advToggleBtn"),
     advGroup = document.getElementById("advancedGroup");
   if (advBtn && advGroup) {
@@ -181,16 +163,8 @@ function applyPrefs() {
     advBtn.setAttribute("aria-expanded", String(!!p.advancedOpen));
     advGroup.classList.toggle("open", !!p.advancedOpen);
   }
-  const unlockToggle = document.getElementById("unlockEventDetailsToggle");
-  if (unlockToggle) {
-    unlockToggle.classList.toggle("active", !!p.unlockEventDetails);
-    unlockToggle.textContent = p.unlockEventDetails ? "Unlocked" : "Locked";
-  }
-  const timerToggle = document.getElementById("timerVisibleToggle");
-  if (timerToggle) {
-    timerToggle.classList.toggle("active", !!p.showTimer);
-    timerToggle.textContent = p.showTimer ? "Shown" : "Hidden";
-  }
+  syncSwitch("unlockEventDetailsToggle", p.unlockEventDetails);
+  syncSwitch("timerVisibleToggle", p.showTimer);
   if (p.showTimer)
     document.documentElement.removeAttribute("data-timer-hidden");
   else document.documentElement.setAttribute("data-timer-hidden", "1");
@@ -201,19 +175,11 @@ function applyPrefs() {
   if (steppersRow) steppersRow.style.display = p.showTimer ? "" : "none";
   const pulseRow = document.getElementById("timerPulseRow");
   if (pulseRow) pulseRow.style.display = p.showTimer ? "" : "none";
-  const stepperToggle = document.getElementById("timerSteppersToggle");
-  if (stepperToggle) {
-    stepperToggle.classList.toggle("active", !!p.showTimerSteppers);
-    stepperToggle.textContent = p.showTimerSteppers ? "Shown" : "Hidden";
-  }
+  syncSwitch("timerSteppersToggle", p.showTimerSteppers);
   if (p.showTimerSteppers)
     document.documentElement.setAttribute("data-timer-steppers", "1");
   else document.documentElement.removeAttribute("data-timer-steppers");
-  const pulseToggle = document.getElementById("timerPulseToggle");
-  if (pulseToggle) {
-    pulseToggle.classList.toggle("active", !!p.timerPulse);
-    pulseToggle.textContent = p.timerPulse ? "Shown" : "Hidden";
-  }
+  syncSwitch("timerPulseToggle", p.timerPulse);
   if (p.timerPulse)
     document.documentElement.removeAttribute("data-timer-no-pulse");
   else document.documentElement.setAttribute("data-timer-no-pulse", "1");
@@ -222,21 +188,9 @@ function applyPrefs() {
     fadeRange.value = String(craftFadeSec());
     previewCraftFadeSec(fadeRange.value);
   }
-  const keepAwakeBtn = document.getElementById("keepAwakeBtn");
-  if (keepAwakeBtn) {
-    keepAwakeBtn.classList.toggle("active", !!p.keepAwake);
-    keepAwakeBtn.textContent = p.keepAwake ? "On" : "Off";
-  }
-  const qResultToggle = document.getElementById("qResultToggleBtn");
-  if (qResultToggle) {
-    qResultToggle.classList.toggle("active", !!p.qResultToggle);
-    qResultToggle.textContent = p.qResultToggle ? "On" : "Off";
-  }
-  const manualEndToggle = document.getElementById("craftManualEndToggle");
-  if (manualEndToggle) {
-    manualEndToggle.classList.toggle("active", !!p.craftManualEnd);
-    manualEndToggle.textContent = p.craftManualEnd ? "On" : "Off";
-  }
+  syncSwitch("keepAwakeBtn", p.keepAwake);
+  syncSwitch("qResultToggleBtn", p.qResultToggle);
+  syncSwitch("craftManualEndToggle", p.craftManualEnd);
   // The crossfade length only ever matters once Manual Drumroll Control is on — it's Stop
   // Drumroll's own fade-out duration, and that button doesn't exist until manual control does —
   // so the row stays hidden rather than sitting there configuring a feature that isn't active.
@@ -247,11 +201,7 @@ function applyPrefs() {
   // a row the host hasn't opted into yet.
   const soundTestRow = document.getElementById("soundTestRow");
   if (soundTestRow) soundTestRow.style.display = p.craftManualEnd ? "" : "none";
-  const soundTestToggle = document.getElementById("craftSoundTestToggle");
-  if (soundTestToggle) {
-    soundTestToggle.classList.toggle("active", !!p.craftSoundTest);
-    soundTestToggle.textContent = p.craftSoundTest ? "Shown" : "Hidden";
-  }
+  syncSwitch("craftSoundTestToggle", p.craftSoundTest);
   const vl = document.getElementById("versionLabel");
   if (vl) {
     vl.textContent = "Scorekeeper " + APP_VERSION + " · " + APP_VERSION_DATE;
@@ -290,9 +240,8 @@ async function forceReloadApp() {
 // They all follow the same recipe: change the pref -> savePrefs -> applyPrefs/renderAll.
 // ============================================================================
 function setTheme(t) {
-  if (!["dark", "light"].includes(t)) t = "dark";
   const p = loadPrefs();
-  p.theme = t;
+  p.theme = sharedThemeChoice(t);
   savePrefs(p);
   applyPrefs();
   // ICON_DONE's own emoji depends on theme now (see applyIconStyle), so a theme change has to
@@ -303,10 +252,12 @@ function setTheme(t) {
   // changes hadn't needed before.
   renderAll();
 }
-function toggleTheme() {
-  const p = loadPrefs();
-  setTheme(p.theme === "dark" ? "light" : "dark");
-}
+// Auto follows the device while the app is open, e.g. a phone that turns dark at sunset.
+sharedLightQuery?.addEventListener?.("change", () => {
+  if (loadPrefs().theme !== "auto") return;
+  applyPrefs();
+  renderAll();
+});
 function toggleProgressBar() {
   const p = loadPrefs();
   p.showProgressBar = !p.showProgressBar;

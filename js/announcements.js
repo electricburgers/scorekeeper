@@ -79,7 +79,7 @@ function refreshAnnouncementsDot() {
   if (!btn) return;
   const unseen = hasUnseenAnnouncements();
   btn.classList.toggle("has-unseen", unseen);
-  btn.setAttribute("aria-label", unseen ? "What's new, new announcements" : "What's new");
+  btn.setAttribute("aria-label", unseen ? "Announcements, new" : "Announcements");
 }
 // A screenshot comes as a dark and a light file; CSS shows the one that matches the theme.
 function addShots(parent, base, alt) {

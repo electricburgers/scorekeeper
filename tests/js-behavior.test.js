@@ -1792,7 +1792,7 @@ describe("Settings round-trip: every Settings control's change survives reapplyi
   after(() => window.close());
 
   it("Theme", () => {
-    window.toggleTheme();
+    window.setTheme("light");
     const theme = window.document.documentElement.getAttribute("data-theme");
     window.document.documentElement.setAttribute("data-theme", "bogus");
     evalIn(window, "applyPrefs()");

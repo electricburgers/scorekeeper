@@ -66,10 +66,10 @@ comparison it exists to make.
 | `team-names-dialog.webp` | The Saved team names dialog (Settings → Advanced Settings → Saved Team Names → Manage) with the sample game's names saved: the Import from past games, A-Z, Export names and Import names buttons and the list. Dark + light. | Import from a Saved Game |
 | `settings-panel.webp` | The main Settings panel open (gear icon): Game Mode, Theme, Font size, Color Vision, Import info from prev. games, Sample Data, Backups, Help, App Preferences, and the collapsed Advanced Settings toggle. | Getting Started |
 | `tutorial-spotlight.webp` | Mid-tour: the dimmed spotlight overlay around a highlighted control, with the callout box (step text, "Step X of Y", Back/Next, Skip Tutorial) visible. | Interactive Tutorial |
-| `advanced-settings.webp` | Advanced Settings expanded: the Display, Scoring, Timer, Craft Prize and Tools groups, with Manual Drumroll Control on so Drumroll Crossfade and Sound Test Buttons show. | Tips & Tricks |
+| `advanced-settings.webp` | Advanced Settings expanded with every group unfolded: Tools, Display, Scoring, Timer and Craft Prize, with Manual Drumroll Control on so Drumroll Crossfade and Sound Test Buttons show. | Tips & Tricks |
 | `row-density-{relaxed,normal,compact}.webp` | The same completed Round 1 question at each Row Density, same frame height — the square wager buttons grow on Relaxed to fill the taller rows and shrink on Compact, always square (v19.65). | Row Density |
 | `manual-drumroll-control.webp` | The Craft Prize drawing paused mid-roll with Manual Drumroll Control on — the square **Play Horn** button where Stop Drumroll was (Advanced Settings → Manual Drumroll Control must be on). | Tips & Tricks |
 | `resume-banner.webp` | The "⚠️ Saved session found" banner with its Resume / New Game buttons (reload the page mid-session to see it). | Autosave & Resume |
 | `save-load-toolbar.webp` | The top toolbar — 💾 Save and 📂 Load buttons next to the ⚙️ Settings gear. | Manual Save & Load |
-| `theme-dark.webp` | The app in Dark theme (Settings → Theme → 🌑 Dark) — any full screen works, Event Details + a scored round is a good choice. | Light Mode & Dark Mode |
-| `theme-light.webp` | The same view, switched to Light theme (Settings → Theme → ☀️ Light), ideally the *same* screen as `theme-dark.webp` so the two are a true side-by-side comparison. | Light Mode & Dark Mode |
+| `theme-dark.webp` | The app in Dark theme (Settings → Theme → Dark) — any full screen works, Event Details + a scored round is a good choice. | Light Mode & Dark Mode |
+| `theme-light.webp` | The same view, switched to Light theme (Settings → Theme → Light), ideally the *same* screen as `theme-dark.webp` so the two are a true side-by-side comparison. | Light Mode & Dark Mode |

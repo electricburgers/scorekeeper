@@ -52,7 +52,6 @@ const TUNE_ROUND_TITLES = ["Song Title", "Artist", "Song Title", "Song Title & A
 // scored by survey PLACE instead of a picked wager: the team's answer lands #1 / #2 / #3 / elsewhere
 // for 10 / 7 / 4 / 0. Q5 is a wager on the #1 answer only. Perfect night = 16 x 10 + 50 = 210.
 // A Q1-4 answer is stored as { place } (1, 2, 3 or 0 for "other"); see isAnswered().
-const RIVALS_WAGER_MAX = TUNE_WAGER_MAX;
 const RIVALS_PLACE_POINTS = { 1: 10, 2: 7, 3: 4, 0: 0 };
 const GAME_MODES = ["regular", "theme", "tune", "rivals"];
 const MODE_NAMES = {

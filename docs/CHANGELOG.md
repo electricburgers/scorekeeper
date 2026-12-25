@@ -17,6 +17,36 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.167 - 2026-12-24
+
+**Fixed**
+
+- **Selected buttons stay readable on hover.** With Settings open, the gear and the Advanced Settings button lost their fill under the pointer (1.35:1 to 1.66:1 contrast).
+- **The same game in two tabs.** When another tab changes the game, a banner offers Keep this one or Use the other one. Before, the last tab to save won silently. Once two teams have scores, the copy that loses out goes to Backups.
+- **The browser's bar matches the theme** instead of staying black in Light, in the app and the FAQ.
+- **Scores in the sidebar and Final Results are darker in Light,** so they stay readable on shaded rows.
+- **Load says so when a file can't be read.** It used to do nothing.
+
+**Settings**
+
+- **Theme is Auto / Light / Dark.** Auto matches the device and follows it while the app is open. New visitors start on Auto; anyone with saved settings keeps their theme. The FAQ has the same three buttons.
+- **On/Off switches** replace the ten Shown / Hidden / Locked buttons.
+- **Color Vision moved beside Theme,** and the Advanced Settings groups fold. The Advanced arrow points down when closed and up when open.
+- **App Preferences buttons read Export settings and Import settings,** so they no longer look like the game's Save and Load. Import, Backups and App Preferences each have a line saying what they do.
+- **The bell is labelled Announcements;** What's new stays in Settings, and scrolls inside itself so opening it doesn't cover the settings.
+- **The No guess button in the Teams header has its label on phones.**
+
+**Smaller**
+
+- **JS comments are stripped at deploy,** as CSS comments already were: the app's own JS goes from about 235 KB to 116 KB compressed. Line numbers in errors still match the source.
+- **The FAQ uses the app's fonts** instead of its own copies (70 KB), and its screenshots are recompressed.
+- Unused CSS removed.
+
+**Tests**
+
+- CI runs the browser tests on the built site, so what is tested is what gets published (`npm run test:e2e:built`).
+- New tests: hover contrast, Light text contrast, theme choice, two tabs, a failed PDF library download, an unreadable file, and screenshots of Settings, a chart and a round in progress.
+
 ## v23.166 - 2026-12-22
 
 - **Security: a crafted save file can no longer run script.** The game date (shown in Team Report) and

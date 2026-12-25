@@ -6,7 +6,14 @@ const http = require("node:http");
 const fs = require("node:fs");
 const path = require("node:path");
 
-const ROOT = path.resolve(__dirname, "..");
+// E2E_BUILT=1 serves what scripts/build-site.js publishes instead of the source folder (CI does this).
+let ROOT = path.resolve(__dirname, "..");
+if (process.env.E2E_BUILT) {
+  ROOT = fs.mkdtempSync(path.join(require("node:os").tmpdir(), "scorekeeper-site-"));
+  require("../scripts/build-site").build(ROOT);
+  process.on("exit", () => fs.rmSync(ROOT, { recursive: true, force: true }));
+  for (const sig of ["SIGINT", "SIGTERM"]) process.on(sig, () => process.exit());
+}
 const PORT = Number(process.env.PORT) || 4173;
 const TYPES = {
   ".html": "text/html; charset=utf-8",

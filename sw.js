@@ -65,7 +65,8 @@
 // v24: a cached static asset is re-fetched once per worker lifetime, not on every use, and cache
 // writes are now held open with waitUntil.
 // v25: the drumroll and horn clips are FLAC instead of WAV (same samples, under half the size).
-const CACHE_NAME='trivia-scorekeeper-shell-v25';
+// v26: the FAQ uses the app's fonts instead of its own copies.
+const CACHE_NAME='trivia-scorekeeper-shell-v26';
 const STATIC_RE=/\.(?:woff2|flac|png|webp|ico)$|\/js\/vendor\/|\/js\/data\//;
 const SHELL_FILES=['./','./index.html','./manifest.json','./icons/icon-192.png','./icons/icon-512.png',
   './css/styles.css','./css/tutorial.css','./js/shared-ui.js',
@@ -91,8 +92,7 @@ const SHELL_FILES=['./','./index.html','./manifest.json','./icons/icon-192.png',
   // these four FLAC files are all it precaches now.
   './assets/audio/drumroll-start.flac','./assets/audio/drumroll-loop.flac','./assets/audio/drumroll-end.flac','./assets/audio/horn.flac',
   './faq/index.html','./faq/css/faq.css','./faq/css/fonts.css',
-  './faq/js/faq.js','./faq/js/faq-bootstrap.js',
-  './faq/fonts/inter-var.woff2','./faq/fonts/space-grotesk-var.woff2'];
+  './faq/js/faq.js','./faq/js/faq-bootstrap.js'];
 
 // How long the network gets before the cached copy is served instead. Long enough that a merely
 // sluggish venue connection still delivers the current build, short enough that a host tapping

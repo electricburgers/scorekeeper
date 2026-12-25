@@ -24,3 +24,4 @@ declare function esc(s: any): string;
 declare function announce(msg: string): void;
 declare let beerRoundToasted: any;
 declare function dl(blob: Blob, name: string): void;
+declare const Tutorial: any; // js/tutorial.js, loaded on first use

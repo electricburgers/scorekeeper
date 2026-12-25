@@ -1,5 +1,4 @@
-// v21.50: the Settings Theme row shows its sun/moon pictograph beside the button (same 2rem size as the
-// Game Mode pictograph); in Emoji icon style the emoji stays inside the button instead.
+// The Settings Theme row shows a sun/moon beside its Auto / Light / Dark buttons.
 "use strict";
 const { describe, it, before, after } = require("node:test");
 const assert = require("node:assert/strict");
@@ -10,12 +9,11 @@ describe("Theme row pictograph", () => {
   before(async () => { window = await loadAppWindow(); });
   after(() => { try { window.close(); } catch { /* ignore */ } });
 
-  it("pictograph style: icon beside the button, button holds text only", () => {
+  it("pictograph style: icon beside the buttons, which hold text only", () => {
     const d = window.document;
     evalIn(window, 'setIconStyle("pictograph"); applyPrefs();');
     assert.ok(d.querySelector("#themeIcon svg"));
-    assert.equal(d.querySelector("#themeToggle svg"), null);
-    assert.match(d.getElementById("themeToggle").textContent.trim(), /^(Dark|Light)$/);
+    assert.deepEqual([...d.querySelectorAll("#themeToggle button")].map((b) => b.textContent), ["Auto", "Light", "Dark"]);
   });
   it("icon follows the theme (moon in dark, sun in light)", () => {
     const d = window.document;
@@ -24,11 +22,10 @@ describe("Theme row pictograph", () => {
     evalIn(window, 'setTheme("dark")');
     assert.ok(d.querySelector("#themeIcon svg.icon-moon"));
   });
-  it("emoji style: emoji stays in the button, icon span is empty", () => {
+  it("emoji style: the icon beside the buttons is the emoji", () => {
     const d = window.document;
     evalIn(window, 'setIconStyle("emoji")');
-    assert.equal(d.getElementById("themeIcon").innerHTML, "");
-    assert.match(d.getElementById("themeToggle").textContent, /[🌙☀]/u);
+    assert.match(d.getElementById("themeIcon").textContent, /[🌙☀]/u);
     evalIn(window, 'setIconStyle("pictograph")');
   });
 });

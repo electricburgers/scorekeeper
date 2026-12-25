@@ -34,7 +34,7 @@ Scorekeeper is built for a trivia host running a game with many teams. All game 
 - **Exports.** The Game Submission section offers Download Scoresheet (PDF, named after the mode) and Submit Results (Winner Photos, Game Confirmation).
 - **Safety nets.** Autosave, rolling backups (last 10, restorable from Settings), Save to file / Load, a resume banner, and import of team names, host and location from a saved game.
 - **Timer and shortcuts.** An optional question timer with stepper buttons, and keyboard shortcuts (press `?` for the list).
-- **Themes and accessibility.** Dark and Light themes, Red-Green and Blue-Yellow Color Vision modes, text size A- / A / A+, row density and zebra options, and touch-friendly targets. Colors are checked against WCAG AA in tests, in every theme and mode.
+- **Themes and accessibility.** Dark, Light and Auto themes, Red-Green and Blue-Yellow Color Vision modes, text size A- / A / A+, row density and zebra options, and touch-friendly targets. Colors are checked against WCAG AA in tests, in every theme and mode.
 - **Help built in.** A guided tour (about 40 steps, per mode), a "What's new" list in Settings, and the standalone FAQ with dark and light screenshots. A one-page [Quick-Start guide](docs/AutoScore-Scorekeeper-Quick-Start.md) ([PDF](docs/AutoScore-Scorekeeper-Quick-Start.pdf)) is for new hosts.
 
 ## Running locally

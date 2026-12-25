@@ -154,7 +154,7 @@ module.exports = [
         ranked: "readonly",
         loadWebAudioBuffers: "readonly",
         openAudit: "readonly",
-        toggleTheme: "readonly", toggleSection: "readonly",
+        setTheme: "readonly", cycleW: "readonly", loadBackups: "readonly", openProgressChart: "readonly", devBuildFixture: "readonly", ProgressEvent: "readonly", toggleSection: "readonly",
         exportPDF: "readonly",
         collapsedSections: "writable",
         kbHintShown: "writable",

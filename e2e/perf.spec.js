@@ -96,7 +96,7 @@ test.describe("@perf", () => {
 
   test("switching theme", async ({ page }) => {
     await fullGame(page);
-    check("theme switch", await timePaint(page, () => toggleTheme()), 5000);
+    check("theme switch", await timePaint(page, () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark")), 5000);
   });
 
   test("reload and resume a 60-team game", async ({ page }) => {

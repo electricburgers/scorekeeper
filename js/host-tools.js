@@ -1472,6 +1472,7 @@ const BACKUP_WHY = {
   question: "After a question",
   timer: "Every 3 minutes",
   restore: "Before a restore",
+  tab: "Replaced by another tab",
 };
 function backupWhen(ts) {
   return new Date(ts).toLocaleString([], {

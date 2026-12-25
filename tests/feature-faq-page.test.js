@@ -28,15 +28,16 @@ describe("FAQ version stamp", () => {
 });
 
 describe("FAQ theme and text size", () => {
-  it("defaults to dark and toggles to light, saving the choice", () => {
+  it("Auto, Light and Dark each apply, save and mark their button", () => {
+    const pressed = () => [...$("faqThemeToggle").querySelectorAll('[aria-pressed="true"]')].map((b) => b.textContent);
     assert.equal(w.document.documentElement.getAttribute("data-theme"), "dark");
-    w.faqToggleTheme();
-    assert.equal(w.document.documentElement.getAttribute("data-theme"), "light");
-    assert.equal(prefs().theme, "light");
-    assert.match($("faqThemeToggle").textContent, /Light/);
-    w.faqToggleTheme();
-    assert.equal(w.document.documentElement.getAttribute("data-theme"), "dark");
-    assert.match($("faqThemeToggle").textContent, /Dark/);
+    assert.deepEqual(pressed(), ["Auto"]);
+    for (const [label, theme] of [["Light", "light"], ["Dark", "dark"]]) {
+      [...$("faqThemeToggle").querySelectorAll("button")].find((b) => b.textContent === label).click();
+      assert.equal(w.document.documentElement.getAttribute("data-theme"), theme);
+      assert.equal(prefs().theme, theme);
+      assert.deepEqual(pressed(), [label]);
+    }
   });
   it("an unknown theme falls back to dark", () => {
     w.faqSetTheme("neon");

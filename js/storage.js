@@ -82,7 +82,13 @@ const TRStore = (function () {
 let saveFailureShown = false; // one warning per run of failures, not one per tap
 function persistGameStateNow() {
   let json = JSON.stringify(gameState);
-  if (TRStore.getItem(STORAGE_KEY) !== json) {
+  const stored = TRStore.getItem(STORAGE_KEY);
+  if (stored !== json) {
+    // Another tab saved since this one last did: keep its copy before writing over it.
+    if (stored !== null && lastOwnSave !== null && stored !== lastOwnSave && !sameGame(stored, json)) {
+      addBackup("tab", stored);
+      showOtherTabBanner(stored);
+    }
     // Only a real change gets here, so updatedAt/savedBy move only when something was edited —
     // a no-op autosave still skips the write and the stamp.
     stampSave();
@@ -91,8 +97,67 @@ function persistGameStateNow() {
     if (!saved && !saveFailureShown)
       showToast("Couldn\u2019t save: this browser\u2019s storage is full or blocked. Tap Save to keep a backup file.", 12000);
     saveFailureShown = !saved;
-  }
+    if (saved) lastOwnSave = json;
+  } else lastOwnSave = json;
   return json;
+}
+
+// ===== THE SAME GAME OPEN IN TWO TABS =====
+// Both tabs share one saved game, so the last to save wins. When the other tab changes it, this
+// one shows a banner offering either copy; persistGameStateNow() also backs up a copy it is about
+// to write over. lastOwnSave is what this tab last saved or resumed: null in a tab that hasn't
+// started a game, which has nothing to lose and is never warned.
+let lastOwnSave = null,
+  otherTabSave = null;
+// The same game apart from the who/when stamps every save refreshes.
+function sameGame(a, b) {
+  const bare = (json) => JSON.stringify({ ...JSON.parse(json), updatedAt: "", savedBy: "" });
+  try {
+    return bare(a) === bare(b);
+  } catch (e) {
+    return false;
+  }
+}
+function showOtherTabBanner(json) {
+  otherTabSave = json;
+  const banner = document.getElementById("otherTabBanner");
+  if (!banner || banner.classList.contains("show")) return;
+  banner.classList.add("show");
+  announce(document.getElementById("otherTabText").textContent);
+}
+function hideOtherTabBanner() {
+  otherTabSave = null;
+  document.getElementById("otherTabBanner")?.classList.remove("show");
+}
+function keepThisTabGame() {
+  autosave();
+  hideOtherTabBanner();
+}
+function takeOtherTabGame() {
+  let next;
+  try {
+    next = migrateState(JSON.parse(otherTabSave));
+  } catch (e) {
+    return appAlert("The other tab\u2019s game could not be read.");
+  }
+  addBackup("tab", JSON.stringify(gameState));
+  lastOwnSave = TRStore.getItem(STORAGE_KEY);
+  gameState = next;
+  resetBoardUi();
+  autosave();
+  renderAll();
+  hideOtherTabBanner();
+}
+if (typeof window !== "undefined") {
+  window.addEventListener("storage", (e) => {
+    if (e.key !== STORAGE_KEY || !e.newValue || lastOwnSave === null) return;
+    // The guided tour runs on a practice game; the check in persistGameStateNow() catches up after it.
+    if (typeof Tutorial !== "undefined" && Tutorial.isActive()) return;
+    if (sameGame(e.newValue, JSON.stringify(gameState))) {
+      lastOwnSave = e.newValue;
+      hideOtherTabBanner();
+    } else showOtherTabBanner(e.newValue);
+  });
 }
 // Save-file bookkeeping that every real save refreshes (v22.45): who wrote it, when, and — the
 // first time any score is entered — when the game started and where (time zone, language).
@@ -166,7 +231,7 @@ function loadBackups() {
     return [];
   }
 }
-// why: "question" | "timer" | "restore". Returns true when a new backup was written.
+// why: "question" | "timer" | "restore" | "tab". Returns true when a new backup was written.
 function addBackup(why, json) {
   if (!json) return false;
   let st;
@@ -404,6 +469,7 @@ function readJsonFile(f, what, onData) {
     }
     onData(data);
   };
+  r.onerror = () => appAlert("Couldn\u2019t read this file. Check that it\u2019s still there, then try again.");
   r.readAsText(f);
 }
 function readFileText(f) {

@@ -38,30 +38,27 @@ describe("v21.42 Theme Night report + Advanced settings", () => {
     evalIn(window, `closeAudit();`);
   });
 
-  it("Keyboard shortcuts and Color Vision rows live in Advanced Settings; Charts is in the main list", () => {
+  it("Keyboard shortcuts lives in Advanced Settings; Color Vision sits right after Theme in the main list", () => {
     const d = window.document;
     const inAdv = (label) =>
       [...d.querySelectorAll("#advancedGroup .settings-row .size-label")].some((l) => l.textContent.trim() === label);
     const outside = (label) =>
       [...d.querySelectorAll("#settingsPanel .settings-row .size-label")].filter((l) => !l.closest("#advancedGroup")).some((l) => l.textContent.trim() === label);
-    for (const label of ["Keyboard shortcuts", "Color Vision"]) {
-      assert.ok(inAdv(label), label + " should be inside #advancedGroup");
-      assert.ok(!outside(label), label + " should no longer be in the main settings list");
-    }
+    assert.ok(inAdv("Keyboard shortcuts") && !outside("Keyboard shortcuts"));
+    assert.ok(outside("Color Vision") && !inAdv("Color Vision"));
+    const labels = [...d.querySelectorAll("#settingsPanel .settings-row .size-label")].map((l) => l.textContent.trim());
+    assert.equal(labels.indexOf("Color Vision"), labels.indexOf("Theme") + 1);
   });
 
   it("Advanced Settings is grouped under headings, each with its rows in order (Icon Style moved in)", () => {
     const d = window.document;
-    const kids = [...d.querySelectorAll("#advancedGroup > *")];
-    const groups = [];
-    for (const k of kids) {
-      if (k.classList.contains("settings-group-label")) groups.push([k.textContent.trim(), []]);
-      else if (groups.length) { const l = k.querySelector(".size-label"); if (l) groups[groups.length - 1][1].push(l.textContent.trim()); }
-      else assert.fail("a row appears before the first group heading");
-    }
+    const rows = (g) => [...g.querySelectorAll(".size-label")].map((l) => l.textContent.trim());
+    const all = [...d.querySelectorAll("#advancedGroup > *")];
+    assert.ok(all.every((g) => g.matches("details.settings-group") && !g.open), "every row is in a group, and groups start folded");
+    const groups = all.filter((g) => !g.hidden).map((g) => [g.querySelector("summary").textContent.trim(), rows(g)]);
     assert.deepEqual(groups, [
       ["Tools", ["Keyboard shortcuts", "Saved Team Names"]],
-      ["Display", ["Color Vision", "Icon Style", "Row Density", "Row Zebra Stripes", "Game Progress Bar", "Keep screen awake"]],
+      ["Display", ["Icon Style", "Row Density", "Row Zebra Stripes", "Game Progress Bar", "Keep screen awake"]],
       ["Scoring", ["Point Adjustments", "Crowd-Wisdom Percentage", "Unlock Next Question", "Edit Locked Fields", "Shuffle Team Order", "Teams Without a Guess"]],
       ["Timer", ["Question Timer", "Timer Widget", "Timer Stepper Buttons", "Timer Pulse"]],
       ["Craft Prize", ["Craft Prize Eligible List", "Prize Winners for Photos", "Manual Drumroll Control", "Drumroll Crossfade", "Sound Test Buttons"]]

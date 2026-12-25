@@ -2,6 +2,18 @@
 
 All notable changes to the Scorekeeper FAQ site are documented here.
 
+## [1.124] - 24 Dec 2026
+
+### Added
+
+- "What does 'This game was changed in another tab' mean?" in Manual Save & Load.
+- Theme has an Auto choice that matches the device.
+
+### Changed
+
+- Settings answers and screenshots match the app's new Settings (Auto / Light / Dark, On/Off switches, folded groups, Export and Import settings).
+- Uses the app's fonts instead of its own copies, and smaller screenshots.
+
 ## [1.123] - 7 Dec 2026
 
 ### Changed
