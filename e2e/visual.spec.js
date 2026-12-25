@@ -79,7 +79,10 @@ test("@visual a round in progress", async ({ page }, info) => {
     gameState = devBuildFixture("regular", "r1-mid");
     collapsedSections.delete("sec-r1");
     renderAll();
-    document.getElementById("sec-r1").scrollIntoView();
+    // Hide what is above the round instead of scrolling to it: the scroll position differs by a few px between Macs.
+    for (let el = document.getElementById("sec-r1").previousElementSibling; el; el = el.previousElementSibling) el.style.display = "none";
+    document.querySelector(".tutorial-firstrun")?.remove();
+    window.scrollTo(0, 0);
   });
   await page.waitForTimeout(300);
   await expect(page).toHaveScreenshot(`mid-round-${info.project.name}.png`);
