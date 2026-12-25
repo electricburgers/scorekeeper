@@ -39,6 +39,8 @@ comparison it exists to make.
 | `beer-round.webp` | A bonus (Q5) question where every team is marked correct, showing the gold wash and the 🍺 Beer Round! badge. The standalone "Everyone got it right!" banner was removed in app v18.57 — the badge and the gold block are the whole treatment now. Round 3's Q5 in the sample game is one; otherwise mark a question correct for every team by hand. | Scoring Rounds |
 | `no-answer.webp` | A team sat a question out | One question with a team's name tapped (menu open with **Team Report** / **No Answer**) and another team already marked No Answer. Dark + light. |
 | `sort-buttons.webp` | Close-up of a single question's header showing the badge and the Unanswered sort button on one row (the header pins as one piece). | Tips & Tricks |
+| `announce-sort-unanswered.webp` | Phone width: Q1 sorted by Unanswered, two unscored teams above scored ones. Dark + light. | Bell panel (js/announcements.js) |
+| `announce-sort-no-guess.webp` | Phone width: Teams sorted by No guess, two teams missing a guess on top. Dark + light. | Bell panel (js/announcements.js) |
 | `crowd-wisdom-percentage.webp` | Close-up of a single question's header with Advanced Settings → Crowd-Wisdom Percentage on: the Unanswered sort button, with the correct/incorrect counts as a line of text under them. | Tips & Tricks |
 | `unlock-next-question.webp` | Scoring group of Advanced Settings with the Unlock Next Question drop-down at its default, All but 3. | Advanced Settings |
 | `locked-toast.webp` | 700x620 phone-ish window: tap a score button on a locked Q4 (R1 mid-round fixture, Q3 scored by 2 of 8 teams) and capture while the bottom message is showing. Dark + light. | Why can't I score a question? |

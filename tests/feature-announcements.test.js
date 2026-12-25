@@ -34,6 +34,18 @@ describe("announcements bell", () => {
     }
   });
 
+  it("every announcement screenshot exists in dark and light", async () => {
+    const w = await loadAppWindow();
+    try {
+      const fs = require("fs"), path = require("path");
+      const imgs = JSON.parse(evalIn(w, "JSON.stringify(ANNOUNCEMENTS.flatMap((a) => a.items || []).flatMap((i) => [i, ...(i.steps || [])]).map((x) => x.img).filter(Boolean))"));
+      assert.ok(imgs.length >= 7);
+      imgs.forEach((i) => ["", "-light"].forEach((t) => assert.ok(fs.existsSync(path.join(__dirname, "..", i + t + ".webp")), i + t)));
+    } finally {
+      w.close();
+    }
+  });
+
   it("a new announcement brings the dot back", async () => {
     const w = await loadAppWindow();
     try {

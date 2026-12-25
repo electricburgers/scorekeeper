@@ -17,6 +17,11 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.169 - 2026-12-25
+
+- **New bell tip: Find who's missing with Sort.** It covers the Unanswered button on each question and the No guess button in Teams, with phone screenshots of both in dark and light.
+- **Fixed: code in the Teams sort buttons' hover text.** With the re-sort dot showing, A-Z and No guess showed `${tapWord()}` instead of "tap" or "click".
+
 ## v23.168 - 2026-12-25
 
 - **Q5 header in Rounds 2 and 4 matches Rounds 1 and 3.** The wager header always kept 22px of space above the title for the round ribbon, so Q5 sat too low and its spacing never tightened when pinned. It now uses the same spacing as the other question headers, and the ribbon's space is added only while the header is pinned.

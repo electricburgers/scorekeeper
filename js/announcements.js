@@ -14,6 +14,31 @@ const ANNOUNCEMENTS_KEY = "trivRev6_announcements";
 const ANNOUNCEMENTS_SCROLL_KEY = "trivRev6_announcements_scroll";
 const ANNOUNCEMENTS = [
   {
+    id: "sort-tips-2026-12-25",
+    date: "Dec 25, 2026",
+    title: "Tip: Find who's missing with Sort",
+    items: [
+      {
+        name: "Unanswered",
+        text: "Waiting on a few teams? Every question has a sort button that brings them to the top.",
+        steps: [
+          { text: "Tap the arrows button on a question (Unanswered on wider screens). Teams you haven't scored move to the top.", img: "faq/screenshots/announce-sort-unanswered", alt: "A question sorted so the two teams without a score are above the teams already scored" },
+          { text: "A dot on the button means the list is out of date. Tap it again to refresh." },
+          { text: "Once every team is scored, tap it again to go back to A-Z." },
+        ],
+      },
+      {
+        name: "No guess",
+        text: "The Teams list has a similar button for final score guesses. Use it before the game to see who still owes you one.",
+        steps: [
+          { text: "In Teams, tap No guess. Teams without a final score guess move to the top.", img: "faq/screenshots/announce-sort-no-guess", alt: "The Teams list sorted so teams without a final score guess are at the top" },
+          { text: "Type in the guesses. Teams stay put while you type. When a dot appears on the button, tap it to refresh the list." },
+          { text: "With no dot showing, tap No guess again to put those teams last, and once more to turn the sort off." },
+        ],
+      },
+    ],
+  },
+  {
     id: "prizes-charts-no-answer-2026-12-07",
     date: "Dec 7, 2026",
     title: "New: Prizes, No Answer, and Charts",
