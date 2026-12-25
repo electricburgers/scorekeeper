@@ -17,6 +17,10 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.171 - 2026-12-25
+
+- **The Announcements header stays at the top while you scroll,** with a round X on the right to close the panel. "Got it" is still at the bottom.
+
 ## v23.170 - 2026-12-25
 
 - **Fixed: "BONUS" running into its +5 on phones.** In Teams, the label now shortens to "BON" as soon as "BONUS" would touch the points, and to "B" on the narrowest rows. With the Adjustments column on, the smallest phones drop the outline around the points, and at about 320px the points themselves.

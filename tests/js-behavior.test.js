@@ -903,7 +903,7 @@ describe("Tutorial full walkthrough", () => {
       // Final Results: tap the name (opens the menu under the row), then Team Report
       { sel: '#sec-final tr[onclick="toggleFrMenu(0)"] .ta-name-clickable', when: /A menu opens under it with two buttons/ },
       { sel: "#sec-final .fr-menu .sr-menu-btn", when: /Team Report\. It shows their rank/ },
-      { sel: ".audit-close", when: /to close the report|X at the top to close/ },
+      { sel: "#auditModal .audit-close", when: /to close the report|X at the top to close/ },
     ];
     const alreadyClicked = new Set();
     let i = 0;

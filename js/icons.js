@@ -410,6 +410,7 @@ const STATIC_ICON_TARGETS = [
   { sel: 'button[onclick="copyCraftEligible(this)"]', emoji: '<span class="icon-emoji">📋</span>', label: " Copy" },
   { sel: 'button[onclick="exportCraftEligible()"]', emoji: '<span class="icon-emoji">📄</span>', label: " TXT" },
   { sel: ".settings-x-btn", emoji: '<span class="icon-emoji">✕</span>' },
+  { sel: ".announcements-head .audit-close", emoji: X_ICON_SVG_EMOJI },
 ];
 let staticIconPictCache = null;
 

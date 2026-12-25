@@ -4024,8 +4024,11 @@ button:disabled,.cp-preview-btn{cursor:not-allowed}
 .announcements-btn.has-unseen .icon-ui{transform-origin:50% 10%;animation:bell-ring 2s ease-in-out .8s 2}
 @keyframes bell-ring{0%,50%,100%{transform:rotate(0)}5%{transform:rotate(16deg)}12%{transform:rotate(-14deg)}19%{transform:rotate(10deg)}26%{transform:rotate(-8deg)}33%{transform:rotate(4deg)}40%{transform:rotate(-2deg)}}
 @media (prefers-reduced-motion:reduce){.announcements-btn.has-unseen .icon-ui{animation:none}}
-.announcements-modal{max-width:26rem;max-height:80vh;overflow:auto}
-.announcements-modal h2{margin:0 0 12px;font-size:1.15rem}
+/* No top padding here: it would push the sticky header down and let the list show above it. */
+.announcements-modal{max-width:26rem;max-height:80vh;overflow:auto;padding-top:0}
+.announcements-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 -20px;padding:12px 16px 12px 20px;background:var(--bg-card);border-bottom:1px solid var(--border)}
+.announcements-modal h2{margin:0;font-size:1.15rem}
+.announcement-item:first-child{border-top:0}
 .announcement-item{padding:10px 0;border-top:1px solid var(--border)}
 .announcement-item h3{margin:0 0 4px;font-size:1rem}
 .announcement-item p{margin:0;color:var(--text-secondary);line-height:1.4}

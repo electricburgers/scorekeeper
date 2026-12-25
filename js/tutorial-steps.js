@@ -618,14 +618,14 @@ function createTutorialSteps(ctx) {
         done: () => auditOpened,
       },
       {
-        target: ".audit-close",
+        target: "#auditModal .audit-close",
         text: `Take a look around, then ${tapWord()} the X at the top to close the report.`,
         advance: "on-click",
         // closeAudit() only toggles a class directly, so nothing hooked runs: wire up a listener here.
         fill: () => {
           // Already open going forward; reopens it when the host comes Back to this step.
           openAudit(0);
-          const btn = document.querySelector(".audit-close");
+          const btn = document.querySelector("#auditModal .audit-close");
           if (btn)
             btn.addEventListener("click", () => checkOnClickDone(), { once: true });
         },

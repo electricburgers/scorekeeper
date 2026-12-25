@@ -68,6 +68,17 @@ describe("announcements bell", () => {
     }
   });
 
+  it("the X in the header closes the panel", async () => {
+    const w = await loadAppWindow();
+    try {
+      evalIn(w, "openAnnouncements()");
+      w.document.querySelector(".announcements-head .audit-close").click();
+      assert.ok(!w.document.getElementById("announcementsOverlay").classList.contains("show"));
+    } finally {
+      w.close();
+    }
+  });
+
   it("is precached for offline use", () => {
     assert.match(require("fs").readFileSync(require("path").join(__dirname, "..", "sw.js"), "utf8"), /js\/announcements\.js/);
   });
