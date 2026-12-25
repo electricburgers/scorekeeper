@@ -37,6 +37,11 @@ test("Light and Dark override the device and survive a reload; Auto goes back to
   expect(await theme(page)).toBe("light");
 });
 
+// Colors fade in, for longer on a slow machine: let any fade start, then wait until none is running.
+const settled = async (page) => {
+  await page.waitForTimeout(300);
+  await page.waitForFunction(() => !document.getAnimations().some((a) => a instanceof window.CSSTransition && a.playState === "running"));
+};
 // WCAG contrast of an element's text (or icon) against its painted background.
 const contrast = (loc) =>
   loc.evaluate((el) => {
@@ -70,7 +75,7 @@ for (const t of ["dark", "light"]) {
     const check = async (sel) => {
       const el = page.locator(sel).first();
       await el.hover();
-      await page.waitForTimeout(300); // colors fade in
+      await settled(page);
       expect(await contrast(el), sel).toBeGreaterThanOrEqual(3);
     };
     for (const sel of ["#settingsToggleBtn", "#advToggleBtn", "#themeToggle .active"]) await check(sel);
@@ -90,7 +95,7 @@ test("Light: names, scores, points and settings text are at least 4.5:1", async 
     renderAll();
     document.querySelectorAll(".settings-group").forEach((d) => (d.open = true));
   });
-  await page.waitForTimeout(300);
+  await settled(page);
   for (const sel of [".ta-name", ".sr-name", ".sr-score", ".final-table td", ".field label", ".size-label", ".settings-desc", ".settings-group-label", ".settings-switch"]) {
     const all = await page.locator(sel).all();
     expect(all.length, sel).toBeGreaterThan(0);
