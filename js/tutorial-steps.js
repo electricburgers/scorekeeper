@@ -109,6 +109,8 @@ function createTutorialSteps(ctx) {
           text: `Scroll down to Round 3 - ${TUNE_ROUND_TITLES[2]}. The wagers are 2, 4, 6 and 8. The app fills in Q1-4.`,
         });
         q5WagerSteps("wager3", 3, 15).forEach((w) => out.push(w));
+      } else if (t === "#staffThanksBlock") {
+        out.push({ ...s, text: s.text.replace("the Halftime Wager", "the Round 2 wager") });
       } else if (t === "#sec-r4") {
         out.push({
           ...s,
@@ -191,6 +193,9 @@ function createTutorialSteps(ctx) {
       } else if (t === '.team-entry:first-child input[type="number"]') {
         out.push({ ...s, text: s.text.replace("1-146", "1-95") });
       } else if (t === "#bqblock-0 .q-header") {
+        // Round 1's wager comes after the rest of Round 1 is filled in (next step), not here.
+      } else if (t === "#sec-r1") {
+        out.push(s);
         wagerSteps("wager1", 1, 5).forEach((w, i) => {
           // Round 1's own Q5 wager is the first one the host places, so it gets the long intro.
           if (i === 1) w.text = `Scroll down to the Q5 bonus wager at the end of Round 1. It's the first time teams put points on the line: win and the bet is added, lose and it's subtracted. Pick an amount from 1 to 5 for ${team0Name()}, mark it right or wrong, then ${tapWord()} Next.`;
@@ -220,6 +225,8 @@ function createTutorialSteps(ctx) {
           },
         });
         wagerSteps("final", 3, 20, () => forceTieBreakDemo()).forEach((w) => out.push(w));
+      } else if (t === "#staffThanksBlock") {
+        out.push({ ...s, text: s.text.replace("the Halftime Wager", "the Round 2 wager") });
       } else if (t === "#sec-r4") {
         // no Round 4 in Theme Night
       } else {
@@ -269,12 +276,17 @@ function createTutorialSteps(ctx) {
         // notice the panel opened and move the spotlight — the listener in fill() below does.
         target: () =>
           loadPrefs().settingsOpen ? "#themeToggle" : "#settingsToggleBtn",
-        text: `${tapWordCap()} the gear icon in the top right to open Settings. Pick Light or Dark, whichever is easier on your eyes, or Auto to match your device. ${tapWordCap()} Next when you're ready.`,
+        text: `${tapWordCap()} the gear icon at the top to open Settings. Pick Light or Dark, whichever is easier on your eyes, or Auto to match your device. ${tapWordCap()} Next when you're ready.`,
         advance: "manual",
         fill: (ready) => {
-          const gear = document.getElementById("settingsToggleBtn");
-          if (gear)
-            gear.addEventListener("click", () => reposition(), { once: true });
+          // Again once the panel's pop-in (.22s) is over: measured mid-animation, the ring lands
+          // beside the buttons. The panel is hooked too, for a host who closes it with its own X.
+          const follow = () => {
+            reposition();
+            setTimeout(reposition, 300);
+          };
+          hookSectionClicks("settingsToggleBtn", "tutGear", follow);
+          hookSectionClicks("settingsPanel", "tutPanel", follow);
           ready();
         },
       },
@@ -328,7 +340,7 @@ function createTutorialSteps(ctx) {
       },
       {
         target: "#sec-teams",
-        text: "Now the app adds four more teams, with guesses, so you don't have to type them all.",
+        text: "Now the app adds four more teams, with guesses, so you don't have to type them all. If a guess is ever missing, the No guess button at the top of Teams moves those teams to the top.",
         advance: "manual",
         fill: (ready) => addTeamsSequentially(ready),
       },
@@ -338,6 +350,7 @@ function createTutorialSteps(ctx) {
         target: '.team-entry[data-ti="4"] .pause-team',
         text: `If a team leaves early, you can pause them. They disappear from the scoring lists and the Craft Prize Drawing, and the game stops waiting on them. Their points are kept, and they stay in Final Results. Try it: ${tapWord()} the pause button for ${gameState.teams[4]?.name || PRACTICE_TEAMS[3]}, then ${tapWord()} it again to bring them back.`,
         advance: "on-click",
+        waitHint: "Pause the team, then resume it to continue",
         fill: () => {
           sawTeamPaused = false;
         },
@@ -351,6 +364,7 @@ function createTutorialSteps(ctx) {
         target: "#sec-r1 .section-header",
         text: `Scroll down to Round 1. ${tapWordCap()} Round 1's header to fold the round away, then ${tapWord()} it again to open it. This is handy for tidying up a round you're done with.`,
         advance: "on-click",
+        waitHint: "Fold the round, then open it to continue",
         fill: () => {
           sawSectionCollapsed = false;
           // A host who went Back could leave the pause step with a team still paused.
@@ -432,6 +446,7 @@ function createTutorialSteps(ctx) {
           isMobileViewport() ? ".qtimer-mobile" : ".qtimer-desktop",
         text: `This is the Question Timer. ${tapWordCap()} the play button to start a countdown. The reset button puts it back to the starting time for the next question.`,
         advance: "on-click",
+        waitHint: `${tapWordCap()} the play button to continue`,
         // toggleQTimer() only flips module-level timer state and updates the qtimer-* elements
         // directly — it never calls a hooked render function, so nothing would otherwise
         // re-check done() after the tap (same reasoning as the section-header/Team-Report steps
@@ -498,7 +513,7 @@ function createTutorialSteps(ctx) {
       {
         target: "#qblock-1-1 .q-sort-btn",
         calloutPosition: "above",
-        text: `${tapWordCap()} the arrows button to move the teams you haven't scored to the top. Otherwise teams stay in A-Z order. ${tapWordCap()} it again to refresh the list as you score. Once everyone is scored, it goes back to A-Z. ${tapWordCap()} Next when you're ready.`,
+        text: `${tapWordCap()} the arrows button (Unanswered on wider screens) to move the teams you haven't scored to the top. As you score, a dot on the button means the list is out of date: ${tapWord()} it again to refresh. Once everyone is scored, ${tapWord()} it again to go back to A-Z. ${tapWordCap()} Next when you're ready.`,
         // 'confirm' rather than 'on-click' here on purpose — the host might want to tap it a
         // few times to get a feel for it, not get whisked away the instant it
         // sorts once.
@@ -523,7 +538,7 @@ function createTutorialSteps(ctx) {
       {
         target: "#swblock-halftime .sw-header",
         targetEnd: '.special-wager-row[data-ta="halftime-0"]',
-        text: `The Halftime Wager is the first time teams bet their own points. Win and the bet is added. Lose and it's taken away. Pick an amount from 1 to 10 for ${team0Name()}, mark it right or wrong, then ${tapWord()} Next.`,
+        text: `Round 2's Q5 is the Halftime Wager, the first time teams bet their own points. Win and the bet is added. Lose and it's taken away. Pick an amount from 1 to 10 for ${team0Name()}, mark it right or wrong, then ${tapWord()} Next.`,
         advance: "confirm",
         doneLabel: "Next →",
         waitHint: "Pick a wager and a result to continue",
@@ -593,6 +608,7 @@ function createTutorialSteps(ctx) {
         target: '#sec-final tr[onclick="toggleFrMenu(0)"] .ta-name-clickable',
         text: `${tapWordCap()} ${team0Name()}'s name. A menu opens under it with two buttons: Team Report, and Set as Craft Prize winner for when you pick the winner your own way. You can do this for any team.`,
         advance: "on-click",
+        waitHint: `${tapWordCap()} the team's name to continue`,
         fill: () => {
           frMenuTeamId = null;
           hookSectionClicks("sec-final", "tutFrMenu", () => {
@@ -621,6 +637,7 @@ function createTutorialSteps(ctx) {
         target: "#auditModal .audit-close",
         text: `Take a look around, then ${tapWord()} the X at the top to close the report.`,
         advance: "on-click",
+        waitHint: `${tapWordCap()} the X to continue`,
         // closeAudit() only toggles a class directly, so nothing hooked runs: wire up a listener here.
         fill: () => {
           // Already open going forward; reopens it when the host comes Back to this step.
@@ -636,6 +653,7 @@ function createTutorialSteps(ctx) {
         target: "#sec-craftprize",
         text: `Scroll down to the Craft Prize Drawing. It plays a drumroll and picks a random winner. Exclude Top keeps the top teams, who already won gift cards, out of the drawing. Drumroll (sec) sets how long the drumroll lasts. Try it: ${tapWord()} Start Drumroll.`,
         advance: "on-click",
+        waitHint: `${tapWordCap()} Start Drumroll to continue`,
         fill: () => {
           // Starts collapsed, same as a real game: open it right when the tour reaches it. In a
           // real game you'd pick Choose Craft Prize Winner first; the tour does that part.
@@ -647,14 +665,14 @@ function createTutorialSteps(ctx) {
       {
         target: ".cp-winner",
         targetEnd: ".cp-script",
-        text: `There's your winner! Right below is an announcement you can read out loud, with the craft partner's name and town already filled in. ${tapWordCap()} Clear to wipe the choice and draw again.`,
+        text: `There's your winner! Right below is an announcement you can read out loud, with the craft partner's name and town already filled in. ${tapWordCap()} the X (Clear on wider screens) to wipe the choice and draw again.`,
         advance: "manual",
       },
       // These follow the numbered Game Confirmation list on screen. The two forms are the
       // real live ones, so each of those steps tells the host not to submit anything.
       {
         target: "a.photo-upload-btn",
-        text: `Scroll down to Game Confirmation, your checklist for the end of the night. Step 1, Save backup, is optional. Step 2 opens the Winner Photos form, where you send in the winning teams' names and photos. The Copy buttons copy each name so you can paste it in. This is practice, so don't submit the form. ${tapWordCap()} Next.`,
+        text: `Scroll down to Game Confirmation, your checklist for the end of the night. Step 1, Save backup, is optional. Step 2 opens the Winner Photos form, where you send in the winning teams' names and photos. The Copy buttons copy each name so you can paste it in, and Copy all winners copies the whole list to text to a co-host. This is practice, so don't submit the form. ${tapWordCap()} Next.`,
         advance: "manual",
       },
       {

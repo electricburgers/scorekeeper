@@ -162,6 +162,7 @@ module.exports = [
         kbHintShown: "writable",
         scoreSortMode: "readonly",
         roundWagers: "readonly",
+        roundCount: "readonly",
         finalResultsRows: "readonly",
         resumeSession: "readonly",
         saveToFile: "readonly",

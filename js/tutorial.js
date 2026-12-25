@@ -143,23 +143,20 @@ const Tutorial = (function () {
   // only has to fill in that one skipped slot's teammates, the same team's other 3 questions.
   function autoFillRound(ri, skipCell, skipBonus) {
     const wagers = roundWagers(ri).slice();
-    gameState.teams.forEach((_, ti) => {
-      const order = wagers.slice().sort(() => Math.random() - 0.5);
-      let wi = 0;
-      for (let qi = 0; qi < 4; qi++) {
-        if (skipCell && skipCell.ti === ti && skipCell.qi === qi) continue;
+    const orders = gameState.teams.map(() => wagers.slice().sort(() => Math.random() - 0.5));
+    // One question at a time, every team, like a real night. Filling a whole team at a time ran into
+    // the question lock: the first team's Q3 and Q4 were refused (nobody else was scored yet), which
+    // left gaps in the round and put the lock message on screen over the tour.
+    for (let qi = 0; qi < 4; qi++) {
+      gameState.teams.forEach((_, ti) => {
+        if (skipCell && skipCell.ti === ti && skipCell.qi === qi) return;
         const already = gameState.rounds[ri].questions[qi][ti];
-        if (already && (already.wager != null || already.noAnswer)) continue;
-        while (
-          wi < order.length &&
-          usedW(ti, ri).some((u) => u.wager === order[wi] && u.qi !== qi)
-        )
-          wi++;
-        const w = wi < order.length ? order[wi++] : wagers[qi];
+        if (already && (already.wager != null || already.noAnswer)) return;
+        const w = orders[ti].find((x) => !usedW(ti, ri).some((u) => u.wager === x && u.qi !== qi)) ?? wagers[qi];
         cycleW(ri, qi, ti, w); // 1st tap: select wager + mark correct
         if (!plausibleCorrect()) cycleW(ri, qi, ti, w); // 2nd tap on same wager: flip to incorrect
-      }
-    });
+      });
+    }
     if (!skipBonus && hasBonusQ(ri)) autoFillBonus(ri);
   }
   function autoFillBonus(ri) {
@@ -742,7 +739,7 @@ const Tutorial = (function () {
         : showDisabledDone
           ? `<button class="tutorial-callout-next" disabled>${nextLabel}</button>`
           : step.advance === "on-click"
-            ? `<span class="tutorial-callout-hint">${tapWordCap()} the highlighted button to continue</span>`
+            ? `<span class="tutorial-callout-hint">${step.waitHint || `${tapWordCap()} the highlighted button to continue`}</span>`
             : step.advance === "confirm"
               ? `<span class="tutorial-callout-hint">${step.waitHint || `Type in the field and ${tapWord()} Next when you're finished`}</span>`
               : `<span class="tutorial-callout-hint">One moment…</span>`) +
@@ -979,7 +976,7 @@ const Tutorial = (function () {
     const hint = dom.callout.querySelector(".tutorial-callout-hint");
     if (text) text.textContent = step.text;
     if (hint && step.advance === "on-click")
-      hint.textContent = `${tapWordCap()} the highlighted button to continue`;
+      hint.textContent = step.waitHint || `${tapWordCap()} the highlighted button to continue`;
     else if (hint && step.advance === "confirm")
       hint.textContent =
         step.waitHint || `Type in the field and ${tapWord()} Next when you're finished`;

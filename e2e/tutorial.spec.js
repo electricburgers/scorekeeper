@@ -80,3 +80,60 @@ test("Back returns to the previous step", async ({ page }) => {
   await callout(page).getByRole("button", { name: /Back/ }).click();
   await expect(callout(page)).toContainText("Step 1 of");
 });
+
+for (const mode of ["regular", "theme", "tune"]) {
+  test(`${mode}: the auto-fill scores every question, with no lock message over the tour`, async ({ page }) => {
+    await page.goto("/index.html");
+    await page.evaluate((m) => {
+      gameState.meta.mode = m;
+      renderAll();
+      startTutorial();
+    }, mode);
+    await expect(callout(page)).toContainText("Step 1 of");
+    const run = await page.evaluate(async () => {
+      const seen = [];
+      const text = () => document.querySelector(".tutorial-callout-text")?.textContent || "";
+      for (let i = 0; i < 60 && !/That's a full game/.test(text()); i++) {
+        // The two things only the host fills in, without which nothing can be scored.
+        if (/Type the Quiz ID/.test(text())) gameState.meta.quizId = "ABC-012";
+        if (/Type your name in Host Name/.test(text())) gameState.meta.hostName = "Sam";
+        if (/Theme Name, like/.test(text())) gameState.meta.themeName = "80s";
+        if (/Type a name for your team/.test(text())) {
+          if (!gameState.teams.length) addTeam();
+          gameState.teams[0].name = "Hosts";
+          gameState.teams[0].scoreGuess = 80;
+          renderAll();
+        }
+        if (/adds four more teams/.test(text())) await new Promise((r) => setTimeout(r, 1300));
+        if (/one of .* four amounts/.test(text())) cycleW(0, 0, 0, 1);
+        if (/before this question unlocks/.test(document.body.innerText)) seen.push(text());
+        Tutorial.next();
+      }
+      const gaps = [];
+      gameState.rounds.slice(0, roundCount()).forEach((r, ri) =>
+        r.questions.forEach((q, qi) =>
+          gameState.teams.forEach((_, ti) => {
+            if (q[ti]?.wager == null && !q[ti]?.noAnswer) gaps.push(`R${ri + 1} Q${qi + 1} team ${ti + 1}`);
+          }),
+        ),
+      );
+      return { seen, gaps, teams: gameState.teams.length, ended: /That's a full game/.test(text()) };
+    });
+    expect(run).toEqual({ seen: [], gaps: [], teams: 5, ended: true });
+  });
+}
+
+test("once Settings opens, the ring sits on the Theme buttons", async ({ page }) => {
+  await page.goto("/index.html");
+  await page.evaluate(() => {
+    startTutorial();
+  });
+  await expect(callout(page)).toContainText("Step 1 of");
+  while (!/gear icon/.test(await callout(page).textContent())) await page.evaluate(() => Tutorial.next());
+  await page.locator("#settingsToggleBtn").click();
+  await expect(async () => {
+    const ring = await page.locator(".tutorial-ring").boundingBox();
+    const box = await page.locator("#themeToggle").boundingBox();
+    expect(Math.abs(ring.y + ring.height / 2 - (box.y + box.height / 2))).toBeLessThanOrEqual(2);
+  }).toPass({ timeout: 3000 });
+});

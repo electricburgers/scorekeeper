@@ -17,6 +17,17 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.172 - 2026-12-25
+
+**Tour**
+
+- **Fixed: auto-filled rounds had gaps.** The practice game was filled one team at a time, so the question lock refused some answers. It now goes question by question, and every one is scored.
+- **Fixed: the lock message covering the tour.** The refused answers set it off, and on phones it sat over the Next button.
+- **Fixed: the highlight in Settings** now lands on the Theme buttons.
+- **Theme Night** fills in Round 1 before its Q5 wager, not after.
+- **Wording matches the current app:** the gear, Unanswered and its dot, the Halftime Wager as Round 2's Q5, the Craft Prize X, Copy all winners and No guess. Hints say what to do in that step.
+- **Back and Skip Tutorial** stay on one line on phones.
+
 ## v23.171 - 2026-12-25
 
 - **The Announcements header stays at the top while you scroll,** with a round X on the right to close the panel. "Got it" is still at the bottom.
