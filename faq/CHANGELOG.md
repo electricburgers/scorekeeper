@@ -2,6 +2,12 @@
 
 All notable changes to the Scorekeeper FAQ site are documented here.
 
+## [1.125] - 24 Dec 2026
+
+### Fixed
+
+- 29 screenshots had the wrong width or height in the page, so the text could shift as they loaded.
+
 ## [1.124] - 24 Dec 2026
 
 ### Added
