@@ -1,6 +1,7 @@
 // Drop-in for `require("@playwright/test")` in the specs. With COVERAGE=1 (Chromium only) it records
 // V8 JavaScript coverage for every page a test opens and writes it to coverage/raw/, ready for
 // `node scripts/coverage-report.js`. Without COVERAGE it adds nothing.
+// LOOK=ios or LOOK=android runs the same specs with that look chosen (Settings > Look).
 const base = require("@playwright/test");
 const fs = require("fs");
 const path = require("path");
@@ -10,6 +11,15 @@ let seq = 0;
 
 const test = base.test.extend({
   context: async ({ context, browserName }, use) => {
+    if (process.env.LOOK)
+      await context.addInitScript((look) => {
+        try {
+          const p = JSON.parse(localStorage.getItem("trivRev6_prefs") || "{}");
+          if (!p.look) localStorage.setItem("trivRev6_prefs", JSON.stringify({ ...p, look }));
+        } catch {
+          /* storage is blocked in this test */
+        }
+      }, process.env.LOOK);
     if (!process.env.COVERAGE || browserName !== "chromium") return use(context);
     const started = [];
     const begin = async (page) => {

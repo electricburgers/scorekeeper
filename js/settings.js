@@ -16,6 +16,9 @@
 // SECTION: PREFERENCES: theme, text size and toggles saved separately from the game
 // loadPrefs() reads them from storage, savePrefs() writes them, applyPrefs() pushes them onto the page (CSS attributes + button labels).
 // ============================================================================
+// Look settings: how tinted the iOS glass starts (26 clear to 96 tinted), and Android's App colors (cyan first, the default).
+const GLASS_DEFAULT = 58;
+const APP_HUES = [210, 350, 85, 300];
 function loadPrefs() {
   const raw = TRStore.getItem(PREFS_KEY);
   if (prefsCache && raw === prefsCacheRaw) return { ...prefsCache };
@@ -47,6 +50,9 @@ function loadPrefs() {
       if (p.qResultToggle == null) p.qResultToggle = false;
       if (p.keepAwake == null) p.keepAwake = true;
       if (p.lockTwoTeams == null) p.lockTwoTeams = false;
+      if (!p.look) p.look = "classic";
+      p.glass = Math.min(96, Math.max(26, Number(p.glass) || GLASS_DEFAULT));
+      if (!APP_HUES.includes(p.appHue)) p.appHue = APP_HUES[0];
       prefsCache = p;
       return { ...p };
     }
@@ -73,6 +79,9 @@ function loadPrefs() {
     keepAwake: true,
     lockTwoTeams: false,
     showProgressBar: false,
+    look: "classic",
+    glass: GLASS_DEFAULT,
+    appHue: APP_HUES[0],
   };
   return { ...prefsCache };
 }
@@ -114,6 +123,7 @@ function applyPrefs() {
   // this runs (setTheme calls applyPrefs synchronously) would apply icons for the THEME BEING
   // LEFT rather than the one being switched to.
   const theme = sharedApplyTheme(p.theme);
+  applyLook(p);
   // Before the theme toggle's innerHTML write below reads THEME_ICON_SUN/MOON (and every other
   // ICON_* use further down this function and in renderAll()), so a saved "emoji" preference is
   // already in effect for the very first paint instead of flashing the pictograph first.
@@ -251,6 +261,33 @@ function setTheme(t) {
   // (applyIconStyle direct, then renderAll) so this isn't a new pattern, just the same one theme
   // changes hadn't needed before.
   renderAll();
+}
+// Settings > Look: Classic, or the iOS 27 / Android theme on top of it (css/theme-*.css, js/themes.js).
+function setLook(look) {
+  const p = loadPrefs();
+  p.look = look;
+  savePrefs(p);
+  applyPrefs();
+  // The looks have different header, dock and row heights: redraw so everything measured is measured again.
+  renderAll();
+  window.dispatchEvent(new Event("resize"));
+}
+// How tinted iOS 27's glass is. Dragging previews; letting go saves.
+function previewGlass(v) {
+  document.documentElement.style.setProperty("--g", v);
+}
+function setGlass(v) {
+  const p = loadPrefs();
+  p.glass = Number(v);
+  savePrefs(p);
+  applyPrefs();
+}
+// The hue Android mixes every surface from.
+function setAppHue(h) {
+  const p = loadPrefs();
+  p.appHue = h;
+  savePrefs(p);
+  applyPrefs();
 }
 // Auto follows the device while the app is open, e.g. a phone that turns dark at sunset.
 sharedLightQuery?.addEventListener?.("change", () => {

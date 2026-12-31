@@ -144,6 +144,7 @@ module.exports = [
         __dirname: "readonly",
         process: "readonly",
         Buffer: "readonly",
+        setLook: "readonly", toggleQTimer: "readonly",
         gameState: "writable",
         freshState: "readonly",
         freshTeam: "readonly",

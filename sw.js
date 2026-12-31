@@ -66,11 +66,12 @@
 // writes are now held open with waitUntil.
 // v25: the drumroll and horn clips are FLAC instead of WAV (same samples, under half the size).
 // v26: the FAQ uses the app's fonts instead of its own copies.
-const CACHE_NAME='trivia-scorekeeper-shell-v26';
+// v27: the iOS 27 and Android looks (three CSS files, js/themes.js and Android's font).
+const CACHE_NAME='trivia-scorekeeper-shell-v27';
 const STATIC_RE=/\.(?:woff2|flac|png|webp|ico)$|\/js\/vendor\/|\/js\/data\//;
 const SHELL_FILES=['./','./index.html','./manifest.json','./icons/icon-192.png','./icons/icon-512.png',
-  './css/styles.css','./css/tutorial.css','./js/shared-ui.js',
-  './fonts/inter-var.woff2','./fonts/space-grotesk-var.woff2',
+  './css/styles.css','./css/tutorial.css','./css/theme-ios.css','./css/theme-android.css','./css/themes.css','./js/shared-ui.js',
+  './fonts/inter-var.woff2','./fonts/space-grotesk-var.woff2','./fonts/google-sans-flex.woff2',
   // The ten files js/app.js was split into — see index.html, above these same script tags,
   // for why.
   './js/storage.js','./js/icons.js','./js/content.js','./js/scoring.js','./js/dom-utils.js',
@@ -79,7 +80,7 @@ const SHELL_FILES=['./','./index.html','./manifest.json','./icons/icon-192.png',
   // The seven sections js/app.js gave up in v23 (see index.html), declared before it loads.
   './js/announcements.js','./js/settings.js','./js/standings.js','./js/render.js','./js/question-render.js',
   './js/sidebar.js','./js/teams.js','./js/score-actions.js',
-  './js/app.js','./js/host-tools.js','./js/tutorial-firstrun.js',
+  './js/themes.js','./js/app.js','./js/host-tools.js','./js/tutorial-firstrun.js',
   // v19.54 lazy-loads this on first Take the Tour click (loadTutorialLib(), js/app.js) rather
   // than a blocking <script> tag — kept here anyway, same as the export libs already were as of
   // v19.51, so a host that has taken the tour once is still covered offline after that.

@@ -4,8 +4,8 @@
 // #versionLabel element. Here the same string feeds two spots — the page footer and the
 // Settings panel's settings-meta row — so bumping a release only means editing these two
 // constants instead of hunting down every place the version text is written out by hand.
-const FAQ_VERSION = "v1.125";
-const FAQ_VERSION_DATE = "24 Dec 2026";
+const FAQ_VERSION = "v1.126";
+const FAQ_VERSION_DATE = "31 Dec 2026";
 
 (function () {
   var text = "FAQ " + FAQ_VERSION + " (" + FAQ_VERSION_DATE + ")";

@@ -2,6 +2,12 @@
 
 All notable changes to the Scorekeeper FAQ site are documented here.
 
+## [1.126] - 31 Dec 2026
+
+### Added
+
+- "How do I change the look?" in Settings, and Look in the main Settings list.
+
 ## [1.125] - 24 Dec 2026
 
 ### Fixed
