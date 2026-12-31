@@ -35,6 +35,9 @@
 <link rel="preload" href="fonts/space-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/styles.css">
 <link rel="stylesheet" href="css/tutorial.css">
+<link rel="stylesheet" href="css/theme-ios.css">
+<link rel="stylesheet" href="css/theme-android.css">
+<link rel="stylesheet" href="css/themes.css">
 </head>
 <body>
 
@@ -56,6 +59,9 @@
          onboarding/reference (Sample Data, Help), then App
          Preferences last as the meta setting that backs up all the others. -->
     <div class="settings-row"><span class="size-label">Game Mode</span><div class="settings-controls"><span class="game-mode-picker"><span id="gameModeIcon" aria-hidden="true"></span><select id="gameModeSelect" class="theme-select" aria-label="Game mode" onchange="setGameMode(this.value)" title="Regular trivia (4 rounds), Theme Night (3 rounds, each ending in a bonus wager) or Name That Tune (4 rounds, each ending in a bonus wager). Changing it erases the current scores."><option value="regular">Regular Trivia</option><option value="theme">Theme Night</option><option value="tune">Name That Tune</option><option value="rivals">Revolution Rivals</option></select></span></div></div>
+    <div class="settings-row"><span class="size-label">Look</span><div class="settings-controls"><span class="settings-controls" id="lookToggle" role="group" aria-label="Look"><button type="button" class="settings-btn" data-look-choice="classic" aria-pressed="true" onclick="setLook('classic')">Classic</button><button type="button" class="settings-btn" data-look-choice="ios" aria-pressed="false" onclick="setLook('ios')">iOS 27</button><button type="button" class="settings-btn" data-look-choice="android" aria-pressed="false" onclick="setLook('android')">Android</button></span></div></div>
+    <div class="settings-row" id="glassRow" hidden><span class="settings-row-text"><span class="size-label">Liquid Glass</span><span class="settings-desc">Clear to tinted</span></span><div class="settings-controls"><input type="range" id="glassRange" min="26" max="96" value="58" aria-label="Liquid Glass, clear to tinted" oninput="previewGlass(this.value)" onchange="setGlass(this.value)"></div></div>
+    <div class="settings-row" id="hueRow" hidden><span class="settings-row-text"><span class="size-label">App color</span><span class="settings-desc">Recolors every surface</span></span><div class="settings-controls" role="group" aria-label="App color"><button type="button" class="hue" data-hue="210" aria-label="Cyan" title="Cyan" aria-pressed="true" onclick="setAppHue(210)"></button><button type="button" class="hue" data-hue="350" aria-label="Magenta" title="Magenta" aria-pressed="false" onclick="setAppHue(350)"></button><button type="button" class="hue" data-hue="85" aria-label="Gold" title="Gold" aria-pressed="false" onclick="setAppHue(85)"></button><button type="button" class="hue" data-hue="300" aria-label="Violet" title="Violet" aria-pressed="false" onclick="setAppHue(300)"></button></div></div>
     <div class="settings-row"><span class="size-label">Theme</span><div class="settings-controls"><span id="themeIcon" aria-hidden="true"></span><span class="settings-controls" id="themeToggle" role="group" aria-label="Theme"><button type="button" class="settings-btn" data-theme-choice="auto" aria-pressed="true" onclick="setTheme('auto')" title="Match this device's light or dark setting">Auto</button><button type="button" class="settings-btn" data-theme-choice="light" aria-pressed="false" onclick="setTheme('light')">Light</button><button type="button" class="settings-btn" data-theme-choice="dark" aria-pressed="false" onclick="setTheme('dark')">Dark</button></span></div></div>
     <div class="settings-row"><span class="size-label">Color Vision</span><div class="settings-controls">
       <div class="cv-select" id="cbSelect">
@@ -120,7 +126,7 @@
     </div>
     </div>
     <div class="settings-panel-foot">
-    <div class="settings-meta"><span class="settings-version" id="versionLabel"></span><details class="settings-about"><summary>What's new</summary><div class="about-ver"><b>v23.170</b><ul><li>On phones, Bonus shortens to BON, then B, so it no longer runs into its +5.</li></ul></div><div class="about-ver"><b>v23.169</b><ul><li>The bell has a new tip: use the Unanswered and No guess sorts to find who's missing.</li></ul></div><div class="about-ver"><b>v23.168</b><ul><li>Q5 in Rounds 2 and 4 now lines up and shrinks like Q5 in Rounds 1 and 3.</li></ul></div></details><span class="settings-disclaimer"><svg class="icon-ui icon-tinted icon-alert" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path class="ip-2" d="M12 9v4"/><path class="ip-2" d="M12 17h.01"/></svg> Built with Anthropic's Claude AI — double-check scores &amp; banter yourself.</span></div>
+    <div class="settings-meta"><span class="settings-version" id="versionLabel"></span><details class="settings-about"><summary>What's new</summary><div class="about-ver"><b>v23.173</b><ul><li>Settings has a new Look row: Classic, iOS 27 or Android.</li></ul></div><div class="about-ver"><b>v23.170</b><ul><li>On phones, Bonus shortens to BON, then B, so it no longer runs into its +5.</li></ul></div><div class="about-ver"><b>v23.169</b><ul><li>The bell has a new tip: use the Unanswered and No guess sorts to find who's missing.</li></ul></div></details><span class="settings-disclaimer"><svg class="icon-ui icon-tinted icon-alert" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path class="ip-2" d="M12 9v4"/><path class="ip-2" d="M12 17h.01"/></svg> Built with Anthropic's Claude AI — double-check scores &amp; banter yourself.</span></div>
     </div>
   </div>
 </div>
@@ -734,6 +740,7 @@
 <script src="js/sidebar.js"></script>
 <script src="js/teams.js"></script>
 <script src="js/score-actions.js"></script>
+<script src="js/themes.js"></script>
 <script src="js/app.js"></script>
 <script src="js/host-tools.js"></script>
 <script src="js/tutorial-firstrun.js"></script>

@@ -53,6 +53,7 @@ Then open `http://localhost:8000/index.html`. Any other static server works too.
 |---|---|
 | `index.html` | The app's markup: settings panel, modals and containers that JS fills in. |
 | `css/styles.css`, `css/tutorial.css` | Design system (themes, color-vision modes, layout) and guided-tour styles. |
+| `css/theme-ios.css`, `css/theme-android.css`, `css/themes.css`, `js/themes.js` | The optional iOS 27 and Android looks (Settings > Look). Classic loads them but none of their rules apply. |
 | `js/app.js` | Game state, resume banner, accessibility and scroll handling, and the startup sequence. Loads last of the app files. |
 | `js/settings.js`, `js/standings.js`, `js/render.js`, `js/question-render.js`, `js/sidebar.js`, `js/teams.js`, `js/score-actions.js` | The rest of what was once one big `app.js`: preferences and game mode, standings, the render pipeline, question renderers, the sidebar, team management, and the score-changing actions. They only declare functions and register listeners, so they load before `app.js`. |
 | `js/scoring.js` | Pure scoring, ranking and game-mode rules. |
@@ -63,7 +64,7 @@ Then open `http://localhost:8000/index.html`. Any other static server works too.
 | `js/confirm-dialog.js`, `js/dom-utils.js`, `js/icons.js`, `js/shared-ui.js` | Shared UI helpers (also used by the FAQ). |
 | `js/vendor/` | The bundled jsPDF library. |
 | `assets/audio/` | Drumroll start / loop / end and horn FLAC clips. |
-| `fonts/`, `icons/` | Self-hosted Inter and Space Grotesk (no Google Fonts request) and the app icons. |
+| `fonts/`, `icons/` | Self-hosted Inter, Space Grotesk and Google Sans Flex (Android look only) (no Google Fonts request) and the app icons. |
 | `sw.js`, `manifest.json`, `version.json` | Service worker (offline), PWA manifest, and the version file the app checks for stale builds. |
 | `faq/` | Standalone FAQ & Tips site with its own `CHANGELOG.md` and version. |
 | `docs/` | [ARCHITECTURE](docs/ARCHITECTURE.md), [CHANGELOG](docs/CHANGELOG.md), [TESTING](docs/TESTING.md) (manual QA checklist), the Quick-Start guide and the Rivals design notes (`rivals-mode-plan.md`). |

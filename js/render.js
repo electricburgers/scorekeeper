@@ -31,14 +31,15 @@ function renderAll() {
 // STUCK HEADERS: a question header is "stuck" while it sits pinned at its sticky offset with its
 // block still running underneath it. The class drives the fading "Round N" tag (styles.css).
 function updateStuckHeaders() {
-  const heads = document.querySelectorAll("#mainContent :is(.q-header, .sw-header)");
+  const heads = document.querySelectorAll("#mainContent :is(.q-header, .sw-header, #sec-teams > .section-header)");
   if (!heads.length) return;
-  // Every header sticks at the same offset, so read the (slow) computed style once.
+  // Every header sticks at the same offset, so read the (slow) computed style once: from the last one,
+  // a question's, because the Teams header comes first and animates its offset when it changes.
   // Sticky `top` is measured from the scroll pane's edge. On tablet/desktop #mainContent scrolls on its
   // own below the app header, so add the pane's viewport offset (on phones the page scrolls: offset 0).
   const mc = document.getElementById("mainContent");
   const paneTop = mc && getComputedStyle(mc).overflowY !== "visible" ? mc.getBoundingClientRect().top : 0;
-  const top = (parseFloat(getComputedStyle(heads[0]).top) || 0) + paneTop;
+  const top = (parseFloat(getComputedStyle(heads[heads.length - 1]).top) || 0) + paneTop;
   heads.forEach((hd) => {
     const r = hd.getBoundingClientRect();
     const stuck = Math.abs(r.top - top) < 1.5 && hd.parentElement.getBoundingClientRect().top < r.top - 3;
@@ -354,7 +355,7 @@ function renderLeftBody(keepId) {
     // A redraw swaps in fresh headers without .is-stuck, which re-arrives ~120ms later: until then the
     // pinned header is a different height (and animates between them), so the page below it moved up.
     // Carry the class over to the new header at the same position, before anything is measured.
-    const headSel = ":is(.q-header, .sw-header)";
+    const headSel = ":is(.q-header, .sw-header, #sec-teams > .section-header)";
     const stuckIdx = [];
     m.querySelectorAll(headSel).forEach((hd, i) => hd.classList.contains("is-stuck") && stuckIdx.push(i));
     const headCount = m.querySelectorAll(headSel).length;

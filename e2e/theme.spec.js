@@ -4,9 +4,17 @@ const { test, expect } = require("./helpers/fixtures");
 const theme = (page) => page.evaluate(() => document.documentElement.dataset.theme);
 const bar = (page) =>
   page.evaluate(() => {
-    const hex = (c) => "#" + c.match(/\d+/g).slice(0, 3).map((n) => (+n).toString(16).padStart(2, "0")).join("");
-    const header = document.querySelector(".header, .faq-header");
-    return { meta: document.querySelector('meta[name="theme-color"]').content, header: hex(getComputedStyle(header).backgroundColor) };
+    // Painted, so any color format compares; a see-through header shows the page behind it.
+    const c = document.createElement("canvas").getContext("2d");
+    const hex = (...layers) => {
+      for (const l of layers) {
+        c.fillStyle = l;
+        c.fillRect(0, 0, 1, 1);
+      }
+      return "#" + [...c.getImageData(0, 0, 1, 1).data].slice(0, 3).map((n) => n.toString(16).padStart(2, "0")).join("");
+    };
+    const bg = (s) => getComputedStyle(document.querySelector(s)).backgroundColor;
+    return { meta: hex(document.querySelector('meta[name="theme-color"]').content), header: hex(bg("body"), bg(".header, .faq-header")) };
   });
 
 for (const url of ["/index.html", "/faq/index.html"]) {

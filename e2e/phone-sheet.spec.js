@@ -57,6 +57,7 @@ test("scoring a question updates the sheet, and the page does not scroll sideway
 });
 
 test("the timer dock sits at the bottom of the phone screen", async ({ page }) => {
+  test.skip(!!process.env.LOOK, "the iOS 27 and Android bars float above the edge");
   await startGame(page);
   const box = await page.locator("#mobileBottomDock").boundingBox();
   expect(box.y + box.height).toBeGreaterThan(844 - 4);

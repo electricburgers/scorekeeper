@@ -17,6 +17,13 @@ v19.79 through v19.84; git history isn't rewritten).
 The release with the Score race panel is a major change, so it is numbered v23.0 here and in the
 app. Its first commit subject says "v22.105"; git history isn't rewritten.
 
+## v23.173 - 2026-12-31
+
+- **New: Look, in Settings.** Choose Classic (the default, unchanged), iOS 27 or Android. It works with Light, Dark, Auto and Color Vision, and is saved on this device.
+- **iOS 27** has floating glass bars and springy motion, with a slider from clear to tinted glass.
+- **Android** has solid color surfaces, buttons that change shape, and an App color: cyan, magenta, gold or violet.
+- **For developers:** the themes live in `css/theme-ios.css`, `css/theme-android.css`, `css/themes.css` and `js/themes.js`, all scoped to `html[data-look]`. `LOOK=ios` or `LOOK=android` runs the browser tests in that look.
+
 ## v23.172 - 2026-12-25
 
 **Tour**
